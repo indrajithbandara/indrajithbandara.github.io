@@ -996,7 +996,7 @@ html[data-zen="true"] :is(.rec-quote, .rec-excerpt, .platform-view p, .article-c
 :root[data-theme="light"] .btn--solid { color: #FFFFFF; }
 :root[data-theme="light"] .photo-frame__tag { color: #b4f8d8; }
 .text-accent-soft { text-decoration: underline; text-underline-offset: 3px; }
-
+:root[data-theme="light"] .nav__link { color: #3D4C44; } :root[data-theme="light"] :is(.nav__link--cta, .theme-toggle, .spatial-scroll-nav__toggle) { border-color: #6B8575; }
 /* Reduced-Motion & Print Safety */
 .motion-enter:focus-within, .motion-enter:focus-within::after { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
 html[data-motion="reduce"] :is(.motion-enter, .motion-enter::after, .kt-char, .kt-word, .terminal-animate .terminal__line, .terminal__cursor, #skills::after),
