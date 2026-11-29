@@ -1,4 +1,6 @@
 # Changelog
+## 2026-11-29 — Phase 2 Quality & Accessibility Remediation
+- Fixed `404.html` / `404.css` Light Mode support and recovery links, updated `offline.html` to use root-relative paths, improved Light Mode navigation and interactive border contrast in `style.css`, and bumped the service worker cache in `sw.js`.
 ## 2026-11-27 — Multi-Platform Deployment Synchronization & Infrastructure Hardening
 - Added `.github/workflows/deploy-multi-platform.yml` to synchronize and verify deployments across GitHub Pages, Cloudflare Pages, Netlify, Vercel, and Surge after Portfolio quality passes on `main`, plus `DEPLOYMENT.md` documenting hosting platforms, redirect domains, secrets, SEO `X-Robots-Tag` headers, tooling scripts, rollback, and free-tier limits.
 
