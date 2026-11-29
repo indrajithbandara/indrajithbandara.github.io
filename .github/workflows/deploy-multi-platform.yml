@@ -29,13 +29,12 @@ jobs:
         run: node tools/generate-version.mjs
       - name: Deploy to Surge (when secrets configured)
         env:
-          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: |
-          if [ -n "$SURGE_LOGIN" ] && [ -n "$SURGE_TOKEN" ]; then
-            npx --yes surge@0.24.6 --project . --domain indrajithbandara.surge.sh
+          if [ -n "$SURGE_TOKEN" ]; then
+           npx --yes surge@latest --project . --domain indrajithbandara.surge.sh --force https 
           else
-            echo "SURGE_LOGIN/SURGE_TOKEN not configured; skipping Surge deployment."
+           echo "SURGE_TOKEN not configured; skipping Surge deployment." 
           fi
       - name: Trigger Netlify Build Hook (when secret configured)
         env:
