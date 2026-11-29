@@ -26,3 +26,4 @@
       text-decoration: none; transition: 0.25s ease;
     }
     a.home:hover { border-color: var(--accent); color: var(--accent); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F8F9F5; --text: #293630; --text-dim: #46544C; --accent: #365B48; --border: #9EB0A4; } }
