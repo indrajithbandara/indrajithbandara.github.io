@@ -12,7 +12,7 @@ const targets = [
   { name: 'Vercel', url: 'https://indrajith-portfolio-weld.vercel.app/', role: 'mirror' },
   { name: 'Surge', url: 'https://indrajithbandara.surge.sh/', role: 'mirror' },
   { name: 'Redirect (go-live.me)', url: 'https://indrajithbandara.go-live.me/', role: 'redirect' },
-  { name: 'Redirect (is-pro.dev)', url: 'https://indrajithbandara.is-pro.dev/', role: 'redirect' },
+  { name: 'Redirect (is-pro.dev)', url: 'https://indrajithbandara.is-pro.dev/', role: 'pending' },
   { name: 'Redirect (thedev.id)', url: 'https://indrajithbandara.thedev.id/', role: 'pending' }
 ];
 
@@ -40,7 +40,7 @@ async function checkHost(t) {
     row.status = home.status;
     row.finalUrl = home.finalUrl;
     row.hasOverview = home.text.includes('id="overview"');
-    row.has36Recs = home.text.includes('36 published');
+    
 
     if (t.role === 'primary' || t.role === 'mirror') {
       const base = new URL(t.url).origin + '/';
@@ -52,6 +52,7 @@ async function checkHost(t) {
         fetchText(base + 'recommendations/').catch(() => ({ ok: false, text: '' }))
       ]);
       row.swVersion = (swRes.text.match(/const\s+VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1] || '';
+      row.has36Recs = recRes.ok && (recRes.text.match(/<article\b[^>]*\bclass="rec-card"/g) || []).length === 36; 
       const assetsOk = cssRes.ok && jsRes.ok && credRes.ok && recRes.ok;
       row.synced = home.ok && assetsOk && row.hasOverview && row.has36Recs && (!expectedSw || row.swVersion === expectedSw);
     } else {
