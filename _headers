@@ -1,6 +1,16 @@
 /*
-  X-Robots-Tag: noindex, nofollow
+  Strict-Transport-Security: max-age=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://images.credly.com data:; connect-src 'self' https://api.github.com https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+https://indrajithbandara.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.indrajithbandara.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://indrajithbandara.netlify.app/*
+  X-Robots-Tag: noindex, nofollow
