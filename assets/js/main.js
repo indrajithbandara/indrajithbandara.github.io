@@ -12,4 +12,49 @@ document.addEventListener('DOMContentLoaded',()=>{
   syncTheme();window.addEventListener('portfolio:preferences',syncTheme);
   theme?.addEventListener('click',()=>window.PortfolioPreferences?.setTheme(root.getAttribute('data-theme')==='light'?'dark':'light'));
   const form=$('contactForm'),note=$('formNote');if(form&&note)form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;note.textContent='Your email app will open. Send the message there to complete delivery.';const subject=encodeURIComponent('Portfolio inquiry from '+form.elements.name.value),body=encodeURIComponent(form.elements.message.value+'\n\nReply email: '+form.elements.email.value);location.href='mailto:indrajithbandarasl@gmail.com?subject='+subject+'&body='+body;});
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailStatus = document.getElementById('copyEmailStatus');
+  if (copyEmailBtn) {
+    let copyTimer;
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-copy-email') || 'me@indrajithbandara.is-a.dev';
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+      if (!copied) {
+        try {
+          const input = document.createElement('input');
+          input.value = email;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(input);
+        } catch (_) {
+          copied = false;
+        }
+      }
+      clearTimeout(copyTimer);
+      if (copied) {
+        copyEmailBtn.classList.add('is-copied');
+        copyEmailBtn.textContent = 'Copied';
+        if (copyEmailStatus) copyEmailStatus.textContent = 'Email copied to clipboard.';
+      } else if (copyEmailStatus) {
+        copyEmailStatus.textContent = 'Copy unavailable — use the email link.';
+      }
+      copyTimer = setTimeout(() => {
+        copyEmailBtn.classList.remove('is-copied');
+        copyEmailBtn.textContent = 'Copy email';
+        if (copyEmailStatus) copyEmailStatus.textContent = '';
+      }, 2800);
+    });
+  }
 });
