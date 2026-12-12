@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/css/recommendations.css" />
 <meta name="referrer" content="strict-origin-when-cross-origin"><script src="assets/js/roadmap.js" defer></script><link rel="stylesheet" href="assets/css/roadmap.css"><link rel="stylesheet" href="assets/css/credentials.css"><script defer src="assets/js/credentials.js"></script>
 <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Indrajith Bandara","url":"https://indrajithbandara.is-a.dev/","sameAs":["https://github.com/indrajithbandara","https://www.linkedin.com/in/indrajithbandara","https://www.credly.com/users/indrajithbandara","https://dev.to/indrajithbandara"]},{"@type":"WebSite","name":"Indrajith Bandara — Professional Portfolio","url":"https://indrajithbandara.is-a.dev/"}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Indrajith Bandara","url":"https://indrajithbandara.is-a.dev/","sameAs":["https://github.com/indrajithbandara","https://www.linkedin.com/in/indrajithbandara","https://www.credly.com/users/indrajithbandara","https://dev.to/indrajithbandara","https://orcid.org/0009-0004-8597-576X"]},{"@type":"WebSite","name":"Indrajith Bandara — Professional Portfolio","url":"https://indrajithbandara.is-a.dev/"}]}</script></head>
 <body>
 
   <!-- ============ NAV ============ -->
@@ -67,7 +67,7 @@
           <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav__toggle" id="navToggle" aria-controls="navLinks" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -526,11 +526,11 @@
           <form class="contact-form" id="contactForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain">
             <div class="form-row">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required />
             </div>
             <div class="form-row">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
             </div>
             <div class="form-row">
               <label for="message">Message</label>
