@@ -52,11 +52,12 @@ async function checkHost(t) {
         fetchText(base + 'recommendations/').catch(() => ({ ok: false, text: '' }))
       ]);
       row.swVersion = (swRes.text.match(/const\s+VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1] || '';
-      row.has36Recs = recRes.ok && (recRes.text.match(/<article\b[^>]*\bclass="rec-card"/g) || []).length === 36; 
+      const localRecs=(readFileSync('recommendations/index.html','utf8').match(/<article\b[^>]*\bclass="rec-card"/g)||[]).length;
+      row.has36Recs = recRes.ok && localRecs>0 && (recRes.text.match(/<article\b[^>]*\bclass="rec-card"/g) || []).length === localRecs; 
       const assetsOk = cssRes.ok && jsRes.ok && credRes.ok && recRes.ok;
       row.synced = home.ok && assetsOk && row.hasOverview && row.has36Recs && (!expectedSw || row.swVersion === expectedSw);
     } else {
-      row.synced = home.ok && row.finalUrl.startsWith('https://indrajithbandara.is-a.dev');
+      row.synced = home.ok && new URL(row.finalUrl).origin === 'https://indrajithbandara.is-a.dev';
     }
   } catch (err) {
     row.error = err.message || String(err);
