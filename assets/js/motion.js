@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typingStarted || reduce.matches || !entries.some(e => e.isIntersecting && e.intersectionRatio >= 0.4)) return;
         typingStarted = true;
         typingObserver.disconnect();
-        typeTerminal();
+        /* Sequence after the kinetic hero title (~720ms) so the two
+           animations do not compete in the first seconds. */
+        setTimeout(() => { if (!reduce.matches) typeTerminal(); }, 780);
       }, { threshold: 0.4 })
     : null;
   if (!reduce.matches && terminal) typingObserver?.observe(terminal);
@@ -155,17 +157,24 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     frame = requestAnimationFrame(tick);
   }
-  if (!reduce.matches && 'IntersectionObserver' in window) {
-    const counterObserver = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        counterObserver.unobserve(e.target);
-        if (!document.hidden) countUp(e.target);
-      }
-    }, { threshold: 0.4 });
-    document.querySelectorAll('.stat__num, .achieve-card__num')
-      .forEach(el => counterObserver.observe(el));
+  const counterSelector = '.stat__num, .achieve-card__num, .bento-num, .cd-stat strong';
+  const counted = new WeakSet();
+  const counterObserver = (!reduce.matches && 'IntersectionObserver' in window)
+    ? new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          counterObserver.unobserve(e.target);
+          if (!document.hidden) countUp(e.target);
+        }
+      }, { threshold: 0.4 })
+    : null;
+  function observeCounters(scope = document) {
+    if (!counterObserver) return;
+    scope.querySelectorAll(counterSelector).forEach(el => {
+      if (!counted.has(el)) { counted.add(el); counterObserver.observe(el); }
+    });
   }
+  observeCounters();
 
   /* Quiet Precision once-only reveal observer. */
   const observer = 'IntersectionObserver' in window
@@ -211,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   observe();
-  document.addEventListener('portfolio:credentials-render', e => observe(e.target));
+  document.addEventListener('portfolio:credentials-render', e => { observe(e.target); observeCounters(e.target); });
 
   if ('MutationObserver' in window) {
     const dynamic = new MutationObserver(records => {
@@ -226,79 +235,74 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* Spatial Scroll Navigator (integrated with native scrolling & reading progress). */
+  /* Packet Trace signature motion: one packet routes down a rail at the
+     left edge, lighting a node at each section — a traceroute of the
+     page. Replaces the old Spatial Scroll Navigator. Decorative only:
+     aria-hidden, pointer-events none, hidden under reduced motion. */
   const trackedSections = [...document.querySelectorAll('main section[id], .hero[id]')];
-  let spatialNav = null;
-  let spatialLabel = null;
-  let spatialFill = null;
+  let traceFill = null, tracePacket = null, traceHop = null, traceNodes = [], hopTimer = 0;
   if (trackedSections.length >= 4 && !document.querySelector('.platform-shell')) {
-    spatialNav = document.createElement('nav');
-    spatialNav.className = 'spatial-scroll-nav';
-    spatialNav.setAttribute('aria-label', 'Section navigator');
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'spatial-scroll-nav__toggle';
-    toggle.setAttribute('aria-expanded', 'false');
-    const dot = document.createElement('span');
-    dot.className = 'spatial-scroll-nav__dot';
-    dot.setAttribute('aria-hidden', 'true');
-    spatialLabel = document.createElement('span');
-    spatialLabel.className = 'spatial-scroll-nav__label';
-    spatialLabel.textContent = 'Overview';
-    const track = document.createElement('span');
-    track.className = 'spatial-scroll-nav__track';
-    track.setAttribute('aria-hidden', 'true');
-    spatialFill = document.createElement('span');
-    spatialFill.className = 'spatial-scroll-nav__fill';
-    track.append(spatialFill);
-    toggle.append(dot, spatialLabel, track);
-
-    const list = document.createElement('ul');
-    list.className = 'spatial-scroll-nav__list';
-    const quickIds = ['home', 'overview', 'skills', 'badges', 'projects', 'recommendations', 'contact'];
-    for (const id of quickIds) {
-      const sec = document.getElementById(id);
-      if (!sec) continue;
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = '#' + id;
-      const h = sec.querySelector('h1,h2');
-      a.textContent = id === 'home' ? 'Top' : (h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 26) : id);
-      a.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        list.classList.remove('is-open');
-      });
-      li.append(a);
-      list.append(li);
-    }
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      list.classList.toggle('is-open', !open);
+    const trace = document.createElement('div');
+    trace.className = 'packet-trace';
+    trace.setAttribute('aria-hidden', 'true');
+    const track = document.createElement('div');
+    track.className = 'packet-trace__track';
+    traceFill = document.createElement('div');
+    traceFill.className = 'packet-trace__fill';
+    tracePacket = document.createElement('div');
+    tracePacket.className = 'packet-trace__packet';
+    trace.append(track, traceFill);
+    traceNodes = trackedSections.map(() => {
+      const n = document.createElement('div');
+      n.className = 'packet-trace__node';
+      trace.append(n);
+      return n;
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && list.classList.contains('is-open')) {
-        toggle.setAttribute('aria-expanded', 'false');
-        list.classList.remove('is-open');
-        toggle.focus();
-      }
-    });
-    spatialNav.append(list, toggle);
-    document.body.append(spatialNav);
+    trace.append(tracePacket);
+    traceHop = document.createElement('div');
+    traceHop.className = 'packet-trace__hop';
+    traceHop.setAttribute('aria-hidden', 'true');
+    document.body.append(trace, traceHop);
   }
-
+  function layoutTrace() {
+    if (!traceNodes.length) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    trackedSections.forEach((sec, i) => {
+      const y = Math.min(Math.max(0, sec.offsetTop - innerHeight * 0.35), max);
+      traceNodes[i].dataset.y = y;
+      traceNodes[i].style.top = ((y / max) * 100) + '%';
+    });
+  }
   let scrollRaf = 0;
   function updateScrollProgress() {
     scrollRaf = 0;
-    if (!spatialNav || !spatialFill) return;
+    if (!tracePacket) return;
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const p = Math.min(1, Math.max(0, scrollY / max));
-    spatialFill.style.transform = `scaleX(${p.toFixed(3)})`;
-    spatialNav.classList.toggle('is-visible', scrollY > 180);
+    const y = p * innerHeight;
+    traceFill.style.height = (p * 100) + '%';
+    tracePacket.style.top = y + 'px';
+    traceHop.style.top = y + 'px';
+    let current = 0;
+    traceNodes.forEach((n, i) => {
+      const reached = scrollY >= (+n.dataset.y) - 4;
+      n.classList.toggle('is-reached', reached);
+      if (reached) current = i;
+    });
+    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + trackedSections[current].id;
+    if (!reduce.matches && scrollY > 40) {
+      traceHop.classList.add('is-visible');
+      clearTimeout(hopTimer);
+      hopTimer = setTimeout(() => traceHop.classList.remove('is-visible'), 1400);
+    } else {
+      traceHop.classList.remove('is-visible');
+    }
   }
   window.addEventListener('scroll', () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
   }, { passive: true });
+  window.addEventListener('resize', () => { layoutTrace(); updateScrollProgress(); });
+  layoutTrace();
   updateScrollProgress();
 
   /* Zen Reading Mode (for recommendations, articles, case studies & long descriptions). */
@@ -404,10 +408,6 @@ document.addEventListener('DOMContentLoaded', () => {
           for (const a of links) {
             if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'location');
             else a.removeAttribute('aria-current');
-          }
-          if (spatialLabel) {
-            const h = e.target.querySelector('h1,h2');
-            spatialLabel.textContent = e.target.id === 'home' ? 'Hero' : (h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 24) : e.target.id);
           }
         }
       }

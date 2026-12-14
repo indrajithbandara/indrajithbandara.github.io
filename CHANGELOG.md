@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Packet Trace, Count-Ups, CV and Project Updates
+- Added the Packet Trace signature motion (a packet routes down a left-edge rail, lighting a node per section) replacing the Spatial Scroll Navigator; sequenced terminal typing after the kinetic hero title; extended count-up to bento and credential-center numbers; removed Fluid Spatial Motion remnants from platform/recommendations CSS; added Privacy Lock to Featured Projects and a downloadable one-page CV (`assets/cv/Indrajith-Bandara-CV.pdf`). Bumped the service worker cache.
 ## 2026-12-15 — Restored Stat Count-Up
 - Restored the count-up animation for the headline stats (280 transcript credentials, 29 issuer names, 13 learning domains) and numeric achievement cards, lost in the Quiet Precision Motion rewrite. Real values stay in the DOM for screen readers and no-JS; reduced-motion visitors see final numbers immediately. Bumped the service worker cache.
 ## 2026-11-29 — Phase 2 Quality & Accessibility Remediation
