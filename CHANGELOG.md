@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Hashnode Writing Link
+- Linked Hashnode from the Latest Writing section (Medium/Blogspot links deferred by owner decision).
 ## 2026-12-15 — Packet Trace, Count-Ups, CV and Project Updates
 - Added the Packet Trace signature motion (a packet routes down a left-edge rail, lighting a node per section) replacing the Spatial Scroll Navigator; sequenced terminal typing after the kinetic hero title; extended count-up to bento and credential-center numbers; removed Fluid Spatial Motion remnants from platform/recommendations CSS; added Privacy Lock to Featured Projects and a downloadable one-page CV (`assets/cv/Indrajith-Bandara-CV.pdf`). Bumped the service worker cache.
 ## 2026-12-15 — Restored Stat Count-Up
