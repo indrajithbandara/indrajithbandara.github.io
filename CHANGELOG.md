@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Restored Stat Count-Up
+- Restored the count-up animation for the headline stats (280 transcript credentials, 29 issuer names, 13 learning domains) and numeric achievement cards, lost in the Quiet Precision Motion rewrite. Real values stay in the DOM for screen readers and no-JS; reduced-motion visitors see final numbers immediately. Bumped the service worker cache.
 ## 2026-11-29 — Phase 2 Quality & Accessibility Remediation
 - Fixed `404.html` / `404.css` Light Mode support and recovery links, updated `offline.html` to use root-relative paths, improved Light Mode navigation and interactive border contrast in `style.css`, and bumped the service worker cache in `sw.js`.
 ## 2026-11-27 — Multi-Platform Deployment Synchronization & Infrastructure Hardening

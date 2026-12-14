@@ -119,6 +119,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initKineticHeadings();
 
+  /* Restored count-up for headline stats (280 / 29 / 13 and achievement
+     numbers). The real value stays in the DOM for screen readers and
+     no-JS; only an aria-hidden copy animates, once, when scrolled into
+     view. Reduced-motion and hidden-tab visitors see the final number. */
+  const counterStops = [];
+  function countUp(el) {
+    const target = Number(el.textContent.trim());
+    if (!Number.isInteger(target) || target <= 1) return;
+    const source = document.createElement('span');
+    source.className = 'motion-count-source';
+    source.textContent = el.textContent;
+    const display = document.createElement('span');
+    display.className = 'motion-count-display';
+    display.setAttribute('aria-hidden', 'true');
+    display.textContent = '1';
+    el.textContent = '';
+    el.classList.add('motion-count');
+    el.append(source, display);
+    const duration = Math.min(1600, Math.max(900, 700 + target * 3));
+    let frame;
+    const start = performance.now();
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      el.classList.remove('motion-count');
+      el.textContent = String(target);
+    };
+    counterStops.push(finish);
+    const tick = now => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      display.textContent = String(Math.max(1, Math.round(target * eased)));
+      if (p < 1 && !reduce.matches && el.isConnected) frame = requestAnimationFrame(tick);
+      else finish();
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        counterObserver.unobserve(e.target);
+        if (!document.hidden) countUp(e.target);
+      }
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.stat__num, .achieve-card__num')
+      .forEach(el => counterObserver.observe(el));
+  }
+
   /* Quiet Precision once-only reveal observer. */
   const observer = 'IntersectionObserver' in window
     ? new IntersectionObserver(entries => {
@@ -335,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
       typingObserver?.disconnect();
       pending.clear();
       stopTyping();
+      counterStops.splice(0).forEach(stop => stop());
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       document.querySelectorAll('.motion-enter,.terminal-animate').forEach(el => {
         el.classList.remove('motion-enter', 'terminal-animate');
