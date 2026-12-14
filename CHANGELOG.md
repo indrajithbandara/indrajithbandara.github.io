@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Content and Accessibility Fixes
+- Removed broken X link and unverified meta keywords, aligned hero identity with confirmed titles, clarified 14 skill categories vs 13 inferred transcript domains, added NetIntel AI project card, Services section, Sinhala intro and EverybodyWiki link, completed platform/recommendations social meta, and fixed skip-link order, nav aria-controls and form autocomplete.
 ## 2026-12-15 — Motion Cleanup: One Timing System
 - Removed hero fade-slide entrances (kinetic title then terminal typing only), infinite eyebrow pulse and endless scroll cue (cursor blink is the only loop), unified all transitions on Quiet Precision timing, reduced skills cards to a single accent-line animation and removed dead cinematic-icon code, shortened skill bars and mobile menu, and limited packet-trace nodes to eight major stops with a mobile rail clear of the text.
 ## 2026-12-15 — Hashnode Writing Link
