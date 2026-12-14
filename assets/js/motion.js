@@ -240,8 +240,11 @@ document.addEventListener('DOMContentLoaded', () => {
      page. Replaces the old Spatial Scroll Navigator. Decorative only:
      aria-hidden, pointer-events none, hidden under reduced motion. */
   const trackedSections = [...document.querySelectorAll('main section[id], .hero[id]')];
+  /* Trace nodes only at major stops, so the rail stays quiet. */
+  const traceStops = trackedSections.filter(sec =>
+    ['home','about','skills','badges','projects','blog','recommendations','contact'].includes(sec.id));
   let traceFill = null, tracePacket = null, traceHop = null, traceNodes = [], hopTimer = 0;
-  if (trackedSections.length >= 4 && !document.querySelector('.platform-shell')) {
+  if (traceStops.length >= 4 && !document.querySelector('.platform-shell')) {
     const trace = document.createElement('div');
     trace.className = 'packet-trace';
     trace.setAttribute('aria-hidden', 'true');
@@ -252,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tracePacket = document.createElement('div');
     tracePacket.className = 'packet-trace__packet';
     trace.append(track, traceFill);
-    traceNodes = trackedSections.map(() => {
+    traceNodes = traceStops.map(() => {
       const n = document.createElement('div');
       n.className = 'packet-trace__node';
       trace.append(n);
@@ -267,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function layoutTrace() {
     if (!traceNodes.length) return;
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    trackedSections.forEach((sec, i) => {
+    traceStops.forEach((sec, i) => {
       const y = Math.min(Math.max(0, sec.offsetTop - innerHeight * 0.35), max);
       traceNodes[i].dataset.y = y;
       traceNodes[i].style.top = ((y / max) * 100) + '%';
@@ -289,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       n.classList.toggle('is-reached', reached);
       if (reached) current = i;
     });
-    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + trackedSections[current].id;
+    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + traceStops[current].id;
     if (!reduce.matches && scrollY > 40) {
       traceHop.classList.add('is-visible');
       clearTimeout(hopTimer);

@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Motion Cleanup: One Timing System
+- Removed hero fade-slide entrances (kinetic title then terminal typing only), infinite eyebrow pulse and endless scroll cue (cursor blink is the only loop), unified all transitions on Quiet Precision timing, reduced skills cards to a single accent-line animation and removed dead cinematic-icon code, shortened skill bars and mobile menu, and limited packet-trace nodes to eight major stops with a mobile rail clear of the text.
 ## 2026-12-15 — Hashnode Writing Link
 - Linked Hashnode from the Latest Writing section (Medium/Blogspot links deferred by owner decision).
 ## 2026-12-15 — Packet Trace, Count-Ups, CV and Project Updates

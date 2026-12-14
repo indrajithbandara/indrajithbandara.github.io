@@ -32,7 +32,7 @@
   --container: 1180px;
   --radius: 10px;
   --radius-lg: 16px;
-  --transition: 0.25s ease;
+  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- light theme override ---------- */
@@ -127,9 +127,7 @@ body::before {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 8px var(--accent);
-  animation: pulse 1.6s ease-in-out infinite;
 }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 .section__title {
   font-family: var(--font-display);
@@ -190,7 +188,7 @@ body::before {
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-mono);
   font-size: 28px; letter-spacing: 0.05em;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity var(--qp-comp, 240ms) var(--qp-ease, ease), visibility var(--qp-comp, 240ms) var(--qp-ease, ease);
 }
 .preloader__text { color: var(--accent); margin: 0 6px; }
 .preloader__bracket { color: var(--text-faint); }
@@ -374,7 +372,7 @@ body::before {
 }
 .scroll-cue span {
   width: 4px; height: 8px; border-radius: 2px; background: var(--accent);
-  animation: scrollcue 1.6s ease infinite;
+  animation: scrollcue 1.6s var(--qp-ease, ease) 3;
 }
 @keyframes scrollcue { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 0; transform: translateY(14px); } 100% { opacity: 0; } }
 
@@ -451,7 +449,7 @@ body::before {
   border-radius: 4px;
   background: linear-gradient(90deg, var(--accent-dim), var(--accent));
   box-shadow: 0 0 12px var(--accent-glow);
-  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- TIMELINE ---------- */
@@ -1003,7 +1001,7 @@ body::before {
 }
 .packet-trace__hop.is-visible { opacity: 1; }
 @media (max-width: 640px) {
-  .packet-trace { left: 14px; }
+  .packet-trace { left: 6px; }
   .packet-trace__hop { display: none; }
 }
 html[data-motion="reduce"] .packet-trace,
@@ -1157,35 +1155,7 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
   font-size: 12.5px;
 }
 
-@keyframes sigFadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="reduce"]) .hero__eyebrow,
-  :root:not([data-motion="reduce"]) .hero__identity,
-  :root:not([data-motion="reduce"]) .hero__tagline,
-  :root:not([data-motion="reduce"]) .hero--signature .hero__mission,
-  :root:not([data-motion="reduce"]) .hero--signature .hero__cta,
-  :root:not([data-motion="reduce"]) .hero--signature .hero__socials,
-  :root:not([data-motion="reduce"]) .hero__portrait-frame {
-    animation: sigFadeSlide 520ms var(--qp-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  }
-  :root:not([data-motion="reduce"]) .hero__eyebrow { animation-delay: 20ms; }
-  :root:not([data-motion="reduce"]) .hero__identity { animation-delay: 80ms; }
-  :root:not([data-motion="reduce"]) .hero__tagline { animation-delay: 120ms; }
-  :root:not([data-motion="reduce"]) .hero--signature .hero__mission { animation-delay: 160ms; }
-  :root:not([data-motion="reduce"]) .hero--signature .hero__cta { animation-delay: 200ms; }
-  :root:not([data-motion="reduce"]) .hero--signature .hero__socials { animation-delay: 240ms; }
-  :root:not([data-motion="reduce"]) .hero__portrait-frame { animation-delay: 100ms; }
-}
+/* Hero entrance: kinetic title, then terminal typing. Nothing else moves. */
 
 .footer--signature {
   padding: clamp(48px, 6vw, 88px) 0 32px;
