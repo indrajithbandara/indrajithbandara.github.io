@@ -1311,3 +1311,9 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
   .hero__portrait-caption span{white-space:nowrap}
   .hero__portrait-caption span:first-child{color:var(--text);letter-spacing:.14em}
 }
+@media(max-width:760px){
+  .footer{padding:48px 0 24px}
+  .footer__bottom{flex-direction:column;align-items:flex-start;gap:12px}
+  .footer--signature .footer__copy{flex:none}
+  .platform-actions{padding:4px 16px 28px}
+}
