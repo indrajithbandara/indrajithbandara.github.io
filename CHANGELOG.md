@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Deep Error Sweep
+- Guarded Zen-mode storage access, added explicit button types and sitemap lastmod dates, and removed 39 dead CSS rules (5.1 KB) for components no longer on the site.
 ## 2026-12-15 — Error Sweep Fixes
 - Repaired duplicated/corrupt offline page, stray brace in platform.css, and 404 page stray character and missing main landmark.
 ## 2026-12-15 — Removed Unreferenced Badge Images

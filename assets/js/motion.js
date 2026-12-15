@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (zenSupported) {
     const ZEN_KEY = 'portfolio_zen_reading';
     const SCALE_KEY = 'portfolio_zen_scale';
-    let scale = Number(localStorage.getItem(SCALE_KEY) || '1');
+    let scale = 1; try { scale = Number(localStorage.getItem(SCALE_KEY) || '1'); } catch {}
     if (![1, 1.1, 1.2].includes(scale)) scale = 1;
 
     const bar = document.createElement('div');
@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     try {
-      if (localStorage.getItem(ZEN_KEY) === '1') setZen(true);
+      try { if (localStorage.getItem(ZEN_KEY) === '1') setZen(true); } catch {}
     } catch {}
   }
 
