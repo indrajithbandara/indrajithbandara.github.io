@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
      view. Reduced-motion and hidden-tab visitors see the final number. */
   const counterStops = [];
   function countUp(el) {
-    const target = Number(el.textContent.trim());
+    const raw = el.textContent.trim(); const target = Number(raw.replace(/[^0-9]/g, '')); const suffix = raw.endsWith('+') ? '+' : ''; const grouped = raw.includes(',');
     if (!Number.isInteger(target) || target <= 1) return;
     const source = document.createElement('span');
     source.className = 'motion-count-source';
@@ -145,13 +145,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const finish = () => {
       cancelAnimationFrame(frame);
       el.classList.remove('motion-count');
-      el.textContent = String(target);
+      el.textContent = (grouped ? target.toLocaleString('en-US') : String(target)) + suffix;
     };
     counterStops.push(finish);
     const tick = now => {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
-      display.textContent = String(Math.max(1, Math.round(target * eased)));
+      const v = Math.max(1, Math.round(target * eased)); display.textContent = (grouped ? v.toLocaleString('en-US') : String(v)) + (p >= 1 ? suffix : '');
       if (p < 1 && !reduce.matches && el.isConnected) frame = requestAnimationFrame(tick);
       else finish();
     };
