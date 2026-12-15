@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — PR #26 Salvage
+- Applied the still-valuable parts of PR #26 directly to main: research publications page with citation metadata and footer link, package lockfile, stronger HSTS, deployment-verification fixes. Superseded parts were already fixed differently on main.
 ## 2026-12-15 — Deep Error Sweep
 - Guarded Zen-mode storage access, added explicit button types and sitemap lastmod dates, and removed 39 dead CSS rules (5.1 KB) for components no longer on the site.
 ## 2026-12-15 — Error Sweep Fixes
