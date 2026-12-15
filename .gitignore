@@ -6,3 +6,4 @@ recommendations-private-review.zip
 recommendations-private/
 __pycache__/
 qa-screenshots/
+node_modules/
