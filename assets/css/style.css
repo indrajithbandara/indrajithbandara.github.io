@@ -1110,7 +1110,7 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
 
 .footer__nav-groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -1297,3 +1297,13 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
     transition: none !important;
   }
 }
+
+/* Footer meta row, QR and Sinhala line */
+.footer__qr{display:inline-flex;align-items:center;gap:12px;margin-top:20px;text-decoration:none;color:var(--text-dim);font-family:var(--font-mono);font-size:12px}
+.footer__qr img{border-radius:8px;border:1px solid var(--border)}
+.footer__qr:hover,.footer__qr:focus-visible{color:var(--text)}
+.footer__sinhala{margin-top:10px;color:var(--text-dim);font-size:14px;text-align:center}
+.footer__meta{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;border-top:1px solid var(--border);padding-top:20px}
+.footer__meta-item{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--text-dim)}
+.footer__destination{color:var(--accent)}
+@media(max-width:760px){.footer__nav-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}

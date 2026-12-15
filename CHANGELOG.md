@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Footer Completion
+- Added Writing & Records column (DEV.to, Hashnode, Credly, ORCID, EverybodyWiki), contact QR, Sinhala line, packet-delivered meta row with live Diyathalawa time, no-tracking note and update date.
 ## 2026-12-15 — PR #26 Salvage
 - Applied the still-valuable parts of PR #26 directly to main: research publications page with citation metadata and footer link, package lockfile, stronger HSTS, deployment-verification fixes. Superseded parts were already fixed differently on main.
 ## 2026-12-15 — Deep Error Sweep
