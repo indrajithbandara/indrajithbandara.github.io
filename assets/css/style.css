@@ -20,6 +20,7 @@
   --accent-dim: #8DAE9B;
   --accent-soft: #8DAE9B;
   --accent-glow: rgba(121, 205, 165, 0.08);
+  --on-accent: #04130c;
   --shadow-soft: 0 18px 40px -22px rgba(0, 0, 0, 0.85);
   --danger: #ff6b6b;
 
@@ -42,16 +43,17 @@
   --bg-alt: #E8EFE7;
   --surface: #FFFFFF;
   --surface-2: #E8EFE7;
-  --border: #DCE4DD;
-  --border-strong: #C6D2C7;
+  --border: #C4D2C6;
+  --border-strong: #9DB4A2;
   --text: #293630;
   --text-body: #293630;
-  --text-dim: #596960;
-  --text-faint: #596960;
+  --text-dim: #43554A;
+  --text-faint: #52665A;
   --accent: #365B48;
   --accent-dim: #72917C;
   --accent-soft: #365B48;
   --accent-glow: rgba(114, 145, 124, 0.10);
+  --on-accent: #F8F9F5;
   --shadow-soft: 0 10px 28px -18px rgba(41, 54, 48, 0.14);
 }
 
@@ -79,7 +81,7 @@ ul { list-style: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, textarea { font-family: inherit; }
 
-::selection { background: var(--accent); color: #04130c; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -100,8 +102,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    linear-gradient(rgba(128,140,132,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128,140,132,0.07) 1px, transparent 1px);
   background-size: 48px 48px;
   pointer-events: none;
   z-index: 0;
@@ -167,7 +169,7 @@ body::before {
 }
 .btn--solid {
   background: var(--accent);
-  color: #04130c;
+  color: var(--on-accent);
 }
 .btn--solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--accent-glow); }
 .btn--ghost {
@@ -302,7 +304,7 @@ body::before {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,224,143,0.04);
+  box-shadow: var(--shadow-soft);
 }
 .terminal__bar {
   display: flex; align-items: center; gap: 8px;
@@ -607,7 +609,7 @@ body::before {
   transition: var(--transition);
 }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
-.back-to-top:hover { background: var(--accent); color: #04130c; }
+.back-to-top:hover { background: var(--accent); color: var(--on-accent); }
 
 /* =========================================================
    SCROLL-REVEAL ANIMATION
@@ -1317,3 +1319,12 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
   .footer--signature .footer__copy{flex:none}
   .platform-actions{padding:4px 16px 28px}
 }
+
+/* Light-mode polish + shared skip link */
+.skip-link{position:fixed;top:0;left:1rem;transform:translateY(-150%);z-index:99999;background:var(--surface);color:var(--text);padding:.8rem 1rem;border:1px solid var(--border-strong);border-radius:0 0 8px 8px}
+.skip-link:focus{transform:none}
+main p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+::placeholder{color:var(--text-dim);opacity:.85}
+.back-to-top{border-color:var(--border-strong);color:var(--text);box-shadow:var(--shadow-soft)}
+:root[data-theme="light"] .bento-card,:root[data-theme="light"] .project-card,:root[data-theme="light"] .achieve-card,:root[data-theme="light"] .rec-card{box-shadow:0 6px 18px -12px rgba(41,54,48,.25)}
+@media(max-width:760px){.section{padding:64px 0}}

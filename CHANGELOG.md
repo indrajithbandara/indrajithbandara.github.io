@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Light-Mode Audit Fixes
+- On-accent text token for solid buttons/selection, visible hero grid in light mode, softer terminal shadow, stronger light borders and dim text, underlined prose links, readable placeholders, card shadows in light mode, shared skip-link styling (recommendations page showed it permanently), tighter mobile section spacing.
 ## 2026-12-15 — Footer Completion
 - Added Writing & Records column (DEV.to, Hashnode, Credly, ORCID, EverybodyWiki), contact QR, Sinhala line, packet-delivered meta row with live Diyathalawa time, no-tracking note and update date.
 ## 2026-12-15 — PR #26 Salvage
