@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Removed Unreferenced Badge Images
+- Deleted 12 unused badge PNGs (2.6 MB) from `assets/images/badges/` with owner approval.
 ## 2026-12-15 — Content and Accessibility Fixes
 - Removed broken X link and unverified meta keywords, aligned hero identity with confirmed titles, clarified 14 skill categories vs 13 inferred transcript domains, added NetIntel AI project card, Services section, Sinhala intro and EverybodyWiki link, completed platform/recommendations social meta, and fixed skip-link order, nav aria-controls and form autocomplete.
 ## 2026-12-15 — Motion Cleanup: One Timing System
