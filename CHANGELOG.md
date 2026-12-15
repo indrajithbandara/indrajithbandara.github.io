@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 — Error Sweep Fixes
+- Repaired duplicated/corrupt offline page, stray brace in platform.css, and 404 page stray character and missing main landmark.
 ## 2026-12-15 — Removed Unreferenced Badge Images
 - Deleted 12 unused badge PNGs (2.6 MB) from `assets/images/badges/` with owner approval.
 ## 2026-12-15 — Content and Accessibility Fixes
