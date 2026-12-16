@@ -437,6 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     if (!/^(\$|~\/|\.\/|\/)/.test(text)) return null;
     const dot = el.querySelector('.eyebrow__dot');
+    el.setAttribute('role', 'img');
     el.setAttribute('aria-label', text);
     const frag = document.createDocumentFragment();
     if (dot) frag.append(dot);
