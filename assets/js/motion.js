@@ -425,6 +425,117 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {}
   }
 
+
+  /* Terminal command headings (2026-12-16): every .eyebrow that reads
+     like a shell command gets syntax colours, a blinking caret and a
+     fast once-only typewriter reveal on scroll into view. The full
+     text stays in aria-label; visual spans are aria-hidden. Chars are
+     visibility:hidden until revealed, so layout space is reserved and
+     nothing shifts. No-JS / reduced-motion shows the plain heading. */
+  const termStops = [];
+  function tokeniseHeading(el) {
+    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    if (!/^(\$|~\/|\.\/|\/)/.test(text)) return null;
+    const dot = el.querySelector('.eyebrow__dot');
+    el.setAttribute('aria-label', text);
+    const frag = document.createDocumentFragment();
+    if (dot) frag.append(dot);
+    const chars = [];
+    const addToken = (token, cls) => {
+      const span = document.createElement('span');
+      span.className = cls;
+      span.setAttribute('aria-hidden', 'true');
+      for (const ch of token) {
+        const c = document.createElement('span');
+        c.className = 'term-char';
+        c.textContent = ch;
+        span.append(c);
+        chars.push(c);
+      }
+      frag.append(span);
+    };
+    const addSpace = () => {
+      const c = document.createElement('span');
+      c.className = 'term-char';
+      c.setAttribute('aria-hidden', 'true');
+      c.textContent = ' ';
+      frag.append(c);
+      chars.push(c);
+    };
+    let seenCmd = false;
+    text.split(' ').forEach((token, i) => {
+      if (i) addSpace();
+      if (token === '$') { addToken(token, 'term-prompt'); return; }
+      if (/^-{1,2}[a-z]/i.test(token)) { addToken(token, 'term-flag'); return; }
+      const prefix = token.match(/^(\.\/|~\/|\/)/);
+      if (!seenCmd) {
+        seenCmd = true;
+        if (prefix && token.length > prefix[0].length) {
+          addToken(prefix[0], 'term-prompt');
+          addToken(token.slice(prefix[0].length), token.startsWith('~/') ? 'term-path' : 'term-cmd');
+        } else {
+          addToken(token, 'term-cmd');
+        }
+        return;
+      }
+      if (token === 'log' && /^\$ git /.test(text)) { addToken(token, 'term-cmd'); return; }
+      addToken(token, 'term-path');
+    });
+    const caret = document.createElement('span');
+    caret.className = 'term-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    caret.textContent = ' \u258c';
+    frag.append(caret);
+    el.textContent = '';
+    el.append(frag);
+    el.classList.add('term-heading');
+    return { el, chars, caret, done: false };
+  }
+  const termHeadings = [...document.querySelectorAll('.eyebrow')]
+    .map(tokeniseHeading).filter(Boolean);
+  function finishHeading(h) {
+    if (h.done) return;
+    h.done = true;
+    h.chars.forEach(c => c.classList.add('on'));
+    h.el.append(h.caret);
+  }
+  function typeHeading(h) {
+    if (h.done) return;
+    if (reduce.matches || document.hidden || !('IntersectionObserver' in window)) {
+      finishHeading(h);
+      return;
+    }
+    const duration = Math.min(750, Math.max(280, h.chars.length * 16));
+    const start = performance.now();
+    let frame;
+    const stop = () => { cancelAnimationFrame(frame); finishHeading(h); };
+    termStops.push(stop);
+    const tick = now => {
+      const p = Math.min(1, (now - start) / duration);
+      const n = Math.floor(h.chars.length * p);
+      for (let i = 0; i < n; i++) h.chars[i].classList.add('on');
+      const next = h.chars[n];
+      if (next) next.parentNode.insertBefore(h.caret, next);
+      if (p < 1 && !reduce.matches && h.el.isConnected) frame = requestAnimationFrame(tick);
+      else finishHeading(h);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  if (reduce.matches || !('IntersectionObserver' in window)) {
+    termHeadings.forEach(finishHeading);
+  } else {
+    const termObserver = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        termObserver.unobserve(e.target);
+        const h = termHeadings.find(t => t.el === e.target);
+        if (h) typeHeading(h);
+      }
+    }, { threshold: 0.35 });
+    termHeadings.forEach(h => termObserver.observe(h.el));
+    termStops.push(() => termObserver.disconnect());
+  }
+
   /* Reduced-motion live toggle handling. */
   reduce.addEventListener('change', () => {
     if (reduce.matches) {
@@ -433,6 +544,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pending.clear();
       stopTyping();
       counterStops.splice(0).forEach(stop => stop());
+      termStops.splice(0).forEach(stop => stop());
+      termHeadings.forEach(finishHeading);
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       document.querySelectorAll('.motion-enter,.terminal-animate').forEach(el => {
         el.classList.remove('motion-enter', 'terminal-animate');

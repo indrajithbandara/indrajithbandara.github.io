@@ -23,6 +23,7 @@
   --on-accent: #04130c;
   --shadow-soft: 0 18px 40px -22px rgba(0, 0, 0, 0.85);
   --danger: #ff6b6b;
+  --term-flag: #E8B86B;
 
   /* type */
   --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -54,6 +55,7 @@
   --accent-soft: #365B48;
   --accent-glow: rgba(114, 145, 124, 0.10);
   --on-accent: #F8F9F5;
+  --term-flag: #8A5A12;
   --shadow-soft: 0 10px 28px -18px rgba(41, 54, 48, 0.14);
 }
 
@@ -1461,10 +1463,6 @@ main p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px
 #github-stats.sec-motion-in #github-recent-projects .project-card {
   animation: sec-fade 560ms var(--qp-ease) calc(var(--i, 0) * 110ms) both;
 }
-#github-stats.sec-motion-in .eyebrow::after {
-  content: " ▌"; color: var(--accent);
-  animation: sec-caret 480ms steps(1, end) 3 both;
-}
 @keyframes sec-caret {
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
@@ -1577,3 +1575,40 @@ html[data-motion="reduce"] #teaching .teaching-card::after { opacity: 0.35 !impo
   .sec-motion-in::after { animation: none !important; opacity: 1 !important; transform: none !important; }
   #services .teaching-card h3::before { opacity: 1 !important; }
 }
+
+/* =====================================================================
+   TERMINAL COMMAND HEADINGS (2026-12-16)
+   Every .eyebrow command heading: mono, syntax colours, blinking
+   caret, fast once-only typewriter reveal (JS tokeniser in
+   motion.js). No-JS keeps the plain readable heading text.
+   ===================================================================== */
+.eyebrow.term-heading {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.eyebrow.term-heading .eyebrow__dot {
+  display: inline-block; vertical-align: middle; margin-right: 8px;
+}
+.term-prompt { color: var(--accent); font-weight: 700; }
+.term-cmd { color: var(--text); font-weight: 600; }
+.term-flag { color: var(--term-flag); }
+.term-path { color: var(--text-dim); }
+.term-char { visibility: hidden; }
+.term-char.on { visibility: visible; }
+.term-caret {
+  color: var(--accent); font-weight: 700;
+  animation: term-blink 1.1s steps(1, end) infinite;
+}
+@keyframes term-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+html[data-motion="reduce"] .term-caret { animation: none; opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .term-caret { animation: none; opacity: 0.55; }
+}
+@media print { .term-caret { display: none; } .term-char { visibility: visible; } }
