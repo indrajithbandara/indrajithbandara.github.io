@@ -1340,3 +1340,233 @@ main p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px
   .footer__nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:2px}
   .footer__nav-list a{min-height:38px}
 }
+
+/* =====================================================================
+   PER-SECTION MOTION STYLES (2026-12-16)
+   One distinct, once-only reveal per section, triggered by motion.js
+   adding .sec-motion-in when the section scrolls into view.
+   Transform/opacity/clip-path only — no layout shift. Content is fully
+   visible without JS; animations only exist under .sec-motion-in.
+   Stagger index comes from the --i custom property set by motion.js.
+   ===================================================================== */
+
+/* 1. overview --bento · Platform Architecture: tiles pop in, hover sheen */
+#overview.sec-motion-in .bento-card {
+  animation: sec-pop 520ms var(--qp-ease) calc(var(--i, 0) * 70ms) both;
+}
+@keyframes sec-pop {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.bento-card { position: relative; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .bento-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, var(--accent-glow) 50%, transparent 60%);
+    transform: translateX(-120%); transition: transform 650ms var(--qp-ease);
+  }
+  .bento-card:hover::after { transform: translateX(120%); }
+}
+
+/* 2. /scan --skills · Technical Skills: scan line sweep + skill highlight */
+#skills { position: relative; }
+#skills.sec-motion-in::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  pointer-events: none; z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 18px 2px var(--accent-glow);
+  animation: sec-scan 1800ms var(--qp-ease) both;
+}
+@keyframes sec-scan {
+  0% { top: 0; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+#skills.sec-motion-in .premium-skill {
+  animation: sec-scan-glow 700ms var(--qp-ease) calc(var(--i, 0) * 90ms) both;
+}
+@keyframes sec-scan-glow {
+  from { opacity: 0.35; transform: translate3d(0, 8px, 0); }
+  55% { opacity: 1; border-color: var(--skill-accent, var(--accent)); box-shadow: 0 0 0 1px var(--accent-glow), 0 10px 26px -18px var(--accent-glow); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 3. git log --experience · Professional Focus: line draws, commits land */
+#experience.sec-motion-in .timeline::before {
+  transform-origin: top;
+  animation: sec-line-draw 1400ms var(--qp-ease) both;
+}
+@keyframes sec-line-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+#experience.sec-motion-in .timeline__item {
+  animation: sec-commit 560ms var(--qp-ease) calc(var(--i, 0) * 150ms) both;
+}
+@keyframes sec-commit {
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+#experience.sec-motion-in .timeline__dot {
+  animation: sec-dot-pop 420ms var(--qp-ease) calc(var(--i, 0) * 150ms + 90ms) both;
+}
+@keyframes sec-dot-pop {
+  from { transform: scale(0); }
+  60% { transform: scale(1.45); }
+  to { transform: scale(1); }
+}
+
+/* 4. ls ./certifications · Credentials: file-listing slide-in */
+#certifications.sec-motion-in .cert-card {
+  animation: sec-file-in 520ms var(--qp-ease) calc(var(--i, 0) * 90ms) both;
+}
+@keyframes sec-file-in {
+  from { opacity: 0; transform: translate3d(-20px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+#certifications.sec-motion-in .partner-pill {
+  animation: sec-fade 480ms var(--qp-ease) calc(420ms + var(--i, 0) * 55ms) both;
+}
+@keyframes sec-fade {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 5. cat education.log · Education: log lines print one by one */
+#education.sec-motion-in .timeline__item {
+  animation: sec-log-line 620ms var(--qp-ease) calc(var(--i, 0) * 260ms) both;
+}
+@keyframes sec-log-line {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; clip-path: inset(0 0 0% 0); transform: none; }
+}
+#education.sec-motion-in .timeline__date {
+  animation: sec-log-date 900ms steps(2, end) calc(var(--i, 0) * 260ms + 200ms) both;
+}
+@keyframes sec-log-date {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* 6. curl api.github.com · GitHub Statistics: response cards + caret */
+#github-stats.sec-motion-in .ghstats__grid .project-card,
+#github-stats.sec-motion-in #github-recent-projects .project-card {
+  animation: sec-fade 560ms var(--qp-ease) calc(var(--i, 0) * 110ms) both;
+}
+#github-stats.sec-motion-in .eyebrow::after {
+  content: " ▌"; color: var(--accent);
+  animation: sec-caret 480ms steps(1, end) 3 both;
+}
+@keyframes sec-caret {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* 7. ls ./projects --tree · Featured Projects: branch draws, cards rise */
+#projects .projects__grid { position: relative; perspective: 900px; }
+#projects.sec-motion-in .projects__grid::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 1px;
+  pointer-events: none; transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  animation: sec-branch 900ms var(--qp-ease) both;
+}
+@keyframes sec-branch {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+#projects.sec-motion-in .project-card {
+  animation: sec-tree-card 600ms var(--qp-ease) calc(120ms + var(--i, 0) * 110ms) both;
+}
+@keyframes sec-tree-card {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) rotateX(7deg); }
+  to { opacity: 1; transform: none; }
+}
+#projects.sec-motion-in .project-card__tags span {
+  animation: sec-dot-pop 380ms var(--qp-ease) calc(420ms + var(--i, 0) * 110ms) both;
+}
+
+/* 8. ./services --list · Work With Me: checklist ticks land */
+#services .teaching-card h3::before {
+  content: "✓ "; color: var(--accent); display: inline-block; opacity: 0;
+}
+#services.sec-motion-in .teaching-card {
+  animation: sec-fade 520ms var(--qp-ease) calc(var(--i, 0) * 120ms) both;
+}
+#services.sec-motion-in .teaching-card h3::before {
+  animation: sec-tick 420ms var(--qp-ease) calc(180ms + var(--i, 0) * 120ms) both;
+}
+@keyframes sec-tick {
+  from { opacity: 0; transform: scale(0.2) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(1.35) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 9. ./teach --impact · Teaching: knowledge dots spread from each card */
+#teaching .teaching-card { position: relative; }
+#teaching .teaching-card::after {
+  content: ""; position: absolute; top: 2px; right: 0; width: 84px; height: 42px;
+  pointer-events: none; opacity: 0;
+  background-image: radial-gradient(circle, var(--accent) 1.5px, transparent 1.7px);
+  background-size: 14px 14px;
+}
+#teaching.sec-motion-in .teaching-card {
+  animation: sec-fade 560ms var(--qp-ease) calc(var(--i, 0) * 120ms) both;
+}
+#teaching.sec-motion-in .teaching-card::after {
+  animation: sec-dots-spread 900ms var(--qp-ease) calc(200ms + var(--i, 0) * 120ms) both;
+}
+@keyframes sec-dots-spread {
+  from { opacity: 0; transform: scale(0.4); transform-origin: top right; }
+  to { opacity: 0.35; transform: scale(1); transform-origin: top right; }
+}
+
+/* 10. ls ./writing · Latest Writing: cards flip in like pages */
+#blog .blog__grid { perspective: 1000px; }
+#blog.sec-motion-in .blog__grid .project-card {
+  animation: sec-page-flip 640ms var(--qp-ease) calc(var(--i, 0) * 130ms) both;
+}
+@keyframes sec-page-flip {
+  from { opacity: 0; transform: rotateY(-11deg) translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 11. ~/professional-recommendations · Voices: gentle rise, avatar ring */
+#recommendations.sec-motion-in .rec-card {
+  animation: sec-fade 620ms var(--qp-ease) calc(var(--i, 0) * 100ms) both;
+}
+#recommendations.sec-motion-in .rec-avatar {
+  animation: sec-avatar-ring 800ms var(--qp-ease) calc(220ms + var(--i, 0) * 100ms) both;
+}
+@keyframes sec-avatar-ring {
+  from { box-shadow: 0 0 0 0 var(--accent-glow); }
+  55% { box-shadow: 0 0 0 7px var(--accent-glow); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Per-section motion safety: reduced motion and print stay still. */
+html[data-motion="reduce"] .sec-motion-in *,
+html[data-motion="reduce"] .sec-motion-in *::before,
+html[data-motion="reduce"] .sec-motion-in *::after,
+html[data-motion="reduce"] .sec-motion-in::after {
+  animation: none !important; opacity: 1 !important;
+  transform: none !important; clip-path: none !important;
+}
+html[data-motion="reduce"] #services .teaching-card h3::before { opacity: 1 !important; }
+html[data-motion="reduce"] #teaching .teaching-card::after { opacity: 0.35 !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .sec-motion-in *,
+  html:not([data-motion]) .sec-motion-in *::before,
+  html:not([data-motion]) .sec-motion-in *::after,
+  html:not([data-motion]) .sec-motion-in::after {
+    animation: none !important; opacity: 1 !important;
+    transform: none !important; clip-path: none !important;
+  }
+  html:not([data-motion]) #services .teaching-card h3::before { opacity: 1 !important; }
+  html:not([data-motion]) #teaching .teaching-card::after { opacity: 0.35 !important; }
+}
+@media print {
+  .sec-motion-in *, .sec-motion-in *::before, .sec-motion-in *::after,
+  .sec-motion-in::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+  #services .teaching-card h3::before { opacity: 1 !important; }
+}

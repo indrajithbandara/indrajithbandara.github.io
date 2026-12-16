@@ -235,6 +235,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* Per-section motion styles (2026-12-16): each major section gets one
+     distinct once-only reveal when it scrolls into view. CSS lives at the
+     end of style.css under .sec-motion-in; this only sets the stagger
+     index (--i) and flips the class. Reduced motion never triggers it. */
+  const secMotion = {
+    overview: ['.bento-card'],
+    skills: ['.premium-skill'],
+    experience: ['.timeline__item'],
+    certifications: ['.cert-card', '.partner-pill'],
+    education: ['.timeline__item'],
+    'github-stats': ['.ghstats__grid .project-card', '#github-recent-projects .project-card'],
+    projects: ['.project-card'],
+    services: ['.teaching-card'],
+    teaching: ['.teaching-card'],
+    blog: ['.blog__grid .project-card'],
+    recommendations: ['.rec-card']
+  };
+  function triggerSecMotion(section) {
+    for (const sel of secMotion[section.id] || []) {
+      section.querySelectorAll(sel).forEach((el, i) => el.style.setProperty('--i', String(i)));
+    }
+    section.classList.add('sec-motion-in');
+  }
+  const secObserver = (!reduce.matches && 'IntersectionObserver' in window)
+    ? new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          secObserver.unobserve(e.target);
+          if (!reduce.matches && !document.hidden) triggerSecMotion(e.target);
+        }
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+    : null;
+  if (secObserver) {
+    for (const id of Object.keys(secMotion)) {
+      const section = document.getElementById(id);
+      if (section) secObserver.observe(section);
+    }
+  }
+
   /* Packet Trace signature motion: one packet routes down a rail at the
      left edge, lighting a node at each section — a traceroute of the
      page. Replaces the old Spatial Scroll Navigator. Decorative only:
@@ -395,6 +434,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.motion-enter,.terminal-animate').forEach(el => {
         el.classList.remove('motion-enter', 'terminal-animate');
       });
+      secObserver?.disconnect();
+      document.querySelectorAll('.sec-motion-in').forEach(el => el.classList.remove('sec-motion-in'));
     } else {
       observe();
       if (!typingStarted && terminal) typingObserver?.observe(terminal);
