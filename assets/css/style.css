@@ -425,6 +425,13 @@ body::before {
 .timeline__org { color: var(--text-faint); font-size: 13.5px; margin-bottom: 10px; }
 .timeline__card p:last-child { color: var(--text-dim); font-size: 14.5px; }
 .timeline--compact { max-width: 100%; }
+/* Education: line segments between items only, so it stops at the
+   last card instead of running into empty space below. */
+#education .timeline::before { display: none; }
+#education .timeline__item:not(:last-child)::before {
+  content: ""; position: absolute; left: -23px; top: 17px; bottom: -34px;
+  width: 1px; background: var(--border-strong);
+}
 
 /* ---------- CERTIFICATIONS ---------- */
 .cert__grid {

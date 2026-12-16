@@ -325,13 +325,16 @@ document.addEventListener('DOMContentLoaded', () => {
     traceFill.style.height = (p * 100) + '%';
     tracePacket.style.top = y + 'px';
     traceHop.style.top = y + 'px';
-    let current = 0;
-    traceNodes.forEach((n, i) => {
-      const reached = scrollY >= (+n.dataset.y) - 4;
-      n.classList.toggle('is-reached', reached);
-      if (reached) current = i;
+    traceNodes.forEach(n => {
+      n.classList.toggle('is-reached', scrollY >= (+n.dataset.y) - 4);
     });
-    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + traceStops[current].id;
+    /* Label tracks every section, not only major trace stops, so it
+       never lags behind the section actually on screen. */
+    let current = 0;
+    trackedSections.forEach((sec, i) => {
+      if (scrollY >= sec.offsetTop - innerHeight * 0.35 - 4) current = i;
+    });
+    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + trackedSections[current].id;
     if (!reduce.matches && scrollY > 40) {
       traceHop.classList.add('is-visible');
       clearTimeout(hopTimer);
