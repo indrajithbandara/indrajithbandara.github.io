@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Indrajith Bandara — Projects</title>
+    <link>https://indrajithbandara.is-a.dev/</link>
+    <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://indrajithbandara.is-a.dev/feeds/projects.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NetIntel AI</title>
+      <link>https://indrajithbandara.is-a.dev/#projects</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-netintel-ai</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>AI Agents</category>
+      <category>Networking</category>
+      <description>AI-assisted network intelligence concept for analysing and explaining network behaviour.</description>
+    </item>
+    <item>
+      <title>Portfolio Website</title>
+      <link>https://github.com/indrajithbandara/indrajithbandara.github.io</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-portfolio-website</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>HTML</category>
+      <category>CSS</category>
+      <category>JavaScript</category>
+      <description>Framework-free professional website.</description>
+    </item>
+    <item>
+      <title>Privacy Lock</title>
+      <link>https://github.com/indrajithbandara/Privacy-Lock-App</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-privacy-lock</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Android</category>
+      <category>Kotlin</category>
+      <category>Privacy</category>
+      <description>Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.</description>
+    </item>
+    <item>
+      <title>Undisturbed</title>
+      <link>https://indrajithbandara.is-a.dev/#projects</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-undisturbed</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Android</category>
+      <category>Privacy</category>
+      <description>Android app tracking protection project. In development; protection functionality has not been independently validated.</description>
+    </item>
+  </channel>
+</rss>
