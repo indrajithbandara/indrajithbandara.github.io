@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Indrajith Bandara — Changelog</title>
+    <link>https://indrajithbandara.is-a.dev/</link>
+    <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://indrajithbandara.is-a.dev/feeds/changelog.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Site update: Content and Accessibility Fixes</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-content-and-accessibility-fixes</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Removed broken X link and unverified meta keywords, aligned hero identity with confirmed titles, clarified 14 skill categories vs 13 inferred transcript domains, added NetIntel AI project card, Services section, Sinhala intro and EverybodyWiki link, completed platform/recommendations social meta, and fixed skip-link order, nav aria-controls and form autocomplete.</description>
+    </item>
+    <item>
+      <title>Site update: Deep Error Sweep</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-deep-error-sweep</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Guarded Zen-mode storage access, added explicit button types and sitemap lastmod dates, and removed 39 dead CSS rules (5.1 KB) for components no longer on the site.</description>
+    </item>
+    <item>
+      <title>Site update: Error Sweep Fixes</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-error-sweep-fixes</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Repaired duplicated/corrupt offline page, stray brace in platform.css, and 404 page stray character and missing main landmark.</description>
+    </item>
+    <item>
+      <title>Site update: Footer Completion</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-footer-completion</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Added Writing &amp; Records column (DEV.to, Hashnode, Credly, ORCID, EverybodyWiki), contact QR, Sinhala line, packet-delivered meta row with live Diyathalawa time, no-tracking note and update date.</description>
+    </item>
+    <item>
+      <title>Site update: Hashnode Writing Link</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-hashnode-writing-link</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Linked Hashnode from the Latest Writing section (Medium/Blogspot links deferred by owner decision).</description>
+    </item>
+    <item>
+      <title>Site update: Light-Mode Audit Fixes</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-light-mode-audit-fixes</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>On-accent text token for solid buttons/selection, visible hero grid in light mode, softer terminal shadow, stronger light borders and dim text, underlined prose links, readable placeholders, card shadows in light mode, shared skip-link styling (recommendations page showed it permanently), tighter mobile section spacing.</description>
+    </item>
+    <item>
+      <title>Site update: Motion Cleanup: One Timing System</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-motion-cleanup-one-timing-system</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Removed hero fade-slide entrances (kinetic title then terminal typing only), infinite eyebrow pulse and endless scroll cue (cursor blink is the only loop), unified all transitions on Quiet Precision timing, reduced skills cards to a single accent-line animation and removed dead cinematic-icon code, shortened skill bars and mobile menu, and limited packet-trace nodes to eight major stops with a mobile rail clear of the text.</description>
+    </item>
+    <item>
+      <title>Site update: Packet Trace, Count-Ups, CV and Project Updates</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-packet-trace-count-ups-cv-and-project-updates</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Added the Packet Trace signature motion (a packet routes down a left-edge rail, lighting a node per section) replacing the Spatial Scroll Navigator; sequenced terminal typing after the kinetic hero title; extended count-up to bento and credential-center numbers; removed Fluid Spatial Motion remnants from platform/recommendations CSS; added Privacy Lock to Featured Projects and a downloadable one-page CV (`assets/cv/Indrajith-Bandara-CV.pdf`). Bumped the service worker cache.</description>
+    </item>
+    <item>
+      <title>Site update: PR #26 Salvage</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-pr-26-salvage</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Applied the still-valuable parts of PR #26 directly to main: research publications page with citation metadata and footer link, package lockfile, stronger HSTS, deployment-verification fixes. Superseded parts were already fixed differently on main.</description>
+    </item>
+    <item>
+      <title>Site update: Removed Unreferenced Badge Images</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-removed-unreferenced-badge-images</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Deleted 12 unused badge PNGs (2.6 MB) from `assets/images/badges/` with owner approval.</description>
+    </item>
+    <item>
+      <title>Site update: Restored Stat Count-Up</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-restored-stat-count-up</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Restored the count-up animation for the headline stats (280 transcript credentials, 29 issuer names, 13 learning domains) and numeric achievement cards, lost in the Quiet Precision Motion rewrite. Real values stay in the DOM for screen readers and no-JS; reduced-motion visitors see final numbers immediately. Bumped the service worker cache.</description>
+    </item>
+    <item>
+      <title>Site update: Phase 2 Quality &amp; Accessibility Remediation</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-29-phase-2-quality-accessibility-remediation</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Fixed `404.html` / `404.css` Light Mode support and recovery links, updated `offline.html` to use root-relative paths, improved Light Mode navigation and interactive border contrast in `style.css`, and bumped the service worker cache in `sw.js`.</description>
+    </item>
+    <item>
+      <title>Site update: Multi-Platform Deployment Synchronization &amp; Infrastructure Hardening</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-27-multi-platform-deployment-synchronization-infrastructure-hardening</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Added `.github/workflows/deploy-multi-platform.yml` to synchronize and verify deployments across GitHub Pages, Cloudflare Pages, Netlify, Vercel, and Surge after Portfolio quality passes on `main`, plus `DEPLOYMENT.md` documenting hosting platforms, redirect domains, secrets, SEO `X-Robots-Tag` headers, tooling scripts, rollback, and free-tier limits.</description>
+    </item>
+    <item>
+      <title>Site update: Calm Obsidian Dark Mode &amp; Calm Editorial Light Mode</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-26-calm-obsidian-dark-mode-calm-editorial-light-mode</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Centralized semantic design tokens (`--bg`, `--surface`, `--text`, `--text-dim`, `--accent`, `--border`) across `style.css`, `platform.css`, `credentials.css`, `recommendations.css`, and `404.css` for Calm Obsidian dark mode and Calm Editorial light mode, alongside Fluid Spatial Motion refinements.</description>
+    </item>
+    <item>
+      <title>Site update: Fluid Spatial Motion Experience</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-26-fluid-spatial-motion-experience</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Replaced the legacy terminal typing and cinematic trace animations with the new GPU-composited Fluid Spatial Motion system (masked typography reveals, scroll-driven spatial section transitions, desktop pointer-tracked surface spotlight, refined skills/recommendations motion, and reduced-motion/no-JS fallbacks).</description>
+    </item>
+    <item>
+      <title>Site update: Premium Visual Experience &amp; Kinetic Editorial Typography</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-26-premium-visual-experience-kinetic-editorial-typography</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Introduced Kinetic Editorial Typography, Dynamic Bento Grid overview, Spatial Scroll Navigator, Seamless View Transitions, Zen Reading Mode, and a Signature Generative Background across the platform.</description>
+    </item>
+    <item>
+      <title>Site update: Quiet Precision Motion &amp; Original Terminal Restoration</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-26-quiet-precision-motion-original-terminal-restoration</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Restored the original terminal typing experience (`typeTerminal()`), replaced Fluid Spatial Motion with Quiet Precision Motion, refined Kinetic Editorial Typography, and preserved Calm Obsidian, Calm Editorial, and all five Premium Visual Experience features. -</description>
+    </item>
+    <item>
+      <title>Site update: Site update</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-26-site-update</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Published all 36 LinkedIn recommendations after the owner confirmed republication permission. Six representative cards are featured; the archive preserves full original wording and historical attribution. Updated offline cache and optimized client-side filtering.</description>
+    </item>
+    <item>
+      <title>Site update: Site update</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-25-site-update</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Added Voices of My Professional Network, a privacy-gated recommendations homepage section and static searchable archive. Unapproved LinkedIn records remain private; no original export is shipped. Introduced Cinematic Terminal scroll motion: section typography, staggered card entrances, emerald signature lines, quiet ambient accents, platform motion and progress tracking. Preserved native scrolling and reduced-motion behavior. Redesigned Technical Skills in both the homepage and platform with 14 evidence-based categories, expandable credential links and decorative motion. Deferred dashboard API</description>
+    </item>
+  </channel>
+</rss>

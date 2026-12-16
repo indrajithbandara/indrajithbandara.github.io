@@ -1,0 +1,86 @@
+{
+  "generatedFrom": [
+    "content/publications.json",
+    "CHANGELOG.md"
+  ],
+  "feeds": [
+    {
+      "path": "/rss.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara",
+      "entries": 24,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/atom.xml",
+      "format": "atom",
+      "title": "Indrajith Bandara",
+      "entries": 24,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/feed.json",
+      "format": "json",
+      "title": "Indrajith Bandara",
+      "entries": 24,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/feeds/research.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara — Research",
+      "entries": 1,
+      "latest": "2026-12-09"
+    },
+    {
+      "path": "/feeds/projects.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara — Projects",
+      "entries": 4,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/feeds/technology.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara — Technology",
+      "entries": 5,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/feeds/changelog.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara — Changelog",
+      "entries": 19,
+      "latest": "2026-12-15"
+    },
+    {
+      "path": "/feeds/en.xml",
+      "format": "rss",
+      "title": "Indrajith Bandara — EN",
+      "entries": 24,
+      "latest": "2026-12-15"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "/feeds/blog.xml",
+      "reason": "no published public content in this category/language yet"
+    },
+    {
+      "path": "/feeds/books.xml",
+      "reason": "no published public content in this category/language yet"
+    },
+    {
+      "path": "/feeds/transparency.xml",
+      "reason": "no published public content in this category/language yet"
+    },
+    {
+      "path": "/feeds/si.xml",
+      "reason": "no published public content in this category/language yet"
+    },
+    {
+      "path": "/feeds/ta.xml",
+      "reason": "no published public content in this category/language yet"
+    }
+  ]
+}

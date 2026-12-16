@@ -1,0 +1,67 @@
+{
+  "_note": "Single source of truth for syndicated entries. Only status=published and visibility=public entries are syndicated. Research metadata is copied from the public /research/ page. Project entries are the Featured Projects shown on the home page; their date is the site listing date (footer 'Updated 15 Dec 2026'), not a claimed launch date. Changelog entries are parsed automatically from CHANGELOG.md by the generator and are not duplicated here.",
+  "site": {
+    "title": "Indrajith Bandara",
+    "description": "Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.",
+    "url": "https://indrajithbandara.is-a.dev",
+    "language": "en",
+    "author": { "name": "Indrajith Bandara", "url": "https://indrajithbandara.is-a.dev/", "orcid": "https://orcid.org/0009-0004-8597-576X" }
+  },
+  "entries": [
+    {
+      "id": "research-forgotten-networks-v1-1-rc2",
+      "title": "The Forgotten Networks: A Claim-Graded Registry of Global Telecommunications Discontinuation Events, 1980–2026",
+      "summary": "Preliminary Research Release v1.1-rc2, published 9 December 2026. A bounded, claim-graded registry of documented telecommunications discontinuation events, with evidence limitations disclosed in the publication. This is a preliminary research release and has not been peer reviewed.",
+      "url": "https://indrajithbandara.is-a.dev/research/",
+      "datePublished": "2026-12-09",
+      "categories": ["research", "technology"],
+      "language": "en",
+      "type": "preprint",
+      "doi": "10.5281/zenodo.25003720",
+      "relatedDois": ["10.5281/zenodo.25004658", "10.5281/zenodo.25005378", "10.5281/zenodo.25005742"],
+      "authors": ["Indrajith Bandara"],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "project-undisturbed",
+      "title": "Undisturbed",
+      "summary": "Android app tracking protection project. In development; protection functionality has not been independently validated.",
+      "url": "https://indrajithbandara.is-a.dev/#projects",
+      "datePublished": "2026-12-15",
+      "categories": ["projects", "technology"],
+      "language": "en", "type": "project", "tags": ["Android", "Privacy"],
+      "status": "published", "visibility": "public"
+    },
+    {
+      "id": "project-privacy-lock",
+      "title": "Privacy Lock",
+      "summary": "Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.",
+      "url": "https://github.com/indrajithbandara/Privacy-Lock-App",
+      "datePublished": "2026-12-15",
+      "categories": ["projects", "technology"],
+      "language": "en", "type": "project", "tags": ["Android", "Kotlin", "Privacy"],
+      "status": "published", "visibility": "public"
+    },
+    {
+      "id": "project-netintel-ai",
+      "title": "NetIntel AI",
+      "summary": "AI-assisted network intelligence concept for analysing and explaining network behaviour.",
+      "url": "https://indrajithbandara.is-a.dev/#projects",
+      "datePublished": "2026-12-15",
+      "categories": ["projects", "technology"],
+      "language": "en", "type": "project", "tags": ["AI Agents", "Networking"],
+      "status": "published", "visibility": "public"
+    },
+    {
+      "id": "project-portfolio-website",
+      "title": "Portfolio Website",
+      "summary": "Framework-free professional website.",
+      "url": "https://github.com/indrajithbandara/indrajithbandara.github.io",
+      "datePublished": "2026-12-15",
+      "categories": ["projects", "technology"],
+      "language": "en", "type": "project", "tags": ["HTML", "CSS", "JavaScript"],
+      "status": "published", "visibility": "public"
+    }
+  ]
+}
