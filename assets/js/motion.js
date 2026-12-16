@@ -322,9 +322,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const p = Math.min(1, Math.max(0, scrollY / max));
     const y = p * innerHeight;
-    traceFill.style.height = (p * 100) + '%';
-    tracePacket.style.top = y + 'px';
-    traceHop.style.top = y + 'px';
+    traceFill.style.height = '100%';
+    traceFill.style.transform = 'scaleY(' + p + ')';
+    tracePacket.style.transform = 'translate(-50%,-50%) translateY(' + y + 'px)';
+    traceHop.style.transform = 'translateY(-50%) translateY(' + y + 'px)';
     traceNodes.forEach(n => {
       n.classList.toggle('is-reached', scrollY >= (+n.dataset.y) - 4);
     });

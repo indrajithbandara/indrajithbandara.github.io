@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://images.credly.com data:; connect-src 'self' https://api.github.com https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://images.credly.com data:; connect-src 'self' https://api.github.com https://dev.to https://github-contributions-api.jogruber.de; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0d0c">
   <link rel="manifest" href="manifest.webmanifest">
@@ -42,6 +42,7 @@
   <link rel="alternate icon" href="assets/icons/favicon.svg" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/features.css" />
   <link rel="stylesheet" href="assets/css/platform.css" />
   <link rel="stylesheet" href="assets/css/recommendations.css" />
 <meta name="referrer" content="strict-origin-when-cross-origin"><script src="assets/js/roadmap.js" defer></script><link rel="stylesheet" href="assets/css/roadmap.css"><link rel="stylesheet" href="assets/css/credentials.css"><script defer src="assets/js/credentials.js"></script>
@@ -72,6 +73,7 @@
 
       <div class="nav__actions">
         <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -202,6 +204,34 @@
       </div>
     </section>
     
+
+    <!-- ============ INTERACTIVE TERMINAL ============ -->
+    <section class="section section--alt" id="terminal">
+      <div class="container">
+        <p class="eyebrow">$ ./terminal --interactive</p>
+        <h2 class="section__title">Interactive <span class="text-accent">Terminal</span></h2>
+        <p class="section__lede">Type a command — try <strong>help</strong>, <strong>whoami</strong>, <strong>projects</strong> or <strong>contact</strong>. Press Ctrl+K anywhere for the command palette.</p>
+        <div class="iterm">
+          <div class="iterm__bar"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span>guest@indrajith — interactive</span></div>
+          <div class="iterm__out" id="itermOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="iterm__form" id="itermForm">
+            <label class="iterm__prompt" for="itermInput">guest@indrajith:~$</label>
+            <input class="iterm__input" id="itermInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type help and press Enter" aria-label="Terminal command input">
+            <button type="submit" class="btn btn--outline">Run</button>
+          </form>
+        </div>
+        <div class="iterm__chips">
+          <button type="button" class="iterm__chip" data-cmd="help">help</button>
+          <button type="button" class="iterm__chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="iterm__chip" data-cmd="projects">projects</button>
+          <button type="button" class="iterm__chip" data-cmd="skills">skills</button>
+          <button type="button" class="iterm__chip" data-cmd="contact">contact</button>
+          <button type="button" class="iterm__chip" data-cmd="clear">clear</button>
+        </div>
+        <noscript><p>The interactive terminal needs JavaScript. Everything it answers is also in the sections below.</p></noscript>
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="container">
@@ -263,6 +293,23 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ NOW ============ -->
+    <!-- Edit this section in one place: update the cards + date below. -->
+    <section class="section section--alt" id="now">
+      <div class="container">
+        <p class="eyebrow">$ cat now.md</p>
+        <h2 class="section__title">What I’m Doing <span class="text-accent">Now</span></h2>
+        <p class="now-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
+        <div class="now-grid">
+          <article class="now-card"><h3>Teaching</h3><p>Cisco Networking Academy courses and instructor support — networking, cybersecurity and IT Essentials for Sri Lankan learners.</p></article>
+          <article class="now-card"><h3>Building</h3><p>Privacy Lock, a privacy-first Android app with PIN and fingerprint unlock, and this terminal-style portfolio.</p></article>
+          <article class="now-card"><h3>Research</h3><p>Transparency and citizens’ rights research — Right to Information requests and comparative public-information work.</p></article>
+          <article class="now-card"><h3>Writing</h3><p>Weekly technical articles and community answers on DEV Community, Hashnode and GitHub.</p></article>
         </div>
       </div>
     </section>
@@ -432,6 +479,10 @@
         </div>
         <p class="ghstats__note">Profile totals come from GitHub. Language and star statistics are calculated from up to 100 recently updated public repositories and are not account-wide totals.</p>
         <div id="github-recent-projects" class="projects__grid" role="status"></div>
+        <div class="contrib-card" id="contribGraph">
+          <h3>Contribution graph</h3>
+          <p>See the live contribution graph on <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">github.com/indrajithbandara</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -572,6 +623,39 @@
     </section>
     
 
+
+    <!-- ============ CV ============ -->
+    <section class="section" id="cv">
+      <div class="container">
+        <p class="eyebrow">$ cat cv.txt</p>
+        <h2 class="section__title">Curriculum <span class="text-accent">Vitae</span></h2>
+        <div class="cv-wrap">
+          <div class="cv-term"><pre>INDRAJITH BANDARA
+Cisco Instructor Trainer · Academy Support Center Manager
+Sri Lanka · Networking / Cybersecurity / AI / Cloud / Linux
+
+EXPERIENCE
+  May 2024 — Present   Cisco Instructor Trainer
+  Dec 2022 — Present   Cisco Networking Academy instructor
+                       (IT Essentials, CCNA, CyberOps, DevNet, Network Security)
+  2019 — 2020          Ceylon Electricity Board
+                       Data Entry Clerk → Junior System Administrator
+
+EDUCATION
+  NVQ Level 4 — Computer Network Technician
+  Technical College, Bandarawela (assessment 2 Oct 2020)
+
+IMPACT
+  Around 7,000 students have taken my courses since 21 Dec 2023
+  280 credential records (Credly transcript, 22 Nov 2026)
+
+CONTACT
+  me@indrajithbandara.is-a.dev · github.com/indrajithbandara</pre></div>
+          <p><a class="btn btn--solid" href="assets/cv/Indrajith-Bandara-CV.pdf" download>Download CV (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="section" id="contact">
       <div class="container">
@@ -618,7 +702,7 @@
         </div>
       </div>
     </section>
-  <section class="section" id="privacy"><div class="container"><p class="eyebrow">$ cat privacy.md</p><h2 class="section__title">Privacy &amp; Security</h2><p>This site uses local storage for theme preferences. Public GitHub and DEV Community content loads when relevant sections are viewed. Official Credly badge images are requested from the Credly image service when needed. External providers may receive connection data. There is no site-owned analytics script. External links are governed by the destination provider. The contact form opens your email application; it does not submit to a website backend.</p><p>Report website security issues via the <a href="#contact">contact section</a>. See the <a href="https://github.com/indrajithbandara/indrajithbandara.github.io/commits/main/">website change history</a>.</p></div></section></main>
+  <section class="section" id="privacy"><div class="container"><p class="eyebrow">$ cat privacy.md</p><h2 class="section__title">Privacy &amp; Security</h2><p>This site uses local storage for theme preferences. Public GitHub, DEV Community and contribution-graph content loads when relevant sections are viewed; the contribution graph uses a public third-party API that mirrors the public GitHub profile. Official Credly badge images are requested from the Credly image service when needed. External providers may receive connection data. There is no site-owned analytics script. External links are governed by the destination provider. The contact form opens your email application; it does not submit to a website backend.</p><p>Report website security issues via the <a href="#contact">contact section</a>. See the <a href="https://github.com/indrajithbandara/indrajithbandara.github.io/commits/main/">website change history</a>.</p></div></section></main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer footer--signature" id="footer">
@@ -704,5 +788,6 @@
   <script src="assets/js/platform-shell.js" defer></script>
 
 <script src="assets/js/articles.js" defer></script>
+<script src="assets/js/features.js" defer></script>
 </body>
 </html>
