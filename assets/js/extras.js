@@ -1,8 +1,4 @@
-/* extras.js -- part B of the Dec 2026 site update (items 5, 6, 8, 9, 16).
-   Progressive enhancement only: every page reads fine without it, nothing
-   here talks to the network, and the share links are plain <a> URLs (no
-   third-party scripts, no trackers). Kept separate from home.js so the
-   terminal code stays untouched. */
+/* extras.js: progressive enhancement; pages read fine without it, share links are plain URLs (no trackers). */
 (function () {
   'use strict';
 
@@ -127,8 +123,6 @@
     while (walker.nextNode()) parts.push(walker.currentNode.nodeValue);
     var words = (parts.join(' ').match(/\S+/g) || []).length;
     if (!words) return;
-    /* 200 wpm is the usual adult silent-reading estimate; the word count
-       is shown too, so the estimate never pretends to be exact. */
     var mins = Math.max(1, Math.round(words / 200));
     el.textContent = mins + ' min read · ' + words.toLocaleString('en') + ' words';
     el.hidden = false;
@@ -144,10 +138,7 @@
       var h = s.querySelector('h1, h2');
       names[s.id] = h ? h.textContent.replace(/\s+/g, ' ').trim() : s.id;
     });
-    /* A thin band near the top of the viewport decides "current", which
-       keeps exactly one section in charge instead of flickering between
-       neighbours. */
-    var observer = new IntersectionObserver(function (entries) {
+      var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         label.textContent = '$ ~/portfolio/' + e.target.id;
@@ -166,6 +157,17 @@
     if (days < 0) return;
     el.textContent = 'uptime: ' + days.toLocaleString('en') +
       (days === 1 ? ' day' : ' days') +
-      " since this portfolio's first commit (" + el.dataset.uptimeLabel + ')';
+      " since this site's first commit (" + el.dataset.uptimeLabel + ')';
   });
+
+  /* Updated date comes from the service-worker version, which every deploy
+     must bump anyway — never the visitor's today. HTML keeps a synced
+     fallback for no-JS/offline (validator checks they match). */
+  var upd=document.getElementById('siteUpdated');
+  if(upd)fetch('/sw.js').then(r=>r.text()).then(t=>{
+    var m=t.match(/VERSION='[^']*v(\d{4})(\d\d)(\d\d)/);if(!m)return;
+    upd.dateTime=m[1]+'-'+m[2]+'-'+m[3];
+    upd.textContent=new Date(Date.UTC(+m[1],m[2]-1,+m[3]))
+      .toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }).catch(()=>{});
 })();

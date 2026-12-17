@@ -54,4 +54,10 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   const dir=page.split('/')[0]+'/';
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="(\.\.\/assets\/[^"#]+)"/g))assert.ok(existsSync(m[1].replace('../','')),'Missing subpage asset in '+page+': '+m[1]);
 }
+
+/* Footer "Updated" fallback must match the service-worker version date;
+   extras.js reads the same version at runtime, so the two can't drift. */
+const swDate=readFileSync('sw.js','utf8').match(/VERSION='[^']*v(\d{4})(\d\d)(\d\d)/);
+assert.ok(swDate,'sw.js VERSION lost its vYYYYMMDD date');
+assert.equal(html.match(/id="siteUpdated" datetime="([^"]+)"/)?.[1],`${swDate[1]}-${swDate[2]}-${swDate[3]}`,'index.html siteUpdated fallback is stale vs sw.js VERSION — update it when bumping the version');
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);
