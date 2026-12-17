@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games — Indrajith Bandara</title>
+<meta name="description" content="A small corner of the site that exists just for playing. First up: Snakes and Ladders against the Site Agent, on ten Sri Lankan boards.">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/games/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/games/">
+<meta property="og:title" content="Games — Indrajith Bandara">
+<meta property="og:description" content="Not the Lab, and no lesson hidden inside. Just games — starting with Snakes and Ladders, Human vs Site Agent.">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/text-size.css">
+<script src="../assets/js/text-size.js" defer></script>
+<style>
+.games{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+.games-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;max-width:880px;margin:0 auto}
+.games-top a{color:inherit;text-decoration:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+.games h1{font-size:clamp(2rem,7vw,3.2rem);margin:.2em 0}
+.games .lede{line-height:1.7;max-width:62ch;opacity:.92}
+.game-card{display:block;text-decoration:none;color:inherit;margin-top:28px;border:1px solid #0003;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#f4d9a0,#e9b872 45%,#c97f4a);box-shadow:0 14px 34px #0003;transition:transform .18s}
+.game-card:hover{transform:translateY(-3px)}
+.game-card .art{height:190px;background:
+ radial-gradient(circle at 78% 22%,#fff8 0 26px,transparent 27px),
+ linear-gradient(0deg,#2e6b3e 0 26%,transparent 26%),
+ linear-gradient(160deg,#7fc6a4,#2e6b3e);position:relative}
+.game-card .art::after{content:"🐍";position:absolute;right:22px;bottom:12px;font-size:88px;filter:drop-shadow(0 6px 8px #0005)}
+.game-card .body{padding:20px 22px 24px;color:#33200d}
+.game-card h2{margin:0 0 6px;font-size:1.55rem}
+.game-card p{line-height:1.65;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;padding:6px 10px;border:1px solid #33200d55;border-radius:999px}
+.soon{margin-top:26px;opacity:.75;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.game-card{transition:none}.game-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="games-top">
+  <a href="../">&lt;IB/&gt; indrajithbandara</a>
+  <a href="../">← home</a>
+</header>
+<main class="games">
+  <p class="eyebrow">$ cd ~/games</p>
+  <h1>Games</h1>
+  <p class="lede">The Lab is where I teach, so this corner had to be somewhere else entirely. There's no lesson hidden inside anything here — just games I wanted to exist, built to run offline on a phone, with no sign-up and no tracking.</p>
+  <p class="lede" lang="si">Lab එක තමයි මම උගන්වන තැන, ඉතින් මේ කොන වෙනම තැනක් වෙන්නම ඕනි වුණා. මෙතන තියෙන කිසිම දෙයක් ඇතුළේ පාඩමක් හංගලා නැහැ — මට තියෙන්න ඕනි කියලා හිතුණු games විතරයි, phone එකේ offline වුණත් දුවන විදිහට හදලා, sign-up නැතුව, tracking නැතුව.</p>
+
+  <a class="game-card" href="snakes-and-ladders/">
+    <div class="art" aria-hidden="true"></div>
+    <div class="body">
+      <h2>Snakes and Ladders</h2>
+      <p>Human against the Site Agent, who rolls for itself and has opinions about the snakes. Ten Sri Lankan boards from Sinharaja to the last climb up Sri Pada, each one harder than the one before — and when a snake gets you, it doesn't just send you back. It swallows you whole, and you watch yourself travel down.</p>
+      <div class="chips"><span>10 boards</span><span>Human vs Site Agent</span><span>2 players, 1 phone</span><span>සිංහල</span><span>offline</span><span>fair dice</span></div>
+    </div>
+  </a>
+
+  <p class="soon">$ ls ./games — one game so far. More will turn up here when they exist, not before.</p>
+</main>
+</body>
+</html>

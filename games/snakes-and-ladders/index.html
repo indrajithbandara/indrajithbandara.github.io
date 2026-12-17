@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snakes and Ladders — Human vs Site Agent</title>
+<meta name="description" content="A warm, hand-drawn Snakes and Ladders game across ten Sri Lankan boards. Play against the Site Agent or share one phone between two humans. The snake really does swallow you.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/games/snakes-and-ladders/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/games/snakes-and-ladders/">
+<meta property="og:title" content="Snakes and Ladders — Human vs Site Agent">
+<meta property="og:description" content="Ten Sri Lankan boards, fair dice, and snakes that actually swallow you whole. Play the Site Agent, or share one phone.">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<!-- ======== chrome: header (replace with the site's own if integrating) ======== -->
+<header class="chrome-header">
+  <div class="chrome-inner">
+    <p class="chrome-prompt" aria-hidden="true"><span class="prompt-user">indrajith@site</span>:<span class="prompt-path">~/games</span>$ ./snakes-and-ladders</p>
+    <div class="chrome-actions"><a class="chrome-btn" href="../" style="text-decoration:none">← games</a><a class="chrome-btn" href="../../" style="text-decoration:none">home</a>
+      <button type="button" id="lang-toggle" class="chrome-btn" aria-label="Switch language / භාෂාව මාරු කරන්න">සිංහල</button>
+      <button type="button" id="theme-toggle" class="chrome-btn" aria-label="Switch light or dark theme">◐</button>
+    </div>
+  </div>
+  <div class="chrome-inner chrome-title">
+    <h1 data-i18n="title">Snakes and Ladders</h1>
+    <p class="tagline" data-i18n="tagline">Ten boards from Sinharaja to the last climb up Sri Pada. The snakes here don't just send you back — they swallow you whole, and you can watch yourself travel down.</p>
+  </div>
+</header>
+<!-- ======== /chrome: header ======== -->
+
+<main id="app">
+
+  <div class="layout">
+    <section class="board-column" aria-label="Game board">
+
+      <div id="resume-banner" class="resume-banner" hidden>
+        <p id="resume-text"></p>
+        <div class="resume-actions">
+          <button type="button" id="resume-yes" class="btn btn-primary" data-i18n="resume">Resume</button>
+          <button type="button" id="resume-no" class="btn" data-i18n="freshStart">Start fresh</button>
+        </div>
+      </div>
+
+      <div class="player-strip" id="player-strip"></div>
+
+      <div class="board-head">
+        <div>
+          <h2 id="board-name">Sinharaja Forest</h2>
+          <p id="board-mood" class="board-mood"></p>
+        </div>
+        <p id="tod-label" class="tod-label" title=""></p>
+      </div>
+
+      <div class="board-frame" id="board-frame">
+        <div class="board" id="board">
+          <div class="scenery" id="scenery" aria-hidden="true"></div>
+          <div class="squares" id="squares" aria-hidden="true"></div>
+          <svg class="overlay" id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+          <div class="tod-overlay" id="tod-overlay" aria-hidden="true"></div>
+          <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+          <div class="speech" id="speech" hidden>
+            <span class="speech-avatar" id="speech-avatar" aria-hidden="true"></span>
+            <p class="speech-text" id="speech-text"></p>
+          </div>
+
+          <div class="win-banner" id="win-banner" hidden role="dialog" aria-modal="false" aria-labelledby="win-title">
+            <div class="win-card">
+              <p class="win-kicker" data-i18n="gameOver">Game over</p>
+              <h3 id="win-title"></h3>
+              <p id="win-detail" class="win-detail"></p>
+              <p id="win-share-preview" class="win-share-preview"></p>
+              <div class="win-actions">
+                <button type="button" id="win-again" class="btn btn-primary" data-i18n="playAgain">Play again</button>
+                <button type="button" id="win-next" class="btn" data-i18n="nextBoard">Next board</button>
+                <button type="button" id="win-share" class="btn" data-i18n="share">Share result</button>
+                <button type="button" id="win-copy" class="btn" data-i18n="copy">Copy</button>
+              </div>
+              <p id="win-copied" class="win-copied" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="board-desc"></p>
+
+      <div class="play-bar" id="play-bar">
+        <div class="dice-scene" aria-hidden="true">
+          <div class="cube" id="dice"></div>
+          <div class="dice-shadow" id="dice-shadow"></div>
+        </div>
+        <div class="play-main">
+          <p class="status" id="status"></p>
+          <button type="button" id="roll" class="btn-roll">
+            <span data-i18n="roll">Roll the die</span>
+            <kbd aria-hidden="true">Space</kbd>
+          </button>
+        </div>
+        <div class="play-side">
+          <button type="button" id="sound-toggle" class="icon-btn" aria-pressed="true"></button>
+          <button type="button" id="new-game" class="icon-btn" data-i18n-aria="newGame"></button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="keyboardHint">Space or Enter rolls. Tap the board during an animation to hurry it along.</p>
+    </section>
+
+    <aside class="panel">
+      <section class="card" aria-labelledby="setup-title">
+        <h3 id="setup-title" data-i18n="setup">Set up the game</h3>
+
+        <p class="field-label" id="mode-label" data-i18n="whoPlays">Who's playing?</p>
+        <div class="segmented" role="group" aria-labelledby="mode-label" id="mode-group">
+          <button type="button" data-mode="agent" class="seg" aria-pressed="true" data-i18n="vsAgent">Human vs Site Agent</button>
+          <button type="button" data-mode="duo" class="seg" aria-pressed="false" data-i18n="twoHumans">Two humans</button>
+        </div>
+
+        <div id="token-pickers"></div>
+
+        <div class="toggle-row">
+          <div>
+            <p class="field-label" data-i18n="specials">Special squares</p>
+            <p class="field-note" data-i18n="specialsNote">Roll again, miss a turn and swap places. Turn them off for the classic game.</p>
+          </div>
+          <button type="button" id="specials-toggle" class="switch" role="switch" aria-checked="true" aria-label="Special squares"><span></span></button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <p class="field-label" data-i18n="speed">Animation speed</p>
+            <p class="field-note" data-i18n="speedNote">For when the Site Agent is taking its time being swallowed.</p>
+          </div>
+          <div class="segmented small" role="group" id="speed-group" aria-label="Animation speed">
+            <button type="button" data-speed="1" class="seg" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" class="seg" aria-pressed="false">2×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="score-title">
+        <h3 id="score-title" data-i18n="scoreboard">Scoreboard</h3>
+        <div id="scoreboard"></div>
+      </section>
+
+      <section class="card" aria-labelledby="log-title">
+        <h3 id="log-title" data-i18n="thisGame">This game</h3>
+        <ol class="log" id="log" reversed></ol>
+        <p class="log-empty" id="log-empty" data-i18n="logEmpty">No moves yet. The die is waiting.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="boards" aria-labelledby="boards-title">
+    <h2 id="boards-title" data-i18n="chooseBoard">Choose your climb</h2>
+    <p class="section-note" data-i18n="chooseBoardNote">The boards get genuinely harder as you go. We simulated thousands of games on each one to make sure of it — the number on every card is the average rolls a lone player needs to finish.</p>
+    <div class="board-picker" id="board-picker"></div>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title" data-i18n="rules">The rules, honestly stated</h2>
+    <div class="rules-grid" id="rules-grid"></div>
+    <div class="fair-die">
+      <h3 data-i18n="fairTitle">A fair die, and we can prove it</h3>
+      <p data-i18n="fairBody">Both players roll exactly the same die. The game draws it from your browser's cryptographic random source (crypto.getRandomValues), and it throws away the handful of values that would quietly bias faces 1 to 4, so every face is equally likely. The Site Agent gets no better rolls, no peek at what's coming and no say in the matter at all — it plays the number it was given, same as you. The rules engine is a separate, tested file (core.js), so anyone can read it and check.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ======== chrome: footer (replace with the site's own if integrating) ======== -->
+<footer class="chrome-footer">
+  <div class="chrome-inner">
+    <p><span aria-hidden="true">$</span> <span data-i18n="footerNote">Built by H. M. Indrajith Bandara. No tracking, no network requests — your scoreboard never leaves this browser.</span></p>
+  </div>
+</footer>
+<!-- ======== /chrome: footer ======== -->
+
+<div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

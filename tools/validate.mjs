@@ -55,8 +55,9 @@ assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSi
    mistyped path there is a tool that loads without its maths. The lab
    pages must also stay in the service worker and the sitemap, or the
    offline promise and the search listing quietly lose a tool. */
+const gamesPages=['games/index.html','games/snakes-and-ladders/index.html'];
 const labPages=['lab/index.html','lab/subnet/index.html','lab/vlsm/index.html','lab/packet/index.html','lab/ports/index.html','lab/practice/index.html'];
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages]){
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages]){
   const dir=page.slice(0,page.lastIndexOf('/')+1);
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
     const parts=(dir+m[1]).split('/'),resolved=[];
@@ -66,7 +67,7 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   }
 }
 const swJs=readFileSync('sw.js','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
-for(const page of labPages){
+for(const page of [...labPages,...gamesPages]){
   const path='/'+page.replace(/index\.html$/,'');
   assert.ok(swJs.includes("'"+path+"'"),'sw.js does not precache '+path);
   assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+path+'<'),'sitemap.xml is missing '+path);
