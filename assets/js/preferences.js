@@ -47,7 +47,7 @@
   function apply(){
     if(handled)return;handled=true;
     /* Loop guard: at most one automatic reload every two minutes. A second
-       update that soon (or a worker that keeps changing) becomes a prompt. */
+       update that soon becomes a prompt. */
     if(busy()||Date.now()-store()<120000){prompt();return;}
     store(Date.now());location.reload();
   }
@@ -59,7 +59,8 @@
       check();
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
       window.addEventListener('online',check);
-      setInterval(()=>{if(document.visibilityState==='visible')check();},30*60000);
+      addEventListener('pageshow',check);
+      setInterval(()=>{if(document.visibilityState==='visible')check();},5*60000);
     }).catch(()=>{});
   }
   if(document.readyState==='complete')start();else window.addEventListener('load',start);
