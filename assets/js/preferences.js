@@ -12,3 +12,50 @@
   window.PortfolioPreferences={get theme(){return theme;},get motion(){return motion;},get scheme(){return scheme;},setScheme(v){if(!['default','phosphor','amber','solarized'].includes(v))return;scheme=v;save('ib-scheme',v);apply();},get reduced(){return reduced();},get effectiveTheme(){return effectiveTheme();},setTheme(v){if(!['dark','light','system'].includes(v))return;theme=v;save('ib-theme',v);apply();},setMotion(v){if(!['system','full','reduce'].includes(v))return;motion=v;save('ib-motion',v);apply();},motionQuery:{get matches(){return reduced();},addEventListener(type,listener){if(type==='change')window.addEventListener('portfolio:preferences',listener);}}};
   systemTheme.addEventListener('change',apply);systemMotion.addEventListener('change',apply);apply();
 })();
+
+/* Automatic updates. This file loads on every public page, so the worker is
+   registered here and nowhere else. Cached pages still paint instantly; when
+   a new version takes control the page reloads itself once, unless the
+   visitor is in the middle of something, in which case it asks instead. */
+(()=>{
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+  const hadController=!!navigator.serviceWorker.controller;
+  let handled=false,lastCheck=0;
+  const KEY='ib-update-reload';
+  const store=(v)=>{try{if(v===undefined)return +sessionStorage.getItem(KEY)||0;sessionStorage.setItem(KEY,String(v));}catch{return 0;}};
+  function busy(){
+    if(document.querySelector('dialog[open]'))return true;
+    const a=document.activeElement;
+    if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return true;
+    /* Typed-but-unsent work counts even after the field loses focus. */
+    return [...document.querySelectorAll('#contactForm input,#contactForm textarea,.iterm__form input,textarea')].some(f=>f.type!=='hidden'&&f.value&&f.value.trim());
+  }
+  function prompt(){
+    if(document.getElementById('sw-update'))return;
+    const bar=document.createElement('div');bar.id='sw-update';bar.className='sw-update';bar.setAttribute('role','status');
+    const text=document.createElement('span');text.textContent='$ new version ready';
+    const go=document.createElement('button');go.type='button';go.textContent='Refresh';go.addEventListener('click',()=>{store(Date.now());location.reload();});
+    const later=document.createElement('button');later.type='button';later.textContent='Later';later.setAttribute('aria-label','Dismiss update prompt');later.addEventListener('click',()=>bar.remove());
+    bar.append(text,go,later);document.body.append(bar);
+    const footer=document.getElementById('update-app');if(footer){footer.hidden=false;footer.addEventListener('click',()=>{store(Date.now());location.reload();},{once:true});}
+  }
+  function apply(){
+    if(handled)return;handled=true;
+    /* Loop guard: at most one automatic reload every two minutes. A second
+       update that soon (or a worker that keeps changing) becomes a prompt. */
+    if(busy()||Date.now()-store()<120000){prompt();return;}
+    store(Date.now());location.reload();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)apply();});
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='CONTENT_UPDATED')apply();});
+  function start(){
+    navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(reg=>{
+      const check=()=>{const now=Date.now();if(now-lastCheck<30000)return;lastCheck=now;reg.update().catch(()=>{});};
+      check();
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+      window.addEventListener('online',check);
+      setInterval(()=>{if(document.visibilityState==='visible')check();},30*60000);
+    }).catch(()=>{});
+  }
+  if(document.readyState==='complete')start();else window.addEventListener('load',start);
+})();
