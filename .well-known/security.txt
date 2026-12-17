@@ -1,0 +1,13 @@
+# Security contact for indrajithbandara.is-a.dev
+#
+# This is a static personal site on GitHub Pages. There's no server, no
+# database and no account system, but if you spot something that looks
+# like a security or privacy problem -- a leaked file, a broken content
+# security policy, a link pointing somewhere it shouldn't -- I'd like to
+# hear about it. Please don't include personal identifiers or tokens in
+# a public issue; email is better.
+Contact: mailto:me@indrajithbandara.is-a.dev
+Expires: 2027-12-17T23:59:59+05:30
+Preferred-Languages: en, si
+Canonical: https://indrajithbandara.is-a.dev/.well-known/security.txt
+Policy: https://github.com/indrajithbandara/indrajithbandara.github.io/blob/main/SECURITY.md

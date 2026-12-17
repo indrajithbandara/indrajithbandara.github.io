@@ -1,0 +1,30 @@
+# Copy this file to .github/workflows/perf-budget.yml to activate it.
+# It lives in docs/ci/ because the GitHub App used to push this repository
+# doesn't have the workflows permission, so a human has to make that copy —
+# the same arrangement as docs/ci/feeds.yml.
+name: Performance budget
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: perf-budget-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  budget:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      # Zero dependencies, so there's no install step to wait for.
+      - run: node scripts/perf-budget.mjs

@@ -205,7 +205,7 @@
       <div class="container">
         <p class="eyebrow">$ ./terminal --interactive</p>
         <h2 class="section__title">Interactive <span class="text-accent">Terminal</span></h2>
-        <p class="section__lede">Type a command — try <strong>help</strong>, <strong>whoami</strong>, <strong>projects</strong> or <strong>contact</strong>. Press Ctrl+K anywhere for the command palette.</p>
+        <p class="section__lede">Type a command — try <strong>help</strong>, <strong>whoami</strong>, <strong>projects</strong> or <strong>logo</strong>. Tab completes what you're typing, and <strong>history</strong> lists this session's commands. Press Ctrl+K anywhere for the command palette.</p>
         <div class="iterm">
           <div class="iterm__bar"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span>guest@indrajith — interactive</span></div>
           <div class="iterm__out" id="itermOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
@@ -221,6 +221,8 @@
           <button type="button" class="iterm__chip" data-cmd="projects">projects</button>
           <button type="button" class="iterm__chip" data-cmd="skills">skills</button>
           <button type="button" class="iterm__chip" data-cmd="contact">contact</button>
+          <button type="button" class="iterm__chip" data-cmd="logo">logo</button>
+          <button type="button" class="iterm__chip" data-cmd="history">history</button>
           <button type="button" class="iterm__chip" data-cmd="clear">clear</button>
         </div>
         <noscript><p>The interactive terminal needs JavaScript. Everything it answers is also in the sections below.</p></noscript>
@@ -591,6 +593,13 @@
 
             <div id="articles-container" class="blog__grid"></div>
         <p class="section__lede">More articles on <a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a>.</p>
+        <nav class="share-row" aria-label="Share the writing section">
+          <span class="share-row__label">Share this writing:</span>
+          <a class="share-row__link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Findrajithbandara.is-a.dev%2F%23blog" target="_blank" rel="noopener noreferrer" aria-label="Share Latest Writing on LinkedIn (opens in a new tab)">LinkedIn</a>
+          <a class="share-row__link" href="https://wa.me/?text=Latest%20Writing%20%E2%80%94%20Indrajith%20Bandara%20%E2%80%94%20https%3A%2F%2Findrajithbandara.is-a.dev%2F%23blog" target="_blank" rel="noopener noreferrer" aria-label="Share Latest Writing on WhatsApp (opens in a new tab)">WhatsApp</a>
+          <button type="button" class="share-row__link" data-copy-text="https://indrajithbandara.is-a.dev/#blog" data-copy-status="shareBlogStatus" data-copy-done="Link copied to clipboard." aria-label="Copy link to Latest Writing">Copy link</button>
+          <span class="contact-copy__status" id="shareBlogStatus" role="status" aria-live="polite"></span>
+        </nav>
    </div>
  </section>
 
@@ -702,6 +711,10 @@ CONTACT
               <span class="contact-link__icon">✉</span>
               <span><strong>Email</strong><br />indrajithbandarasl@gmail.com</span>
             </a>
+            <p class="contact-copy">
+              <button type="button" class="contact-copy__btn" data-copy-text="indrajithbandarasl@gmail.com" data-copy-status="contactCopyStatus" data-copy-done="Email address copied to clipboard." aria-label="Copy email address indrajithbandarasl@gmail.com">Copy email</button>
+              <span class="contact-copy__status" id="contactCopyStatus" role="status" aria-live="polite"></span>
+            </p>
             
           </div>
         </div>
@@ -762,6 +775,8 @@ CONTACT
             <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
             <li><a href="rss.xml" aria-label="RSS feed">RSS</a></li>
             <li><a href="atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+            <li><a href="feeds/">Subscribe — all feeds</a></li>
           </ul>
         </div>
       </div>
@@ -773,7 +788,7 @@ CONTACT
       <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
     </div>
 
-    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span aria-hidden="true">·</span><span>Diyathalawa <span id="localTime">--:--</span></span><span aria-hidden="true">·</span><span>No cookies, no tracking</span><span aria-hidden="true">·</span><span>Updated <time datetime="2026-12-15">15 Dec 2026</time></span></p>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span aria-hidden="true">·</span><span>Diyathalawa <span id="localTime">--:--</span></span><span aria-hidden="true">·</span><span>No cookies, no tracking</span><span aria-hidden="true">·</span><span>Updated <time datetime="2026-12-15">15 Dec 2026</time></span><span aria-hidden="true">·</span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this portfolio's first commit: 1 Jul 2026</span></p>
 
     <div class="footer__bottom">
       <a href="#home" class="nav__logo" aria-label="<IB/> – Back to top">
@@ -785,8 +800,10 @@ CONTACT
   </div>
 </footer>
 
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
   <div class="container platform-actions"><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install portfolio</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update portfolio</button><a href="platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
   <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/extras.js" defer></script>
 </body>
 </html>

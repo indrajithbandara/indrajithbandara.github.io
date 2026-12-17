@@ -138,3 +138,12 @@ html:not([data-motion="reduce"]) section.output-in .section__lede{animation-dela
 @media(max-width:520px){.shortcuts-dialog{padding:16px}.shortcuts-row{gap:10px}.shortcuts-keys{flex-basis:104px}}
 .footer__shortcuts{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:inline-flex;align-items:center;min-height:40px}
 .footer__shortcuts:hover,.footer__shortcuts:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== site-17 A: ASCII logo, Konami packet rain ===== */
+/* The output wraps normal text; the logo mustn't wrap, or it stops being
+   a logo. On a narrow phone it scrolls inside its own box instead. */
+.iterm__ascii{white-space:pre;overflow-x:auto;font:inherit;line-height:1.25;color:var(--accent);padding:4px 0 8px;scrollbar-width:thin}
+:root[data-theme="light"] .iterm__ascii{color:#79CDA5}
+.packet-rain{position:fixed;inset:0;width:100%;height:100%;z-index:1300;pointer-events:none}
+.konami-note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1301;max-width:calc(100vw - 24px);padding:12px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--text);font:13px/1.5 var(--font-mono,ui-monospace,Consolas,monospace);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.konami-note.sr-only{box-shadow:none}

@@ -1,0 +1,43 @@
+# Copy this file to .github/workflows/link-check.yml to activate it.
+# It lives in docs/ci/ because the GitHub App used to push this repository
+# doesn't have the workflows permission, so a human has to make that copy —
+# the same arrangement as docs/ci/feeds.yml.
+#
+# Weekly rather than on every push: external sites go down for an afternoon
+# all the time, and a red check on an unrelated commit just teaches you to
+# ignore it. The internal half also runs on push and pull request, because a
+# broken internal link is something the commit itself introduced.
+name: Link check
+on:
+  schedule:
+    # Mondays 03:40 UTC (09:10 in Sri Lanka), after the portfolio quality run.
+    - cron: '40 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: link-check-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      # Zero dependencies, so there's no install step to wait for.
+      - name: Internal links
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: node scripts/check-links.mjs --internal-only
+      - name: Internal and external links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-links.mjs

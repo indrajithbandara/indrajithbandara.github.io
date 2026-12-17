@@ -1072,7 +1072,8 @@ document.addEventListener("DOMContentLoaded", function () {
           [['Enter'], 'Open the selected result'], [['Esc'], 'Close the palette']
         ]),
         ...group('Inside the interactive terminal', [
-          [['↑'], 'Previous command you typed'], [['↓'], 'Next command you typed']
+          [['↑'], 'Previous command you typed'], [['↓'], 'Next command you typed'],
+          [['Tab'], 'Complete the command you are typing — Tab again lists the matches. An empty prompt, or text that matches nothing, never traps Tab, so you can always tab away.']
         ]),
         mk('p', 'Theme, colour scheme and motion have no keyboard shortcut on purpose — use the header controls, or type “Theme: light”, “Scheme: phosphor” or “Motion: reduce” in the command palette (Ctrl+K).', 'shortcuts-note'));
       dialog.addEventListener('close', () => shortcutsReturn?.focus?.());
@@ -1100,7 +1101,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const termOut = $('#itermOut'), termForm = $('#itermForm'), termInput = $('#itermInput');
   if (termOut && termForm && termInput) {
     const answers = {
-      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · clear …and a few hidden ones, if you go looking.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
+      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · history · logo · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
       whoami: 'Indrajith Bandara — Cisco Instructor Trainer · Academy Support Center Manager (Sri Lanka)',
       about: 'Sri Lankan technology educator: networking, cybersecurity, AI, cloud, Linux, open source. Around 7,000 students have taken my courses since 21 Dec 2023.',
       skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (see Technical Skills section)',
@@ -1120,16 +1121,104 @@ document.addEventListener("DOMContentLoaded", function () {
       termOut.append(line);
       termOut.scrollTop = termOut.scrollHeight;
     };
+    /* ---- site-17 A, items 1-4: autocomplete, history, greeting, logo ----
+       Only the documented commands complete. The easter eggs stay hidden,
+       because listing them on Tab would spoil the joke. */
+    const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects',
+      'teaching', 'contact', 'socials', 'cv', 'now', 'ls', 'history',
+      'logo', 'banner', 'clear'];
+    /* Pure, so it can be tested outside a browser. Returns null when Tab
+       should keep its normal job: an empty prompt, a space already typed
+       (arguments don't complete), or nothing matches. That null is what
+       stops the terminal trapping keyboard users. */
+    /* iterm-complete:start */
+    const completeCommand = (value, commands) => {
+      const lead = value.match(/^\s*\$\s*/)?.[0] || '';
+      const word = value.slice(lead.length);
+      if (!word || /\s/.test(word)) return null;
+      const typed = word.toLowerCase().replace(/^\.\//, '');
+      if (!typed) return null;
+      const matches = commands.filter(c => c.startsWith(typed));
+      if (!matches.length) return null;
+      if (matches.length === 1) return { value: lead + matches[0] + ' ', matches };
+      let prefix = matches[0];
+      for (const m of matches) while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
+      return { value: lead + prefix, matches, extended: prefix.length > typed.length };
+    };
+    const greetingForHour = hour => hour >= 5 && hour < 12 ? 'Good morning'
+      : hour >= 12 && hour < 17 ? 'Good afternoon'
+      : hour >= 17 && hour < 21 ? 'Good evening' : 'Up late, or up early?';
+    /* iterm-complete:end */
+    /* The clock is Indrajith's, not the visitor's, and the line says so
+       rather than pretending to know where anyone is. */
+    const welcome = () => {
+      try {
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
+          hourCycle: 'h23', weekday: 'short'
+        }).formatToParts().map(p => [p.type, p.value]));
+        const hour = Number(parts.hour) % 24;
+        return `${greetingForHour(hour)} — it's ${parts.weekday} ${parts.hour}:${parts.minute} in Sri Lanka (Asia/Colombo), whatever time it is where you are.`;
+      } catch (_) {
+        return 'Welcome. This terminal couldn’t read a clock just now, so no fake greeting.';
+      }
+    };
+    const LOGO = [
+      '    #  #####  ####       #  #',
+      '   #     #    #   #     #    #',
+      '  #      #    ####     #      #',
+      '   #     #    #   #   #      #',
+      '    #  #####  ####   #      #',
+      '',
+      '  <IB/>  Indrajith Bandara',
+      '  networking · cybersecurity · teaching — packets delivered ✓'
+    ].join('\n');
+    /* A screen reader shouldn't have to sit through a wall of hashes, so
+       the art is hidden from it and a plain label takes its place. */
+    const printLogo = () => {
+      const line = document.createElement('div');
+      const label = document.createElement('span');
+      label.className = 'sr-only';
+      label.textContent = '<IB/> — Indrajith Bandara. Networking, cybersecurity, teaching.';
+      const art = document.createElement('pre');
+      art.className = 'iterm__ascii';
+      art.setAttribute('aria-hidden', 'true');
+      art.textContent = LOGO;
+      line.append(label, art);
+      termOut.append(line);
+      termOut.scrollTop = termOut.scrollHeight;
+    };
+    const history = []; let histAt = -1;
+    const showHistory = arg => {
+      if (arg === '-c' || arg === 'clear') {
+        history.length = 0; histAt = -1;
+        print('History cleared. It only ever lived in this tab — nothing was stored or sent anywhere.');
+        return;
+      }
+      if (arg) { print('usage: history          list this session’s commands\n       history -c       forget them'); return; }
+      if (!history.length) {
+        print('No commands yet this session, so there’s nothing to list. Try "help", "projects" or "logo" — then come back. (The history command itself isn’t recorded, and none of this leaves your browser.)');
+        return;
+      }
+      /* Stored newest-first for the ↑ key; people read oldest-first. */
+      print([...history].reverse()
+        .map((c, i) => String(i + 1).padStart(4) + '  ' + c).join('\n') +
+        '\n\n↑/↓ recall these · "history -c" forgets them');
+    };
+    print(welcome());
     print('guest@indrajith:~$ help', 'cmd');
     print(answers.help);
-    const history = []; let histAt = -1;
     const run = raw => {
       const cmd = raw.trim().toLowerCase().replace(/^\$\s*/, '');
       print('guest@indrajith:~$ ' + raw, 'cmd');
       if (!cmd) return;
-      history.unshift(raw); histAt = -1;
-      if (cmd === 'clear') { termOut.textContent = ''; return; }
       const key = cmd.split(/\s+/)[0].replace('./', '');
+      /* `history` isn't recorded, the way HISTIGNORE works in a real
+         shell. Otherwise it could never honestly report an empty list. */
+      if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
+      history.unshift(raw.trim()); histAt = -1;
+      if (cmd === 'clear') { termOut.textContent = ''; return; }
+      if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */
       const eggs = {
@@ -1157,7 +1246,33 @@ document.addEventListener("DOMContentLoaded", function () {
     termForm.addEventListener('submit', e => {
       e.preventDefault(); run(termInput.value); termInput.value = '';
     });
+    /* Tab completion. The first Tab extends what you've typed as far as
+       the matches agree; a second Tab, when there's nothing left to
+       extend, lists them. Shift+Tab, an empty prompt, a cursor that
+       isn't at the end and text that matches nothing all fall through to
+       the browser, so nobody gets stuck in here. Touch keyboards have no
+       Tab to lose, and the chips below still cover them. */
+    let tabPending = null;
+    termInput.addEventListener('input', () => { tabPending = null; });
     termInput.addEventListener('keydown', e => {
+      if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (termInput.selectionStart !== termInput.value.length ||
+            termInput.selectionStart !== termInput.selectionEnd) return;
+        const done = completeCommand(termInput.value, COMMANDS);
+        if (!done) return;
+        e.preventDefault();
+        if (done.matches.length > 1 && !done.extended) {
+          if (tabPending === termInput.value) {
+            print('guest@indrajith:~$ ' + termInput.value, 'cmd');
+            print(done.matches.join('  '));
+            tabPending = null;
+          } else tabPending = termInput.value;
+          return;
+        }
+        tabPending = null;
+        termInput.value = done.value;
+        return;
+      }
       if (e.key === 'ArrowUp') { e.preventDefault(); if (histAt < history.length - 1) termInput.value = history[++histAt] || ''; }
       if (e.key === 'ArrowDown') { e.preventDefault(); histAt = Math.max(-1, histAt - 1); termInput.value = histAt < 0 ? '' : history[histAt]; }
     });
@@ -1430,4 +1545,113 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.addEventListener('portfolio:preferences', sync);
   sync();
+})();
+
+/* ===== site-17 A, item 15: Konami packet rain =====
+   ↑ ↑ ↓ ↓ ← → ← → B A, anywhere you aren't typing. Packets fall for
+   about four seconds, then the canvas is removed outright. Reduced
+   motion gets a plain message instead, because an easter egg isn't
+   worth making anyone dizzy. Nothing here loads, stores or sends
+   anything, and the canvas never takes pointer events. */
+(() => {
+  /* konami:start */
+  const SEQUENCE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown',
+    'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  /* Pure matcher: feed it the progress so far and a key, get the new
+     progress. A wrong key doesn't always mean starting over — the
+     second ↑ of a fresh attempt may already be under your fingers. */
+  const konamiStep = (at, key) => {
+    const k = String(key).toLowerCase();
+    if (k === SEQUENCE[at]) return at + 1;
+    return k === SEQUENCE[0] ? 1 : 0;
+  };
+  /* konami:end */
+  const reduced = () => window.PortfolioPreferences?.reduced ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0, active = null;
+
+  const stop = () => {
+    if (!active) return;
+    cancelAnimationFrame(active.raf);
+    clearTimeout(active.timer);
+    active.nodes.forEach(n => n.remove());
+    document.removeEventListener('visibilitychange', active.onHide);
+    active = null;
+  };
+
+  const note = text => {
+    const el = document.createElement('p');
+    el.className = 'konami-note';
+    el.setAttribute('role', 'status');
+    el.textContent = text;
+    document.body.append(el);
+    return el;
+  };
+
+  const rain = () => {
+    stop();
+    if (reduced()) {
+      const el = note('Packet rain unlocked — held back, because you asked for reduced motion. 0% packet loss. ✓  (Esc dismisses this.)');
+      active = { raf: 0, nodes: [el], onHide: () => {},
+        timer: setTimeout(stop, 6000) };
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.className = 'packet-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+    const say = note('Packet rain. Esc stops it.');
+    say.classList.add('sr-only');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.remove(); say.remove(); return; }
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const w = innerWidth, h = innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.scale(dpr, dpr);
+    const css = getComputedStyle(document.documentElement);
+    const accent = css.getPropertyValue('--accent').trim() || '#79CDA5';
+    const dim = css.getPropertyValue('--text-dim').trim() || '#A5A5A5';
+    /* Capped by width, and capped outright: a wide monitor shouldn't
+       get three times the work for the same joke. */
+    const count = Math.max(24, Math.min(90, Math.round(w / 16)));
+    const packets = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * -h,
+      v: 140 + Math.random() * 260, len: 10 + Math.random() * 26,
+      head: Math.random() < 0.75
+    }));
+    let last = performance.now();
+    const state = { raf: 0, nodes: [canvas, say], timer: 0,
+      onHide: () => { if (document.hidden) stop(); } };
+    active = state;
+    document.addEventListener('visibilitychange', state.onHide);
+    const frame = now => {
+      if (active !== state) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (const p of packets) {
+        p.y += p.v * dt;
+        if (p.y - p.len > h) { p.y = -20; p.x = Math.random() * w; }
+        ctx.strokeStyle = dim; ctx.globalAlpha = 0.35;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y - p.len); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = p.head ? accent : dim;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      state.raf = requestAnimationFrame(frame);
+    };
+    state.raf = requestAnimationFrame(frame);
+    state.timer = setTimeout(stop, 4000);
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && active) { stop(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) { at = 0; return; }
+    const el = document.activeElement;
+    /* Arrows belong to the terminal's history and to form fields while
+       you're in one, so the code only counts outside them. */
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
+        el.tagName === 'SELECT' || el.isContentEditable)) { at = 0; return; }
+    at = konamiStep(at, e.key);
+    if (at === SEQUENCE.length) { at = 0; rain(); }
+  });
 })();

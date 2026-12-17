@@ -30,6 +30,21 @@
   </div>
   <h1 class="code">404</h1>
   <p class="msg">No such file or directory. The page you're looking for doesn't exist — it may have moved, or the link may be mistyped.</p>
+  <!-- site-17 A, item 17: search the site from here. The list is static
+       and ships inside 404.js, so this works offline and sends nothing
+       anywhere. Without JavaScript the form just goes to the homepage,
+       and the links below still do the job. -->
+  <form class="find" id="find-form" action="/" method="get" role="search">
+    <label class="find__label" for="find-input">Search this site</label>
+    <div class="find__row">
+      <span class="find__prompt" aria-hidden="true">$ find</span>
+      <input class="find__input" id="find-input" name="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="projects, research, contact…" aria-describedby="find-hint">
+      <button class="find__go" type="submit">Go</button>
+    </div>
+    <p class="find__hint" id="find-hint">Type to filter, then press Enter for the best match or tab to a result.</p>
+    <p class="find__status" id="find-status" role="status"></p>
+    <ul class="find__results" id="find-results"></ul>
+  </form>
   <nav class="links" aria-label="Helpful links">
     <a class="home primary" href="/">cd ~ <span>homepage</span></a>
     <a class="home" href="/#projects">ls ./projects</a>
