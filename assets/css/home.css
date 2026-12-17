@@ -1853,3 +1853,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
 .btt-ring__progress{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
 .btt-ring__packet{fill:var(--accent)}
 @media (prefers-reduced-motion: reduce){.skeleton__bar,.skeleton--contrib span{animation:none}}
+
+/* Contact form validation + honeypot + install help */
+.form-honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.field-error{margin:6px 0 0;font-family:var(--font-mono);font-size:13px;color:#e5484d}
+.contact-form [aria-invalid="true"]{border-color:#e5484d!important}
+.install-help{font-family:var(--font-mono);font-size:13px;color:var(--accent-soft)}

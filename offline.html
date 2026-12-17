@@ -1,1 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Offline – Indrajith Bandara</title><script src="/assets/js/preferences.js"></script><link rel="stylesheet" href="/assets/css/style.css"></head><body><main class="container section"><h1>You are offline</h1><p>Public portfolio content may be available from the current device cache. Live external information cannot be refreshed while offline.</p><p><a href="/" class="btn btn--outline">Portfolio home</a> <a href="/platform.html" class="btn btn--outline">Professional platform</a> <a href="/recommendations/" class="btn btn--outline">Recommendations</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'self'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline · Indrajith Bandara</title>
+  <meta name="description" content="You are offline. Cached pages of indrajithbandara.is-a.dev may still be available." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <script src="/assets/js/preferences.js"></script>
+  <link rel="stylesheet" href="/assets/css/404.css" />
+</head>
+<body>
+<main class="wrap">
+  <div class="terminal" role="img" aria-label="Terminal message: connection dropped, packet queued. You are offline.">
+    <div class="term-bar" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="term-title">guest@indrajith: ~</span>
+    </div>
+    <div class="term-body" aria-hidden="true">
+      <p class="line"><span class="prompt">guest@indrajith:~$</span> <span class="cmd">ping</span> <span class="path">indrajithbandara.is-a.dev</span></p>
+      <p class="line error">ping: connect: Network is unreachable</p>
+      <p class="line dim">connection dropped · packet queued · retry when back online</p>
+      <p class="line"><span class="prompt">guest@indrajith:~$</span> <span class="caret">▌</span></p>
+    </div>
+  </div>
+  <h1 class="code">Offline</h1>
+  <p class="msg">You are offline. Pages you have already visited may still open from this device's cache; live information cannot be refreshed until the connection returns.</p>
+  <nav class="links" aria-label="Helpful links">
+    <a class="home primary" href="/">cd ~ <span>homepage</span></a>
+    <a class="home" href="/platform.html">./platform</a>
+    <a class="home" href="/recommendations/">~/recommendations</a>
+    <a class="home" href="/research/">./research</a>
+  </nav>
+</main>
+</body>
+</html>

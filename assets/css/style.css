@@ -1683,3 +1683,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:6px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 @media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
+
+/* Contact form validation + honeypot + install help */
+.form-honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.field-error{margin:6px 0 0;font-family:var(--font-mono);font-size:13px;color:#e5484d}
+.contact-form [aria-invalid="true"]{border-color:#e5484d!important}
+.install-help{font-family:var(--font-mono);font-size:13px;color:var(--accent-soft)}

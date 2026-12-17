@@ -41,7 +41,7 @@
   <link rel="alternate icon" href="assets/icons/favicon.svg" />
 
 <meta name="referrer" content="strict-origin-when-cross-origin"><noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Indrajith Bandara","url":"https://indrajithbandara.is-a.dev/","sameAs":["https://github.com/indrajithbandara","https://www.linkedin.com/in/indrajithbandara","https://www.credly.com/users/indrajithbandara","https://dev.to/indrajithbandara","https://indrajithbandara.hashnode.dev","https://en.everybodywiki.com/Indrajith_Bandara"]},{"@type":"WebSite","name":"Indrajith Bandara — Professional Portfolio","url":"https://indrajithbandara.is-a.dev/"}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://indrajithbandara.is-a.dev/#person","name":"Indrajith Bandara","url":"https://indrajithbandara.is-a.dev/","jobTitle":["Cisco Instructor Trainer","Academy Support Center Manager"],"description":"Sri Lankan technology learner and educator in networking, cybersecurity, cloud, Linux, AI and open source.","knowsAbout":["Computer Networking","Cybersecurity","Cloud Computing","Linux","Artificial Intelligence","Open Source","Technical Education"],"sameAs":["https://github.com/indrajithbandara","https://www.linkedin.com/in/indrajithbandara","https://www.credly.com/users/indrajithbandara","https://dev.to/indrajithbandara","https://indrajithbandara.hashnode.dev","https://orcid.org/0009-0004-8597-576X","https://en.everybodywiki.com/Indrajith_Bandara"]},{"@type":"WebSite","@id":"https://indrajithbandara.is-a.dev/#website","name":"Indrajith Bandara \u2014 Professional Portfolio","url":"https://indrajithbandara.is-a.dev/","inLanguage":"en","publisher":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"ProfilePage","@id":"https://indrajithbandara.is-a.dev/#profile","url":"https://indrajithbandara.is-a.dev/","name":"Indrajith Bandara \u2014 Professional Portfolio","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"},"mainEntity":{"@id":"https://indrajithbandara.is-a.dev/#person"}}]}</script></head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -667,19 +667,20 @@ CONTACT
         <p class="section__lede">Open to training collaborations, mentorship, speaking, and open source work.</p>
 
         <div class="contact__grid">
-          <form class="contact-form" id="contactForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain">
+          <form class="contact-form" id="contactForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain" novalidate aria-describedby="formNote">
             <div class="form-row">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="nameError" /><p class="field-error" id="nameError" role="alert" hidden></p>
             </div>
             <div class="form-row">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="emailError" /><p class="field-error" id="emailError" role="alert" hidden></p>
             </div>
             <div class="form-row">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or question..." required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or question..." required aria-describedby="messageError"></textarea><p class="field-error" id="messageError" role="alert" hidden></p>
             </div>
+            <div class="form-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
             <button type="submit" class="btn btn--solid btn--full">
               <span>Open email app</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -782,7 +783,7 @@ CONTACT
 </footer>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-  <div class="container platform-actions"><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install portfolio</button><button type="button" id="update-app" class="btn btn--outline" hidden>Update portfolio</button><a href="platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  <div class="container platform-actions"><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install portfolio</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update portfolio</button><a href="platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
   <script src="assets/js/home.js" defer></script>
 </body>
 </html>
