@@ -62,7 +62,8 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
     const parts=(dir+m[1]).split('/'),resolved=[];
     for(const part of parts){if(part==='..')resolved.pop();else if(part!=='.'&&part!=='')resolved.push(part);}
-    const target=resolved.join('/')+(m[1].endsWith('/')?'/index.html':'');
+    const base=resolved.join('/');
+    const target=m[1].endsWith('/')?(base?base+'/':'')+'index.html':base;
     assert.ok(existsSync(target),'Missing subpage asset in '+page+': '+m[1]+' -> '+target);
   }
 }

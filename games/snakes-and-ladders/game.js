@@ -2508,7 +2508,8 @@
   (function init() {
     var params = new URLSearchParams(location.search);
     if (params.get("lang")) prefs.lang = params.get("lang") === "si" ? "si" : "en";
-    if (params.get("board") && THEMES[params.get("board")]) prefs.boardId = params.get("board");
+    var explicitBoard = params.get("board") && THEMES[params.get("board")] ? params.get("board") : null;
+    if (explicitBoard) prefs.boardId = explicitBoard;
     /* The site owns the theme when it has already set one. */
     if (!document.documentElement.dataset.theme && prefs.theme) {
       document.documentElement.dataset.theme = prefs.theme;
@@ -2518,7 +2519,16 @@
     wire();
     applyLanguage();
     updatePlayers(); updateControls(); updateTension();
-    if (!offerResume()) agentSays("start", 0.75);
+    /* Deep links from /games/. An explicit ?board= starts that board
+       directly and doesn't throw the resume banner over it — the saved
+       game stays exactly as it was in storage until a roll in the new
+       game replaces it, so going back to /games/ still offers the
+       resume. ?resume=1 is the other half: that page's resume card
+       lands you in the unfinished game itself, not on a banner asking
+       a question you already answered. */
+    var offered = !explicitBoard && offerResume();
+    if (offered && params.get("resume") === "1") $("resume-yes").click();
+    else if (!offered) agentSays("start", 0.75);
     scheduleIdle();
   })();
 
