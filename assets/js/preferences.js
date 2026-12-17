@@ -10,6 +10,11 @@
   function apply(){syncChrome();if(effectiveTheme()==='light')root.dataset.theme='light';else delete root.dataset.theme;root.dataset.motion=reduced()?'reduce':'full';root.dataset.themePreference=theme;if(scheme==='default')delete root.dataset.scheme;else root.dataset.scheme=scheme;root.dataset.schemePreference=scheme;root.dataset.motionPreference=motion;root.dataset.textSize=textSize;root.style.setProperty('--font-scale',String(Number(textSize)/100));window.dispatchEvent(new Event('portfolio:preferences'));}
   function save(key,value){try{localStorage.setItem(key,value);}catch{}}
   window.PortfolioPreferences={get theme(){return theme;},get motion(){return motion;},get scheme(){return scheme;},setScheme(v){if(!['default','phosphor','amber','solarized'].includes(v))return;scheme=v;save('ib-scheme',v);apply();},get textSize(){return textSize;},setTextSize(v){if(!['90','100','110','120'].includes(v))return;textSize=v;save('ib-text-size',v);apply();},get reduced(){return reduced();},get effectiveTheme(){return effectiveTheme();},setTheme(v){if(!['dark','light','system'].includes(v))return;theme=v;save('ib-theme',v);apply();},setMotion(v){if(!['system','full','reduce'].includes(v))return;motion=v;save('ib-motion',v);apply();},motionQuery:{get matches(){return reduced();},addEventListener(type,listener){if(type==='change')window.addEventListener('portfolio:preferences',listener);}}};
+  /* Sri Lanka daypart for the ambient hero tint. Colombo is UTC+5:30 all
+     year (no DST), so plain arithmetic beats Intl here. Set before paint,
+     then re-arm at each boundary for visitors who stay across one. */
+  const day=()=>{const h=(Date.now()/36e5+5.5)%24,b=[5,9,17,20];root.dataset.day=h<5||h>=20?'night':h<9?'dawn':h<17?'day':'dusk';setTimeout(day,(((b.find(x=>x>h)??29)-h)*36e5)+500);};
+  day();
   systemTheme.addEventListener('change',apply);systemMotion.addEventListener('change',apply);apply();
 })();
 

@@ -2351,3 +2351,24 @@ html[data-text-size="120"] .btn{white-space:normal;text-align:center}
   html[data-text-size="110"] .nav__actions,html[data-text-size="120"] .nav__actions{gap:4px}
   html[data-text-size="110"] .nav .palette-launch,html[data-text-size="120"] .nav .palette-launch{padding:5px 6px}
 }
+
+/* Ambient time-of-day tint + footer second packet. Only a faint hero glow
+   — no sky — and a chosen scheme wins: it keeps its accent glow at every
+   hour, since a warm wash over phosphor/amber would clash. */
+@property --dayglow{syntax:'<color>';inherits:true;initial-value:transparent}
+:root{--dayglow:rgba(70,110,200,.12);transition:--dayglow 4s ease}
+:root[data-day=dawn]{--dayglow:rgba(232,184,107,.10)}
+:root[data-day=day]{--dayglow:rgba(121,205,165,.07)}
+:root[data-day=dusk]{--dayglow:rgba(217,119,87,.09)}
+:root[data-theme=light]{--dayglow:rgba(80,110,170,.12)}
+:root[data-theme=light][data-day=dawn]{--dayglow:rgba(232,160,80,.15)}
+:root[data-theme=light][data-day=day]{--dayglow:rgba(114,145,124,.11)}
+:root[data-theme=light][data-day=dusk]{--dayglow:rgba(200,110,70,.13)}
+:root[data-scheme]{--dayglow:var(--accent-glow)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 0%,var(--dayglow),transparent 70%)}
+#localTime{position:relative}
+#localTime::after{content:"";position:absolute;left:0;bottom:-3px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
+#localTime.live::after{animation:second-packet 1s linear infinite}
+@keyframes second-packet{0%{left:0;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{left:calc(100% - 4px);opacity:0}}
+html[data-motion=reduce]{transition:none}
+html[data-motion=reduce] #localTime::after{display:none}
