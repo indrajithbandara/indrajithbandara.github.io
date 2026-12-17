@@ -461,14 +461,24 @@ document.addEventListener('DOMContentLoaded', () => {
      page. Replaces the old Spatial Scroll Navigator. Decorative only:
      aria-hidden, pointer-events none, hidden under reduced motion. */
   const trackedSections = [...document.querySelectorAll('main section[id], .hero[id]')];
-  /* Trace nodes only at major stops, so the rail stays quiet. */
-  const traceStops = trackedSections.filter(sec =>
-    ['home','about','skills','badges','projects','blog','recommendations','contact'].includes(sec.id));
+  /* A node for every real section, in DOM order. Major stops keep the
+     larger ring; the rest get a quiet dot, so the rail reads as a
+     traceroute of the whole page instead of skipping most of it.
+     Positions are measured from the sections themselves and measured
+     again whenever the page height changes — the credentials
+     directory alone grows the page by thousands of pixels after it
+     loads, and a rail laid out once at DOMContentLoaded ends up
+     pointing at sections that have long since moved. */
+  const traceStops = trackedSections;
+  const traceMajor = new Set(['home','about','skills','badges','credential-timeline','projects','blog','recommendations','contact']);
   let traceFill = null, tracePacket = null, traceHop = null, traceNodes = [], hopTimer = 0;
+  let traceTops = [], traceMax = 1, traceRail = null, traceCurrent = -1, traceDelivered = false;
   if (traceStops.length >= 4 && !document.querySelector('.platform-shell')) {
     const trace = document.createElement('div');
     trace.className = 'packet-trace';
-    trace.setAttribute('aria-hidden', 'true');
+    trace.setAttribute('role', 'navigation');
+    trace.setAttribute('aria-label', 'Page sections, as a packet trace');
+    traceRail = trace;
     const track = document.createElement('div');
     track.className = 'packet-trace__track';
     traceFill = document.createElement('div');
@@ -476,11 +486,42 @@ document.addEventListener('DOMContentLoaded', () => {
     tracePacket = document.createElement('div');
     tracePacket.className = 'packet-trace__packet';
     trace.append(track, traceFill);
-    traceNodes = traceStops.map(() => {
-      const n = document.createElement('div');
-      n.className = 'packet-trace__node';
+    traceNodes = traceStops.map((sec, i) => {
+      const n = document.createElement('a');
+      n.className = 'packet-trace__node' + (traceMajor.has(sec.id) ? '' : ' packet-trace__node--minor');
+      n.href = '#' + sec.id;
+      n.dataset.id = sec.id;
+      const title = (sec.querySelector('h1,h2')?.textContent || sec.id).replace(/\s+/g, ' ').trim();
+      n.setAttribute('aria-label', 'Hop ' + (i + 1) + ' of ' + traceStops.length + ': ' + title);
+      n.title = 'hop ' + String(i + 1).padStart(2, '0') + ' · ' + sec.id;
+      /* Async sections can still be growing while the browser travels,
+         which lands a plain anchor thousands of pixels short. Travel,
+         then correct once if the target has moved under us. */
+      n.addEventListener('click', e => {
+        e.preventDefault();
+        history.pushState(null, '', '#' + sec.id);
+        const go = behavior => sec.scrollIntoView({ behavior, block: 'start' });
+        go(reduce.matches ? 'auto' : 'smooth');
+        [700, 1600].forEach(t => setTimeout(() => {
+          if (location.hash === '#' + sec.id && Math.abs(sec.getBoundingClientRect().top) > 80) go(reduce.matches ? 'auto' : 'smooth');
+        }, t));
+      });
       trace.append(n);
       return n;
+    });
+    /* A little traffic on the wire: four faint dots drifting down the
+       rail on a pure CSS transform loop. Hidden under reduced motion,
+       paused while the tab is in the background. */
+    for (let i = 0; i < 4; i++) {
+      const d = document.createElement('div');
+      d.className = 'packet-trace__traffic';
+      d.setAttribute('aria-hidden', 'true');
+      d.style.animationDelay = (i * -3.7) + 's';
+      d.style.animationDuration = (13 + i * 2.5) + 's';
+      trace.append(d);
+    }
+    document.addEventListener('visibilitychange', () => {
+      trace.classList.toggle('is-paused', document.hidden);
     });
     trace.append(tracePacket);
     traceHop = document.createElement('div');
@@ -488,48 +529,105 @@ document.addEventListener('DOMContentLoaded', () => {
     traceHop.setAttribute('aria-hidden', 'true');
     document.body.append(trace, traceHop);
   }
+  /* Layout position, not the painted one: reveal animations transform
+     cards around, and getBoundingClientRect would bake a mid-animation
+     offset into the rail. */
+  function traceDocTop(el) {
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  }
   function layoutTrace() {
     if (!traceNodes.length) return;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    traceMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    if (traceRail) traceRail.style.setProperty('--rail-h', traceRail.clientHeight + 'px');
+    traceTops = traceStops.map(sec => traceDocTop(sec));
     traceStops.forEach((sec, i) => {
-      const y = Math.min(Math.max(0, sec.offsetTop - innerHeight * 0.35), max);
+      const y = Math.min(Math.max(0, traceTops[i] - innerHeight * 0.35), traceMax);
       traceNodes[i].dataset.y = y;
-      traceNodes[i].style.top = ((y / max) * 100) + '%';
+      traceNodes[i].style.top = ((y / traceMax) * 100) + '%';
+    });
+  }
+  let traceLayoutRaf = 0;
+  function queueTraceLayout() {
+    if (traceLayoutRaf) return;
+    traceLayoutRaf = requestAnimationFrame(() => {
+      traceLayoutRaf = 0;
+      const before = traceMax;
+      layoutTrace();
+      if (traceMax !== before || true) updateScrollProgress();
     });
   }
   let scrollRaf = 0;
   function updateScrollProgress() {
     scrollRaf = 0;
     if (!tracePacket) return;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const p = Math.min(1, Math.max(0, scrollY / max));
-    const y = p * innerHeight;
+    /* The rail is inset from both ends of the viewport, so the packet
+       travels the rail's own height — never off the top or the bottom. */
+    const railH = traceRail ? traceRail.clientHeight : innerHeight;
+    const railTop = traceRail ? traceRail.offsetTop : 0;
+    const p = Math.min(1, Math.max(0, scrollY / traceMax));
     traceFill.style.height = '100%';
     traceFill.style.transform = 'scaleY(' + p + ')';
-    tracePacket.style.transform = 'translate(-50%,-50%) translateY(' + y + 'px)';
-    traceHop.style.transform = 'translateY(-50%) translateY(' + y + 'px)';
-    traceNodes.forEach(n => {
-      n.classList.toggle('is-reached', scrollY >= (+n.dataset.y) - 4);
-    });
-    /* Label tracks every section, not only major trace stops, so it
-       never lags behind the section actually on screen. */
+    tracePacket.style.transform = 'translate(-50%,-50%) translateY(' + (p * railH) + 'px)';
+    traceHop.style.transform = 'translateY(-50%) translateY(' + (railTop + p * railH) + 'px)';
+    /* The section actually on screen: the last one whose anchor the
+       scroll has passed, using the same measured tops as the nodes. */
     let current = 0;
-    trackedSections.forEach((sec, i) => {
-      if (scrollY >= sec.offsetTop - innerHeight * 0.35 - 4) current = i;
+    traceTops.forEach((top, i) => {
+      if (scrollY >= top - innerHeight * 0.35 - 4) current = i;
     });
-    traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + trackedSections[current].id;
-    if (!reduce.matches && scrollY > 40) {
-      traceHop.classList.add('is-visible');
-      clearTimeout(hopTimer);
-      hopTimer = setTimeout(() => traceHop.classList.remove('is-visible'), 1400);
-    } else {
-      traceHop.classList.remove('is-visible');
+    traceNodes.forEach((n, i) => {
+      n.classList.toggle('is-reached', scrollY >= (+n.dataset.y) - 4);
+      n.classList.toggle('is-active', i === current);
+    });
+    /* The label speaks when the packet actually arrives at a new hop,
+       then gets out of the way — it doesn't ride the whole scroll. */
+    if (current !== traceCurrent) {
+      const first = traceCurrent === -1;
+      traceCurrent = current;
+      traceHop.textContent = 'hop ' + String(current + 1).padStart(2, '0') + ' · ' + trackedSections[current].id + ' ✓';
+      if (!first && scrollY > 40) {
+        traceHop.classList.add('is-visible');
+        clearTimeout(hopTimer);
+        hopTimer = setTimeout(() => traceHop.classList.remove('is-visible'), 1400);
+      }
+    }
+    /* End of the route: the whole line lights and hands over to the
+       footer's own "packet delivered ✓" moment. */
+    const delivered = p >= 0.995;
+    if (delivered !== traceDelivered) {
+      traceDelivered = delivered;
+      traceRail?.classList.toggle('is-delivered', delivered);
+      if (delivered) {
+        traceHop.textContent = 'packet delivered ✓';
+        traceHop.classList.add('is-visible');
+        clearTimeout(hopTimer);
+        hopTimer = setTimeout(() => traceHop.classList.remove('is-visible'), 2200);
+        const dest = document.querySelector('.footer__destination');
+        if (dest && !reduce.matches) {
+          dest.classList.remove('packet-pop');
+          void dest.offsetWidth;
+          dest.classList.add('packet-pop');
+        }
+      }
     }
   }
   window.addEventListener('scroll', () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
   }, { passive: true });
-  window.addEventListener('resize', () => { layoutTrace(); updateScrollProgress(); });
+  window.addEventListener('resize', queueTraceLayout);
+  window.addEventListener('load', queueTraceLayout);
+  window.addEventListener('portfolio:preferences', queueTraceLayout);
+  if (document.fonts?.ready) document.fonts.ready.then(queueTraceLayout).catch(() => {});
+  /* Async content — credentials directory, GitHub stats and graph,
+     Latest Writing, images, the text-size control — all change the
+     page height after first paint. Watching the body catches every
+     one of them without polling, and the rAF queue above keeps a
+     burst of changes down to a single re-measure. */
+  if (traceNodes.length && 'ResizeObserver' in window) {
+    new ResizeObserver(queueTraceLayout).observe(document.body);
+  }
   layoutTrace();
   updateScrollProgress();
 
