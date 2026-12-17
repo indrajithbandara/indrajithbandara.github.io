@@ -37,7 +37,7 @@
       const kill = () => { overlay.remove(); removeEventListener('keydown', kill, true); };
       overlay.addEventListener('click', kill);
       addEventListener('keydown', kill, true);
-      setTimeout(kill, 900);
+      setTimeout(kill, 400);
     }
   } catch (_) { /* sessionStorage unavailable: no boot overlay */ }
 
