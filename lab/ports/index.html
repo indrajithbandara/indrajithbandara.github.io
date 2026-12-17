@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports worth knowing — Networking Lab</title>
+<meta name="description" content="The TCP and UDP ports an exam asks about, plus the handful you'll meet in your first month of real work, each with the sentence that makes the number stick. Binary, decimal and hex underneath.">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/lab/ports/">
+<link rel="alternate" type="application/rss+xml" title="Indrajith Bandara — RSS" href="https://indrajithbandara.is-a.dev/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/lab/ports/">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ports worth knowing — Networking Lab">
+<meta name="twitter:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Ports worth knowing — Networking Lab">
+<meta property="og:description" content="Not all 65,535. The ones worth carrying in your head.">
+<script src="../../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/text-size.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<script src="../../assets/js/text-size.js" defer></script>
+<script src="../../assets/js/lab-core.js" defer></script>
+<script src="../../assets/js/lab.js" defer></script>
+</head>
+<body class="lab-page" data-tool="ports">
+<a class="lab-skip" href="#labMain">Skip to the tools</a>
+<header class="lab-top">
+  <a class="lab-brand" href="/">&lt;IB/&gt; <span>indrajithbandara</span></a>
+  <div class="lab-top__actions">
+    <div class="lab-lang" role="group" aria-label="Explanation language">
+      <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+    <a class="lab-home" href="/">← home</a>
+  </div>
+</header>
+
+<main id="labMain" class="lab-main">
+  <nav class="lab-nav" aria-label="Lab tools">
+    <a class="lab-nav__back" href="../">← $ cd ~/lab</a>
+    <span class="lab-nav__sep" aria-hidden="true"></span>
+    <a href="../subnet/" data-tool="subnet">subnet</a>
+    <a href="../vlsm/" data-tool="vlsm">vlsm</a>
+    <a href="../packet/" data-tool="packet">packet</a>
+    <a href="../ports/" data-tool="ports" aria-current="page">ports</a>
+    <a href="../practice/" data-tool="practice">practice</a>
+  </nav>
+  <p class="lab-boot" data-boot="$ ports --start" aria-hidden="true"></p>
+
+  <noscript><style>.lab-boot{display:none}</style><div class="lab-noscript"><strong>This tool needs JavaScript.</strong> It calculates on your device and sends nothing anywhere, so there's no server version to fall back on. The explanation below still reads fine, the port list is complete without scripts, and the <a href="../">rest of the lab</a> is one tap away.</div></noscript>
+
+  <section class="lab-tool" aria-labelledby="portsTitle">
+    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ ports --ccna</span><span class="lab-num">04 / 05</span></div>
+    <div class="lab-body">
+      <h1 id="portsTitle">Ports worth knowing</h1>
+      <p class="lab-why">
+        <span class="en">Not all 65,535 of them — the ones an exam asks about, plus the handful you'll meet in your first month of real work. Each one carries the sentence that makes the number stick.</span>
+        <span class="si" lang="si">65,535ම නෙවෙයි — විභාගයේ අහන ටිකයි, ඇත්ත වැඩේ පළවෙනි මාසේ හම්බවෙන ටිකයි විතරයි. හැම එකකම ඒ අංකය හිතේ රැඳෙන්න හේතු වෙන වාක්‍යයත් එක්කම තියෙනවා.</span>
+      </p>
+
+      <div class="lab-field">
+        <label for="portSearch">Search a number or a service</label>
+        <input id="portSearch" type="search" placeholder="443, dns, mail…" autocomplete="off">
+      </div>
+      <p class="lab-status" id="portStatus" role="status">31 ports — the set worth carrying in your head</p>
+      <ul class="lab-ports" id="portList">
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">20</span><span class="lab-port__s">FTP data</span><span class="lab-port__p">TCP</span></div><p>The file itself travels here; port 21 only carries the conversation about it.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">21</span><span class="lab-port__s">FTP control</span><span class="lab-port__p">TCP</span></div><p>Logins and commands, in plain text — which is why SFTP exists.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">22</span><span class="lab-port__s">SSH</span><span class="lab-port__p">TCP</span></div><p>Encrypted remote shell. SFTP and SCP ride inside this one port.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">23</span><span class="lab-port__s">Telnet</span><span class="lab-port__p">TCP</span></div><p>Remote shell with no encryption at all. Know it for the exam, avoid it at work.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">25</span><span class="lab-port__s">SMTP</span><span class="lab-port__p">TCP</span></div><p>Servers handing mail to each other.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">53</span><span class="lab-port__s">DNS</span><span class="lab-port__p">UDP + TCP</span></div><p>UDP for ordinary lookups, TCP when the answer is big or a zone is transferring.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">67</span><span class="lab-port__s">DHCP server</span><span class="lab-port__p">UDP</span></div><p>The server half of DORA. A client with no address yet can only shout.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">68</span><span class="lab-port__s">DHCP client</span><span class="lab-port__p">UDP</span></div><p>Where the offer and the acknowledgement land.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">69</span><span class="lab-port__s">TFTP</span><span class="lab-port__p">UDP</span></div><p>No login, no encryption, tiny — still how plenty of switches take a new image.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">80</span><span class="lab-port__s">HTTP</span><span class="lab-port__p">TCP</span></div><p>The web without encryption.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">110</span><span class="lab-port__s">POP3</span><span class="lab-port__p">TCP</span></div><p>Downloads mail and usually deletes it from the server.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">123</span><span class="lab-port__s">NTP</span><span class="lab-port__p">UDP</span></div><p>Time. Logs from ten devices only line up if all ten agree what time it is.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">161</span><span class="lab-port__s">SNMP</span><span class="lab-port__p">UDP</span></div><p>Polling devices for counters and health.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">162</span><span class="lab-port__s">SNMP trap</span><span class="lab-port__p">UDP</span></div><p>The device speaking first, because something just went wrong.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">179</span><span class="lab-port__s">BGP</span><span class="lab-port__p">TCP</span></div><p>The routing protocol of the internet itself, and it chose reliability over speed.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">389</span><span class="lab-port__s">LDAP</span><span class="lab-port__p">TCP</span></div><p>Directory lookups — who is this user, and what may they do?</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">443</span><span class="lab-port__s">HTTPS</span><span class="lab-port__p">TCP</span></div><p>HTTP inside TLS. Most of the internet arrives here now.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">514</span><span class="lab-port__s">Syslog</span><span class="lab-port__p">UDP</span></div><p>Devices streaming their logs somewhere safer than themselves.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">587</span><span class="lab-port__s">SMTP submission</span><span class="lab-port__p">TCP</span></div><p>Your mail client handing mail in, with a login.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">636</span><span class="lab-port__s">LDAPS</span><span class="lab-port__p">TCP</span></div><p>LDAP with TLS around it.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">853</span><span class="lab-port__s">DNS over TLS</span><span class="lab-port__p">TCP</span></div><p>Lookups nobody on the path can read.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">993</span><span class="lab-port__s">IMAPS</span><span class="lab-port__p">TCP</span></div><p>Mail that stays on the server and syncs everywhere.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">995</span><span class="lab-port__s">POP3S</span><span class="lab-port__p">TCP</span></div><p>POP3 with TLS.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">1812</span><span class="lab-port__s">RADIUS authentication</span><span class="lab-port__p">UDP</span></div><p>AAA for network access — the switch asking &quot;may this person in?&quot;</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">1813</span><span class="lab-port__s">RADIUS accounting</span><span class="lab-port__p">UDP</span></div><p>The record of who did come in, and for how long.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">3306</span><span class="lab-port__s">MySQL</span><span class="lab-port__p">TCP</span></div><p>A database port that should never face the internet.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">3389</span><span class="lab-port__s">RDP</span><span class="lab-port__p">TCP</span></div><p>Windows remote desktop.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">5060</span><span class="lab-port__s">SIP</span><span class="lab-port__p">UDP + TCP</span></div><p>Setting up voice calls; the voice itself travels elsewhere.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">5061</span><span class="lab-port__s">SIP over TLS</span><span class="lab-port__p">TCP</span></div><p>Call setup, encrypted.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">8080</span><span class="lab-port__s">HTTP alternate</span><span class="lab-port__p">TCP</span></div><p>Proxies and second web servers live here.</p></li>
+        <li class="lab-port"><div class="lab-port__top"><span class="lab-port__n">8443</span><span class="lab-port__s">HTTPS alternate</span><span class="lab-port__p">TCP</span></div><p>Management interfaces, often — check before you expose one.</p></li>
+      </ul>
+
+      <h2 class="lab-sub">Binary, decimal, hex</h2>
+      <p class="lab-why lab-why--tight">
+        <span class="en">One value, every base a network engineer actually reads. 192 is <code>11000000</code> and <code>0xC0</code>, and seeing all three at once is how that stops being trivia.</span>
+        <span class="si" lang="si">එකම අගය, network engineer කෙනෙක් ඇත්තටම කියවන හැම base එකකින්ම. 192 කියන්නේ <code>11000000</code> ත්, <code>0xC0</code> ත් තමයි. තුනම එකට දකිද්දී තමයි ඒක කටපාඩම් දෙයක් වෙන්නේ නැතුව තේරෙන්න පටන් ගන්නේ.</span>
+      </p>
+      <div class="lab-controls lab-controls--convert">
+        <div class="lab-field"><label for="convValue">Value</label><input id="convValue" value="192" autocomplete="off" spellcheck="false"></div>
+        <div class="lab-field"><label for="convBase">Written in</label>
+          <select id="convBase"><option value="10">decimal</option><option value="2">binary</option><option value="16">hex</option></select></div>
+      </div>
+      <dl class="lab-grid lab-grid--convert" id="convOut"></dl>
+    </div>
+  </section>
+
+  <nav class="lab-next" aria-label="Previous and next tool">
+    <a href="../packet/">← $ packet</a>
+    <a href="../practice/">$ practice →</a>
+  </nav>
+  <footer class="lab-foot">
+    <p>
+      <span class="en">Built by <a href="/">Indrajith Bandara</a> in Diyathalawa, Sri Lanka. Everything runs in your browser: nothing you type here is sent anywhere, stored on a server, or tracked. If a tool gives you an answer you think is wrong, I'd genuinely like to know — <a href="/#contact">tell me</a>.</span>
+      <span class="si" lang="si">ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="/">ඉන්ද්‍රජිත් බණ්ඩාර</a> හැදුවේ. ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: මෙතන ගහන කිසිම දෙයක් කොහෙවත් යවන්නේ නැහැ, server එකක ගබඩා වෙන්නේ නැහැ, track වෙන්නේ නැහැ. Tool එකක් වැරදි උත්තරයක් දෙනවා කියලා හිතෙනවා නම්, ඒක ඇත්තටම දැනගන්න මම කැමතියි — <a href="/#contact">මට කියන්න</a>.</span>
+    </p>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="lab-sr" data-text-size-status role="status"></span></div>
+    <p class="lab-foot__meta"><span>packet delivered ✓</span><a href="/">Back to home</a></p>
+  </footer>
+</main>
+</body>
+</html>

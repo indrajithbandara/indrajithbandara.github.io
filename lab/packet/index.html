@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A packet's journey — Networking Lab</title>
+<meta name="description" content="An honest simulation of a packet's journey: the subnet maths, ARP, the switch, NAT rewriting your address, and why TTL counts down. A browser can't run a real traceroute, so this doesn't pretend to.">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/lab/packet/">
+<link rel="alternate" type="application/rss+xml" title="Indrajith Bandara — RSS" href="https://indrajithbandara.is-a.dev/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/lab/packet/">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A packet's journey — Networking Lab">
+<meta name="twitter:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="A packet's journey — Networking Lab">
+<meta property="og:description" content="A simulation, and it says so — what genuinely happens at each step.">
+<script src="../../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/text-size.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<script src="../../assets/js/text-size.js" defer></script>
+<script src="../../assets/js/lab-core.js" defer></script>
+<script src="../../assets/js/lab.js" defer></script>
+</head>
+<body class="lab-page" data-tool="packet">
+<a class="lab-skip" href="#labMain">Skip to the tools</a>
+<header class="lab-top">
+  <a class="lab-brand" href="/">&lt;IB/&gt; <span>indrajithbandara</span></a>
+  <div class="lab-top__actions">
+    <div class="lab-lang" role="group" aria-label="Explanation language">
+      <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+    <a class="lab-home" href="/">← home</a>
+  </div>
+</header>
+
+<main id="labMain" class="lab-main">
+  <nav class="lab-nav" aria-label="Lab tools">
+    <a class="lab-nav__back" href="../">← $ cd ~/lab</a>
+    <span class="lab-nav__sep" aria-hidden="true"></span>
+    <a href="../subnet/" data-tool="subnet">subnet</a>
+    <a href="../vlsm/" data-tool="vlsm">vlsm</a>
+    <a href="../packet/" data-tool="packet" aria-current="page">packet</a>
+    <a href="../ports/" data-tool="ports">ports</a>
+    <a href="../practice/" data-tool="practice">practice</a>
+  </nav>
+  <p class="lab-boot" data-boot="$ packet --start" aria-hidden="true"></p>
+
+  <noscript><style>.lab-boot{display:none}</style><div class="lab-noscript"><strong>This tool needs JavaScript.</strong> It calculates on your device and sends nothing anywhere, so there's no server version to fall back on. The explanation below still reads fine, the and the <a href="../">rest of the lab</a> is one tap away.</div></noscript>
+
+  <section class="lab-tool" aria-labelledby="packetTitle">
+    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ trace --explain</span><span class="lab-num">03 / 05</span></div>
+    <div class="lab-body">
+      <h1 id="packetTitle">A packet's journey</h1>
+      <p class="lab-why">
+        <span class="en"><strong>This is a simulation, and it says so.</strong> A browser can't run a real traceroute, so instead of faking one, here's what genuinely happens at each step — the ARP request nobody thinks about, the moment NAT rewrites your address, and why TTL counts down.</span>
+        <span class="si" lang="si"><strong>මේක simulation එකක්, ඒක එහෙමම කියලා තියෙනවා.</strong> Browser එකකින් ඇත්ත traceroute එකක් කරන්න බැහැ. ඉතින් බොරුවක් හදනවා වෙනුවට, හැම පියවරකදීම ඇත්තටම මොකද වෙන්නේ කියලා මෙතන තියෙනවා — කවුරුත් හිතන්නේ නැති ARP request එක, NAT එක ඔයාගේ address එක ආයේ ලියන මොහොත, සහ TTL එක අඩු වෙන්නේ ඇයි කියන එක.</span>
+      </p>
+
+      <p class="lab-sim">● simulation — not a real traceroute</p>
+      <div class="lab-controls">
+        <div class="lab-field lab-field--ip">
+          <label for="journeyDest">Where is the packet going?</label>
+          <select id="journeyDest">
+            <option value="internet">A website, out on the internet</option>
+            <option value="lan">The printer down the corridor</option>
+            <option value="loop">Nowhere useful — a routing loop</option>
+          </select>
+        </div>
+        <button type="button" class="lab-run" id="journeyRun">send the packet →</button>
+      </div>
+      <div class="lab-trace" id="journeyTrace"></div>
+      <p class="lab-status" id="journeyStatus" role="status"></p>
+    </div>
+  </section>
+
+  <nav class="lab-next" aria-label="Previous and next tool">
+    <a href="../vlsm/">← $ vlsm</a>
+    <a href="../ports/">$ ports →</a>
+  </nav>
+  <footer class="lab-foot">
+    <p>
+      <span class="en">Built by <a href="/">Indrajith Bandara</a> in Diyathalawa, Sri Lanka. Everything runs in your browser: nothing you type here is sent anywhere, stored on a server, or tracked. If a tool gives you an answer you think is wrong, I'd genuinely like to know — <a href="/#contact">tell me</a>.</span>
+      <span class="si" lang="si">ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="/">ඉන්ද්‍රජිත් බණ්ඩාර</a> හැදුවේ. ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: මෙතන ගහන කිසිම දෙයක් කොහෙවත් යවන්නේ නැහැ, server එකක ගබඩා වෙන්නේ නැහැ, track වෙන්නේ නැහැ. Tool එකක් වැරදි උත්තරයක් දෙනවා කියලා හිතෙනවා නම්, ඒක ඇත්තටම දැනගන්න මම කැමතියි — <a href="/#contact">මට කියන්න</a>.</span>
+    </p>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="lab-sr" data-text-size-status role="status"></span></div>
+    <p class="lab-foot__meta"><span>packet delivered ✓</span><a href="/">Back to home</a></p>
+  </footer>
+</main>
+</body>
+</html>

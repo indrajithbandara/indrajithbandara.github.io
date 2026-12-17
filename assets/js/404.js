@@ -45,6 +45,11 @@
     ['All Recommendations', '/recommendations/', 'recommendations all testimonials'],
     ['Feeds & Subscriptions', '/feeds/', 'feeds rss atom json subscribe'],
     ['Networking Lab', '/lab/', 'lab subnet subnetting vlsm calculator ports packet practice ccna'],
+    ['Subnet Calculator', '/lab/subnet/', 'lab subnet subnetting calculator cidr mask broadcast bits ccna'],
+    ['VLSM Planner', '/lab/vlsm/', 'lab vlsm planner variable length subnet mask'],
+    ["A Packet's Journey", '/lab/packet/', 'lab packet journey trace traceroute arp nat ttl simulation'],
+    ['Ports Worth Knowing', '/lab/ports/', 'lab ports tcp udp ccna binary decimal hex convert'],
+    ['Subnetting Practice', '/lab/practice/', 'lab practice questions quiz exam streak subnetting'],
     ['Accessibility', '/accessibility/', 'accessibility a11y statement keyboard']
   ];
 

@@ -21,13 +21,12 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Networking Lab — Indrajith Bandara">
-<meta property="og:description" content="Subnetting, VLSM, a packet's journey, ports and practice questions. Try the work instead of only reading about it.">
+<meta property="og:description" content="Five small tools I teach subnetting with. Type a command or pick one — one tool at a time, with room to poke at it.">
 <script src="../assets/js/preferences.js"></script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/text-size.css">
 <link rel="stylesheet" href="../assets/css/lab.css">
 <script src="../assets/js/text-size.js" defer></script>
-<script src="../assets/js/lab-core.js" defer></script>
 <script src="../assets/js/lab.js" defer></script>
 </head>
 <body class="lab-page">
@@ -44,199 +43,98 @@
 
 <main id="labMain" class="lab-main">
   <section class="lab-hero">
-    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>$ cd ~/lab &amp;&amp; ./open</p>
+    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>$ cd ~/lab</p>
     <h1>The Networking Lab</h1>
     <p class="lab-lede">
       <span class="en">Most portfolios ask you to read about the work. This page hands it to you instead. Five small tools I use when I teach subnetting, built so you can poke at them until the idea clicks — no sign-up, no tracking, and they keep working offline on a bus with no signal.</span>
       <span class="si" lang="si">ගොඩක් portfolio වලින් කියන්නේ වැඩේ ගැන කියවන්න කියලා. මේ පිටුවෙන් කරන්නේ වැඩේම ඔයාගේ අතට දෙන එකයි. මම subnetting උගන්වද්දී පාවිච්චි කරන පොඩි tools පහක් මෙතන තියෙනවා — අදහස හිතට වදිනකම්ම එහාට මෙහාට කරලා බලන්න පුළුවන් විදිහට හදලා. Sign-up නැහැ, tracking නැහැ, signal නැති බස් එකක වුණත් offline වැඩ කරනවා.</span>
     </p>
-    <nav class="lab-jump" aria-label="Lab tools">
-      <a href="#subnet">subnet</a><a href="#vlsm">vlsm</a><a href="#journey">packet journey</a><a href="#ports">ports</a><a href="#practice">practice</a>
-    </nav>
     <p class="lab-hero__note">
-      <span class="en">Every answer here comes from one tested file — <code>lab-core.js</code>, with tests for /0, /31, /32 and VLSM plans that don't fit. The practice questions use that same code, so a question can never disagree with the calculator above it.</span>
-      <span class="si" lang="si">මෙතන තියෙන හැම උත්තරයක්ම එන්නේ එකම tested file එකකින් — <code>lab-core.js</code>. /0, /31, /32 වගේ අමාරු තැන් වලටයි, ඉඩ මදි VLSM plan වලටයි ඒකට tests තියෙනවා. Practice ප්‍රශ්නත් පාවිච්චි කරන්නේ ඒ code එකම නිසා, ප්‍රශ්නයකුයි calculator එකයි කවදාවත් එකිනෙකට පටහැනි වෙන්නේ නැහැ.</span>
+      <span class="en">They used to share one long page, and honestly it was a crowd. Now each tool has its own page and its own colour, so there's one thing in front of you at a time. Type a command below, or just pick one from the list — both do exactly the same thing.</span>
+      <span class="si" lang="si">කලින් මේ පහම එකම දිග පිටුවක තිබුණේ, ඇත්තම කිව්වොත් ඒක හරිම අවුල්. දැන් හැම tool එකකටම තමන්ගේම පිටුවකුයි තමන්ගේම පාටකුයි තියෙනවා, ඉතින් එක වෙලාවක ඉස්සරහ තියෙන්නේ එක දෙයයි. යටින් command එකක් ගහන්න, නැත්තම් list එකෙන් එකක් තෝරන්න — දෙකෙන්ම වෙන්නේ එකම දේ.</span>
     </p>
   </section>
 
-  <noscript><div class="lab-noscript"><strong>These tools need JavaScript.</strong> They calculate on your device and send nothing anywhere, so there's no server version to fall back on. The explanations below still read fine, and the <a href="/">rest of the site</a> works without scripts.</div></noscript>
+  <noscript><style>.lab-term,.lab-term__hint{display:none}</style><div class="lab-noscript"><strong>The terminal needs JavaScript, but the list doesn't.</strong> Pick a tool below and its page will explain itself; the calculators themselves run on your device, so there's no server version to fall back on.</div></noscript>
 
-  <!-- 1 ─────────────────────────────────────────────── subnet -->
-  <section class="lab-tool" id="subnet" aria-labelledby="subnetTitle">
-    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ subnet <span data-subnet-echo>192.168.10.55/26</span></span><span class="lab-num">01</span></div>
-    <div class="lab-body">
-      <h2 id="subnetTitle">Subnet calculator</h2>
-      <p class="lab-why">
-        <span class="en">Type any address and drag the prefix. The green bits belong to the network and the rest belong to hosts — subnetting is really just deciding where that line falls, then living with the consequences.</span>
-        <span class="si" lang="si">ඕනිම address එකක් ගහලා prefix එක එහාට මෙහාට කරන්න. කොළ පාට bits ටික network එකට, ඉතුරු ටික hosts ලට. Subnetting කියන්නේ ඇත්තටම ඒ ඉර කොතනින් අඳිනවද කියලා තීරණය කරන එකයි, ඊට පස්සේ ඒ තීරණයේ ප්‍රතිඵල එක්ක ජීවත් වෙන එකයි.</span>
-      </p>
-
-      <div class="lab-controls lab-controls--subnet">
-        <div class="lab-field lab-field--ip">
-          <label for="ipInput">IP address</label>
-          <input id="ipInput" value="192.168.10.55" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="ipError">
-        </div>
-        <div class="lab-field">
-          <label for="prefixSelect">Prefix</label>
-          <select id="prefixSelect"></select>
-        </div>
-        <div class="lab-field lab-field--slider">
-          <label for="prefixRange">Slide the line <output id="prefixOut" for="prefixRange">/26</output></label>
-          <input id="prefixRange" type="range" min="0" max="32" step="1" value="26">
-        </div>
-      </div>
-      <p class="lab-presets" aria-label="Try an example">
-        <span>try:</span>
-        <button type="button" data-preset="192.168.10.55/26">a LAN</button>
-        <button type="button" data-preset="10.0.0.1/31">/31 link</button>
-        <button type="button" data-preset="10.255.255.1/32">loopback</button>
-        <button type="button" data-preset="172.32.0.1/16">the 172.32 trap</button>
-        <button type="button" data-preset="0.0.0.0/0">default route</button>
-      </p>
-      <p class="lab-error" id="ipError" role="alert" hidden></p>
-
-      <div id="subnetResult">
-        <div class="lab-binary" id="binaryView" aria-label="The address in binary"></div>
-        <p class="lab-binary__key"><span class="lab-key lab-key--net"></span><span id="netBitsKey">network bits</span> <span class="lab-key lab-key--host"></span><span id="hostBitsKey">host bits</span></p>
-        <div class="lab-split" id="splitView"></div>
-        <dl class="lab-grid" id="subnetGrid"></dl>
-        <p class="lab-note" id="subnetNote"></p>
-
-        <div class="lab-codewrap">
-          <div class="lab-codebar">
-            <span>$ cisco config</span>
-            <span class="lab-codebar__actions">
-              <button type="button" id="copyConfig">copy config</button>
-              <button type="button" id="copyLink">copy link to this subnet</button>
-            </span>
-          </div>
-          <pre class="lab-code" id="ciscoConfig" tabindex="0"></pre>
-        </div>
-        <p class="lab-status" id="subnetStatus" role="status"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 ─────────────────────────────────────────────── vlsm -->
-  <section class="lab-tool" id="vlsm" aria-labelledby="vlsmTitle">
-    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ vlsm --plan</span><span class="lab-num">02</span></div>
-    <div class="lab-body">
-      <h2 id="vlsmTitle">VLSM planner</h2>
-      <p class="lab-why">
-        <span class="en">Give it a block and the networks you need. It carves largest-first, because that's what stops the address space fragmenting into pieces too small to use — and when a plan doesn't fit, it says which network ran out of room instead of quietly overlapping something.</span>
-        <span class="si" lang="si">Block එකකුයි, ඕනි networks ටිකයි දෙන්න. මේක ලොකුම එකේ ඉඳන් කපනවා, මොකද address space එක පාවිච්චි කරන්න බැරි තරම් පොඩි කෑලි වලට කැඩෙන්නේ නැත්තේ එහෙම කළාම විතරයි. Plan එක ඉඩ මදි නම්, හොරෙන් overlap කරන්නේ නැතුව, කොයි network එකටද ඉඩ නැත්තේ කියලා කෙළින්ම කියනවා.</span>
-      </p>
-
-      <div class="lab-controls">
-        <div class="lab-field lab-field--ip">
-          <label for="vlsmBase">Base network (CIDR)</label>
-          <input id="vlsmBase" value="192.168.1.0/24" autocomplete="off" spellcheck="false">
-        </div>
-        <label class="lab-check"><input type="checkbox" id="vlsmP2p"> <span>Size 2-host links as /31 (RFC 3021)</span></label>
-      </div>
-
-      <div id="vlsmRows" class="lab-rows"></div>
-      <p class="lab-rowactions">
-        <button type="button" id="vlsmAdd">+ add a network</button>
-        <button type="button" id="vlsmExample">load a school example</button>
-      </p>
-      <p class="lab-error" id="vlsmError" role="alert" hidden></p>
-      <div id="vlsmResult"></div>
-    </div>
-  </section>
-
-  <!-- 3 ─────────────────────────────────────────────── journey -->
-  <section class="lab-tool" id="journey" aria-labelledby="journeyTitle">
-    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ trace --explain</span><span class="lab-num">03</span></div>
-    <div class="lab-body">
-      <h2 id="journeyTitle">A packet's journey</h2>
-      <p class="lab-why">
-        <span class="en"><strong>This is a simulation, and it says so.</strong> A browser can't run a real traceroute, so instead of faking one, here's what genuinely happens at each step — the ARP request nobody thinks about, the moment NAT rewrites your address, and why TTL counts down.</span>
-        <span class="si" lang="si"><strong>මේක simulation එකක්, ඒක එහෙමම කියලා තියෙනවා.</strong> Browser එකකින් ඇත්ත traceroute එකක් කරන්න බැහැ. ඉතින් බොරුවක් හදනවා වෙනුවට, හැම පියවරකදීම ඇත්තටම මොකද වෙන්නේ කියලා මෙතන තියෙනවා — කවුරුත් හිතන්නේ නැති ARP request එක, NAT එක ඔයාගේ address එක ආයේ ලියන මොහොත, සහ TTL එක අඩු වෙන්නේ ඇයි කියන එක.</span>
-      </p>
-
-      <div class="lab-controls">
-        <div class="lab-field lab-field--ip">
-          <label for="journeyDest">Where is the packet going?</label>
-          <select id="journeyDest">
-            <option value="internet">A website, out on the internet</option>
-            <option value="lan">The printer down the corridor</option>
-            <option value="loop">Nowhere useful — a routing loop</option>
-          </select>
-        </div>
-        <button type="button" class="lab-run" id="journeyRun">send the packet →</button>
-      </div>
-      <div class="lab-trace" id="journeyTrace"></div>
-      <p class="lab-status" id="journeyStatus" role="status"></p>
-    </div>
-  </section>
-
-  <!-- 4 ─────────────────────────────────────────────── ports -->
-  <section class="lab-tool" id="ports" aria-labelledby="portsTitle">
-    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ ports --ccna</span><span class="lab-num">04</span></div>
-    <div class="lab-body">
-      <h2 id="portsTitle">Ports worth knowing</h2>
-      <p class="lab-why">
-        <span class="en">Not all 65,535 of them — the ones an exam asks about, plus the handful you'll meet in your first month of real work. Each one carries the sentence that makes the number stick.</span>
-        <span class="si" lang="si">65,535ම නෙවෙයි — විභාගයේ අහන ටිකයි, ඇත්ත වැඩේ පළවෙනි මාසේ හම්බවෙන ටිකයි විතරයි. හැම එකකම ඒ අංකය හිතේ රැඳෙන්න හේතු වෙන වාක්‍යයත් එක්කම තියෙනවා.</span>
-      </p>
-      <div class="lab-field">
-        <label for="portSearch">Search a number or a service</label>
-        <input id="portSearch" type="search" placeholder="443, dns, mail…" autocomplete="off">
-      </div>
-      <p class="lab-status" id="portStatus" role="status"></p>
-      <ul class="lab-ports" id="portList"></ul>
-
-      <h3 class="lab-sub">Binary, decimal, hex</h3>
-      <p class="lab-why lab-why--tight">
-        <span class="en">One value, every base a network engineer actually reads. 192 is <code>11000000</code> and <code>0xC0</code>, and seeing all three at once is how that stops being trivia.</span>
-        <span class="si" lang="si">එකම අගය, network engineer කෙනෙක් ඇත්තටම කියවන හැම base එකකින්ම. 192 කියන්නේ <code>11000000</code> ත්, <code>0xC0</code> ත් තමයි. තුනම එකට දකිද්දී තමයි ඒක කටපාඩම් දෙයක් වෙන්නේ නැතුව තේරෙන්න පටන් ගන්නේ.</span>
-      </p>
-      <div class="lab-controls lab-controls--convert">
-        <div class="lab-field"><label for="convValue">Value</label><input id="convValue" value="192" autocomplete="off" spellcheck="false"></div>
-        <div class="lab-field"><label for="convBase">Written in</label>
-          <select id="convBase"><option value="10">decimal</option><option value="2">binary</option><option value="16">hex</option></select></div>
-      </div>
-      <dl class="lab-grid lab-grid--convert" id="convOut"></dl>
-    </div>
-  </section>
-
-  <!-- 5 ─────────────────────────────────────────────── practice -->
-  <section class="lab-tool" id="practice" aria-labelledby="practiceTitle">
-    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ practice --subnetting</span><span class="lab-num">05</span></div>
-    <div class="lab-body">
-      <h2 id="practiceTitle">Practice, one question at a time</h2>
-      <p class="lab-why">
-        <span class="en">Subnetting becomes easy somewhere around the fiftieth question, and there's no shortcut past doing them. No account and no leaderboard — your streak lives on your own device, and nobody else can see it.</span>
-        <span class="si" lang="si">Subnetting ලේසි වෙන්නේ පනස්වෙනි ප්‍රශ්නය හරියෙදී විතර, ඒ ප්‍රශ්න ටික නොකර යන්න කෙටි පාරකුත් නැහැ. Account එකක්වත් leaderboard එකක්වත් නැහැ — ඔයාගේ streak එක තියෙන්නේ ඔයාගේම device එකේ, වෙන කාටවත් ඒක පේන්නේ නැහැ.</span>
-      </p>
-
-      <div class="lab-score" id="practiceScore" aria-label="Your practice score"></div>
-      <div class="lab-levels" role="group" aria-label="Difficulty">
-        <button type="button" data-level="easy" aria-pressed="false">warming up</button>
-        <button type="button" data-level="medium" aria-pressed="true">exam level</button>
-        <button type="button" data-level="hard" aria-pressed="false">no mercy</button>
-      </div>
-      <p class="lab-question" id="practiceQuestion"></p>
-      <form id="practiceForm" class="lab-answer">
-        <div class="lab-field lab-field--ip">
-          <label for="practiceInput">Your answer</label>
-          <input id="practiceInput" autocomplete="off" spellcheck="false" placeholder="192.168.1.0">
-        </div>
-        <button type="submit" class="lab-run" id="practiceCheck">check</button>
-        <button type="button" id="practiceNext" hidden>next question →</button>
+  <section class="lab-term" aria-label="Lab terminal">
+    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">indrajith@lab: ~/lab</span><span class="lab-num">5 tools</span></div>
+    <div class="lab-term__screen" id="labTermScreen">
+      <div class="lab-term__out" id="labTermOut" role="log" aria-label="Terminal output"></div>
+      <form class="lab-term__form" id="labTerm">
+        <label class="lab-term__prompt" for="labTermInput">$</label>
+        <input class="lab-term__input" id="labTermInput" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="subnet" aria-label="Type a tool name, or help">
+        <button class="lab-term__go" type="submit">run</button>
       </form>
-      <div class="lab-verdict" id="practiceVerdict" role="status"></div>
-      <p class="lab-rowactions"><button type="button" id="practiceReset">reset my streak</button></p>
     </div>
   </section>
+  <p class="lab-term__hint">try:
+    <button type="button" data-term-cmd="help">help</button>
+    <button type="button" data-term-cmd="ls">ls</button>
+    <button type="button" data-term-cmd="whoami">whoami</button>
+    <button type="button" data-term-cmd="clear">clear</button>
+    <span class="en">— Tab completes, ↑ walks your history.</span><span class="si" lang="si">— Tab එකෙන් complete වෙනවා, ↑ එකෙන් කලින් ගහපුවා එනවා.</span>
+  </p>
 
+  <nav class="lab-list" aria-label="Lab tools">
+    <a class="lab-card" href="subnet/" data-tool="subnet">
+      <span class="lab-card__num">01</span>
+      <span>
+        <span class="lab-card__cmd">subnet</span>
+        <h2>Subnet calculator</h2>
+        <span class="lab-card__desc"><span class="en">Type any address and drag the prefix — or tap the bits themselves and watch the address follow. Subnetting is really just deciding where one line falls.</span><span class="si" lang="si">ඕනිම address එකක් ගහලා prefix එක එහාට මෙහාට කරන්න — නැත්තම් bits ටිකම ඔබලා, address එක ඒ පස්සෙන් එන හැටි බලන්න. Subnetting කියන්නේ ඇත්තටම ඒ ඉර කොතනින් අඳිනවද කියලා තීරණය කරන එකයි.</span></span>
+      </span>
+      <span class="lab-card__go" aria-hidden="true">→</span>
+    </a>
+    <a class="lab-card" href="vlsm/" data-tool="vlsm">
+      <span class="lab-card__num">02</span>
+      <span>
+        <span class="lab-card__cmd">vlsm --plan</span>
+        <h2>VLSM planner</h2>
+        <span class="lab-card__desc"><span class="en">Give it a block and the networks you need. It carves largest-first, and when a plan doesn't fit it says which network ran out of room.</span><span class="si" lang="si">Block එකකුයි, ඕනි networks ටිකයි දෙන්න. මේක ලොකුම එකේ ඉඳන් කපනවා. Plan එක ඉඩ මදි නම්, කොයි network එකටද ඉඩ නැත්තේ කියලා කෙළින්ම කියනවා.</span></span>
+      </span>
+      <span class="lab-card__go" aria-hidden="true">→</span>
+    </a>
+    <a class="lab-card" href="packet/" data-tool="packet">
+      <span class="lab-card__num">03</span>
+      <span>
+        <span class="lab-card__cmd">trace --explain</span>
+        <h2>A packet's journey</h2>
+        <span class="lab-card__desc"><span class="en">A simulation, and it says so. What genuinely happens at each step — the ARP request nobody thinks about, NAT rewriting your address, why TTL counts down.</span><span class="si" lang="si">මේක simulation එකක්, ඒක එහෙමම කියලා තියෙනවා. හැම පියවරකදීම ඇත්තටම මොකද වෙන්නේ කියලා මෙතන තියෙනවා — ARP request එක, NAT එක address එක ආයේ ලියන මොහොත, සහ TTL එක අඩු වෙන්නේ ඇයි කියන එක.</span></span>
+      </span>
+      <span class="lab-card__go" aria-hidden="true">→</span>
+    </a>
+    <a class="lab-card" href="ports/" data-tool="ports">
+      <span class="lab-card__num">04</span>
+      <span>
+        <span class="lab-card__cmd">ports --ccna</span>
+        <h2>Ports worth knowing</h2>
+        <span class="lab-card__desc"><span class="en">Not all 65,535 of them — the ones an exam asks about, each with the sentence that makes the number stick. Binary, decimal and hex sit underneath.</span><span class="si" lang="si">65,535ම නෙවෙයි — විභාගයේ අහන ටිකයි, ඇත්ත වැඩේ පළවෙනි මාසේ හම්බවෙන ටිකයි විතරයි. හැම එකකම ඒ අංකය හිතේ රැඳෙන්න හේතු වෙන වාක්‍යයත් එක්කම තියෙනවා.</span></span>
+      </span>
+      <span class="lab-card__go" aria-hidden="true">→</span>
+    </a>
+    <a class="lab-card" href="practice/" data-tool="practice">
+      <span class="lab-card__num">05</span>
+      <span>
+        <span class="lab-card__cmd">practice --subnetting</span>
+        <h2>Practice, one question at a time</h2>
+        <span class="lab-card__desc"><span class="en">Subnetting becomes easy somewhere around the fiftieth question. No account, no leaderboard — your streak lives on your own device.</span><span class="si" lang="si">Subnetting ලේසි වෙන්නේ පනස්වෙනි ප්‍රශ්නය හරියෙදී විතර, ඒ ප්‍රශ්න ටික නොකර යන්න කෙටි පාරකුත් නැහැ. Account එකක්වත් leaderboard එකක්වත් නැහැ.</span></span>
+      </span>
+      <span class="lab-card__go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <p class="lab-hero__note">
+    <span class="en">Every answer here comes from one tested file — <code>lab-core.js</code>, with tests for /0, /31, /32 and VLSM plans that don't fit. The practice questions use that same code, so a question can never disagree with the calculator.</span>
+    <span class="si" lang="si">මෙතන තියෙන හැම උත්තරයක්ම එන්නේ එකම tested file එකකින් — <code>lab-core.js</code>. /0, /31, /32 වගේ අමාරු තැන් වලටයි, ඉඩ මදි VLSM plan වලටයි ඒකට tests තියෙනවා. Practice ප්‍රශ්නත් පාවිච්චි කරන්නේ ඒ code එකම නිසා, ප්‍රශ්නයකුයි calculator එකයි කවදාවත් එකිනෙකට පටහැනි වෙන්නේ නැහැ.</span>
+  </p>
   <footer class="lab-foot">
     <p>
       <span class="en">Built by <a href="/">Indrajith Bandara</a> in Diyathalawa, Sri Lanka. Everything runs in your browser: nothing you type here is sent anywhere, stored on a server, or tracked. If a tool gives you an answer you think is wrong, I'd genuinely like to know — <a href="/#contact">tell me</a>.</span>
       <span class="si" lang="si">ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="/">ඉන්ද්‍රජිත් බණ්ඩාර</a> හැදුවේ. ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: මෙතන ගහන කිසිම දෙයක් කොහෙවත් යවන්නේ නැහැ, server එකක ගබඩා වෙන්නේ නැහැ, track වෙන්නේ නැහැ. Tool එකක් වැරදි උත්තරයක් දෙනවා කියලා හිතෙනවා නම්, ඒක ඇත්තටම දැනගන්න මම කැමතියි — <a href="/#contact">මට කියන්න</a>.</span>
     </p>
-    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="lab-sr" data-text-size-status role="status"></span></div>
     <p class="lab-foot__meta"><span>packet delivered ✓</span><a href="/">Back to home</a></p>
   </footer>
 </main>

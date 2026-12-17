@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnet calculator — Networking Lab</title>
+<meta name="description" content="A subnet calculator where the bits are buttons: drag the prefix, tap a bit, and watch which answers move. /31, /32 and /0 handled properly, Cisco config included, works offline.">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/lab/subnet/">
+<link rel="alternate" type="application/rss+xml" title="Indrajith Bandara — RSS" href="https://indrajithbandara.is-a.dev/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/lab/subnet/">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Subnet calculator — Networking Lab">
+<meta name="twitter:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Subnet calculator — Networking Lab">
+<meta property="og:description" content="Drag the line, tap the bits, and watch which answers move. That's the whole of subnetting.">
+<script src="../../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/text-size.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<script src="../../assets/js/text-size.js" defer></script>
+<script src="../../assets/js/lab-core.js" defer></script>
+<script src="../../assets/js/lab.js" defer></script>
+</head>
+<body class="lab-page" data-tool="subnet">
+<a class="lab-skip" href="#labMain">Skip to the tools</a>
+<header class="lab-top">
+  <a class="lab-brand" href="/">&lt;IB/&gt; <span>indrajithbandara</span></a>
+  <div class="lab-top__actions">
+    <div class="lab-lang" role="group" aria-label="Explanation language">
+      <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+    <a class="lab-home" href="/">← home</a>
+  </div>
+</header>
+
+<main id="labMain" class="lab-main">
+  <nav class="lab-nav" aria-label="Lab tools">
+    <a class="lab-nav__back" href="../">← $ cd ~/lab</a>
+    <span class="lab-nav__sep" aria-hidden="true"></span>
+    <a href="../subnet/" data-tool="subnet" aria-current="page">subnet</a>
+    <a href="../vlsm/" data-tool="vlsm">vlsm</a>
+    <a href="../packet/" data-tool="packet">packet</a>
+    <a href="../ports/" data-tool="ports">ports</a>
+    <a href="../practice/" data-tool="practice">practice</a>
+  </nav>
+  <p class="lab-boot" data-boot="$ subnet --start" aria-hidden="true"></p>
+
+  <noscript><style>.lab-boot{display:none}</style><div class="lab-noscript"><strong>This tool needs JavaScript.</strong> It calculates on your device and sends nothing anywhere, so there's no server version to fall back on. The explanation below still reads fine, the and the <a href="../">rest of the lab</a> is one tap away.</div></noscript>
+
+  <section class="lab-tool" aria-labelledby="subnetTitle">
+    <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ subnet <span data-subnet-echo>192.168.10.55/26</span></span><span class="lab-num">01 / 05</span></div>
+    <div class="lab-body">
+      <h1 id="subnetTitle">Subnet calculator</h1>
+      <p class="lab-why">
+        <span class="en">Type any address and drag the prefix. The green bits belong to the network and the rest belong to hosts — subnetting is really just deciding where that line falls, then living with the consequences. The bits are buttons, too: tap one and the address follows, which teaches place value faster than any table I've put on a whiteboard.</span>
+        <span class="si" lang="si">ඕනිම address එකක් ගහලා prefix එක එහාට මෙහාට කරන්න. කොළ පාට bits ටික network එකට, ඉතුරු ටික hosts ලට. Subnetting කියන්නේ ඇත්තටම ඒ ඉර කොතනින් අඳිනවද කියලා තීරණය කරන එකයි, ඊට පස්සේ ඒ තීරණයේ ප්‍රතිඵල එක්ක ජීවත් වෙන එකයි. Bits ටිකත් buttons ම තමයි: එකක් එබුවොත් address එකත් ඒ පස්සෙන් එනවා. මම whiteboard එකේ අඳින ඕනිම වගුවකට වඩා place value එක හිතට වදින්නේ එතකොටයි.</span>
+      </p>
+
+      <div class="lab-controls lab-controls--subnet">
+        <div class="lab-field lab-field--ip">
+          <label for="ipInput">IP address</label>
+          <input id="ipInput" value="192.168.10.55" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="ipError">
+        </div>
+        <div class="lab-field">
+          <label for="prefixSelect">Prefix</label>
+          <select id="prefixSelect"></select>
+        </div>
+        <div class="lab-field lab-field--slider">
+          <label for="prefixRange">Slide the line <output id="prefixOut" for="prefixRange">/26</output></label>
+          <input id="prefixRange" type="range" min="0" max="32" step="1" value="26">
+        </div>
+      </div>
+      <p class="lab-presets" aria-label="Try an example">
+        <span>try:</span>
+        <button type="button" data-preset="192.168.10.55/26">a LAN</button>
+        <button type="button" data-preset="10.0.0.1/31">/31 link</button>
+        <button type="button" data-preset="10.255.255.1/32">loopback</button>
+        <button type="button" data-preset="172.32.0.1/16">the 172.32 trap</button>
+        <button type="button" data-preset="0.0.0.0/0">default route</button>
+      </p>
+      <p class="lab-error" id="ipError" role="alert" hidden></p>
+
+      <div id="subnetResult">
+        <div class="lab-binary" id="binaryView" role="group" aria-label="The address in binary. Each bit is a button that flips it."></div>
+        <p class="lab-binary__key"><span class="lab-key lab-key--net"></span><span id="netBitsKey">network bits</span> <span class="lab-key lab-key--host"></span><span id="hostBitsKey">host bits</span><span class="lab-binary__hint"><span class="en">tap a bit to flip it</span><span class="si" lang="si">bit එකක් ඔබලා මාරු කරන්න</span></span></p>
+        <dl class="lab-answers" id="subnetAnswers"></dl>
+        <dl class="lab-grid" id="subnetGrid"></dl>
+        <p class="lab-sr" id="subnetLive" role="status"></p>
+        <div class="lab-split" id="splitView"></div>
+        <p class="lab-note" id="subnetNote"></p>
+
+        <div class="lab-codewrap">
+          <div class="lab-codebar">
+            <span>$ cisco config</span>
+            <span class="lab-codebar__actions">
+              <button type="button" id="copyConfig">copy config</button>
+              <button type="button" id="copyLink">copy link to this subnet</button>
+            </span>
+          </div>
+          <pre class="lab-code" id="ciscoConfig" tabindex="0"></pre>
+        </div>
+        <p class="lab-status" id="subnetStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="lab-next" aria-label="Previous and next tool">
+    <a href="../">← $ cd ~/lab</a>
+    <a href="../vlsm/">$ vlsm →</a>
+  </nav>
+  <footer class="lab-foot">
+    <p>
+      <span class="en">Built by <a href="/">Indrajith Bandara</a> in Diyathalawa, Sri Lanka. Everything runs in your browser: nothing you type here is sent anywhere, stored on a server, or tracked. If a tool gives you an answer you think is wrong, I'd genuinely like to know — <a href="/#contact">tell me</a>.</span>
+      <span class="si" lang="si">ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="/">ඉන්ද්‍රජිත් බණ්ඩාර</a> හැදුවේ. ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: මෙතන ගහන කිසිම දෙයක් කොහෙවත් යවන්නේ නැහැ, server එකක ගබඩා වෙන්නේ නැහැ, track වෙන්නේ නැහැ. Tool එකක් වැරදි උත්තරයක් දෙනවා කියලා හිතෙනවා නම්, ඒක ඇත්තටම දැනගන්න මම කැමතියි — <a href="/#contact">මට කියන්න</a>.</span>
+    </p>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="lab-sr" data-text-size-status role="status"></span></div>
+    <p class="lab-foot__meta"><span>packet delivered ✓</span><a href="/">Back to home</a></p>
+  </footer>
+</main>
+</body>
+</html>

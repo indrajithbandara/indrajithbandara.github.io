@@ -50,9 +50,26 @@ assert.ok(stops.includes('credential-timeline'),'Tour lost the credential timeli
 const homeCss=readFileSync('assets/css/home.css','utf8');
 const bareSizes=homeCss.split('\n').filter(l=>/font-size\s*:/.test(l)&&!l.includes('--font-scale')&&!l.includes('font-size:0')&&!l.includes('never scaled')&&!l.includes('[data-text-size')&&!l.includes('.text-size__label')&&!l.includes('.ctl-table'));
 assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSizes.join(' | '));
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html','lab/index.html']){
-  const dir=page.split('/')[0]+'/';
-  for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="(\.\.\/assets\/[^"#]+)"/g))assert.ok(existsSync(m[1].replace('../','')),'Missing subpage asset in '+page+': '+m[1]);
+/* Every subpage, at whatever depth: the lab tools sit two levels down
+   (../../assets/…), which the old one-level check couldn't see, and a
+   mistyped path there is a tool that loads without its maths. The lab
+   pages must also stay in the service worker and the sitemap, or the
+   offline promise and the search listing quietly lose a tool. */
+const labPages=['lab/index.html','lab/subnet/index.html','lab/vlsm/index.html','lab/packet/index.html','lab/ports/index.html','lab/practice/index.html'];
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages]){
+  const dir=page.slice(0,page.lastIndexOf('/')+1);
+  for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
+    const parts=(dir+m[1]).split('/'),resolved=[];
+    for(const part of parts){if(part==='..')resolved.pop();else if(part!=='.'&&part!=='')resolved.push(part);}
+    const target=resolved.join('/')+(m[1].endsWith('/')?'/index.html':'');
+    assert.ok(existsSync(target),'Missing subpage asset in '+page+': '+m[1]+' -> '+target);
+  }
+}
+const swJs=readFileSync('sw.js','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
+for(const page of labPages){
+  const path='/'+page.replace(/index\.html$/,'');
+  assert.ok(swJs.includes("'"+path+"'"),'sw.js does not precache '+path);
+  assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+path+'<'),'sitemap.xml is missing '+path);
 }
 
 /* Footer "Updated" fallback must match the service-worker version date;
