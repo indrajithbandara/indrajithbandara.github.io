@@ -5,17 +5,37 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'self'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Page Not Found · Indrajith Bandara</title>
-  <meta name="robots" content="noindex, follow" /> <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="The page you requested could not be found on indrajithbandara.is-a.dev." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
   <script src="/assets/js/preferences.js"></script>
   <link rel="stylesheet" href="/assets/css/404.css" />
+  <script src="/assets/js/404.js" defer></script>
 </head>
 <body>
-<main>
-  <p class="terminal-line"><span>guest@indrajith:~$</span> cd /requested-page</p>
+<main class="wrap">
+  <div class="terminal" role="img" aria-label="Terminal error: the requested page was not found, error 404.">
+    <div class="term-bar" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="term-title">guest@indrajith: ~</span>
+    </div>
+    <div class="term-body" aria-hidden="true">
+      <p class="line"><span class="prompt">guest@indrajith:~$</span> <span class="cmd">cd</span> <span class="path" id="req-path">/requested-page</span></p>
+      <p class="line error">bash: cd: <span id="req-path-2">/requested-page</span>: No such file or directory</p>
+      <p class="line dim">packet dropped · hop 404 · destination unreachable</p>
+      <p class="line"><span class="prompt">guest@indrajith:~$</span> <span class="caret">▌</span></p>
+    </div>
+  </div>
   <h1 class="code">404</h1>
-  <p class="msg">No such file or directory. The page you're looking for doesn't exist.</p>
-  <a class="home" href="/">cd ~  (back to homepage)</a> <a class="home" href="/platform.html">platform</a> <a class="home" href="/recommendations/">recommendations</a>
+  <p class="msg">No such file or directory. The page you're looking for doesn't exist — it may have moved, or the link may be mistyped.</p>
+  <nav class="links" aria-label="Helpful links">
+    <a class="home primary" href="/">cd ~ <span>homepage</span></a>
+    <a class="home" href="/#projects">ls ./projects</a>
+    <a class="home" href="/#terminal">./terminal</a>
+    <a class="home" href="/#contact">./connect --with-me</a>
+  </nav>
+  <p class="hint">Tip: press <kbd>Ctrl</kbd>+<kbd>K</kbd> on the homepage to search the site.</p>
 </main>
 </body>
 </html>
