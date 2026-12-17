@@ -577,3 +577,67 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(s => active.observe(s));
   }
 });
+
+/* Footer packet-trace: packet dot runs along the signature name,
+   letters light up as it passes, then the delivered tick pops. */
+(() => {
+  const reduce = window.PortfolioPreferences?.motionQuery || matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  const name = document.querySelector('.footer__signature-name');
+  if (!name || name.dataset.packetTrace) return;
+  name.dataset.packetTrace = '1';
+  const text = name.textContent.trim();
+  name.setAttribute('role', 'img');
+  name.setAttribute('aria-label', text);
+  const frag = document.createDocumentFragment();
+  const letters = [];
+  for (const ch of text) {
+    const s = document.createElement('span');
+    s.className = 'packet-letter';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = ch === ' ' ? '\u00a0' : ch;
+    frag.append(s);
+    letters.push(s);
+  }
+  const dot = document.createElement('span');
+  dot.className = 'footer__packet-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  frag.append(dot);
+  name.textContent = '';
+  name.append(frag);
+  let raf = 0;
+  const finish = () => {
+    cancelAnimationFrame(raf);
+    dot.classList.remove('is-tracing');
+    letters.forEach(l => l.classList.remove('is-lit'));
+  };
+  reduce.addEventListener?.('change', () => { if (reduce.matches) finish(); });
+  const run = () => {
+    if (reduce.matches || document.hidden) return;
+    const duration = 1150;
+    const start = performance.now();
+    dot.classList.add('is-tracing');
+    const tick = now => {
+      const p = Math.min(1, (now - start) / duration);
+      const idx = Math.min(letters.length - 1, Math.floor(p * letters.length));
+      for (let i = 0; i <= idx; i++) letters[i].classList.add('is-lit');
+      const el = letters[idx];
+      const x = el.offsetLeft + el.offsetWidth / 2;
+      dot.style.transform = 'translateX(' + x + 'px)';
+      if (p < 1 && !reduce.matches) { raf = requestAnimationFrame(tick); return; }
+      dot.classList.remove('is-tracing');
+      const dest = document.querySelector('.footer__destination');
+      if (dest) dest.classList.add('packet-pop');
+      setTimeout(() => letters.forEach(l => l.classList.remove('is-lit')), 300);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      run();
+    }
+  }, { threshold: 0.4 });
+  io.observe(name);
+})();

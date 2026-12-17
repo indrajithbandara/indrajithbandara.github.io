@@ -1612,3 +1612,22 @@ html[data-motion="reduce"] .term-caret { animation: none; opacity: 0.55; }
   html:not([data-motion]) .term-caret { animation: none; opacity: 0.55; }
 }
 @media print { .term-caret { display: none; } .term-char { visibility: visible; } }
+
+/* Footer signature: centred block + packet-trace name motion */
+.footer__signature{text-align:center}
+.footer__signature-name{position:relative;display:inline-block}
+.footer__signature-tagline,.footer__sinhala{text-align:center}
+.footer__packet-dot{position:absolute;top:-10px;left:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);opacity:0;pointer-events:none;will-change:transform,opacity}
+.footer__packet-dot.is-tracing{opacity:1}
+.footer__signature-name .packet-letter{transition:color .35s ease}
+.footer__signature-name .packet-letter.is-lit{color:var(--accent)}
+.footer__destination{display:inline-block}
+.footer__destination.packet-pop{animation:footerPacketPop .45s ease}
+@keyframes footerPacketPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .footer__packet-dot{display:none}
+  .footer__destination.packet-pop{animation:none}
+  .footer__signature-name .packet-letter{transition:none}
+}
+html[data-motion="reduce"] .footer__packet-dot{display:none}
+html[data-motion="reduce"] .footer__destination.packet-pop{animation:none}
