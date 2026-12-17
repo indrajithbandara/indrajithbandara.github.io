@@ -844,12 +844,7 @@ body::before {
   background: linear-gradient(180deg, transparent, var(--accent));
   opacity: .4;
 }
-.packet-trace__node {
-  position: absolute; left: 50%; width: 9px; height: 9px;
-  border-radius: 50%; transform: translate(-50%, -50%);
-  background: var(--bg); border: 2px solid var(--border-strong);
-  transition: border-color var(--qp-comp) var(--qp-ease), background var(--qp-comp) var(--qp-ease);
-}
+.packet-trace__node { position: absolute; left: 50%; transform: translate(-50%, -50%); }
 .packet-trace__hop {
   position: fixed; left: 42px; top: 0; z-index: 85; pointer-events: none;
   transform: translateY(-50%); white-space: nowrap;
@@ -876,11 +871,11 @@ html[data-motion="reduce"] .packet-trace__hop { display: none; }
    bigger than the dot you see, and the active hop lights up. */
 .packet-trace { top: 18px; bottom: 18px; }
 .packet-trace__node {
-  width: 30px; height: 22px; border: 0; background: transparent;
+  width: 30px; height: 24px; border: 0; background: transparent;
   pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .packet-trace__node::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
+  content: ""; position: absolute; left: 50%; top: calc(50% + var(--dot, 0px));
   width: 6px; height: 6px; border-radius: 50%;
   transform: translate(-50%, -50%);
   background: var(--bg); border: 2px solid var(--border-strong);

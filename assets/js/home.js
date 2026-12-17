@@ -455,10 +455,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* Packet Trace signature motion: one packet routes down a rail at the
-     left edge, lighting a node at each section — a traceroute of the
-     page. Replaces the old Spatial Scroll Navigator. Decorative only:
-     aria-hidden, pointer-events none, hidden under reduced motion. */
+  /* Packet Trace: one packet routes down a rail at the left edge,
+     lighting a node at each section — a traceroute of the page. */
   const trackedSections = [...document.querySelectorAll('main section[id], .hero[id]')];
   /* A node for every real section, in DOM order. Major stops keep the
      larger ring; the rest get a quiet dot, so the rail reads as a
@@ -545,20 +543,37 @@ document.addEventListener('DOMContentLoaded', () => {
     traceMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     if (traceRail) traceRail.style.setProperty('--rail-h', traceRail.clientHeight + 'px');
     traceTops = traceStops.map(sec => traceDocTop(sec));
-    traceStops.forEach((sec, i) => {
+    const railH = traceRail.clientHeight, dots = traceStops.map((sec, i) => {
       const y = Math.min(Math.max(0, traceTops[i] - innerHeight * 0.35), traceMax);
       traceNodes[i].dataset.y = y;
-      traceNodes[i].style.top = ((y / traceMax) * 100) + '%';
+      return y / traceMax * railH;
     });
+    /* Dots stay where their sections are, but their links can't:
+       crowded sections land 15px apart and 24px targets (WCAG 2.5.8)
+       must not overlap. Pool-adjacent-violators spreads each cluster
+       the least total distance; --dot puts the dot back exactly. */
+    const gap = Math.min(24.5, railH / (dots.length - 1)), blocks = [];
+    dots.forEach((c, i) => {
+      let b = { s: c - i * gap, n: 1 };
+      while (blocks.length && blocks.at(-1).s / blocks.at(-1).n >= b.s / b.n) {
+        const p = blocks.pop(); b = { s: b.s + p.s, n: b.n + p.n };
+      }
+      blocks.push(b);
+    });
+    let i = 0;
+    blocks.forEach(b => { for (let k = 0; k < b.n; k++, i++) {
+      const top = b.s / b.n + i * gap;
+      traceNodes[i].style.top = top + 'px';
+      traceNodes[i].style.setProperty('--dot', dots[i] - top + 'px');
+    }});
   }
   let traceLayoutRaf = 0;
   function queueTraceLayout() {
     if (traceLayoutRaf) return;
     traceLayoutRaf = requestAnimationFrame(() => {
       traceLayoutRaf = 0;
-      const before = traceMax;
       layoutTrace();
-      if (traceMax !== before || true) updateScrollProgress();
+      updateScrollProgress();
     });
   }
   let scrollRaf = 0;
