@@ -1712,3 +1712,33 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
   .cd-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ===== Mobile/tablet header fix (2026-12-17) =====
+   The colour-scheme picker now lives inside .nav__links, so on narrow
+   screens it sits in the opened menu instead of pushing the hamburger
+   off the right edge. The menu breakpoint moves up to 1180px because
+   logo + 10 links + scheme + search + theme never fit below that. */
+.nav__inner{gap:20px}
+.nav__logo{margin-right:0}
+.nav__links{gap:14px}
+.nav__actions{gap:12px;margin-left:0;flex:0 0 auto}
+.nav__toggle{width:44px;height:44px;flex:0 0 44px;padding:13px 10px;border:1px solid var(--border-strong);border-radius:8px;justify-content:center}
+.nav__toggle:hover{border-color:var(--accent)}
+@media(max-width:1180px){
+  .nav__inner{gap:12px}
+  .nav__actions{gap:8px;margin-left:auto}
+  .nav__links{position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;border-bottom:1px solid var(--border);transform:translateY(-8px);opacity:0;visibility:hidden;transition:var(--transition);max-height:calc(100dvh - 72px);overflow-y:auto}
+  .nav__links.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav__link{width:100%;padding:12px 0;border-bottom:1px solid var(--border)}
+  .nav__link--cta{margin-top:10px;text-align:center;border-bottom:1px solid var(--accent-dim)}
+  .nav__toggle{display:flex}
+  .nav__links .scheme-picker{display:flex;width:100%;gap:12px;padding:16px 0 4px}
+  .nav__links .scheme-picker__label{display:inline;font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+  .nav__links .scheme-picker select{flex:1;min-width:0;min-height:44px}
+  .palette-launch{min-height:44px}
+}
+@media(max-width:400px){
+  .nav__inner{gap:8px}
+  .nav .palette-launch{padding:5px 9px}
+  .nav__logo{font-size:17px}
+}
