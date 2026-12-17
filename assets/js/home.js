@@ -766,7 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded',()=>{
   const $=id=>document.getElementById(id),root=document.documentElement;
   const year=$('year');if(year)year.textContent=new Date().getFullYear();
-  const clock=$('localTime');if(clock){const tick=()=>{try{clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'}).format(new Date());}catch{clock.textContent='';}};tick();setInterval(tick,30000);}
+  const clock=$('localTime');if(clock){const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const tick=()=>{try{clock.textContent=fmt.format(new Date());}catch{clock.textContent='';}};let timer=null;const start=()=>{tick();if(!timer)timer=setInterval(tick,1000);};const stop=()=>{if(timer){clearInterval(timer);timer=null;}};document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start();}
   const nav=$('nav'),toggle=$('navToggle'),links=$('navLinks'),top=$('backToTop');
   function closeNav(){links?.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false');}
   if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('is-open')){closeNav();toggle.focus();}});}
@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   async function releases(repo){const list=await repos();const selected=list.data?.find(r=>r.name===repo);if(!selected)return {data:null,source:'Repository not confirmed public'};return cached('release-'+repo,'https://api.github.com/repos/'+owner+'/'+encodeURIComponent(repo)+'/releases?per_page=30',raw=>{if(!Array.isArray(raw))throw Error('Invalid release response');return raw.filter(r=>!r.draft&&safeExternal(r.html_url,['github.com'])&&new URL(r.html_url).pathname.toLowerCase().startsWith('/'+owner+'/'+repo.toLowerCase()+'/releases/')).map(r=>({title:r.name||r.tag_name,tag:r.tag_name,date:r.published_at||null,prerelease:!!r.prerelease,notes:String(r.body||'').slice(0,12000),url:r.html_url,repo}));});}
   const normalize=s=>String(s??'').normalize('NFKC').toLowerCase();
   const normalizedIndex=new WeakMap();
-function search(items,query,limit=50){const terms=normalize(query).trim().split(/\s+/).filter(Boolean);if(!terms.length)return items.slice(0,limit);return items.map(item=>{let cached=normalizedIndex.get(item);if(!cached){cached={title:normalize(item.title),hay:normalize([item.title,item.description,item.kind,item.keywords].join(' '))};normalizedIndex.set(item,cached);}const {title,hay}=cached;return {item,score:terms.every(t=>hay.includes(t))?terms.reduce((n,t)=>n+(title.includes(t)?4:1),0):0};}).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).slice(0,limit).map(x=>x.item);}
+function search(items,query,limit=50){const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const popular=['Go to','Command'];if(!terms.length)return [...items].sort((a,b)=>(popular.indexOf(a.kind)<0?9:popular.indexOf(a.kind))-(popular.indexOf(b.kind)<0?9:popular.indexOf(b.kind))).slice(0,limit);const fuzzy=(term,text)=>{if(text.includes(term))return 3;let i=0;for(const ch of text){if(ch===term[i])i++;if(i===term.length)return 1;}return 0;};return items.map(item=>{let cached=normalizedIndex.get(item);if(!cached){cached={title:normalize(item.title),hay:normalize([item.title,item.description,item.kind,item.keywords].join(' '))};normalizedIndex.set(item,cached);}const {title,hay}=cached;let score=0;for(const t of terms){const inTitle=fuzzy(t,title),inHay=fuzzy(t,hay);if(!inHay)return{item,score:0};score+=inTitle*4+inHay;if(title.startsWith(t))score+=3;}if(item.kind==='Go to'||item.kind==='Command')score+=1;return{item,score};}).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).slice(0,limit).map(x=>x.item);}
   async function index(){const d=await credentials().catch(()=>null);return [...sections,...(d?.records||[]).map(r=>({kind:'Credential',title:r.title,description:r.issuer+' · '+r.issueDate,keywords:[r.description,r.authorizingOrganization,...r.domains,...r.skills].join(' '),url:idLink(r.id)})),...projectInfo.map(r=>({kind:'Project',title:r.name,description:r.description,url:'platform.html#project/'+encodeURIComponent(r.slug)})),...milestones.map(r=>({kind:'Milestone',title:r.title,description:r.description,url:r.url}))];}
   async function remoteIndex(){const [r,a]=await Promise.all([repos(),articles()]);return [...(r.data||[]).map(x=>({kind:'Public repository',title:x.name,description:x.description,keywords:x.language,url:'platform.html#project/'+encodeURIComponent(x.name)})),...(a.data||[]).map(x=>({kind:'Article',title:x.title,description:x.description,keywords:x.tags.join(' '),url:x.url}))];}
   window.PortfolioData={owner,site,sections,milestones,projectInfo,by,sorted,safeExternal,idLink,issuerLink,credentials,dashboard,repos,profile,articles,releases,search,index,remoteIndex};
@@ -1209,3 +1209,111 @@ document.addEventListener("DOMContentLoaded", function () {
   }, { threshold: 0.4 });
   io.observe(name);
 })();
+/* ===== Items 7-10 enhancements (2026-12-17) ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = () => window.PortfolioPreferences?.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 8. Loading skeletons (removed automatically when real content replaces them) */
+  const skel = (cls, lines) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'skeleton ' + cls;
+    wrap.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < lines; i++) {
+      const bar = document.createElement('span');
+      bar.className = 'skeleton__bar' + (i === 0 ? ' skeleton__bar--title' : '');
+      wrap.append(bar);
+    }
+    return wrap;
+  };
+  const srOnly = text => { const s = document.createElement('span'); s.className = 'sr-only'; s.textContent = text; return s; };
+  ['github-live-summary', 'github-live-languages'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && /Loading/.test(el.textContent)) el.replaceChildren(srOnly(el.textContent.trim()), skel('skeleton--card', 4));
+  });
+  const articles = document.getElementById('articles-container');
+  if (articles && !articles.children.length) {
+    articles.append(srOnly('Loading latest articles…'));
+    for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'blog-card skeleton-card'; c.append(skel('skeleton--card', 4)); articles.append(c); }
+  }
+  const cdGrid = document.getElementById('cd-grid');
+  if (cdGrid && !cdGrid.children.length) {
+    for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'skeleton-card'; c.append(skel('skeleton--card', 3)); cdGrid.append(c); }
+  }
+  const contrib = document.getElementById('contribGraph');
+  if (contrib && !contrib.querySelector('.contrib-grid, svg, canvas')) {
+    const grid = document.createElement('div');
+    grid.className = 'skeleton skeleton--contrib';
+    grid.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 52 * 4; i++) grid.append(document.createElement('span'));
+    contrib.append(grid);
+    const mo = new MutationObserver(() => {
+      if (contrib.querySelector('.contrib-grid, svg, canvas') || /unavailable|Snapshot/i.test(contrib.textContent)) { grid.remove(); mo.disconnect(); }
+    });
+    mo.observe(contrib, { childList: true, subtree: true });
+    setTimeout(() => { grid.remove(); mo.disconnect(); }, 20000);
+  }
+
+  /* 9. Back-to-top: scroll-progress ring + packet dot */
+  document.querySelectorAll('.back-to-top').forEach(btn => {
+    if (btn.querySelector('.btt-ring')) return;
+    const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ring.setAttribute('class', 'btt-ring');
+    ring.setAttribute('viewBox', '0 0 44 44');
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<circle class="btt-ring__track" cx="22" cy="22" r="19"></circle><circle class="btt-ring__progress" cx="22" cy="22" r="19"></circle><circle class="btt-ring__packet" r="3"></circle>';
+    btn.prepend(ring);
+  });
+  const updateRing = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, scrollY / total)) : 0;
+    document.querySelectorAll('.btt-ring__progress').forEach(c => {
+      const len = 2 * Math.PI * 19;
+      c.style.strokeDasharray = String(len);
+      c.style.strokeDashoffset = String(len * (1 - p));
+    });
+    document.querySelectorAll('.btt-ring__packet').forEach(dot => {
+      const a = -Math.PI / 2 + p * 2 * Math.PI;
+      dot.setAttribute('cx', String(22 + 19 * Math.cos(a)));
+      dot.setAttribute('cy', String(22 + 19 * Math.sin(a)));
+    });
+  };
+  let ringQueued = false;
+  const queueRing = () => { if (!ringQueued) { ringQueued = true; requestAnimationFrame(() => { ringQueued = false; updateRing(); }); } };
+  addEventListener('scroll', queueRing, { passive: true });
+  addEventListener('resize', queueRing);
+  updateRing();
+
+  /* 7. Palette polish: grouped headings + helpful empty state + popular first */
+  const palette = document.getElementById('command-palette');
+  if (palette) {
+    const input = palette.querySelector('#palette-input');
+    const results = palette.querySelector('#palette-results');
+    const decorate = () => {
+      if (!results) return;
+      const options = [...results.querySelectorAll('.palette-result')];
+      results.querySelectorAll('.palette-group').forEach(g => g.remove());
+      if (!options.length) {
+        if (input && input.value.trim() && !results.querySelector('.palette-empty')) {
+          const empty = document.createElement('p');
+          empty.className = 'palette-empty';
+          empty.textContent = 'No matches for "' + input.value.trim() + '". Try: projects, credentials, cybersecurity, contact, light.';
+          results.append(empty);
+        }
+        return;
+      }
+      let lastKind = null;
+      options.forEach(opt => {
+        const kind = opt.querySelector('.platform-tag')?.textContent || 'Results';
+        if (kind !== lastKind) {
+          const head = document.createElement('p');
+          head.className = 'palette-group';
+          head.textContent = kind;
+          head.setAttribute('aria-hidden', 'true');
+          opt.before(head);
+          lastKind = kind;
+        }
+      });
+    };
+    if (results) new MutationObserver(decorate).observe(results, { childList: true });
+  }
+});

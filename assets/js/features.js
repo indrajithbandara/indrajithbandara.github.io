@@ -167,3 +167,111 @@
     $$('main section[id]').forEach(s => io.observe(s));
   }
 })();
+/* ===== Items 7-10 enhancements (2026-12-17) ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = () => window.PortfolioPreferences?.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 8. Loading skeletons (removed automatically when real content replaces them) */
+  const skel = (cls, lines) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'skeleton ' + cls;
+    wrap.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < lines; i++) {
+      const bar = document.createElement('span');
+      bar.className = 'skeleton__bar' + (i === 0 ? ' skeleton__bar--title' : '');
+      wrap.append(bar);
+    }
+    return wrap;
+  };
+  const srOnly = text => { const s = document.createElement('span'); s.className = 'sr-only'; s.textContent = text; return s; };
+  ['github-live-summary', 'github-live-languages'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && /Loading/.test(el.textContent)) el.replaceChildren(srOnly(el.textContent.trim()), skel('skeleton--card', 4));
+  });
+  const articles = document.getElementById('articles-container');
+  if (articles && !articles.children.length) {
+    articles.append(srOnly('Loading latest articles…'));
+    for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'blog-card skeleton-card'; c.append(skel('skeleton--card', 4)); articles.append(c); }
+  }
+  const cdGrid = document.getElementById('cd-grid');
+  if (cdGrid && !cdGrid.children.length) {
+    for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'skeleton-card'; c.append(skel('skeleton--card', 3)); cdGrid.append(c); }
+  }
+  const contrib = document.getElementById('contribGraph');
+  if (contrib && !contrib.querySelector('.contrib-grid, svg, canvas')) {
+    const grid = document.createElement('div');
+    grid.className = 'skeleton skeleton--contrib';
+    grid.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 52 * 4; i++) grid.append(document.createElement('span'));
+    contrib.append(grid);
+    const mo = new MutationObserver(() => {
+      if (contrib.querySelector('.contrib-grid, svg, canvas') || /unavailable|Snapshot/i.test(contrib.textContent)) { grid.remove(); mo.disconnect(); }
+    });
+    mo.observe(contrib, { childList: true, subtree: true });
+    setTimeout(() => { grid.remove(); mo.disconnect(); }, 20000);
+  }
+
+  /* 9. Back-to-top: scroll-progress ring + packet dot */
+  document.querySelectorAll('.back-to-top').forEach(btn => {
+    if (btn.querySelector('.btt-ring')) return;
+    const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ring.setAttribute('class', 'btt-ring');
+    ring.setAttribute('viewBox', '0 0 44 44');
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<circle class="btt-ring__track" cx="22" cy="22" r="19"></circle><circle class="btt-ring__progress" cx="22" cy="22" r="19"></circle><circle class="btt-ring__packet" r="3"></circle>';
+    btn.prepend(ring);
+  });
+  const updateRing = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, scrollY / total)) : 0;
+    document.querySelectorAll('.btt-ring__progress').forEach(c => {
+      const len = 2 * Math.PI * 19;
+      c.style.strokeDasharray = String(len);
+      c.style.strokeDashoffset = String(len * (1 - p));
+    });
+    document.querySelectorAll('.btt-ring__packet').forEach(dot => {
+      const a = -Math.PI / 2 + p * 2 * Math.PI;
+      dot.setAttribute('cx', String(22 + 19 * Math.cos(a)));
+      dot.setAttribute('cy', String(22 + 19 * Math.sin(a)));
+    });
+  };
+  let ringQueued = false;
+  const queueRing = () => { if (!ringQueued) { ringQueued = true; requestAnimationFrame(() => { ringQueued = false; updateRing(); }); } };
+  addEventListener('scroll', queueRing, { passive: true });
+  addEventListener('resize', queueRing);
+  updateRing();
+
+  /* 7. Palette polish: grouped headings + helpful empty state + popular first */
+  const palette = document.getElementById('command-palette');
+  if (palette) {
+    const input = palette.querySelector('#palette-input');
+    const results = palette.querySelector('#palette-results');
+    const decorate = () => {
+      if (!results) return;
+      const options = [...results.querySelectorAll('.palette-result')];
+      results.querySelectorAll('.palette-group').forEach(g => g.remove());
+      if (!options.length) {
+        if (input && input.value.trim() && !results.querySelector('.palette-empty')) {
+          const empty = document.createElement('p');
+          empty.className = 'palette-empty';
+          empty.textContent = 'No matches for "' + input.value.trim() + '". Try: projects, credentials, cybersecurity, contact, light.';
+          results.append(empty);
+        }
+        return;
+      }
+      let lastKind = null;
+      options.forEach(opt => {
+        const kind = opt.querySelector('.platform-tag')?.textContent || 'Results';
+        if (kind !== lastKind) {
+          const head = document.createElement('p');
+          head.className = 'palette-group';
+          head.textContent = kind;
+          head.setAttribute('aria-hidden', 'true');
+          opt.before(head);
+          lastKind = kind;
+        }
+      });
+    };
+    if (results) new MutationObserver(decorate).observe(results, { childList: true });
+  }
+});

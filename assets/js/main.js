@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
   const $=id=>document.getElementById(id),root=document.documentElement;
   const year=$('year');if(year)year.textContent=new Date().getFullYear();
-  const clock=$('localTime');if(clock){const tick=()=>{try{clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'}).format(new Date());}catch{clock.textContent='';}};tick();setInterval(tick,30000);}
+  const clock=$('localTime');if(clock){const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const tick=()=>{try{clock.textContent=fmt.format(new Date());}catch{clock.textContent='';}};let timer=null;const start=()=>{tick();if(!timer)timer=setInterval(tick,1000);};const stop=()=>{if(timer){clearInterval(timer);timer=null;}};document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start();}
   const nav=$('nav'),toggle=$('navToggle'),links=$('navLinks'),top=$('backToTop');
   function closeNav(){links?.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false');}
   if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('is-open')){closeNav();toggle.focus();}});}
