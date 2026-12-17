@@ -1667,3 +1667,19 @@ html[data-motion="reduce"] .footer__destination.packet-pop{animation:none}
 :root[data-theme="light"][data-scheme="solarized"]{--bg:#fdf6e3;--bg-alt:#eee8d5;--surface:#fffdf4;--surface-2:#eee8d5;--border:#a99a72;--border-strong:#7d7460;--text:#073642;--text-body:#24444d;--text-dim:#43565c;--text-faint:#43565c;--accent:#0b6e63;--accent-dim:#2a7a70;--accent-soft:#0b6e63;--accent-glow:rgba(11,110,99,.10);--on-accent:#ffffff;--term-flag:#8a5a12}
 :root[data-theme="light"]:not([data-scheme]){--border:#A99B7C;--border-strong:#857650}
 :root[data-theme="light"] :is(.bento-card,.project-card,.achieve-card,.rec-card,.cert-card,.teaching-card,.timeline__card,.now-card,.contrib-card){box-shadow:0 12px 30px -16px rgba(74,62,38,.38),0 2px 8px -3px rgba(74,62,38,.24)}
+
+/* 01-04: hero frame, spacing, buttons, scrollbar (2026-12-17) */
+.hero__portrait-frame{position:relative;border-color:var(--accent-dim);box-shadow:0 0 0 1px var(--accent-glow),0 18px 44px -18px rgba(0,0,0,.55)}
+.hero__portrait-frame::before{content:"● ● ●  indrajith@portfolio: ~/portrait";display:block;padding:8px 14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--accent);background:var(--surface);border-bottom:1px solid var(--border)}
+.hero__portrait-frame::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(var(--accent),var(--accent)) top left/18px 2px,linear-gradient(var(--accent),var(--accent)) top left/2px 18px,linear-gradient(var(--accent),var(--accent)) bottom right/18px 2px,linear-gradient(var(--accent),var(--accent)) bottom right/2px 18px;background-repeat:no-repeat;opacity:.85}
+.section{padding:84px 0}
+@media(max-width:760px){.section{padding:52px 0}}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:none){.btn--solid:hover,.btn--ghost:hover,.btn--outline:hover{transform:none;box-shadow:none}}
+html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+@media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
