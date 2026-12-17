@@ -1558,32 +1558,17 @@ document.addEventListener('DOMContentLoaded', () => {
     /* No timer here: the fetch in the graph block removes this skeleton on success or failure. */
   }
 
-  /* 9. Back-to-top: scroll-progress ring + packet dot */
   document.querySelectorAll('.back-to-top').forEach(btn => {
-    if (btn.querySelector('.btt-ring')) return;
-    const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    ring.setAttribute('class', 'btt-ring');
-    ring.setAttribute('viewBox', '0 0 44 44');
-    ring.setAttribute('aria-hidden', 'true');
-    ring.innerHTML = '<circle class="btt-ring__track" cx="22" cy="22" r="19"></circle><circle class="btt-ring__progress" cx="22" cy="22" r="19"></circle><circle class="btt-ring__packet" r="3"></circle>';
-    btn.prepend(ring);
+    if (!btn.querySelector('.btt-ring')) btn.innerHTML = '<svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="btt-ring__track" cx="22" cy="22" r="19"/><circle class="btt-ring__progress" cx="22" cy="22" r="19"/><circle class="btt-ring__packet" r="2.3"/></svg><span class="btt-mid" aria-hidden="true"><i>↑</i><b>0%</b></span>';
   });
-  const updateRing = () => {
-    const total = document.documentElement.scrollHeight - innerHeight;
-    const p = total > 0 ? Math.min(1, Math.max(0, scrollY / total)) : 0;
-    document.querySelectorAll('.btt-ring__progress').forEach(c => {
-      const len = 2 * Math.PI * 19;
-      c.style.strokeDasharray = String(len);
-      c.style.strokeDashoffset = String(len * (1 - p));
-    });
-    document.querySelectorAll('.btt-ring__packet').forEach(dot => {
-      const a = -Math.PI / 2 + p * 2 * Math.PI;
-      dot.setAttribute('cx', String(22 + 19 * Math.cos(a)));
-      dot.setAttribute('cy', String(22 + 19 * Math.sin(a)));
-    });
+  const rings = document.querySelectorAll('.back-to-top'), updateRing = () => {
+    const t = document.documentElement.scrollHeight - innerHeight, p = t > 0 ? Math.min(1, Math.max(0, scrollY / t)) : 0, len = 119.38, a = -1.571 + p * 6.283;
+    rings.forEach(r => { const c = r.querySelector('.btt-ring__progress'); if (!c) return; c.style.strokeDasharray = len; c.style.strokeDashoffset = len * (1 - p);
+      const d = r.querySelector('.btt-ring__packet'); d.setAttribute('cx', 22 + 19 * Math.cos(a)); d.setAttribute('cy', 22 + 19 * Math.sin(a));
+      r.querySelector('.btt-mid b').textContent = Math.round(p * 100) + '%'; });
   };
-  let ringQueued = false;
-  const queueRing = () => { if (!ringQueued) { ringQueued = true; requestAnimationFrame(() => { ringQueued = false; updateRing(); }); } };
+  let ringQueued;
+  const queueRing = () => { if (!ringQueued) { ringQueued = 1; requestAnimationFrame(() => { ringQueued = 0; updateRing(); }); } };
   addEventListener('scroll', queueRing, { passive: true });
   addEventListener('resize', queueRing);
   updateRing();
