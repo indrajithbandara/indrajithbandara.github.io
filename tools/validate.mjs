@@ -50,7 +50,7 @@ assert.ok(stops.includes('credential-timeline'),'Tour lost the credential timeli
 const homeCss=readFileSync('assets/css/home.css','utf8');
 const bareSizes=homeCss.split('\n').filter(l=>/font-size\s*:/.test(l)&&!l.includes('--font-scale')&&!l.includes('font-size:0')&&!l.includes('never scaled')&&!l.includes('[data-text-size')&&!l.includes('.text-size__label')&&!l.includes('.ctl-table'));
 assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSizes.join(' | '));
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html']){
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html','lab/index.html']){
   const dir=page.split('/')[0]+'/';
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="(\.\.\/assets\/[^"#]+)"/g))assert.ok(existsSync(m[1].replace('../','')),'Missing subpage asset in '+page+': '+m[1]);
 }

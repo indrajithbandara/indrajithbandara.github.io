@@ -44,6 +44,7 @@
     ['Research', '/research/', 'research publications papers forgotten networks security posture rti'],
     ['All Recommendations', '/recommendations/', 'recommendations all testimonials'],
     ['Feeds & Subscriptions', '/feeds/', 'feeds rss atom json subscribe'],
+    ['Networking Lab', '/lab/', 'lab subnet subnetting vlsm calculator ports packet practice ccna'],
     ['Accessibility', '/accessibility/', 'accessibility a11y statement keyboard']
   ];
 
