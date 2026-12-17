@@ -1689,3 +1689,25 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
 .field-error{margin:6px 0 0;font-family:var(--font-mono);font-size:13px;color:#e5484d}
 .contact-form [aria-invalid="true"]{border-color:#e5484d!important}
 .install-help{font-family:var(--font-mono);font-size:13px;color:var(--accent-soft)}
+
+/* ===== Desktop QA fixes (2026-12-17) ===== */
+.nav__inner{gap:32px}
+.nav__logo{flex:0 0 auto;margin-right:8px}
+.nav__links{gap:22px}
+.nav__actions{gap:16px;margin-left:8px}
+.project-card__tags{gap:10px}
+@keyframes sec-tag-pop{from{transform:scale(.85);opacity:0}60%{transform:scale(1.06);opacity:1}to{transform:scale(1);opacity:1}}
+#projects.sec-motion-in .project-card__tags span{animation-name:sec-tag-pop}
+.contrib-grid{width:100%;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(7,auto)}
+.contrib-cell{width:auto;height:auto;aspect-ratio:1}
+.ghstats__grid{align-items:start}
+.footer__signature,.footer__signature-tagline,.footer__sinhala{text-align:center}
+.cd-card{height:100%}
+.cd-card .btn{margin-top:auto}
+@media(min-width:900px){
+  .section{padding:84px 0}
+  #projects .projects__grid,#social .projects__grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-inline:auto}
+  .timeline{max-width:920px}
+  .cd-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
