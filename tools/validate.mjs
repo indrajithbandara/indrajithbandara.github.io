@@ -24,4 +24,34 @@ for(const icon of manifest.icons)assert.ok(existsSync(icon.src));assert.equal(ma
 for(const file of ['assets/js/platform-data.js','assets/js/platform.js','assets/js/platform-shell.js','assets/js/preferences.js','sw.js']){const code=readFileSync(file,'utf8');assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(code),'Unsafe dynamic execution/rendering: '+file);}
 assert.ok(!readFileSync('sw.js','utf8').includes('academic_transcript'));assert.ok(existsSync('assets/images/business-card-qr.png'));
 const rec=readFileSync('recommendations/index.html','utf8');const count=Number(rec.match(/<!-- REC:summary:START --><strong>(\d+)<\/strong>/)?.[1]);assert.equal((rec.match(/class="rec-card"/g)||[]).length,count,'Public archive count mismatch');assert.ok((html.match(/class="rec-card"/g)||[]).length<=6,'Featured count exceeds six');assert.ok(!existsSync('Recommendations_Received.csv')&&!existsSync('recommendation-approval-ledger.json')&&!existsSync('recommendations-private'),'Private recommendations must not be in the repository');
+
+/* Sections can't drift apart again (2026-12-17): the palette's canonical
+   list and the 404's static list must both cover every homepage section,
+   in both directions, and tour stops must be real sections in page order. */
+const sectionIds=[...html.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
+const dataJs=readFileSync('assets/js/platform-data.js','utf8');
+const canonical=new Set([...dataJs.matchAll(/index\.html#([a-z-]+)/g)].map(m=>m[1]));
+const findJs=readFileSync('assets/js/404.js','utf8');
+const findIds=new Set([...findJs.matchAll(/'\/#([a-z-]+)'/g)].map(m=>m[1]));
+if(findJs.includes("['Homepage', '/',"))findIds.add('home');
+for(const [name,found] of [['platform-data.js sections',canonical],['404.js PAGES',findIds]]){
+  assert.deepEqual(sectionIds.filter(id=>!found.has(id)),[],name+' is missing homepage sections');
+  assert.deepEqual([...found].filter(id=>!sectionIds.includes(id)),[],name+' points at sections that no longer exist');
+}
+const tourJs=readFileSync('assets/js/tour.js','utf8');
+const stops=[...tourJs.matchAll(/^\s{4}\['([a-z-]+)', '\$/gm)].map(m=>m[1]);
+assert.ok(stops.length>1,'Tour stops did not parse — check the STOPS format');
+assert.ok(stops.every(id=>sectionIds.includes(id)),'Tour stop is not a real section');
+assert.deepEqual(stops,[...stops].sort((a,b)=>sectionIds.indexOf(a)-sectionIds.indexOf(b)),'Tour stops must follow page order');
+assert.ok(stops.includes('credential-timeline'),'Tour lost the credential timeline');
+/* home.css carries text-size scaling in its own declarations now, so a bare
+   font-size would silently stop scaling. Deliberately fixed sizes carry a
+   comment or live in the allowlist below. */
+const homeCss=readFileSync('assets/css/home.css','utf8');
+const bareSizes=homeCss.split('\n').filter(l=>/font-size\s*:/.test(l)&&!l.includes('--font-scale')&&!l.includes('font-size:0')&&!l.includes('never scaled')&&!l.includes('[data-text-size')&&!l.includes('.text-size__label')&&!l.includes('.ctl-table'));
+assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSizes.join(' | '));
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html']){
+  const dir=page.split('/')[0]+'/';
+  for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="(\.\.\/assets\/[^"#]+)"/g))assert.ok(existsSync(m[1].replace('../','')),'Missing subpage asset in '+page+': '+m[1]);
+}
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

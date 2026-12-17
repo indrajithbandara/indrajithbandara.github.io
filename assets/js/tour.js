@@ -1,4 +1,4 @@
-/* tour.js — "$ tour --guided": a ten-stop packet trace through the
+/* tour.js — "$ tour --guided": an eleven-stop packet trace through the
    portfolio, in real page order. A non-modal caption card scrolls to
    each section and says, in one or two lines, why it's worth a look.
 
@@ -34,6 +34,8 @@
       'Skills are grouped by credential evidence rather than self-scored bars. Open a card to see what actually sits behind each topic.'],
     ['badges', '$ ls ./credentials', 'Digital Credentials Center',
       'A searchable directory of 280 credential records from the official Credly transcript dated 22 November 2026, expired ones included and labelled. Filters, sorting and exports all run in your browser.'],
+    ['credential-timeline', '$ git log --credentials --stat', 'How the learning grew',
+      'It started with Google Analytics in 2019, turned to networking in March 2021, and peaked at 81 records in 2023. Pick a year to see what was actually earned in it.'],
     ['projects', '$ ls ./projects --tree', 'Featured projects',
       'Privacy Lock for Android, plus Undisturbed and NetIntel AI in development. The GitHub statistics just above this section load live from the public profile.'],
     ['teaching', '$ ./teach --impact', 'Teaching and training',
@@ -76,7 +78,7 @@
     card.querySelector('.tour__text').textContent = text;
     card.querySelector('.tour__hop').textContent =
       `hop ${String(at + 1).padStart(2, '0')}/${String(stops.length).padStart(2, '0')} · ${id}`;
-    /* Packet-trace dots: decorative, because ten extra tab stops
+    /* Packet-trace dots: decorative, because eleven extra tab stops
        would punish keyboard visitors. The hop counter above says
        the same thing in words. */
     [...card.querySelector('.tour__dots').children].forEach((d, i) => {
@@ -197,8 +199,7 @@
   /* Discoverable entry points (footer button, and anything else
      carrying the attribute). The terminal command and the palette
      entry call PortfolioTour.start() directly. */
-  document.querySelectorAll('[data-start-tour]').forEach(b =>
-    b.addEventListener('click', () => start()));
+  /* The loader in home.js owns the buttons, since this file only arrives when someone asks for the tour. */
 
   window.PortfolioTour = { start, end, get open() { return Boolean(card); } };
 })();

@@ -13,9 +13,8 @@
    A small static list of the site's pages and homepage sections, kept
    here rather than fetched, so the search works offline, works when
    the network is the thing that's broken, and never sends a query
-   anywhere. Section ids and page paths mirror the targets registry in
-   features.js and sitemap.xml; if a section is renamed there, rename
-   it here too. */
+   anywhere. Section ids mirror platform-data.js, and tools/validate.mjs fails
+   if this list and the homepage sections drift apart again. */
 (() => {
   const PAGES = [
     ['Homepage', '/', 'home start indrajith bandara portfolio'],
@@ -27,6 +26,7 @@
     ['Credentials & Learning', '/#certifications', 'certifications credentials courses badges credly'],
     ['Education', '/#education', 'education study qualifications'],
     ['Digital Credentials Center', '/#badges', 'badges credentials directory credly'],
+    ['Credential Timeline', '/#credential-timeline', 'credential timeline how the learning grew years credly 2019 2023 chart'],
     ['GitHub Statistics', '/#github-stats', 'github statistics contributions code repositories'],
     ['Featured Projects', '/#projects', 'projects privacy lock undisturbed netintel open source'],
     ['Work With Me', '/#services', 'services work with me hire consulting'],

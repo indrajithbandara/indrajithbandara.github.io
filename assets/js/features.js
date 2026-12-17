@@ -16,22 +16,7 @@
     });
   }
 
-  /* ---------- sections registry (palette + shortcuts) ---------- */
-  const targets = [
-    ['home', 'Home'], ['overview', 'Platform Architecture'], ['terminal', 'Interactive Terminal'],
-    ['about', 'About'], ['now', 'Now'], ['skills', 'Technical Skills'],
-    ['experience', 'Professional Focus'], ['certifications', 'Credentials & Learning'],
-    ['education', 'Education'], ['badges', 'Digital Credentials Center'],
-    ['github-stats', 'GitHub Statistics'], ['projects', 'Featured Projects'],
-    ['services', 'Work With Me'], ['teaching', 'Teaching & Training'],
-    ['achievements', 'Achievements'], ['blog', 'Latest Writing'],
-    ['recommendations', 'Voices of My Professional Network'], ['cv', 'CV'],
-    ['social', 'Connect With Me'], ['privacy', 'Privacy & Security'], ['contact', 'Contact']
-  ].filter(([id]) => document.getElementById(id));
-  const pages = [
-    ['platform.html', 'Technology Platform'], ['research/', 'Research'],
-    ['recommendations/', 'All Recommendations'], ['feeds/', 'Feeds & Subscriptions']
-  ];
+  /* Sections live in platform-data.js, checked by tools/validate.mjs. A second list here went stale and nothing read it. */
   const go = href => {
     if (href.startsWith('#')) {
       document.querySelector(href)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
@@ -240,7 +225,7 @@
       if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
       history.unshift(raw.trim()); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
-      if (key === 'tour') { if (!window.PortfolioTour?.start()) print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); else print('Starting the guided tour — ten hops, about a minute. Esc leaves at any stop.'); return; }
+      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — eleven hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
       if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */
@@ -300,7 +285,7 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); histAt = Math.max(-1, histAt - 1); termInput.value = histAt < 0 ? '' : history[histAt]; }
     });
     $$('.iterm__chip').forEach(chip =>
-      chip.addEventListener('click', () => { run(chip.dataset.cmd); termInput.focus(); }));
+      chip.addEventListener('click', () => { if (chip.dataset.cmd) { run(chip.dataset.cmd); termInput.focus(); } }));
   }
 
   /* ---------- contribution graph (cached, honest fallback) ---------- */
@@ -322,7 +307,7 @@
         cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
         grid.append(cell);
       }
-      contrib.innerHTML = '';
+      const heading = contrib.querySelector('h3'); contrib.innerHTML = ''; if (heading) contrib.append(heading);
       const scroll = document.createElement('div');
       scroll.className = 'contrib-scroll'; scroll.append(grid);
       const p = document.createElement('p');
@@ -334,15 +319,27 @@
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
     if (cached?.data) render(cached.data, 'cached ' + cached.date);
+    /* The fetch owns the outcome (2026-12-17): the old MutationObserver
+       waited for words the fallback never says, so a fast failure left the
+       skeleton up for 20 seconds. A cached grid survives a failed refresh. */
+    const fail = () => {
+      contrib.querySelector('.skeleton--contrib')?.remove();
+      if (!contrib.querySelector('.contrib-grid') && !contrib.querySelector('.contrib-note')) {
+        const p = document.createElement('p');
+        p.className = 'contrib-note';
+        p.textContent = 'The live graph could not be loaded just now — the link above has the current one.';
+        contrib.append(p);
+      }
+    };
     const load = () => fetch('https://github-contributions-api.jogruber.de/v4/indrajithbandara?y=last',
-      { signal: AbortSignal.timeout(8000) })
+      { signal: AbortSignal.timeout(6000) })
       .then(r => { if (!r.ok) throw Error('unavailable'); return r.json(); })
       .then(data => {
         const date = new Date().toISOString().slice(0, 10);
         try { localStorage.setItem(KEY, JSON.stringify({ date, data })); } catch (_) {}
-        render(data, 'source: public GitHub profile via github-contributions-api · ' + date);
+        if (!render(data, 'source: public GitHub profile via github-contributions-api · ' + date)) fail();
       })
-      .catch(() => { /* fallback link card stays in the HTML */ });
+      .catch(fail);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); }
@@ -420,11 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 52 * 7; i++) grid.append(document.createElement('span'));
     contrib.append(grid);
-    const mo = new MutationObserver(() => {
-      if (contrib.querySelector('.contrib-grid, svg, canvas') || /unavailable|Snapshot/i.test(contrib.textContent)) { grid.remove(); mo.disconnect(); }
-    });
-    mo.observe(contrib, { childList: true, subtree: true });
-    setTimeout(() => { grid.remove(); mo.disconnect(); }, 20000);
+    /* No timer here: the fetch in the graph block removes this skeleton on success or failure. */
   }
 
   /* 9. Back-to-top: scroll-progress ring + packet dot */

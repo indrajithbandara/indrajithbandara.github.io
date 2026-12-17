@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Accessibility Statement — Indrajith Bandara">
 <meta property="og:description" content="Keyboard navigation, reduced motion, colour schemes, screen readers and offline use on this portfolio — honestly, including the limits.">
-<script src="../assets/js/preferences.js"></script><link rel="stylesheet" href="../assets/css/style.css"><style>main{max-width:46rem;margin:3rem auto;padding:0 1.25rem;line-height:1.65}main a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}main li{margin:.4rem 0}main kbd{font:600 12px var(--font-mono);background:var(--surface);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:1px 6px}</style>
+<script src="../assets/js/preferences.js"></script><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/text-size.css"><script src="../assets/js/text-size.js" defer></script><style>main{max-width:46rem;margin:3rem auto;padding:0 1.25rem;line-height:1.65}main a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}main li{margin:.4rem 0}main kbd{font:600 calc(12px * var(--font-scale,1)) var(--font-mono);background:var(--surface);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:1px 6px}</style>
 </head>
 <body>
 <main>
@@ -58,6 +58,7 @@
 
 <h2>Tell me if something gets in your way</h2>
 <p>If any part of this site is hard to read, reach or operate, I want to know — the page, what you were using, and what happened is plenty. Use the <a href="../#contact">contact section</a> or email <a href="mailto:me@indrajithbandara.is-a.dev">me@indrajithbandara.is-a.dev</a>. If you need something here in another format — plain text, larger print, a summary of a chart — ask and I'll do my best to provide it.</p>
+<div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelPage">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelPage"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
 <p><a href="/">Back to home</a></p>
 </main>
 </body>

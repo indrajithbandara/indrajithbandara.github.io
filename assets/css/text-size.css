@@ -265,3 +265,10 @@ html[data-text-size="120"] .btn{white-space:normal;text-align:center}
   html[data-text-size="110"] .nav__actions,html[data-text-size="120"] .nav__actions{gap:4px}
   html[data-text-size="110"] .nav .palette-launch,html[data-text-size="120"] .nav .palette-launch{padding:5px 6px}
 }
+
+/* Guards for the pages that joined text sizing on 2026-12-17. The generator
+   dropped font-size:0, which resurrected initials over the packet-trace
+   avatar; and inherited inputs need the same 16px floor the terminal has,
+   or iOS zooms the page on focus at 90%. */
+.rec-avatar{font-size:0}
+:is(.platform-field,.rec-controls,.credential-controls,.cd-controls) :is(input,select,textarea){font-size:max(16px,calc(16px * var(--font-scale,1)))}

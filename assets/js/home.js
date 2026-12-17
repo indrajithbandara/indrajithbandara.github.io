@@ -62,8 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderProfile(u, note) {
     render(summary, 'GitHub profile',
       [['Public repositories', u.public_repos], ['Followers', u.followers], ['Following', u.following]], note);
-    const f = document.getElementById('ghFollowers');
-    if (f) f.textContent = u.followers;
   }
   async function profile() {
     const cached = readCache();
@@ -933,31 +931,25 @@ document.addEventListener('DOMContentLoaded',()=>{
 (()=>{
   const owner='indrajithbandara',site='https://indrajithbandara.is-a.dev/';
   const sections=[
-    ['About','Professional profile · networking, cybersecurity, artificial intelligence and cloud computing','index.html#about'],['Skills','Technical skills and independent professional learning','index.html#skills'],['Professional focus','Cisco instruction and advisory work as described in the public Credly profile; independent professional development','index.html#experience'],['Education','NVQ Level 4 Computer Network Technician · Technical College, Bandarawela · 2019 training','index.html#education'],['Credentials','Historical transcript records, public badge verification and filters','index.html#badges'],['Projects','Portfolio and open-source project showcase','platform.html#projects'],['Teaching','Instructor development and technology education','index.html#teaching'],['Achievements','Professional learning and vocational qualifications','index.html#achievements'],['Articles','Public technical articles and DEV Community','platform.html#research'],['Recommendations','Voices of My Professional Network','recommendations/'],['Contact','Professional contact and collaboration','platform.html#contact'],['Privacy','Privacy and security notice','index.html#privacy'],['Dashboard','Professional statistics and evidence','platform.html#dashboard'],['Learning journey','Credential history and vocational milestones','platform.html#journey'],['Knowledge graph','Inferred domains, issuer and credential relationships','platform.html#graph'],['Skills matrix','Evidence-based skill categories','platform.html#skills'],['Issuers','Issuer directory and credential collections','platform.html#issuers'],['Release center','Public GitHub release information','platform.html#releases'],['Activity','Chronological public learning and project activity','platform.html#activity'],['Digital business card','Public professional links, QR and vCard','platform.html#card'],['Changelog','Public website changes','platform.html#changelog'],['Terminal','Simulated portfolio commands','platform.html#terminal']
+    ['Home','Indrajith Bandara · networking, cybersecurity, cloud and AI','index.html#home'],['Overview','Platform architecture at a glance','index.html#overview'],['Interactive terminal','Type commands — help, whoami, logo, tour','index.html#terminal'],['Now','What I am doing now','index.html#now'],['Certifications','Course certificates and learning paths','index.html#certifications'],['Credential timeline','How the learning grew, year by year · 280 Credly records, 2019 to 2026','index.html#credential-timeline'],['GitHub statistics','Live public profile and contribution graph','index.html#github-stats'],['Featured projects','Privacy Lock, Undisturbed and NetIntel AI','index.html#projects'],['Work with me','Teaching, training and advisory services','index.html#services'],['Latest writing','Recent articles on DEV Community','index.html#blog'],['Voices of my professional network','Recommendations from students and colleagues','index.html#recommendations'],['Find me online','LinkedIn, GitHub, Credly and writing profiles','index.html#social'],['CV','cat cv.txt · downloadable CV','index.html#cv'],['Get in touch','Contact form and email','index.html#contact'],['About','Professional profile · networking, cybersecurity, artificial intelligence and cloud computing','index.html#about'],['Skills','Technical skills and independent professional learning','index.html#skills'],['Professional focus','Cisco instruction and advisory work as described in the public Credly profile; independent professional development','index.html#experience'],['Education','NVQ Level 4 Computer Network Technician · Technical College, Bandarawela · 2019 training','index.html#education'],['Credentials','Historical transcript records, public badge verification and filters','index.html#badges'],['Projects','Portfolio and open-source project showcase','platform.html#projects'],['Teaching','Instructor development and technology education','index.html#teaching'],['Achievements','Professional learning and vocational qualifications','index.html#achievements'],['Articles','Public technical articles and DEV Community','platform.html#research'],['Recommendations','Voices of My Professional Network','recommendations/'],['Contact','Professional contact and collaboration','platform.html#contact'],['Privacy','Privacy and security notice','index.html#privacy'],['Dashboard','Professional statistics and evidence','platform.html#dashboard'],['Learning journey','Credential history and vocational milestones','platform.html#journey'],['Knowledge graph','Inferred domains, issuer and credential relationships','platform.html#graph'],['Skills matrix','Evidence-based skill categories','platform.html#skills'],['Issuers','Issuer directory and credential collections','platform.html#issuers'],['Release center','Public GitHub release information','platform.html#releases'],['Activity','Chronological public learning and project activity','platform.html#activity'],['Digital business card','Public professional links, QR and vCard','platform.html#card'],['Changelog','Public website changes','platform.html#changelog'],['Terminal','Simulated portfolio commands','platform.html#terminal']
   ].map(([title,description,url])=>({kind:'Section',title,description,url}));
-  const milestones=[{date:'2019',title:'Computer Network Technician training',description:'Technical College, Bandarawela · NVQ Level 4 vocational training',source:'Confirmed vocational qualification',url:'index.html#education'},{date:'2020-10-02',title:'NVQ Level 4 assessment',description:'Computer Network Technician assessment',source:'Confirmed vocational qualification',url:'index.html#education'},{date:'2026-11-13',title:'NVQ Level 4 certificate received',description:'Certificate physically collected at Technical College, Bandarawela',source:'Confirmed vocational qualification',url:'index.html#education'},{date:'2026-11-25',title:'Portfolio motion and credential modernization',description:'Public source, quality validation and GitHub Pages deployment',source:'Public GitHub PR #4 and #5',url:'https://github.com/indrajithbandara/indrajithbandara.github.io/pull/5'}];
-  const projectInfo=[{name:'Portfolio Website',slug:'indrajithbandara.github.io',description:'Professional technology portfolio and public credential directory.',problem:'Present professional learning and public work with transparent evidence.',objectives:'Accessible, fast, trustworthy portfolio.',stack:'HTML, CSS, Vanilla JavaScript, GitHub Pages',architecture:'Static pages, public JSON, browser-side rendering and public API integrations.',status:'Published website',features:'Credential search, analytics, exports, responsive interface and motion system.',security:'Strict CSP, safe DOM rendering, no public access tokens.',limitations:'Credential status reflects source data; public APIs can be unavailable.',web:site},{name:'Undisturbed',slug:'undisturbed',description:'Android app tracking protection project in development.',problem:'App tracking and privacy concerns.',objectives:'Explore app-level privacy protection.',stack:'Android; implementation details are not asserted here.',architecture:'Not independently validated; public documentation only if available.',status:'In development',features:'Project scope: app tracking protection. Core protection functionality is not independently validated.',security:'Privacy and protection claims require functional validation.',limitations:'No production-readiness claim.'},{name:'Privacy Lock',slug:'Privacy-Lock-App',description:'Privacy-focused Android project.',problem:'Protect access to apps and personal privacy.',objectives:'Explore privacy controls and app protection.',stack:'Android; implementation details are not asserted here.',architecture:'Public repository documentation where available.',status:'Development / validation',features:'No unverified feature or release claim.',security:'Protection and authentication require independent validation.',limitations:'Production status not independently established.'}];
-  const by=(items,key)=>items.reduce((out,r)=>{for(const v of [].concat(r[key]??[]))out.set(v,(out.get(v)||0)+1);return out;},new Map());
-  const sorted=(m)=>[...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])));
+  const milestones=[{title:'Computer Network Technician training',description:'Technical College, Bandarawela · NVQ Level 4 vocational training',url:'index.html#education'},{title:'NVQ Level 4 assessment',description:'Computer Network Technician assessment',url:'index.html#education'},{title:'NVQ Level 4 certificate received',description:'Certificate physically collected at Technical College, Bandarawela',url:'index.html#education'},{title:'Portfolio motion and credential modernization',description:'Public source, quality validation and GitHub Pages deployment',url:'https://github.com/indrajithbandara/indrajithbandara.github.io/pull/5'}];
+  const projectInfo=[{name:'Portfolio Website',slug:'indrajithbandara.github.io',description:'Professional technology portfolio and public credential directory.',web:site},{name:'Undisturbed',slug:'undisturbed',description:'Android app tracking protection project in development.'},{name:'Privacy Lock',slug:'Privacy-Lock-App',description:'Privacy-focused Android project.'}];
   function safeExternal(value,hosts){try{const u=new URL(value);return u.protocol==='https:'&&hosts.includes(u.hostname)&&!u.username&&!u.password?u.href:null;}catch{return null;}}
-  const idLink=id=>'platform.html#credential/'+encodeURIComponent(id),issuerLink=issuer=>'platform.html#issuer/'+encodeURIComponent(issuer);
+  const idLink=id=>'platform.html#credential/'+encodeURIComponent(id);
   let credentialsPromise;
-  let dashboardPromise;
-  function dashboard(){return dashboardPromise??=fetch('dashboard-summary.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Dashboard data unavailable');return r.json();}).catch(e=>{dashboardPromise=null;throw e;});}
   function credentials(){return credentialsPromise??=fetch('credential-directory.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Credential data unavailable');return r.json();}).then(d=>{if(!Array.isArray(d.records))throw Error('Invalid credential data');return d;}).catch(e=>{credentialsPromise=null;throw e;});}
   const cache=new Map(),inflight=new Map();
   function cacheRead(key){if(cache.has(key))return cache.get(key);try{const v=JSON.parse(sessionStorage.getItem('ib-public-v1-'+key));if(v&&Number.isFinite(v.at)&&v.data!==undefined)return v;}catch{}return null;}
   function cached(key,url,validate){const old=cacheRead(key);if(old&&Date.now()-old.at<600000)return Promise.resolve({...old,source:'cached public snapshot'});if(inflight.has(key))return inflight.get(key);const p=fetch(url,{signal:AbortSignal.timeout(8000),credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Public API '+r.status);return r.json();}).then(raw=>{const value={data:validate(raw),at:Date.now()};cache.set(key,value);try{sessionStorage.setItem('ib-public-v1-'+key,JSON.stringify(value));}catch{}return {...value,source:'live public API'};}).catch(e=>old?{...old,source:'stale public cache (API unavailable)'}:{data:null,at:null,source:'API unavailable',error:e.message}).finally(()=>inflight.delete(key));inflight.set(key,p);return p;}
   function repos(){return cached('repos','https://api.github.com/users/'+owner+'/repos?type=owner&sort=updated&per_page=100',raw=>{if(!Array.isArray(raw))throw Error('Invalid repository response');return raw.filter(r=>r.private===false&&r.owner?.login?.toLowerCase()===owner&&typeof r.name==='string'&&/^[\w.-]+$/.test(r.name)&&safeExternal(r.html_url,['github.com'])&&new URL(r.html_url).pathname.toLowerCase()==='/'+owner+'/'+r.name.toLowerCase()).map(r=>({name:r.name,description:r.description||'',url:r.html_url,stars:Number(r.stargazers_count)||0,forks:Number(r.forks_count)||0,language:r.language||null,updated:r.updated_at||null,fork:!!r.fork,archived:!!r.archived}));});}
-  function profile(){return cached('profile','https://api.github.com/users/'+owner,raw=>{if(raw.login?.toLowerCase()!==owner||![raw.public_repos,raw.followers,raw.following].every(Number.isFinite))throw Error('Invalid profile response');return {publicRepos:raw.public_repos,followers:raw.followers,following:raw.following};});}
   function articles(){return cached('articles','https://dev.to/api/articles?username='+owner+'&per_page=40',raw=>{if(!Array.isArray(raw))throw Error('Invalid article response');return raw.filter(a=>safeExternal(a.url,['dev.to'])&&typeof a.title==='string').map(a=>({title:a.title,description:a.description||'',url:a.url,published:a.published_at||null,tags:Array.isArray(a.tag_list)?a.tag_list:[],minutes:Number.isFinite(a.reading_time_minutes)?a.reading_time_minutes:null}));});}
-  async function releases(repo){const list=await repos();const selected=list.data?.find(r=>r.name===repo);if(!selected)return {data:null,source:'Repository not confirmed public'};return cached('release-'+repo,'https://api.github.com/repos/'+owner+'/'+encodeURIComponent(repo)+'/releases?per_page=30',raw=>{if(!Array.isArray(raw))throw Error('Invalid release response');return raw.filter(r=>!r.draft&&safeExternal(r.html_url,['github.com'])&&new URL(r.html_url).pathname.toLowerCase().startsWith('/'+owner+'/'+repo.toLowerCase()+'/releases/')).map(r=>({title:r.name||r.tag_name,tag:r.tag_name,date:r.published_at||null,prerelease:!!r.prerelease,notes:String(r.body||'').slice(0,12000),url:r.html_url,repo}));});}
   const normalize=s=>String(s??'').normalize('NFKC').toLowerCase();
   const normalizedIndex=new WeakMap();
 function search(items,query,limit=50){const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const popular=['Go to','Command'];if(!terms.length)return [...items].sort((a,b)=>(popular.indexOf(a.kind)<0?9:popular.indexOf(a.kind))-(popular.indexOf(b.kind)<0?9:popular.indexOf(b.kind))).slice(0,limit);const fuzzy=(term,text)=>{if(text.includes(term))return 3;let i=0;for(const ch of text){if(ch===term[i])i++;if(i===term.length)return 1;}return 0;};return items.map(item=>{let cached=normalizedIndex.get(item);if(!cached){cached={title:normalize(item.title),hay:normalize([item.title,item.description,item.kind,item.keywords].join(' '))};normalizedIndex.set(item,cached);}const {title,hay}=cached;let score=0;for(const t of terms){const inTitle=fuzzy(t,title),inHay=fuzzy(t,hay);if(!inHay)return{item,score:0};score+=inTitle*4+inHay;if(title.startsWith(t))score+=3;}if(item.kind==='Go to'||item.kind==='Command')score+=1;return{item,score};}).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).slice(0,limit).map(x=>x.item);}
   async function index(){const d=await credentials().catch(()=>null);return [...sections,...(d?.records||[]).map(r=>({kind:'Credential',title:r.title,description:r.issuer+' · '+r.issueDate,keywords:[r.description,r.authorizingOrganization,...r.domains,...r.skills].join(' '),url:idLink(r.id)})),...projectInfo.map(r=>({kind:'Project',title:r.name,description:r.description,url:'platform.html#project/'+encodeURIComponent(r.slug)})),...milestones.map(r=>({kind:'Milestone',title:r.title,description:r.description,url:r.url}))];}
   async function remoteIndex(){const [r,a]=await Promise.all([repos(),articles()]);return [...(r.data||[]).map(x=>({kind:'Public repository',title:x.name,description:x.description,keywords:x.language,url:'platform.html#project/'+encodeURIComponent(x.name)})),...(a.data||[]).map(x=>({kind:'Article',title:x.title,description:x.description,keywords:x.tags.join(' '),url:x.url}))];}
-  window.PortfolioData={owner,site,sections,milestones,projectInfo,by,sorted,safeExternal,idLink,issuerLink,credentials,dashboard,repos,profile,articles,releases,search,index,remoteIndex};
+  window.PortfolioData={owner,site,sections,milestones,projectInfo,safeExternal,idLink,credentials,repos,articles,search,index,remoteIndex};
 })();
 
 ;
@@ -1002,14 +994,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   function mark(node,text,query){const t=String(text??''),q=query.trim().split(/\s+/).find(Boolean);if(!q){node.textContent=t;return;}const lower=t.toLowerCase(),needle=q.toLowerCase();let start=0,i;while((i=lower.indexOf(needle,start))>=0){node.append(document.createTextNode(t.slice(start,i)),el('mark',t.slice(i,i+q.length)));start=i+q.length;}node.append(document.createTextNode(t.slice(start)));}
   function navigate(url){if(/^https:\/\//.test(url)){const safe=D.safeExternal(url,['github.com','dev.to','www.credly.com','www.linkedin.com','indrajithbandara.is-a.dev']);if(safe)location.href=safe;}else if(url==='recommendations/')location.href=url;else if(/^(?:index|platform)\.html(?:[#?][^\s]*)?$/.test(url))location.href=url;}
   const progress=el('progress',null,'reading-progress');progress.max=100;progress.value=0;progress.setAttribute('aria-hidden','true');document.body.prepend(progress);
-  const platformTop=document.body.classList.contains('platform-page')?button('↑',()=>window.scrollTo({top:0,behavior:P.reduced?'auto':'smooth'}),'back-to-top'):null;if(platformTop){platformTop.setAttribute('aria-label','Back to top');document.body.append(platformTop);}
-  let queued=false;function readProgress(){queued=false;const total=document.documentElement.scrollHeight-innerHeight;progress.value=total>0?Math.max(0,Math.min(100,scrollY/total*100)):100;platformTop?.classList.toggle('is-visible',scrollY>480);}
+  let queued=false;function readProgress(){queued=false;const total=document.documentElement.scrollHeight-innerHeight;progress.value=total>0?Math.max(0,Math.min(100,scrollY/total*100)):100;}
   function schedule(){if(!queued){queued=true;requestAnimationFrame(readProgress);}}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);schedule();
   const dialog=el('dialog',null,'platform-palette');dialog.id='command-palette';dialog.setAttribute('aria-labelledby','palette-title');const title=el('h2','Command palette');title.id='palette-title';const close=button('Close',()=>dialog.close());const head=el('div',null,'palette-head');head.append(title,close);
   const label=el('label','Search commands or public portfolio information');label.htmlFor='palette-input';const input=el('input');input.type='search';input.id='palette-input';input.placeholder='Try: cybersecurity, credentials, projects, light';input.autocomplete='off';input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls','palette-results');input.setAttribute('aria-expanded','true');const help=el('p','Use ↑ and ↓ to select, Enter to open, Escape to close.','platform-note');const result=el('div',null,'palette-results');result.id='palette-results';result.setAttribute('role','listbox');result.setAttribute('aria-label','Search results');const state=el('p',null,'platform-note');state.setAttribute('role','status');dialog.append(head,label,input,help,state,result);document.body.append(dialog);
-  const commands=[...D.sections.map(s=>({...s,kind:'Go to',action:()=>navigate(s.url)})),...['dark','light','system'].map(v=>({kind:'Command',title:'Theme: '+v,description:'Set color preference',action:()=>P.setTheme(v)})),...['system','full','reduce'].map(v=>({kind:'Command',title:'Motion: '+v,description:'Set animation preference',action:()=>P.setMotion(v)})),...['default','phosphor','amber','solarized'].map(v=>({kind:'Command',title:'Scheme: '+v,description:'Set terminal colour scheme',action:()=>P.setScheme&&P.setScheme(v)})),{kind:'Go to',title:'Interactive Terminal',description:'Type commands',action:()=>navigate('index.html#terminal')},{kind:'Go to',title:'Now',description:'What I am doing now',action:()=>navigate('index.html#now')},{kind:'Go to',title:'CV',description:'cat cv.txt',action:()=>navigate('index.html#cv')},{kind:'Command',title:'Guided tour',description:'Ten stops through the portfolio — Esc leaves at any point',action:()=>{if(window.PortfolioTour)setTimeout(()=>window.PortfolioTour.start(),0);else location.href='index.html#terminal';}},{kind:'Go to',title:'Credential timeline',description:'How the learning grew, year by year',action:()=>navigate('index.html#credential-timeline')},{kind:'Command',title:'Search credentials',description:'Open the Digital Credentials Center',action:()=>navigate('index.html#badges')}];
+  const commands=[...D.sections.map(s=>({...s,kind:'Go to',action:()=>navigate(s.url)})),...['dark','light','system'].map(v=>({kind:'Command',title:'Theme: '+v,description:'Set color preference',action:()=>P.setTheme(v)})),...['system','full','reduce'].map(v=>({kind:'Command',title:'Motion: '+v,description:'Set animation preference',action:()=>P.setMotion(v)})),...['default','phosphor','amber','solarized'].map(v=>({kind:'Command',title:'Scheme: '+v,description:'Set terminal colour scheme',action:()=>P.setScheme&&P.setScheme(v)})),{kind:'Command',title:'Guided tour',description:'Eleven stops through the portfolio — Esc leaves at any point',action:()=>{if(window.loadTour)window.loadTour().then(t=>t&&t.start()).catch(()=>{});else location.href='index.html#terminal';}},{kind:'Command',title:'Search credentials',description:'Open the Digital Credentials Center',action:()=>navigate('index.html#badges')}];
   let local=[],remote=[],loaded=false,loading=false,active=0,rows=[],lastFocus=null;
-  function render(){const q=input.value.trim();rows=D.search([...commands,...local.filter(x=>x.kind!=='Section'),...remote],q,35);result.replaceChildren();active=0;state.textContent=loading?'Loading public index…':`${rows.length} result${rows.length===1?'':'s'}${rows.length===35?' (first 35)':''}`;input.removeAttribute('aria-activedescendant');if(!rows.length)state.textContent='No matching results. Try a credential title, issuer or command.';rows.forEach((row,i)=>{const b=el('div',null,'palette-result');b.id='palette-option-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));b.addEventListener('click',()=>activate(i));const title=el('strong'),description=el('span');mark(title,row.title,q);mark(description,row.description||row.kind,q);b.append(el('small',row.kind,'platform-tag'),title,description);if(i===active)b.classList.add('is-current');result.append(b);});if(rows.length)input.setAttribute('aria-activedescendant','palette-option-0');}
+  function render(){const q=input.value.trim();rows=D.search([...commands,...local.filter(x=>x.kind!=='Section'),...remote],q,60);result.replaceChildren();active=0;state.textContent=loading?'Loading public index…':`${rows.length} result${rows.length===1?'':'s'}${rows.length===60?' (first 60)':''}`;input.removeAttribute('aria-activedescendant');if(!rows.length)state.textContent='No matching results. Try a credential title, issuer or command.';rows.forEach((row,i)=>{const b=el('div',null,'palette-result');b.id='palette-option-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));b.addEventListener('click',()=>activate(i));const title=el('strong'),description=el('span');mark(title,row.title,q);mark(description,row.description||row.kind,q);b.append(el('small',row.kind,'platform-tag'),title,description);if(i===active)b.classList.add('is-current');result.append(b);});if(rows.length)input.setAttribute('aria-activedescendant','palette-option-0');}
   function select(i){if(!rows.length)return;active=Math.max(0,Math.min(rows.length-1,i));[...result.children].forEach((b,n)=>{b.classList.toggle('is-current',n===active);b.setAttribute('aria-selected',String(n===active));});input.setAttribute('aria-activedescendant','palette-option-'+active);result.children[active]?.scrollIntoView({block:'nearest'});}
   function activate(i){const row=rows[i];if(!row)return;dialog.close();if(row.action)row.action();else navigate(row.url);}
   async function open(query=''){if(!dialog.open){lastFocus=document.activeElement;dialog.showModal();}input.value=query;render();input.focus();if(!loaded&&!loading){loading=true;render();try{local=await D.index();render();remote=await D.remoteIndex();}finally{loaded=true;loading=false;render();}}}
@@ -1060,16 +1051,18 @@ document.addEventListener("DOMContentLoaded", function () {
   function load(){
     let cached=null;
     try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch(_){}
-    if(cached&&cached.articles)render(cached.articles,"Cached "+cached.date+" · refreshing…");
-    else status("Loading latest articles…");
+    const hasCached=Array.isArray(cached?.articles)&&cached.articles.length>0;
+    if(hasCached)render(cached.articles,"Cached "+cached.date+" · refreshing…");
+    else if(!container.querySelector(".skeleton-card"))status("Loading latest articles…"); /* skeletons stay until real content or a real failure — wiping them for one line of text collapsed the section just as it came into view */
+    container.setAttribute("aria-busy","true");
     fetch("https://dev.to/api/articles?username=indrajithbandara&per_page=3",{signal:AbortSignal.timeout(8000)})
     .then(response => { if (!response.ok) throw Error("Feed unavailable"); return response.json(); })
-    .then(articles => {
+    .then(articles => { container.removeAttribute("aria-busy");
       if(render(articles)){
         try{localStorage.setItem(CACHE_KEY,JSON.stringify({date:new Date().toISOString().slice(0,10),articles:articles.map(a=>({title:a.title,description:a.description,published_at:a.published_at,url:a.url}))}));}catch(_){}
       }
-    }).catch(() => {
-      if(cached&&cached.articles)render(cached.articles,"Snapshot · "+cached.date+" (live data unavailable)");
+    }).catch(() => { container.removeAttribute("aria-busy");
+      if(hasCached)render(cached.articles,"Snapshot · "+cached.date+" (live data unavailable)");
       else status("Unable to load articles right now. Read them on DEV Community: dev.to/indrajithbandara");
     });}
   status('Latest articles load when this section is visible.');
@@ -1098,21 +1091,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ---------- sections registry (palette + shortcuts) ---------- */
-  const targets = [
-    ['home', 'Home'], ['overview', 'Platform Architecture'], ['terminal', 'Interactive Terminal'],
-    ['about', 'About'], ['now', 'Now'], ['skills', 'Technical Skills'],
-    ['experience', 'Professional Focus'], ['certifications', 'Credentials & Learning'],
-    ['education', 'Education'], ['badges', 'Digital Credentials Center'],
-    ['github-stats', 'GitHub Statistics'], ['projects', 'Featured Projects'],
-    ['services', 'Work With Me'], ['teaching', 'Teaching & Training'],
-    ['achievements', 'Achievements'], ['blog', 'Latest Writing'],
-    ['recommendations', 'Voices of My Professional Network'], ['cv', 'CV'],
-    ['social', 'Connect With Me'], ['privacy', 'Privacy & Security'], ['contact', 'Contact']
-  ].filter(([id]) => document.getElementById(id));
-  const pages = [
-    ['platform.html', 'Technology Platform'], ['research/', 'Research'],
-    ['recommendations/', 'All Recommendations'], ['feeds/', 'Feeds & Subscriptions']
-  ];
   const go = href => {
     if (href.startsWith('#')) {
       document.querySelector(href)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
@@ -1321,7 +1299,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
       history.unshift(raw.trim()); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
-      if (key === 'tour') { if (!window.PortfolioTour?.start()) print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); else print('Starting the guided tour — ten hops, about a minute. Esc leaves at any stop.'); return; }
+      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — eleven hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
       if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */
@@ -1381,7 +1359,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.key === 'ArrowDown') { e.preventDefault(); histAt = Math.max(-1, histAt - 1); termInput.value = histAt < 0 ? '' : history[histAt]; }
     });
     $$('.iterm__chip').forEach(chip =>
-      chip.addEventListener('click', () => { run(chip.dataset.cmd); termInput.focus(); }));
+      chip.addEventListener('click', () => { if (chip.dataset.cmd) { run(chip.dataset.cmd); termInput.focus(); } }));
   }
 
   /* ---------- contribution graph (cached, honest fallback) ---------- */
@@ -1403,7 +1381,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
         grid.append(cell);
       }
-      contrib.innerHTML = '';
+      const heading = contrib.querySelector('h3'); contrib.innerHTML = ''; if (heading) contrib.append(heading);
       const scroll = document.createElement('div');
       scroll.className = 'contrib-scroll'; scroll.append(grid);
       const p = document.createElement('p');
@@ -1415,15 +1393,27 @@ document.addEventListener("DOMContentLoaded", function () {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
     if (cached?.data) render(cached.data, 'cached ' + cached.date);
+    /* The fetch owns the outcome (2026-12-17): the old MutationObserver
+       waited for words the fallback never says, so a fast failure left the
+       skeleton up for 20 seconds. A cached grid survives a failed refresh. */
+    const fail = () => {
+      contrib.querySelector('.skeleton--contrib')?.remove();
+      if (!contrib.querySelector('.contrib-grid') && !contrib.querySelector('.contrib-note')) {
+        const p = document.createElement('p');
+        p.className = 'contrib-note';
+        p.textContent = 'The live graph could not be loaded just now — the link above has the current one.';
+        contrib.append(p);
+      }
+    };
     const load = () => fetch('https://github-contributions-api.jogruber.de/v4/indrajithbandara?y=last',
-      { signal: AbortSignal.timeout(8000) })
+      { signal: AbortSignal.timeout(6000) })
       .then(r => { if (!r.ok) throw Error('unavailable'); return r.json(); })
       .then(data => {
         const date = new Date().toISOString().slice(0, 10);
         try { localStorage.setItem(KEY, JSON.stringify({ date, data })); } catch (_) {}
-        render(data, 'source: public GitHub profile via github-contributions-api · ' + date);
+        if (!render(data, 'source: public GitHub profile via github-contributions-api · ' + date)) fail();
       })
-      .catch(() => { /* fallback link card stays in the HTML */ });
+      .catch(fail);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); }
@@ -1565,11 +1555,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 52 * 7; i++) grid.append(document.createElement('span'));
     contrib.append(grid);
-    const mo = new MutationObserver(() => {
-      if (contrib.querySelector('.contrib-grid, svg, canvas') || /unavailable|Snapshot/i.test(contrib.textContent)) { grid.remove(); mo.disconnect(); }
-    });
-    mo.observe(contrib, { childList: true, subtree: true });
-    setTimeout(() => { grid.remove(); mo.disconnect(); }, 20000);
+    /* No timer here: the fetch in the graph block removes this skeleton on success or failure. */
   }
 
   /* 9. Back-to-top: scroll-progress ring + packet dot */
@@ -1780,4 +1766,31 @@ document.addEventListener('DOMContentLoaded', () => {
     at = konamiStep(at, e.key);
     if (at === SEQUENCE.length) { at = 0; rain(); }
   });
+})();
+
+/* On-demand tour + timeline (2026-12-17). The tour never starts on its
+   own, so its CSS and JS load on hover/focus intent or first use; the
+   timeline script loads about 1000px before its section, or at once for
+   a deep link. The static chart is already styled in home.css, so no-JS
+   and offline visitors still see the finished graph. */
+(() => {
+  const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+  const loadCss = href => new Promise((res, rej) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = res; l.onerror = rej; document.head.append(l); });
+  let tourP;
+  window.loadTour = () => tourP ??= Promise.all([loadCss('assets/css/tour.css'), loadScript('assets/js/tour.js')]).then(() => window.PortfolioTour).catch(e => { tourP = null; throw e; });
+  document.querySelectorAll('[data-start-tour]').forEach(b => {
+    const warm = () => { window.loadTour().catch(() => {}); };
+    b.addEventListener('pointerenter', warm, { once: true });
+    b.addEventListener('focus', warm, { once: true });
+    b.addEventListener('click', async () => { b.setAttribute('aria-busy', 'true'); try { (await window.loadTour()).start(); } catch {} b.removeAttribute('aria-busy'); });
+  });
+  const ctl = document.getElementById('credential-timeline');
+  if (ctl) {
+    let done = false;
+    const go = () => { if (!done) { done = true; window.removeEventListener('scroll', onScroll); loadScript('assets/js/timeline.js').catch(() => {}); } };
+    const onScroll = () => { if (ctl.getBoundingClientRect().top < innerHeight + 1000) go(); };
+    const near = () => ctl.getBoundingClientRect().top < innerHeight + 1000;
+    if (near() || !('IntersectionObserver' in window)) go();
+    else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '1000px 0px' }); io.observe(ctl); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('hashchange', () => { if (near()) go(); }); }
+  }
 })();
