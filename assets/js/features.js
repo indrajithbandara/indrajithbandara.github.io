@@ -123,7 +123,7 @@
   const termOut = $('#itermOut'), termForm = $('#itermForm'), termInput = $('#itermInput');
   if (termOut && termForm && termInput) {
     const answers = {
-      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · history · logo · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
+      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · history · logo · tour · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
       whoami: 'Indrajith Bandara — Cisco Instructor Trainer · Academy Support Center Manager (Sri Lanka)',
       about: 'Sri Lankan technology educator: networking, cybersecurity, AI, cloud, Linux, open source. Around 7,000 students have taken my courses since 21 Dec 2023.',
       skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (see Technical Skills section)',
@@ -148,7 +148,7 @@
        because listing them on Tab would spoil the joke. */
     const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects',
       'teaching', 'contact', 'socials', 'cv', 'now', 'ls', 'history',
-      'logo', 'banner', 'clear'];
+      'logo', 'banner', 'tour', 'clear'];
     /* Pure, so it can be tested outside a browser. Returns null when Tab
        should keep its normal job: an empty prompt, a space already typed
        (arguments don't complete), or nothing matches. That null is what
@@ -240,6 +240,7 @@
       if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
       history.unshift(raw.trim()); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
+      if (key === 'tour') { if (!window.PortfolioTour?.start()) print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); else print('Starting the guided tour — ten hops, about a minute. Esc leaves at any stop.'); return; }
       if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */

@@ -1,0 +1,267 @@
+/* text-size.css — A- / 100% / A+ text scaling (90 / 100 / 110 / 120%).
+   Load it AFTER home.css. The generated block at the bottom re-states
+   every font-size in home.css multiplied by var(--font-scale), in the
+   original order, because the site is px-heavy and root scaling alone
+   would barely move it (see make-text-size-css.py). Colours here are
+   existing variables only, so dark, warm light and all four schemes
+   need no extra rules. */
+
+:root{--font-scale:1}
+
+/* ---------- the control ----------
+   One segmented terminal control, used twice: inside the hamburger
+   menu (phones and tablets) and in the footer (everyone). It never
+   sits in the header bar itself, where logo + Search + colour circle
+   + theme + hamburger already fill a 320px screen. */
+.text-size{display:inline-flex;align-items:center;gap:10px}
+.text-size__label{
+  font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));
+  font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);
+}
+.text-size__group{
+  display:inline-flex;border:1px solid var(--border-strong);
+  border-radius:9px;overflow:hidden;background:var(--surface);
+}
+.text-size__group button{
+  min-width:48px;min-height:44px;padding:8px 12px;
+  font-family:var(--font-mono);font-weight:600;color:var(--text);
+  border-right:1px solid var(--border);
+}
+.text-size__group button:last-child{border-right:none}
+/* The button labels deliberately do NOT scale with the page. If A+
+   grew every time it was pressed, the control would move under the
+   visitor's finger, and at 120% it could push the menu wider. The
+   three fixed sizes are the honest preview instead. */
+.text-size__group [data-text-size-step="-1"]{font-size:12px}
+.text-size__group [data-text-size-reset]{font-size:12.5px;color:var(--accent);min-width:62px}
+.text-size__group [data-text-size-step="1"]{font-size:16px}
+.text-size__group button:hover:not(:disabled){background:var(--accent-glow);color:var(--accent)}
+.text-size__group button:disabled{opacity:.35;cursor:default}
+.text-size__group button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* In the menu it becomes a full row under the scheme picker, matching
+   that row's padding and label style exactly. Above the menu
+   breakpoint it hides, because the desktop link row (10 links plus
+   the scheme picker, inside an 1180px container) has no room to
+   spare; desktop visitors get the footer copy. The larger text steps
+   raise the breakpoint below, so this uses the same thresholds. */
+.nav__links .text-size{display:none}
+.footer__text-size{margin-top:18px}
+@media (max-width:1180px){
+  .nav__links .text-size{display:flex;width:100%;gap:12px;padding:14px 0 4px}
+  .nav__links .text-size__label{font-size:12px}
+  .nav__links .text-size__group{margin-left:auto}
+}
+
+/* ---------- keeping the header honest at 110% and 120% ----------
+   The nav lives in a container capped at 1180px, so bigger link text
+   overflows it on ANY screen, not just narrow ones. Each larger step
+   therefore widens the nav container a little and brings the
+   hamburger in earlier, instead of letting links slide under Search.
+   The hamburger rules repeat the 2026-12-17 mobile header fix. */
+html[data-text-size="110"] .nav__inner{max-width:1320px}
+html[data-text-size="120"] .nav__inner{max-width:1460px}
+@media (max-width:1340px){
+  html[data-text-size="110"] .nav__links .text-size{display:flex;width:100%;gap:12px;padding:14px 0 4px}
+  html[data-text-size="110"] .nav__links .text-size__group{margin-left:auto}
+  html[data-text-size="110"] .nav__inner{gap:12px}
+  html[data-text-size="110"] .nav__actions{gap:8px;margin-left:auto}
+  html[data-text-size="110"] .nav__links{position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;border-bottom:1px solid var(--border);transform:translateY(-8px);opacity:0;visibility:hidden;transition:var(--transition);max-height:calc(100dvh - 72px);overflow-y:auto}
+  html[data-text-size="110"] .nav__links.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+  html[data-text-size="110"] .nav__link{width:100%;padding:12px 0;border-bottom:1px solid var(--border)}
+  html[data-text-size="110"] .nav__link--cta{margin-top:10px;text-align:center;border-bottom:1px solid var(--accent-dim)}
+  html[data-text-size="110"] .nav__toggle{display:flex}
+  html[data-text-size="110"] .scheme-cycle{display:flex}
+  html[data-text-size="110"] .nav__links .scheme-picker{display:flex;width:100%;gap:12px;padding:16px 0 4px}
+  html[data-text-size="110"] .nav__links .scheme-picker__label{display:inline;font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+  html[data-text-size="110"] .nav__links .scheme-picker select{flex:1;min-width:0;min-height:44px}
+}
+@media (max-width:1480px){
+  html[data-text-size="120"] .nav__links .text-size{display:flex;width:100%;gap:12px;padding:14px 0 4px}
+  html[data-text-size="120"] .nav__links .text-size__group{margin-left:auto}
+  html[data-text-size="120"] .nav__inner{gap:12px}
+  html[data-text-size="120"] .nav__actions{gap:8px;margin-left:auto}
+  html[data-text-size="120"] .nav__links{position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;border-bottom:1px solid var(--border);transform:translateY(-8px);opacity:0;visibility:hidden;transition:var(--transition);max-height:calc(100dvh - 72px);overflow-y:auto}
+  html[data-text-size="120"] .nav__links.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+  html[data-text-size="120"] .nav__link{width:100%;padding:12px 0;border-bottom:1px solid var(--border)}
+  html[data-text-size="120"] .nav__link--cta{margin-top:10px;text-align:center;border-bottom:1px solid var(--accent-dim)}
+  html[data-text-size="120"] .nav__toggle{display:flex}
+  html[data-text-size="120"] .scheme-cycle{display:flex}
+  html[data-text-size="120"] .nav__links .scheme-picker{display:flex;width:100%;gap:12px;padding:16px 0 4px}
+  html[data-text-size="120"] .nav__links .scheme-picker__label{display:inline;font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+  html[data-text-size="120"] .nav__links .scheme-picker select{flex:1;min-width:0;min-height:44px}
+}
+
+/* GENERATED:start — every home.css font-size x var(--font-scale). Do not hand-edit; run make-text-size-css.py. */
+body{font-size:calc((16px) * var(--font-scale,1))}
+.eyebrow{font-size:calc((13px) * var(--font-scale,1))}
+.section__title{font-size:calc((clamp(28px, 4vw, 42px)) * var(--font-scale,1))}
+.chip{font-size:calc((12.5px) * var(--font-scale,1))}
+.btn{font-size:calc((14px) * var(--font-scale,1))}
+.nav__logo{font-size:calc((18px) * var(--font-scale,1))}
+.nav__link{font-size:calc((13.5px) * var(--font-scale,1))}
+.hero__title{font-size:calc((clamp(40px, 6.4vw, 68px)) * var(--font-scale,1))}
+.hero__mission{font-size:calc((13.5px) * var(--font-scale,1))}
+.terminal__title{font-size:calc((12px) * var(--font-scale,1))}
+.terminal__body{font-size:calc((14px) * var(--font-scale,1))}
+.photo-frame__tag{font-size:calc((11px) * var(--font-scale,1))}
+.stat__num, .stat__plus{font-size:calc((34px) * var(--font-scale,1))}
+.stat__label{font-size:calc((12px) * var(--font-scale,1))}
+.timeline__date{font-size:calc((11.5px) * var(--font-scale,1))}
+.timeline__card h3{font-size:calc((19px) * var(--font-scale,1))}
+.timeline__org{font-size:calc((13.5px) * var(--font-scale,1))}
+.timeline__card p:last-child{font-size:calc((14.5px) * var(--font-scale,1))}
+.cert-card__icon{font-size:calc((18px) * var(--font-scale,1))}
+.cert-card h3{font-size:calc((16.5px) * var(--font-scale,1))}
+.cert-card p{font-size:calc((13.5px) * var(--font-scale,1))}
+.partners__label{font-size:calc((12.5px) * var(--font-scale,1))}
+.partner-pill{font-size:calc((12.5px) * var(--font-scale,1))}
+.project-card h3{font-size:calc((18px) * var(--font-scale,1))}
+.project-card p{font-size:calc((14px) * var(--font-scale,1))}
+.project-card__tags span{font-size:calc((11px) * var(--font-scale,1))}
+.teaching-card h3{font-size:calc((17px) * var(--font-scale,1))}
+.teaching-card p{font-size:calc((14px) * var(--font-scale,1))}
+.achieve-card__num{font-size:calc((30px) * var(--font-scale,1))}
+.achieve-card p{font-size:calc((14px) * var(--font-scale,1))}
+.form-row label{font-size:calc((12.5px) * var(--font-scale,1))}
+.form-row input, .form-row textarea{font-size:calc((14px) * var(--font-scale,1))}
+.form-note{font-size:calc((13px) * var(--font-scale,1))}
+.contact-link{font-size:calc((14px) * var(--font-scale,1))}
+.contact-link__icon{font-size:calc((13px) * var(--font-scale,1))}
+.contact-link strong{font-size:calc((14.5px) * var(--font-scale,1))}
+.ghstats__note{font-size:calc((12px) * var(--font-scale,1))}
+.footer__tagline{font-size:calc((14px) * var(--font-scale,1))}
+.footer__copy{font-size:calc((12.5px) * var(--font-scale,1))}
+.bento-card__eyebrow{font-size:calc((12px) * var(--font-scale,1))}
+.bento-card__title{font-size:calc((1.15rem) * var(--font-scale,1))}
+.bento-card__desc{font-size:calc((0.92rem) * var(--font-scale,1))}
+.bento-card__meta{font-size:calc((12.5px) * var(--font-scale,1))}
+.packet-trace__hop{font-size:calc((11px) * var(--font-scale,1))}
+.zen-toggle, .zen-btn{font-size:calc((12.5px) * var(--font-scale,1))}
+html[data-zen="true"] :is(.rec-quote, .rec-excerpt, .platform-view p, .article-card p){font-size:calc((calc(1.03rem * var(--zen-scale, 1))) * var(--font-scale,1))}
+.hero__title--signature{font-size:calc((clamp(2.15rem, 6.4vw, 5.5rem)) * var(--font-scale,1))}
+.hero__identity{font-size:calc((clamp(0.82rem, 1.25vw, 0.98rem)) * var(--font-scale,1))}
+.hero__tagline{font-size:calc((clamp(1.05rem, 1.8vw, 1.35rem)) * var(--font-scale,1))}
+.hero__portrait-caption{font-size:calc((11px) * var(--font-scale,1))}
+.hero--signature .terminal__body{font-size:calc((12.5px) * var(--font-scale,1))}
+.footer__heading{font-size:calc((clamp(1.85rem, 3.8vw, 3rem)) * var(--font-scale,1))}
+.footer__email-link{font-size:calc((clamp(0.85rem, 1.3vw, 1rem)) * var(--font-scale,1))}
+.footer__copy-btn{font-size:calc((12px) * var(--font-scale,1))}
+.footer__copy-status{font-size:calc((12px) * var(--font-scale,1))}
+.footer__nav-title{font-size:calc((11px) * var(--font-scale,1))}
+.footer__nav-list a{font-size:calc((14px) * var(--font-scale,1))}
+.footer__signature-tagline{font-size:calc((clamp(0.7rem, 1.15vw, 0.9rem)) * var(--font-scale,1))}
+.footer__top-link{font-size:calc((12px) * var(--font-scale,1))}
+@media (max-width: 480px){
+  .hero__title--signature{font-size:calc((clamp(2rem, 10.5vw, 3rem)) * var(--font-scale,1))}
+}
+.footer__qr{font-size:calc((12px) * var(--font-scale,1))}
+.footer__sinhala{font-size:calc((14px) * var(--font-scale,1))}
+.footer__meta{font-size:calc((11.5px) * var(--font-scale,1))}
+.eyebrow.term-heading{font-size:calc((13.5px) * var(--font-scale,1))}
+.scheme-picker{font-size:calc((11px) * var(--font-scale,1))}
+.scheme-picker select{font-size:calc((12px) * var(--font-scale,1))}
+.boot-overlay__line{font-size:calc((14px) * var(--font-scale,1))}
+.boot-overlay__skip{font-size:calc((12px) * var(--font-scale,1))}
+.palette__input{font-size:calc((16px) * var(--font-scale,1))}
+.palette__hint{font-size:calc((12px) * var(--font-scale,1))}
+.palette-launch{font-size:calc((12px) * var(--font-scale,1))}
+.iterm__bar{font-size:calc((12px) * var(--font-scale,1))}
+.iterm__out{font-size:calc((14px) * var(--font-scale,1))}
+.iterm__prompt{font-size:calc((14px) * var(--font-scale,1))}
+.iterm__input{font-size:calc((16px) * var(--font-scale,1))}
+.iterm__chip{font-size:calc((12px) * var(--font-scale,1))}
+.now-updated{font-size:calc((12px) * var(--font-scale,1))}
+.cv-term pre{font-size:calc((13.5px) * var(--font-scale,1))}
+.contrib-note{font-size:calc((12px) * var(--font-scale,1))}
+.palette-launch{font-size:calc((.82rem) * var(--font-scale,1))}
+.palette-result span{font-size:calc((.88rem) * var(--font-scale,1))}
+.platform-intro h1{font-size:calc((clamp(2rem,5vw,3.6rem)) * var(--font-scale,1))}
+.platform-nav a{font-size:calc((.92rem) * var(--font-scale,1))}
+.platform-view h2{font-size:calc((clamp(1.6rem,3vw,2.3rem)) * var(--font-scale,1))}
+.platform-note{font-size:calc((.88rem) * var(--font-scale,1))}
+.platform-tag{font-size:calc((.75rem) * var(--font-scale,1))}
+.platform-metric strong{font-size:calc((2rem) * var(--font-scale,1))}
+.platform-field label{font-size:calc((.9rem) * var(--font-scale,1))}
+.platform-terminal{font-size:calc((14px) * var(--font-scale,1))}
+.platform-graph text{font-size:calc((12px) * var(--font-scale,1))}
+.premium-skill summary::after{font-size:calc((1.2rem) * var(--font-scale,1))}
+.skill-count{font-size:calc((.83rem) * var(--font-scale,1))}
+@media(max-width:600px){
+  .platform-intro h1{font-size:calc((clamp(1.9rem,7vw,3rem)) * var(--font-scale,1))}
+  .platform-view h2{font-size:calc((1.6rem) * var(--font-scale,1))}
+}
+.rec-avatar{font-size:calc((.9rem) * var(--font-scale,1))}
+.rec-person h3{font-size:calc((1.05rem) * var(--font-scale,1))}
+.rec-person p,.rec-meta,.rec-label{font-size:calc((.86rem) * var(--font-scale,1))}
+.cd-stat strong{font-size:calc((2rem) * var(--font-scale,1))}
+.cd-card h3{font-size:calc((1rem) * var(--font-scale,1))}
+.cd-card time{font-size:calc((.85rem) * var(--font-scale,1))}
+.cd-stat strong{font-size:calc((clamp(1.5rem,4vw,2.5rem)) * var(--font-scale,1))}
+.cd-stat span,.cd-note{font-size:calc((.8rem) * var(--font-scale,1))}
+.cd-chart h3{font-size:calc((1rem) * var(--font-scale,1))}
+.cd-bar-row{font-size:calc((.8rem) * var(--font-scale,1))}
+.cd-issuer,.cd-tag{font-size:calc((.72rem) * var(--font-scale,1))}
+.cd-card h3{font-size:calc((1.05rem) * var(--font-scale,1))}
+@media(max-width:600px){
+  .cd-controls label{font-size:calc((.85rem) * var(--font-scale,1))}
+}
+.cd-badge-fallback{font-size:calc((.75rem) * var(--font-scale,1))}
+#cd-detail h2{font-size:calc((1.35rem) * var(--font-scale,1))}
+@media(max-width:420px){
+  .cd-stat strong{font-size:calc((1.2rem) * var(--font-scale,1))}
+}
+.cd-card h3{font-size:calc((1.1rem) * var(--font-scale,1))}
+.cd-tag,.cd-issuer,.cd-note,.cd-stat span,.cd-bar-row{font-size:calc((.875rem) * var(--font-scale,1))}
+.cd-card .btn{font-size:calc((.875rem) * var(--font-scale,1))}
+@media(max-width:600px){
+  .cd-stat strong{font-size:calc((1.35rem) * var(--font-scale,1))}
+  .cd-stat span{font-size:calc((.8rem) * var(--font-scale,1))}
+}
+.hero__portrait-frame::before{font-size:calc((11px) * var(--font-scale,1))}
+.palette-group{font-size:calc((11px) * var(--font-scale,1))}
+.palette-empty{font-size:calc((.92rem) * var(--font-scale,1))}
+.field-error{font-size:calc((13px) * var(--font-scale,1))}
+.install-help{font-size:calc((13px) * var(--font-scale,1))}
+.shortcuts-dialog h2{font-size:calc((1.05rem) * var(--font-scale,1))}
+.shortcuts-note{font-size:calc((.9rem) * var(--font-scale,1))}
+.shortcuts-group{font-size:calc((11px) * var(--font-scale,1))}
+.shortcuts-row{font-size:calc((.93rem) * var(--font-scale,1))}
+.shortcuts-keys kbd{font-size:calc((12px) * var(--font-scale,1))}
+.shortcuts-plus{font-size:calc((11px) * var(--font-scale,1))}
+@media(max-width:1180px){
+  .nav__links .scheme-picker__label{font-size:calc((12px) * var(--font-scale,1))}
+}
+@media(max-width:400px){
+  .nav__logo{font-size:calc((17px) * var(--font-scale,1))}
+}
+.sw-update{font-size:calc((13px) * var(--font-scale,1))}
+.konami-note{font-size:calc((13px) * var(--font-scale,1))}
+.share-row{font-size:calc((12.5px) * var(--font-scale,1))}
+.contact-copy__btn{font-size:calc((13px) * var(--font-scale,1))}
+.contact-copy__status{font-size:calc((12.5px) * var(--font-scale,1))}
+.reading-time{font-size:calc((12.5px) * var(--font-scale,1))}
+.subscribe-strip .share-row__link{font-size:calc((13px) * var(--font-scale,1))}
+.section-label{font-size:calc((11.5px) * var(--font-scale,1))}
+/* GENERATED:end */
+
+/* Guards live after the generated block so they win on order. */
+/* Bigger text needs room to breathe, and a few things must not shrink:
+   iOS zooms the page when a focused input drops below 16px, so the
+   terminal prompt keeps a 16px floor even at 90%. */
+.iterm__input{font-size:max(16px,calc(16px * var(--font-scale,1)))}
+html[data-text-size="120"] .section__lede{max-width:680px}
+html[data-text-size="120"] .btn{white-space:normal;text-align:center}
+
+.text-size[hidden]{display:none}
+
+/* The 320px header fits with almost nothing to spare at 100% — logo,
+   Search, colour circle, theme and hamburger. Bigger logo and Search
+   text at 110/120% would push the hamburger off the edge, so those
+   steps reclaim the width from padding and gaps instead of from the
+   buttons, which all stay 44px. */
+@media (max-width:480px){
+  html[data-text-size="110"] .nav__inner,html[data-text-size="120"] .nav__inner{padding:0 12px;gap:4px}
+  html[data-text-size="110"] .nav__actions,html[data-text-size="120"] .nav__actions{gap:4px}
+  html[data-text-size="110"] .nav .palette-launch,html[data-text-size="120"] .nav .palette-launch{padding:5px 6px}
+}
