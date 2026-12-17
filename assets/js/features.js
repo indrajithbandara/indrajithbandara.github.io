@@ -49,9 +49,66 @@
     return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
       el.tagName === 'SELECT' || el.isContentEditable);
   };
+
+  /* ---------- 12. keyboard shortcuts help dialog (2026-12-17) ---------- */
+  let shortcutsDialog = null, shortcutsReturn = null;
+  const shortcutLabels = { h: 'Home', a: 'About', s: 'Technical Skills', p: 'Featured Projects', w: 'Latest Writing', c: 'Contact', t: 'Interactive Terminal', n: 'Now', g: 'GitHub Statistics', r: 'Voices of My Professional Network' };
+  const openShortcuts = () => {
+    if (!shortcutsDialog) {
+      const mk = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+      const dialog = mk('dialog', null, 'shortcuts-dialog');
+      dialog.id = 'shortcuts-help';
+      dialog.setAttribute('aria-labelledby', 'shortcuts-title');
+      dialog.setAttribute('aria-describedby', 'shortcuts-note');
+      const head = mk('div', null, 'palette-head');
+      const title = mk('h2', '$ shortcuts --help'); title.id = 'shortcuts-title';
+      const close = mk('button', 'Close', 'btn btn--outline'); close.type = 'button';
+      close.addEventListener('click', () => dialog.close());
+      head.append(title, close);
+      const note = mk('p', 'Shortcuts never run while you are typing in a form, the search box or the terminal.', 'shortcuts-note');
+      note.id = 'shortcuts-note';
+      const row = (keys, what) => {
+        const li = mk('li', null, 'shortcuts-row');
+        const k = mk('span', null, 'shortcuts-keys');
+        keys.forEach((key, i) => { if (i) k.append(mk('span', ' + ', 'shortcuts-plus')); k.append(mk('kbd', key)); });
+        li.append(k, mk('span', what));
+        return li;
+      };
+      const group = (name, rows) => {
+        const h = mk('h3', name, 'shortcuts-group');
+        const ul = mk('ul', null, 'shortcuts-list');
+        rows.forEach(r => ul.append(row(r[0], r[1])));
+        return [h, ul];
+      };
+      dialog.append(head, note,
+        ...group('Anywhere on the page', [
+          [['Ctrl', 'K'], 'Command palette — search sections, credentials and commands (⌘K on a Mac)'],
+          [['?'], 'This keyboard shortcuts help'],
+          [['Esc'], 'Close this help, the palette, or the mobile menu']
+        ]),
+        ...group('Jump to a section — press g, then a letter', Object.keys(shortcutMap)
+          .filter(k => document.querySelector(shortcutMap[k]))
+          .map(k => [['g', k], shortcutLabels[k] || shortcutMap[k]])),
+        ...group('Inside the command palette', [
+          [['↑'], 'Previous result'], [['↓'], 'Next result'],
+          [['Enter'], 'Open the selected result'], [['Esc'], 'Close the palette']
+        ]),
+        ...group('Inside the interactive terminal', [
+          [['↑'], 'Previous command you typed'], [['↓'], 'Next command you typed']
+        ]),
+        mk('p', 'Theme, colour scheme and motion have no keyboard shortcut on purpose — use the header controls, or type “Theme: light”, “Scheme: phosphor” or “Motion: reduce” in the command palette (Ctrl+K).', 'shortcuts-note'));
+      dialog.addEventListener('close', () => shortcutsReturn?.focus?.());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+      document.body.append(dialog);
+      shortcutsDialog = dialog;
+    }
+    if (!shortcutsDialog.open) { shortcutsReturn = document.activeElement; shortcutsDialog.showModal(); }
+    shortcutsDialog.querySelector('button')?.focus();
+  };
+  document.querySelectorAll('[data-shortcuts-help]').forEach(b => b.addEventListener('click', openShortcuts));
   document.addEventListener('keydown', e => {
     if (typing() || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === '?') { e.preventDefault(); window.PortfolioShell?.open?.(); return; }
+    if (e.key === '?') { e.preventDefault(); openShortcuts(); return; }
     if (pendingG && Date.now() - pendingG < 1200) {
       const dest = shortcutMap[e.key.toLowerCase()];
       pendingG = 0;
@@ -65,7 +122,7 @@
   const termOut = $('#itermOut'), termForm = $('#itermForm'), termInput = $('#itermInput');
   if (termOut && termForm && termInput) {
     const answers = {
-      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · clear\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? help',
+      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · clear …and a few hidden ones, if you go looking.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
       whoami: 'Indrajith Bandara — Cisco Instructor Trainer · Academy Support Center Manager (Sri Lanka)',
       about: 'Sri Lankan technology educator: networking, cybersecurity, AI, cloud, Linux, open source. Around 7,000 students have taken my courses since 21 Dec 2023.',
       skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (see Technical Skills section)',
@@ -95,7 +152,28 @@
       history.unshift(raw); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
       const key = cmd.split(/\s+/)[0].replace('./', '');
-      if (answers[key]) print(answers[key]);
+      /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
+         touches a real system — this is a static page pretending. */
+      const eggs = {
+        'sudo hire-me': 'Permission granted — well, almost. I can’t sign a contract from a static page,\nbut the contact section below reaches a real human. Packet forwarded. ✓',
+        'sudo make-coffee': 'HTTP 418: I’m a teapot. Sri Lankan tea, obviously. 🍵',
+        'ping indrajith': 'PING indrajith (Diyathalawa, Sri Lanka)\n64 bytes from indrajith: icmp_seq=1 ttl=64 time=teaching\n64 bytes from indrajith: icmp_seq=2 ttl=64 time=still teaching\n0% packet loss. He usually replies — try the contact section.',
+        coffee: 'No coffee here. Tea country. 🍵 Try “sudo make-coffee” if you insist.',
+        tea: 'Ceylon tea, brewed properly, no shortcuts. Some things shouldn’t be automated. 🍵',
+        exit: 'There’s no exit — this terminal is a web page. The footer has a “Back to top” though. 😄',
+        logout: 'You were never logged in. Guest access, least privilege, as it should be.',
+        'whoami --fun': 'Network plumber by day, packet poet by night. Still Indrajith, just with better latency.',
+        'rm -rf /': 'Absolutely not. Backups exist, but we are not testing them today. 😄',
+        traceroute: 'traceroute to a good conversation\n 1  this page\n 2  the contact section\n 3  Indrajith — destination reached ✓',
+        uptime: 'Teaching since 21 Dec 2023, and still counting. Load average: students, students, students.',
+        '42': 'The answer, yes. The question was probably about subnetting.'
+      };
+      const egg = eggs[cmd] || (cmd.startsWith('ping ') ? eggs['ping indrajith'] : null) ||
+        (cmd.startsWith('rm ') ? eggs['rm -rf /'] : null) ||
+        (cmd.startsWith('traceroute') ? eggs.traceroute : null);
+      if (egg) print(egg);
+      else if (key === 'sudo' && cmd !== 'sudo') print('sudo: ' + cmd.slice(5).trim() + ': not in the sudoers file. This incident will be reported to nobody. 😄');
+      else if (answers[key]) print(answers[key]);
       else print(`command not found: ${key} — type "help" for available commands`);
     };
     termForm.addEventListener('submit', e => {
@@ -272,6 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     };
-    if (results) new MutationObserver(decorate).observe(results, { childList: true });
+    if (results) {
+      /* decorate() edits the same children it watches, so pause the
+         observer while it runs or it retriggers itself forever. */
+      const obs = new MutationObserver(() => { obs.disconnect(); decorate(); obs.observe(results, { childList: true }); });
+      obs.observe(results, { childList: true });
+    }
   }
 });

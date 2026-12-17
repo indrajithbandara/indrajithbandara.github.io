@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Statement — Indrajith Bandara</title>
+<meta name="description" content="How this portfolio handles keyboard navigation, reduced motion, colour schemes, screen readers and offline use — and where it still falls short.">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/accessibility/">
+<link rel="alternate" type="application/rss+xml" title="Indrajith Bandara — RSS" href="https://indrajithbandara.is-a.dev/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="Indrajith Bandara — Atom" href="https://indrajithbandara.is-a.dev/atom.xml">
+<link rel="alternate" type="application/feed+json" title="Indrajith Bandara — JSON Feed" href="https://indrajithbandara.is-a.dev/feed.json">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/accessibility/">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Accessibility Statement — Indrajith Bandara">
+<meta property="og:description" content="Keyboard navigation, reduced motion, colour schemes, screen readers and offline use on this portfolio — honestly, including the limits.">
+<script src="../assets/js/preferences.js"></script><link rel="stylesheet" href="../assets/css/style.css"><style>main{max-width:46rem;margin:3rem auto;padding:0 1.25rem;line-height:1.65}main a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}main li{margin:.4rem 0}main kbd{font:600 12px var(--font-mono);background:var(--surface);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:1px 6px}</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">$ cat accessibility.md</p>
+<h1>Accessibility Statement</h1>
+<p>Last reviewed: <time datetime="2026-12-17">17 December 2026</time>.</p>
+<p>I teach people who use all kinds of devices, connections and assistive tools, so this portfolio shouldn't lock any of them out. This page says plainly what the site does, and where it still falls short. It isn't a certificate, and I'd rather you know the limits than read a badge.</p>
+
+<h2>What I'm aiming for</h2>
+<p>The target is WCAG 2.2 AA. The site is checked with automated tests — including axe runs in light and dark mode, keyboard and responsive checks, and a quality pipeline that runs on every change — and I fix what those checks catch. But automated checks only find part of the picture. Nobody has done a formal WCAG audit or certification of this site, and I don't claim certified compliance.</p>
+
+<h2>What the site does</h2>
+<ul>
+<li><strong>Structure first.</strong> Pages use real headings in order, landmarks, lists and links, so a screen reader or a text browser gets the same content everyone else does. There's a “Skip to content” link on the home page.</li>
+<li><strong>Keyboard works throughout.</strong> Everything you can click, you can reach with <kbd>Tab</kbd>, and the focus outline stays visible. <kbd>Ctrl</kbd> + <kbd>K</kbd> opens a command palette that searches sections and credentials, <kbd>g</kbd> followed by a letter jumps to a section, and <kbd>?</kbd> opens the full shortcuts list. Shortcuts never fire while you're typing in a form, the search box or the terminal. If you don't have a keyboard handy, the footer has a “Keyboard shortcuts” button too.</li>
+<li><strong>Motion respects your setting.</strong> If your system asks for reduced motion, the packet traces, count-ups and reveals settle into static content. You can also set motion yourself from the command palette, and the choice is remembered on your device.</li>
+<li><strong>Colour is yours to choose.</strong> Light, dark and system themes, plus four terminal colour schemes — Default, Phosphor, Amber and Solarized. Text colours were measured against their backgrounds rather than eyeballed, and meaning never depends on colour alone: links in body text are underlined, and charts carry text labels.</li>
+<li><strong>Images say what they are.</strong> Informative images have alternative text; decorative ones are hidden from assistive tools. The animated name in the footer exposes its plain text once, not letter by letter.</li>
+<li><strong>ARIA only where HTML runs out.</strong> Dialogs are real dialogs that trap focus, close with <kbd>Esc</kbd> and hand focus back. The interactive terminal announces its output, and loading placeholders stay silent instead of reading out grey boxes.</li>
+<li><strong>It works on a bad connection.</strong> The site is small, installs as an app if you want it to, and keeps its main pages available offline. If a page can't load, you get a clear offline page rather than a blank screen.</li>
+</ul>
+
+<h2>Where it falls short</h2>
+<ul>
+<li><strong>Live data comes from other people's services.</strong> The GitHub contribution graph, statistics and latest articles load from public APIs. The graph has a text summary and a cached fallback, but if those services are down or change their format, that corner of the page can be thinner than the rest.</li>
+<li><strong>External links leave my control.</strong> Credly, LinkedIn, DEV.to, Zenodo and the rest set their own accessibility. Badge images come from Credly's image service, so I can't promise how quickly they'll arrive.</li>
+<li><strong>Documents aren't all equal.</strong> The CV is a text-based PDF rather than a scan, and there's a plain-text version on the home page. Older research PDFs were produced for print first, so their reading order may not be perfect in every reader.</li>
+<li><strong>Mostly English, for now.</strong> The site is in English with a few Sinhala lines, marked with the right language so screen readers pronounce them properly. A proper Sinhala version is planned, not done, and I won't pretend otherwise.</li>
+<li><strong>Tested by machines more than by people.</strong> I don't have a panel of screen-reader or switch-device users testing each release. That's the biggest gap on this list, and it's why the next section matters.</li>
+</ul>
+
+<h2>Tell me if something gets in your way</h2>
+<p>If any part of this site is hard to read, reach or operate, I want to know — the page, what you were using, and what happened is plenty. Use the <a href="../#contact">contact section</a> or email <a href="mailto:me@indrajithbandara.is-a.dev">me@indrajithbandara.is-a.dev</a>. If you need something here in another format — plain text, larger print, a summary of a chart — ask and I'll do my best to provide it.</p>
+<p><a href="/">Back to home</a></p>
+</main>
+</body>
+</html>

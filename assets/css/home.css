@@ -1882,3 +1882,19 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
   .cd-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ===== 12. keyboard shortcuts help (2026-12-17) ===== */
+.shortcuts-dialog{color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;max-width:min(600px,calc(100vw - 24px));width:100%;max-height:86dvh;padding:20px;margin:auto;overflow:auto}
+.shortcuts-dialog::backdrop{background:rgba(0,0,0,.65)}
+.shortcuts-dialog h2{font-family:var(--font-mono,monospace);font-size:1.05rem;color:var(--accent);margin:0}
+.shortcuts-note{color:var(--text-dim);font-size:.9rem;line-height:1.55;margin:10px 0 4px}
+.shortcuts-group{margin:18px 0 6px;font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint,var(--text-dim))}
+.shortcuts-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.shortcuts-row{display:flex;gap:14px;align-items:baseline;padding:6px 2px;border-bottom:1px solid var(--border);font-size:.93rem;color:var(--text-body,var(--text))}
+.shortcuts-row:last-child{border-bottom:none}
+.shortcuts-keys{flex:0 0 128px;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.shortcuts-keys kbd{font:600 12px var(--font-mono,monospace);background:var(--bg);color:var(--text);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:2px 7px;min-width:26px;text-align:center}
+.shortcuts-plus{color:var(--text-dim);font-size:11px}
+@media(max-width:520px){.shortcuts-dialog{padding:16px}.shortcuts-row{gap:10px}.shortcuts-keys{flex-basis:104px}}
+.footer__shortcuts{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:inline-flex;align-items:center;min-height:40px}
+.footer__shortcuts:hover,.footer__shortcuts:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
