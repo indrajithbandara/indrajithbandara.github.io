@@ -358,3 +358,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+/* Scheme cycle button (2026-12-17): the terminal-dots circle in the
+   header. One source of truth, PortfolioPreferences.setScheme
+   (localStorage + theme-color chrome); the menu dropdown, this button
+   and the command palette stay in sync via portfolio:preferences. */
+(() => {
+  const btn = document.getElementById('schemeCycle');
+  if (!btn) return;
+  const order = ['default', 'phosphor', 'amber', 'solarized'];
+  const names = { default: 'Default', phosphor: 'Phosphor', amber: 'Amber', solarized: 'Solarized' };
+  const select = document.getElementById('schemeSelect');
+  const current = () => {
+    const v = window.PortfolioPreferences?.scheme ||
+      document.documentElement.dataset.schemePreference || 'default';
+    return order.includes(v) ? v : 'default';
+  };
+  const sync = () => {
+    const v = current(), next = order[(order.indexOf(v) + 1) % order.length];
+    btn.setAttribute('aria-label', 'Terminal colour scheme: ' + names[v] + '. Activate for ' + names[next]);
+    btn.setAttribute('title', 'Scheme: ' + names[v] + ' — tap for ' + names[next]);
+    btn.dataset.scheme = v;
+    if (select && select.value !== v) select.value = v;
+  };
+  btn.addEventListener('click', () => {
+    const v = current();
+    window.PortfolioPreferences?.setScheme?.(order[(order.indexOf(v) + 1) % order.length]);
+    sync();
+  });
+  window.addEventListener('portfolio:preferences', sync);
+  sync();
+})();

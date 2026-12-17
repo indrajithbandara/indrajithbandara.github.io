@@ -1742,3 +1742,21 @@ html{scrollbar-width:thin;scrollbar-color:var(--accent-dim) var(--bg)}
   .nav .palette-launch{padding:5px 9px}
   .nav__logo{font-size:17px}
 }
+
+/* ===== scheme cycle button (2026-12-17) =====
+   Round header button carrying the guest@indrajith terminal's own
+   traffic-light dots (#ff5f57 / #febc2e / #28c840, reused as the
+   .terminal__dot classes so the colours can never drift apart).
+   Tapping cycles Default -> Phosphor -> Amber -> Solarized. Desktop
+   keeps the dropdown in the link row, so this shows only at and below
+   the menu breakpoint. */
+.scheme-cycle{display:none;width:44px;height:44px;flex:0 0 44px;border:1px solid var(--border-strong);border-radius:50%;background:transparent;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.scheme-cycle:hover{border-color:var(--accent)}
+.scheme-cycle__dots{display:flex;gap:3px;align-items:center}
+.scheme-cycle__dots .terminal__dot{width:7px;height:7px}
+@media(max-width:1180px){.scheme-cycle{display:flex}}
+@media(max-width:640px){
+  .nav__inner{gap:6px}
+  .nav__actions{gap:6px}
+  .theme-toggle{flex:0 0 44px}
+}
