@@ -1,8 +1,8 @@
 %PDF-1.4
-%xxxx ReportLab Generated PDF document (opensource)
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 8 0 R
 >>
 endobj
 2 0 obj
@@ -12,297 +12,99 @@ endobj
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
 >>
 endobj
 5 0 obj
 <<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+/A <<
+/S /URI /Type /Action /URI (https://indrajithbandara.is-a.dev/)
+>> /Border [ 0 0 0 ] /Rect [ 51.02362 719.7165 147.3748 731.622 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/Author (Indrajith Bandara) /CreationDate (D:20261215045236+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261215045236+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Indrajith Bandara - CV) /Trapped /False
+/A <<
+/S /URI /Type /Action /URI (https://github.com/indrajithbandara)
+>> /Border [ 0 0 0 ] /Rect [ 159.6068 719.7165 268.19 731.622 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/A <<
+/S /URI /Type /Action /URI (https://linkedin.com/in/indrajithbandara)
+>> /Border [ 0 0 0 ] /Rect [ 280.422 719.7165 404.1588 731.622 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
-/Length 6898
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+9 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R ] /Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 12 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/PageMode /UseNone /Pages 12 0 R /Type /Catalog
+>>
+endobj
+11 0 obj
+<<
+/Author (Indrajith Bandara) /CreationDate (D:20261217025813+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261217025813+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Cisco Instructor Trainer | Academy Support Center Manager) /Title (Indrajith Bandara \204 CV) /Trapped /False
+>>
+endobj
+12 0 obj
+<<
+/Count 1 /Kids [ 9 0 R ] /Type /Pages
+>>
+endobj
+13 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3775
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 57.02362 762.5354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 4 Tm /F2 24 Tf 28 TL (H. M. Indrajith Bandara) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 747.5354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (Cisco Instructor Trainer | Academy Support Center Manager) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 734.0354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F1 9.8 Tf 13.5 TL (Networking - Cybersecurity - Artificial Intelligence - Cloud Computing) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 730.0354 cm
-Q
-q
-1 0 0 1 57.02362 706.0354 cm
-q
-BT 1 0 0 1 0 15 Tm 12 TL /F1 9 Tf .290196 .341176 .313725 rg (Diyathalawa, Sri Lanka  ) Tj (|) Tj (  me@indrajithbandara.is-a.dev  ) Tj (|) Tj (  indrajithbandara.is-a.dev) Tj  T* (linkedin.com/in/indrajithbandara  ) Tj (|) Tj (  github.com/indrajithbandara  ) Tj (|) Tj (  credly.com/users/indrajithbandara) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 700.0354 cm
-Q
-q
-1 0 0 1 57.02362 697.8354 cm
-q
-1.2 w
-1 J
-.180392 .490196 .356863 RG
-n 0 0 m 481.2283 0 l S
-Q
-Q
-q
-1 0 0 1 57.02362 673.8354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (PROFILE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 602.3354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 57.7 Tm /F1 9.8 Tf 13.5 TL (Sri Lankan technology educator and learner working in computer networking, cybersecurity, cloud computing,) Tj T* (Linux, artificial intelligence and open source. Focused on accessible technology education, practical hands-on) Tj T* (learning, privacy-focused Android development and evidence-based documentation of professional learning.) Tj T* -0.044605 Tw (Research interests include Sri Lankan government institutions, public administration, transparency and citizens') Tj T* 0 Tw (rights, including Right to Information \(RTI\) work.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 578.3354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (PROFESSIONAL FOCUS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 51.02362 465.3354 cm
-q
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 0 79 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 17.2 Tm /F2 9.8 Tf 13.5 TL (Cisco instruction and) Tj T* (advisory work) Tj T* ET
-Q
-Q
-q
-1 0 0 1 147.4016 79 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 17.2 Tm /F1 9.8 Tf 13.5 TL (Technology education, networking, cybersecurity and hands-on learning, as) Tj T* (described in the public Credly profile.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 58.5 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F2 9.8 Tf 13.5 TL (Computer networking) Tj T* ET
-Q
-Q
-q
-1 0 0 1 147.4016 58.5 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F1 9.8 Tf 13.5 TL (Cisco technologies, routing and switching, network security and automation.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 38 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F2 9.8 Tf 13.5 TL (Cloud computing and AI) Tj T* ET
-Q
-Q
-q
-1 0 0 1 147.4016 38 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F1 9.8 Tf 13.5 TL -0.007104 Tw (Cloud fundamentals, artificial intelligence, AI agents and digital transformation.) Tj T* 0 Tw ET
-Q
-Q
-q
-1 0 0 1 0 17.5 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 3.7 Tm /F2 9.8 Tf 13.5 TL (Open source and writing) Tj T* ET
-Q
-Q
-q
-1 0 0 1 147.4016 4 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 17.2 Tm /F1 9.8 Tf 13.5 TL (Public projects on GitHub and technical articles on DEV Community,) Tj T* (Hashnode and Medium.) Tj T* ET
-Q
-Q
-q
-Q
-Q
-Q
-q
-1 0 0 1 57.02362 441.3354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (EDUCATION) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 410.3354 cm
-q
-BT 1 0 0 1 0 17.2 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (NVQ Level 4 - Computer Network Technician) Tj /F1 9.8 Tf (, Technical College, Bandarawela \(2019-2020; assessment 2) Tj T* (October 2020\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 383.3354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 17.2 Tm /F1 9.8 Tf 13.5 TL -0.111121 Tw (Continuous learning in cybersecurity and networking through Cisco Networking Academy, Oracle Academy and) Tj T* 0 Tw (AWS Academy.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 359.3354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (CREDENTIALS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 301.3354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 44.2 Tm /F1 9.8 Tf 13.5 TL (280 credential records in the official Credly transcript dated 22 November 2026, across 29 distinct transcript) Tj T* (issuer names and 13 inferred learning domains. Records include historical and expired credentials; course) Tj T* (badges represent learning evidence and are not all exam-based certifications. Full directory:) Tj T* (indrajithbandara.is-a.dev \(Digital Credentials Center\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 277.3354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (SELECTED PROJECTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 246.3354 cm
-q
-BT 1 0 0 1 0 17.2 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (Privacy Lock) Tj /F1 9.8 Tf ( - Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.) Tj T* (github.com/indrajithbandara/Privacy-Lock-App) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 232.8354 cm
-q
-BT 1 0 0 1 0 3.7 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (Undisturbed) Tj /F1 9.8 Tf ( - Android app tracking-protection project, in development.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 205.8354 cm
-q
-BT 1 0 0 1 0 17.2 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (Portfolio website) Tj /F1 9.8 Tf ( - Framework-free professional website with an evidence-linked credential directory.) Tj T* (indrajithbandara.is-a.dev) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 181.8354 cm
-q
-.180392 .490196 .356863 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (RESEARCH AND WRITING) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 150.8354 cm
-q
-BT 1 0 0 1 0 17.2 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (The Forgotten Networks) Tj /F1 9.8 Tf ( - study of failed and defunct telecom networks, 1980-2026. Preliminary Research) Tj T* (Release v1.1-rc2, published on Zenodo \(9 December 2026\); not peer reviewed.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 137.3354 cm
-q
-BT 1 0 0 1 0 3.7 Tm 13.5 TL /F2 9.8 Tf .101961 .141176 .12549 rg (Security Posture of Sri Lankan Government Websites \(2026\)) Tj /F1 9.8 Tf ( - research preprint, not peer reviewed.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 110.3354 cm
-q
-.101961 .141176 .12549 rg
-BT 1 0 0 1 0 17.2 Tm /F1 9.8 Tf 13.5 TL (Technical writing on DEV Community \(dev.to/indrajithbandara\), Hashnode and Medium; 36 published) Tj T* (professional recommendations are collected on the portfolio website.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 102.3354 cm
-Q
-q
-1 0 0 1 57.02362 100.7354 cm
-q
-.6 w
-1 J
-.290196 .341176 .313725 RG
-n 0 0 m 481.2283 0 l S
-Q
-Q
-q
-1 0 0 1 57.02362 75.73543 cm
-q
-.290196 .341176 .313725 rg
-BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (Generated December 2026. Credential issuers and learning platforms do not imply employment, membership or formal) Tj T* (institutional partnerships. Verify current details at indrajithbandara.is-a.dev.) Tj T* ET
-Q
-Q
- 
-endstream
+Gb"/)9lo(1&\[d;bTW8*h8nXP_uMfOVWftIAB?@LW?gR5$pkTX+K,:5Cf]Z<k7'TZ6W0X(S%`aM8etWum[iju4g,+OK]+"kIO7]S?HpU82k4hQk#[3dWlY+&9]mYCPiU7(apca-8159X7ARR;'j,0P8:uFCU*EBdd/i3(;B\@ub*600186nLH:=c0&JKht<ni8M-078Mgo]]c:bXMT;4>CIaCHR;`NLM$a;=&:P0jgj8B;2KN?V#i9Ru;o-776,7mTO`EbQWOP:qdTRRTtd/CtT9<VPjo*7(X@7Y49BN23/e(@AF52E4T42qo4?o0f+b)^2Hg"H4i7M*Q"^DbHWD)(?.qbtU/[,6Eb4#u?PEFLLNc-dks%D9/B*8K%lnLT_G#Q1N$Zj*&hNg"f^b3h5Jt$5li5-nk;.bYW0*Wsmbk!&>3W=H6b$S95H(BZ"cHR.h;m;%RJLPEU+^loHL-1fPWm3+ubX;Ll/fYERU]cE$rD_=M!^hYnQ*M&)%jD1%081.,Vd%"K0mTr$"96q%7NH-kn'a[gJE[5PmOMUOi6/PT!gfsC"79[FnKh0GG+2)_q8]hW%g3Nr:W#1%WjHi&.P,[+&_U_kRtl-#/,('I$@5t)=gOG&--P^&JH8`6<E'TDZ+dc`QNoFqatcCA2&A/qF4S=1Rp!=P]9X-[4Vo>j'PGhoCQgY!gfB\G2H5]tP:;<2"I`ZKHW\i$BZa8ei-Le>QER4lZXIj&0:<q.sBREY[Ro3^i&Zuu<4[7VV]V32isB`u(W;58/TpA/7rgMHkT]GdEU*aajhh7`+SSUk)c$E6JT)2%DF*e9/9"qa3CKrQjeaf8l?Ajo^dl_IjPA7!8YOd:[uO-">o0@Js:>cr!`=(P)QBi3ndn)>P*:.sKPT_4!_1_G$ROP3+7pC7(ZL0]&s6/U&XFMrdN\'$NOVfD5e-A6a\J\ciZoH.5@.-!OtqW:^]/E/F^=nNu9MtG<dk@(,Bljh^Io/(36g,ch6N^0PM4fRDc;[cT]rWQ9ppp+1176BcpO=lM"\(15"oX-j$=g"5df[4jO5M)N@Z<Futp%u;fM?%c>*QM;k]=6E!Cn;B6dm[;ZhB$d+l)oKQ!%\=rV6T17Z-@N8YQ+a3,nuL,ME$H.;QZ;/\D5I-CV=;]ZdLT`aohOoY;kCs9-3F;5p4mAABhg&3.E`t]UYObNDI[XLNi4,(]W>%,01j"Kq2fPT@+bi)q=/7U?@r!0.@kRT'-/[JgR!U&#tM+b$`i;Nip9Ni,-7A$+/WCThpoP5df]::Qq8WQ*7>L,[IL6"`th3S35Ge^&SckrHas!=^!("aU1qAop8\S3@h6o*SIH+PZ4-P:7'LS:Y>D3i"5AUM&4@:aC)F'6HP]sZE?`'VJuc<8\SN,,h[Q;b:66;AQE_E8<U1-$Neu;Y&!fO6;FjrrUg;OlKfunZ8fnI3mI9_](+F![^o1k(Y*8+-L#$sJIf!A]=O&(Q<'5DYeE^[EYI?,@.8/VP="j]Jn.UnA#--`D,FB1b,jFNBp(+-3>'V355nNXq:1BY[7reiI/KBR]>AY8E-.SBX"Z@T!meuH(IRnV?=qp>%ni#Xb&$pXpX>&RoP?;][S#"<iBYkc=(tG%bY%J+\OtW-ok5nD*>k85*[f$[E8XguT/HpMq.Jbo5&u=W5["n;g[Mh"@kjm#>[WkD?`"Q7l!*PV:eMlE%LpB.FkGt1Wp;4qi-)p`6TZ&?S]1$Bp4T:V[,f2TCr:3MoSfC"A1fVPI24N/RLDlB7f'[*a,(s&a%VCJG-k4Q0)4g!r:nd7NH*'De,:V1T18jPc,m>uL=%KO'/GuGNUbIUg%/EqI\#==:e_k?J<A$Xq>QI<WQ<F7d]uSH]#ipm1f'=H6o2#*jOG_4(WX`pUo?b&[d4@"BTn&?YTJu>'e2nWmDSNUY%'4=l>f6=H!5Y\6,@rKdf6J4P^GiI>8J1R`FX+\P4<KZY0*N3)Rb?Q>',P>b:8>V*#[;i/C1Al*u>:5-0IC,)od!jp1uY'=n1X%o&9/oNX:CTAF04U*"u*>b[\Lgjc517?&oXSh'#')$A(ZS0\MJmPD7)M.sSb,@JLS/oQ6g^pe6"ndg@&be,DBL#ggdC5g:Cs_19U<_gkoV_Z[:kc6"2tMVJ#]cJ<3\pPo\M)(Eq8TV(cGMU7\KX26WpUSCYS#S!Hg8T2r$c9GQ=P/!0<l/_coZe6>jjkHFVN<]D\b(HE%4VN^E.L3qjk\@;h!^#M;a<X@sZ[Hod2TTtZB<@XB4UF\F\\7^CG;opcdi_4O>0r@Pk!-hY;[?aZ+R/7G)`/p0pLhV[:D7Z@n!Rqpp7f\)e3,Uth5f5`>^Orl(bcGcB$adtL)NZ%%BN@mOW\ae,P-!W510KVr)JH_G!(L=rL0BqD:+s5GHge0S>LLEDGMVN+HuBpHP.r1fH,E(/i7>gmS\QL[Lm_/l6SVFgf#ia]cnifXnenl+@p[s)AFWF@eoe,Y*\pnE)-pikr%kqm\mp7R'%#c*#QD\#CnO8gr9&"nQ]`IV+h>Sohp.G3:7-(@bNqnY@_1h9"(!?IJmS0[LF/BqY(N\e(L3nqtV2QK4JAAC?mduM4WJ,#?=.3hU6Nt\r=!n-G'YCZ[_u2_*E-.f\mMB0qZG23O0a'cjFhA$b(O%A#?3),q/-;M'1tQrPPS@0EG2I-*4`+Z9/><7u:KG6=.'$Qs\9(5!!$dBL\\D"m$=243#6NEcZ?p$cOR`Deq)(QdbKDjR'Eb?!nu_MusUV:@q5]H`A(:[ri]CdDEVp&T,,\^?,8>-#ZiGor>/\B02&R+,/q:+#fO*)m[%!=)jP$8_PnBO^>-ti";J=9ifI!g>^)[XK'%Y`7W8.OP'XGTFIh?c1;?b='TVaiQ$O=842QMNs('rBj@Lq%LIM[-K9^6Y!;#NeQ`t-j?I@`>-(IiZuo"YOH2U@X.%h@pfs\?=o.68g_B;j"PCH[Cb\Ujf(Lj4@pc[WNK`C0`cIp%7W`iM1`]BKcH^kbZZklYP;uhBjC7t3H8_CT:VX/qF+YkGd_@;SU1[ri;rt6sXXe-R5behD;>VAoQ=:^K[r;(%Za@[/3#Dr+,LV6t/;FYhfhU?u-G$B!E-i",>>S';BuHenj%cC;jMO^oK*[-5)mGr#F.appVH).#mj3hRB.qFu>(VV<oPu;uK$nEV,eXQpWU"*.Vn"JH[PMUcGJ##uA9?9s[KDA)ZLqjt^H9Z+:S7^#ICg3L=5'/nC'$'hXr%oPgto[Jq:i5NHpa[;?erbJ6<f"%`;YF`g0V[!.m'q;"LgP$H-()VVma<K6@c8p$uKqOI>mXgTc+_6[pR>K^aB5S!@$.tT/:5=7X<pUTIoll'/!LA^k'gg#4OWM&!'"t&#$i=!5?:q!IXT'AW1td'K3`".ouh[SR_`X+</,Zanf1]g0M8V`TkQ&rb%V52pC/`j!)E=)TeNg(ZFs6rP8Pj<[s?mgBF15l(WSf!>:Wub/FI$PV"s,![2aqH\1qdL=Bd><(WM6egH7b3Et;s*:)jS/gIoJUb'p-6cuns4p3b@:k@\6e*U:olcW&]+Qu2q"J*US"AZ9b/=cY>JqKZt"=;\.O-g/<)&d%@HOq/B!sAk^!'sE3=-V2%MJb(J:Tj=S_u.2Vrn^7;n$$="DP]-4N`YM=gb_Di[nFCP4R@Jro/2`o(@1s'=586H$D`*Nf'dmXgQ7"7NY/lVJ2Ht3n!^n58\O=:A$&'#]'2lE1Oa?9D/ODB<J.Ds$Q-B;V_prn4M+86\G@k(4o!"*rdbThM\sA9e&h:ll0Y%#rXYNRLJR~>endstream
 endobj
 xref
-0 9
+0 14
 0000000000 65535 f 
 0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000524 00000 n 
-0000000592 00000 n 
-0000000885 00000 n 
-0000000944 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000339 00000 n 
+0000000451 00000 n 
+0000000636 00000 n 
+0000000820 00000 n 
+0000001010 00000 n 
+0000001115 00000 n 
+0000001350 00000 n 
+0000001420 00000 n 
+0000001753 00000 n 
+0000001813 00000 n 
 trailer
 <<
 /ID 
-[<a4ce8418de9836565bb384bf6b9ac6d4><a4ce8418de9836565bb384bf6b9ac6d4>]
+[<a42ec268fc03c1cb01b01f37a7e2ed23><a42ec268fc03c1cb01b01f37a7e2ed23>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Info 11 0 R
+/Root 10 0 R
+/Size 14
 >>
 startxref
-7893
+5680
 %%EOF
