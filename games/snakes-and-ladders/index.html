@@ -23,15 +23,16 @@
 <body>
 
 <!-- ======== chrome: header (replace with the site's own if integrating) ======== -->
-<header class="chrome-header">
-  <div class="chrome-inner">
-    <p class="chrome-prompt" aria-hidden="true"><span class="prompt-user">indrajith@site</span>:<span class="prompt-path">~/games</span>$ ./snakes-and-ladders</p>
-    <div class="chrome-actions"><a class="chrome-btn" href="../" style="text-decoration:none">← games</a><a class="chrome-btn" href="../../" style="text-decoration:none">home</a>
+<div class="chrome-bar">
+    <a class="chrome-brand" href="../../">&lt;IB/&gt; <span>indrajithbandara</span></a>
+    <div class="chrome-actions"><a class="chrome-btn" href="../">← games</a><a class="chrome-btn chrome-home" href="../../">home</a>
       <button type="button" id="lang-toggle" class="chrome-btn" aria-label="Switch language / භාෂාව මාරු කරන්න">සිංහල</button>
       <button type="button" id="theme-toggle" class="chrome-btn" aria-label="Switch light or dark theme">◐</button>
     </div>
-  </div>
+</div>
+<header class="chrome-header">
   <div class="chrome-inner chrome-title">
+    <p class="chrome-prompt" aria-hidden="true"><span class="prompt-user">$</span> ./snakes-and-ladders <span class="prompt-path">--human-vs-site-agent</span></p>
     <h1 data-i18n="title">Snakes and Ladders</h1>
     <p class="tagline" data-i18n="tagline">Ten boards from Sinharaja to the last climb up Sri Pada. The snakes here don't just send you back — they swallow you whole, and you can watch yourself travel down.</p>
   </div>

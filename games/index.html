@@ -30,55 +30,65 @@
   .preview-inner { aspect-ratio: 16 / 6; }
 </style></noscript>
 </head>
-<body>
+<body class="games-page">
+<a class="games-skip" href="#gamesMain">Skip to the games</a>
 <header class="games-top">
-  <a class="games-logo" href="../"><span class="bracket">&lt;</span>IB<span class="bracket">/&gt;</span> indrajithbandara</a>
-  <nav aria-label="Games">
-    <a class="top-btn" href="../">← home</a>
-    <a class="top-btn" href="../lab/">lab</a>
-    <button type="button" class="top-btn" id="lang-toggle" aria-label="Switch language / භාෂාව මාරු කරන්න">සිංහල</button>
-    <button type="button" class="top-btn" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
+  <a class="games-brand" href="../">&lt;IB/&gt; <span>indrajithbandara</span></a>
+  <nav class="games-top__actions" aria-label="Games">
+    <div class="games-lang" role="group" aria-label="Language / භාෂාව">
+      <button type="button" data-games-lang="en" aria-pressed="true">EN</button><button type="button" data-games-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+    <a class="games-top__link" href="../lab/">lab</a>
+    <a class="games-top__link" href="../">← home</a>
+    <button type="button" class="games-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
   </nav>
 </header>
 
-<main class="games">
+<main class="games" id="gamesMain">
   <section class="games-hero">
-    <p class="eyebrow term-cmd" aria-hidden="true"><span class="prompt">$</span> cd ~/games <span class="flag">--just-for-playing</span></p>
-    <h1><span data-i18n="h1a">Games,</span><br><span class="h1-snake" data-i18n="h1b">just for playing.</span></h1>
+    <div class="hero-text">
+    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/games</span> <span class="term-flag">--just-for-playing</span> <span class="term-caret">▋</span></p>
+    <h1><span data-i18n="h1a">Games,</span> <span class="h1-snake" data-i18n="h1b">just for playing.</span></h1>
     <p class="hero-lede" data-i18n="lede">The Lab is where I teach, so this corner had to be somewhere else entirely. There's no lesson hidden inside anything here — just games I wanted to exist, built to run offline on a phone, with no sign-up and no tracking. First up: Snakes and Ladders against the Site Agent, who rolls for itself and has opinions about the snakes.</p>
+    </div>
 
     <div class="hero-stage">
+      <div class="terminal hero-window">
+      <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">indrajith@games: ~/games/snakes-and-ladders</span><span class="window-num">10 boards</span></div>
       <div class="board-frame">
         <div class="hero-scene" id="hero-scene" role="img" aria-label="A painted fragment of the Snakes and Ladders board. A big green banded snake keeps swallowing the player's token whole, and you can watch the bulge travel down its body before the token pops out of the tail, dizzy. The Site Agent's cat watches from the corner.">
           <div class="tod-overlay" id="tod-overlay" aria-hidden="true"></div>
           <span class="tod-chip" id="tod-chip"></span>
         </div>
       </div>
+      </div>
       <p class="hero-caption"><span class="term" aria-hidden="true">// </span><span data-i18n="caption">Yes, that's the game's actual snake — the same spine, bands and hinged jaw it draws on the board, undulating along its own spine. The token it's eating is yours, by the way. Sorry.</span></p>
     </div>
 
     <div class="hero-actions">
-      <a class="play-btn" href="snakes-and-ladders/"><span aria-hidden="true">▶</span> <span data-i18n="playNow">Play Snakes and Ladders</span></a>
+      <a class="btn btn--solid play-btn" href="snakes-and-ladders/"><span aria-hidden="true">▶</span> <span data-i18n="playNow">Play Snakes and Ladders</span></a>
       <div class="hero-chips">
-        <span data-i18n="chipBoards">10 Sri Lankan boards</span>
-        <span data-i18n="chipVersus">Human vs Site Agent</span>
-        <span data-i18n="chipDuo">2 players, 1 phone</span>
-        <span>සිංහල</span>
-        <span data-i18n="chipOffline">offline</span>
-        <span data-i18n="chipFair">fair dice</span>
+        <span class="chip" data-i18n="chipBoards">10 Sri Lankan boards</span>
+        <span class="chip" data-i18n="chipVersus">Human vs Site Agent</span>
+        <span class="chip" data-i18n="chipDuo">2 players, 1 phone</span>
+        <span class="chip">සිංහල</span>
+        <span class="chip" data-i18n="chipOffline">offline</span>
+        <span class="chip" data-i18n="chipFair">fair dice</span>
       </div>
     </div>
   </section>
 
   <section class="games-section" aria-labelledby="rivalry-h">
     <div class="section-head">
-      <p class="eyebrow term-cmd" aria-hidden="true"><span class="prompt">$</span> ./site-agent <span class="flag">--mood</span></p>
-      <h2 id="rivalry-h" data-i18n="rivalryTitle">The rivalry</h2>
-      <p data-i18n="rivalryIntro">The Site Agent keeps score in your browser and nowhere else, and its mood on this page comes straight from that scoreboard. It asked me to say the dice are fair. They are — the die below is the engine's own, crypto-random with the biased bytes thrown away.</p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">./site-agent</span> <span class="term-flag">--mood</span> <span class="term-caret">▋</span></p>
+      <h2 class="section__title" id="rivalry-h" data-i18n="rivalryTitle">The rivalry</h2>
+      <p class="section__lede" data-i18n="rivalryIntro">The Site Agent keeps score in your browser and nowhere else, and its mood on this page comes straight from that scoreboard. It asked me to say the dice are fair. They are — the die below is the engine's own, crypto-random with the biased bytes thrown away.</p>
     </div>
 
     <div class="rivalry">
-      <div class="mood-card" id="mood-card" data-mood="inviting">
+      <div class="mood-card window-card" id="mood-card" data-mood="inviting">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ ./site-agent --mood</span><span class="window-num">scoreboard</span></div>
+        <div class="window-body">
         <div class="mood-top">
           <button type="button" class="agent-cat" id="agent-cat" aria-label="Site Agent. Tap for another remark.">
             <span id="agent-cat-art"></span>
@@ -101,46 +111,49 @@
           </div>
         </div>
         <p class="score-note" id="score-note"></p>
+        </div>
       </div>
 
-      <div class="dice-card">
+      <div class="dice-card window-card">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ dice --warm-up</span></div>
+        <div class="window-body dice-body">
         <h3 data-i18n="diceTitle">Warm-up die</h3>
         <div class="dice-scene" aria-hidden="true">
           <div class="dice-shadow" id="dice-shadow"></div>
           <div class="cube" id="dice"></div>
         </div>
-        <button type="button" class="dice-btn" id="dice-btn" data-i18n="diceBtn">Throw it</button>
+        <button type="button" class="btn btn--outline dice-btn" id="dice-btn" data-i18n="diceBtn">Throw it</button>
         <p class="dice-result" id="dice-result" aria-live="polite">No stakes, no snake attached. Throw it as often as you like.</p>
+        </div>
       </div>
     </div>
 
     <div class="resume-card" id="resume-card" hidden>
       <div class="resume-thumb" id="resume-thumb" aria-hidden="true"><div class="thumb-inner preview-inner" id="resume-thumb-inner"></div></div>
       <div>
-        <p class="eyebrow term-cmd" aria-hidden="true">$ ./snakes-and-ladders <span class="flag">--resume</span></p>
+        <p class="eyebrow term-heading" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-cmd">./snakes-and-ladders</span> <span class="term-flag">--resume</span></p>
         <h3 id="resume-title"></h3>
         <div class="resume-where" id="resume-where"></div>
       </div>
-      <a class="play-btn" href="snakes-and-ladders/?resume=1"><span aria-hidden="true">▶</span> <span data-i18n="resumeBtn">Resume the game</span></a>
+      <a class="btn btn--solid play-btn" href="snakes-and-ladders/?resume=1"><span aria-hidden="true">▶</span> <span data-i18n="resumeBtn">Resume the game</span></a>
     </div>
   </section>
 
   <section class="games-section" id="boards" aria-labelledby="boards-h">
     <div class="section-head">
-      <p class="eyebrow term-cmd" aria-hidden="true"><span class="prompt">$</span> games <span class="flag">--list</span> boards</p>
-      <h2 id="boards-h" data-i18n="boardsTitle">Ten boards, ten climbs</h2>
-      <p data-i18n="boardsIntro">Every preview is the real board — the same scenery, snakes and ladders the game will draw when you open it, because this page borrows the game's own drawing code and reads the layouts from its rules engine. Difficulty isn't a feeling, either: the engine played thousands of solo games on each board, and the ≈ number is the average rolls it took to reach 100. Tap a board and you'll start on it.</p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">games</span> <span class="term-flag">--list</span> <span class="term-path">boards</span> <span class="term-caret">▋</span></p>
+      <h2 class="section__title" id="boards-h" data-i18n="boardsTitle">Ten boards, ten climbs</h2>
+      <p class="section__lede" data-i18n="boardsIntro">Every preview is the real board — the same scenery, snakes and ladders the game will draw when you open it, because this page borrows the game's own drawing code and reads the layouts from its rules engine. Difficulty isn't a feeling, either: the engine played thousands of solo games on each board, and the ≈ number is the average rolls it took to reach 100. Tap a board and you'll start on it.</p>
     </div>
     <div class="boards-grid">
       <a class="board-card" data-board="sinharaja" href="snakes-and-ladders/?board=sinharaja" aria-label="Play Sinharaja Forest — difficulty 1 of 5, about 38 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sinharaja</span><span class="window-num">01 / 10</span></div>
         <div class="board-preview" style="--frame-a:#7a5a36;--frame-b:#5d4125;--frame-c:#463017" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#cfe0c0;--sky-b:#8fb08a"></div>
-          <span class="board-num">01 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Sinharaja Forest</h3>
-          <p class="board-name-alt" lang="si">සිංහරාජ වනාන්තරය</p>
+          <div class="board-title"><div><h3 class="board-name">Sinharaja Forest</h3>
+          <p class="board-name-alt" lang="si">සිංහරාජ වනාන්තරය</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Mist, giant trees and snakes that are mostly just pleased to see you.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 1 of 5"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
@@ -151,14 +164,13 @@
         </div>
       </a>
       <a class="board-card" data-board="colombo" href="snakes-and-ladders/?board=colombo" aria-label="Play Colombo — difficulty 1 of 5, about 43 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/colombo</span><span class="window-num">02 / 10</span></div>
         <div class="board-preview" style="--frame-a:#8a5a33;--frame-b:#6e4525;--frame-c:#55331a" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f8d9ae;--sky-b:#eda97c"></div>
-          <span class="board-num">02 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Colombo</h3>
-          <p class="board-name-alt" lang="si">කොළඹ</p>
+          <div class="board-title"><div><h3 class="board-name">Colombo</h3>
+          <p class="board-name-alt" lang="si">කොළඹ</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Rooftops, cranes and the Galle Face sea breeze. Traffic's easier than this.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 1 of 5"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
@@ -169,14 +181,13 @@
         </div>
       </a>
       <a class="board-card" data-board="galle" href="snakes-and-ladders/?board=galle" aria-label="Play Galle Fort — difficulty 2 of 5, about 45 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/galle</span><span class="window-num">03 / 10</span></div>
         <div class="board-preview" style="--frame-a:#7c5638;--frame-b:#62422a;--frame-c:#4a301c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f6ddb4;--sky-b:#e6b57e"></div>
-          <span class="board-num">03 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Galle Fort</h3>
-          <p class="board-name-alt" lang="si">ගාලු කොටුව</p>
+          <div class="board-title"><div><h3 class="board-name">Galle Fort</h3>
+          <p class="board-name-alt" lang="si">ගාලු කොටුව</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Ramparts and a lighthouse, with the ocean doing its best to distract you.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 2 of 5"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
@@ -187,14 +198,13 @@
         </div>
       </a>
       <a class="board-card" data-board="hillcountry" href="snakes-and-ladders/?board=hillcountry" aria-label="Play Hill Country — difficulty 2 of 5, about 48 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/hillcountry</span><span class="window-num">04 / 10</span></div>
         <div class="board-preview" style="--frame-a:#6e5230;--frame-b:#573e22;--frame-c:#402c16" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f3e3b8;--sky-b:#b9cf96"></div>
-          <span class="board-num">04 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Hill Country</h3>
-          <p class="board-name-alt" lang="si">කඳුකරය</p>
+          <div class="board-title"><div><h3 class="board-name">Hill Country</h3>
+          <p class="board-name-alt" lang="si">කඳුකරය</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Tea country in the early light. Everything's green, including the trouble.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 2 of 5"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
@@ -205,14 +215,13 @@
         </div>
       </a>
       <a class="board-card" data-board="sea" href="snakes-and-ladders/?board=sea" aria-label="Play Under the Sea — difficulty 3 of 5, about 53 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sea</span><span class="window-num">05 / 10</span></div>
         <div class="board-preview" style="--frame-a:#5d6b52;--frame-b:#46523d;--frame-c:#333d2c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#9fd4d2;--sky-b:#3f8a96"></div>
-          <span class="board-num">05 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Under the Sea</h3>
-          <p class="board-name-alt" lang="si">මුහුද යට</p>
+          <div class="board-title"><div><h3 class="board-name">Under the Sea</h3>
+          <p class="board-name-alt" lang="si">මුහුද යට</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Coral, turtles and sea snakes who have absolutely no manners.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 3 of 5"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
@@ -223,14 +232,13 @@
         </div>
       </a>
       <a class="board-card" data-board="yala" href="snakes-and-ladders/?board=yala" aria-label="Play Yala — difficulty 3 of 5, about 55 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/yala</span><span class="window-num">06 / 10</span></div>
         <div class="board-preview" style="--frame-a:#7a5228;--frame-b:#5f3e1e;--frame-c:#462d14" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f8dda6;--sky-b:#e0a55c"></div>
-          <span class="board-num">06 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Yala</h3>
-          <p class="board-name-alt" lang="si">යාළ</p>
+          <div class="board-title"><div><h3 class="board-name">Yala</h3>
+          <p class="board-name-alt" lang="si">යාළ</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Dry-zone ochre, watering holes and leopard country. Watch the last row.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 3 of 5"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
@@ -241,14 +249,13 @@
         </div>
       </a>
       <a class="board-card" data-board="sigiriya" href="snakes-and-ladders/?board=sigiriya" aria-label="Play Sigiriya — difficulty 4 of 5, about 60 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sigiriya</span><span class="window-num">07 / 10</span></div>
         <div class="board-preview" style="--frame-a:#6e4525;--frame-b:#55331a;--frame-c:#3e2511" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f6d3a0;--sky-b:#d98f5c"></div>
-          <span class="board-num">07 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Sigiriya</h3>
-          <p class="board-name-alt" lang="si">සීගිරිය</p>
+          <div class="board-title"><div><h3 class="board-name">Sigiriya</h3>
+          <p class="board-name-alt" lang="si">සීගිරිය</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">The rock fortress itself. Kashyapa built stairs; the snakes had other ideas.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 4 of 5"><i></i><i></i><i></i><i></i><i class="off"></i></span>
@@ -259,14 +266,13 @@
         </div>
       </a>
       <a class="board-card" data-board="monsoon" href="snakes-and-ladders/?board=monsoon" aria-label="Play Monsoon — difficulty 4 of 5, about 62 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/monsoon</span><span class="window-num">08 / 10</span></div>
         <div class="board-preview" style="--frame-a:#4d5560;--frame-b:#3a414a;--frame-c:#2a2f36" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#b8c4c4;--sky-b:#6b858c"></div>
-          <span class="board-num">08 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Monsoon</h3>
-          <p class="board-name-alt" lang="si">මෝසම</p>
+          <div class="board-title"><div><h3 class="board-name">Monsoon</h3>
+          <p class="board-name-alt" lang="si">මෝසම</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Rain coming in sideways. Something very long lives on 99.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 4 of 5"><i></i><i></i><i></i><i></i><i class="off"></i></span>
@@ -277,14 +283,13 @@
         </div>
       </a>
       <a class="board-card" data-board="adamspeak" href="snakes-and-ladders/?board=adamspeak" aria-label="Play Adam's Peak — difficulty 5 of 5, about 69 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/adamspeak</span><span class="window-num">09 / 10</span></div>
         <div class="board-preview" style="--frame-a:#5d4a52;--frame-b:#46363e;--frame-c:#32262c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#e8c4b8;--sky-b:#8a6b96"></div>
-          <span class="board-num">09 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">Adam's Peak</h3>
-          <p class="board-name-alt" lang="si">ශ්‍රී පාදය</p>
+          <div class="board-title"><div><h3 class="board-name">Adam's Peak</h3>
+          <p class="board-name-alt" lang="si">ශ්‍රී පාදය</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">The pilgrim stairs before dawn, bells somewhere above you. 99 drops to 54.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 5 of 5"><i></i><i></i><i></i><i></i><i></i></span>
@@ -295,14 +300,13 @@
         </div>
       </a>
       <a class="board-card" data-board="lastclimb" href="snakes-and-ladders/?board=lastclimb" aria-label="Play The Last Climb — difficulty 5 of 5, about 82 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/lastclimb</span><span class="window-num">10 / 10</span></div>
         <div class="board-preview" style="--frame-a:#3d3a52;--frame-b:#2c2a3e;--frame-c:#1e1c2c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#4a548a;--sky-b:#232a52"></div>
-          <span class="board-num">10 / 10</span>
-          <span class="board-play">play →</span>
         </div>
         <div class="board-body">
-          <h3 class="board-name">The Last Climb</h3>
-          <p class="board-name-alt" lang="si">අවසන් නැග්ම</p>
+          <div class="board-title"><div><h3 class="board-name">The Last Climb</h3>
+          <p class="board-name-alt" lang="si">අවසන් නැග්ම</p></div><span class="board-go" aria-hidden="true">→</span></div>
           <p class="board-mood">Night, stars, one gold square, and a snake on 99 that sends you to 48.</p>
           <div class="board-meta">
             <span class="difficulty" role="img" aria-label="Difficulty 5 of 5"><i></i><i></i><i></i><i></i><i></i></span>
@@ -317,9 +321,9 @@
 
   <section class="games-section" aria-labelledby="shelf-h">
     <div class="section-head">
-      <p class="eyebrow term-cmd" aria-hidden="true"><span class="prompt">$</span> ls ./games</p>
-      <h2 id="shelf-h" data-i18n="shelfTitle">The shelf so far</h2>
-      <p data-i18n="shelfIntro">One game, honestly labelled. I'd rather show you a shelf with one good game on it than a grid of coming-soon cards.</p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">./games</span> <span class="term-caret">▋</span></p>
+      <h2 class="section__title" id="shelf-h" data-i18n="shelfTitle">The shelf so far</h2>
+      <p class="section__lede" data-i18n="shelfIntro">One game, honestly labelled. I'd rather show you a shelf with one good game on it than a grid of coming-soon cards.</p>
     </div>
     <div class="shelf">
       <div class="term-card">
@@ -338,10 +342,9 @@
   </section>
 
   <footer class="games-foot">
-    <a href="../" data-i18n="footHome">← home</a>
-    <a href="../lab/" data-i18n="footLab">the Lab</a>
-    <a href="snakes-and-ladders/">snakes-and-ladders/</a>
-    <span class="spacer" data-i18n="footNote">no cookies · no tracking · score lives in your browser</span>
+    <p class="games-foot__prose"><span data-i18n="footProse">Built by Indrajith Bandara in Diyathalawa, Sri Lanka. Everything here runs in your browser: the score, the saved game and the cat's mood never leave your device, and nothing is tracked.</span></p>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelGames">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelGames"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
+    <p class="games-foot__meta"><span>packet delivered ✓</span><a href="../" data-i18n="footHome">← home</a><a href="../lab/" data-i18n="footLab">the Lab</a><a href="snakes-and-ladders/">snakes-and-ladders/</a><span data-i18n="footNote">no cookies · no tracking · score lives in your browser</span></p>
   </footer>
 </main>
 

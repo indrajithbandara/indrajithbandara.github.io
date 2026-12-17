@@ -99,6 +99,7 @@
       shelfIntro: "One game, honestly labelled. I'd rather show you a shelf with one good game on it than a grid of coming-soon cards.",
       emptyTitle: "Room for the next one",
       emptyBody: "This space stays empty until a second game actually exists — no fake entries, no release dates I can't keep. When something turns up here, it'll be because it's playable, offline, and worth your bus ride.",
+      footProse: "Built by Indrajith Bandara in Diyathalawa, Sri Lanka. Everything here runs in your browser: the score, the saved game and the cat's mood never leave your device, and nothing is tracked.",
       footHome: "← home", footLab: "the Lab", footNote: "no cookies · no tracking · score lives in your browser",
       tod: { morning: "Morning in Colombo", day: "Daytime in Colombo", evening: "Evening in Colombo", night: "Night in Colombo" },
       langButton: "සිංහල",
@@ -149,6 +150,7 @@
       shelfIntro: "එක සෙල්ලමයි, අවංකවම ලේබල් කරලා. එන්න තියෙනවා කියන කාඩ් ගොඩකට වඩා, හොඳ එක සෙල්ලමක් තියෙන රාක්කයක් පෙන්වන එක මම කැමතියි.",
       emptyTitle: "ඊළඟ එකට ඉඩ",
       emptyBody: "දෙවෙනි සෙල්ලමක් ඇත්තටම තියෙනකම් මේ ඉඩ හිස්වම තියෙනවා — බොරු ඇතුළත් කිරීම් නෑ, මට තියාගන්න බැරි නිකුත් කරන දිනත් නෑ. මෙතන මොනවා හරි මතුවුණොත්, ඒක සෙල්ලම් කරන්න පුළුවන්, offline දුවන, ඔයාගේ බස් ගමනට වටින දෙයක් නිසායි.",
+      footProse: "ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න ඉන්ද්‍රජිත් බණ්ඩාර හැදුවේ. මෙතන ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: ලකුණු, save කරපු game එකයි පූසාගේ mood එකයි ඔයාගේ device එකෙන් පිටට යන්නේ නැහැ, කිසිම දෙයක් track වෙන්නෙත් නැහැ.",
       footHome: "← මුලට", footLab: "Lab එක", footNote: "cookies නෑ · tracking නෑ · ලකුණු තියෙන්නේ ඔයාගේ browser එකේ",
       tod: { morning: "කොළඹට උදේ", day: "කොළඹට දවාල", evening: "කොළඹට හැන්දෑව", night: "කොළඹට රෑ" },
       langButton: "English",
@@ -354,7 +356,6 @@
       avg.textContent = L.avg(th.avg); avg.title = L.avgTitle;
       card.querySelector(".board-counts").textContent =
         L.snakesLadders(Object.keys(board.snakes).length, Object.keys(board.ladders).length);
-      card.querySelector(".board-play").textContent = L.play;
       var e = store.score.boards[board.id];
       var chip = card.querySelector(".board-score");
       if (e && e.games) {
@@ -705,19 +706,24 @@
       var v = L[n.dataset.i18n];
       if (typeof v === "string") n.textContent = v;
     });
-    $("lang-toggle").textContent = L.langButton;
+    document.querySelectorAll("[data-games-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.gamesLang === prefs.lang));
+    });
     var rolled = $("dice-result").dataset.die;
     if (rolled) $("dice-result").innerHTML = "<strong>" + L.diceRolled(rolled) + "</strong> " + L.diceQuips[rolled];
     else $("dice-result").textContent = L.diceIdle;
     renderMood(); renderResume(); renderCards(); updateTimeOfDay();
   }
-  $("lang-toggle").addEventListener("click", function () {
-    prefs.lang = prefs.lang === "si" ? "en" : "si";
+  document.querySelectorAll("[data-games-lang]").forEach(function (b) {
+   b.addEventListener("click", function () {
+    if (b.dataset.gamesLang === prefs.lang) return;
+    prefs.lang = b.dataset.gamesLang;
     var fresh = readStore();              /* never clobber a newer game */
     fresh.prefs.lang = prefs.lang;
     store = fresh; mood = moodOf(store.score);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(fresh)); } catch (e) {}
     applyLanguage();
+   });
   });
   $("theme-toggle").addEventListener("click", function () {
     var P = window.PortfolioPreferences;
@@ -739,6 +745,29 @@
       if (window.requestIdleCallback) requestIdleCallback(paintNext, { timeout: 400 });
       else setTimeout(paintNext, 16);
     }
+  })();
+
+  /* The homepage's quiet reveal, same curve and distance: cards rise
+     6px and settle, once. The hidden state is added from here, never
+     from the stylesheet alone, so a page without JavaScript — or with
+     reduced motion — simply shows everything. */
+  (function reveal() {
+    var reduced = (window.PortfolioPreferences && window.PortfolioPreferences.reduced) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll(".section-head, .window-card, .resume-card, .board-card, .term-card, .empty-slot");
+    els.forEach(function (e, i) {
+      e.classList.add("games-reveal");
+      if (e.classList.contains("board-card")) e.style.transitionDelay = (Array.prototype.indexOf.call(e.parentNode.children, e) % 3) * 70 + "ms";
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in"); io.unobserve(en.target);
+        setTimeout(function () { en.target.style.transitionDelay = ""; }, 700);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
   })();
 
   /* A small handle for tests, like the game's __snakes. */
