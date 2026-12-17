@@ -859,7 +859,6 @@ body::before {
   background: var(--bg); border: 2px solid var(--border-strong);
   transition: border-color var(--qp-comp) var(--qp-ease), background var(--qp-comp) var(--qp-ease);
 }
-.packet-trace__node.is-reached { border-color: var(--accent); background: var(--accent); }
 .packet-trace__hop {
   position: fixed; left: 42px; top: 0; z-index: 85; pointer-events: none;
   transform: translateY(-50%); white-space: nowrap;
