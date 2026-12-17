@@ -1778,3 +1778,29 @@ body.recommendations-page::before { content: none; }
 }
 html[data-motion="reduce"] .footer__packet-dot{display:none}
 html[data-motion="reduce"] .footer__destination.packet-pop{animation:none}
+
+/* ---------- light mode polish: warm cream, tuned syntax, soft cards ---------- */
+:root[data-theme="light"]:not([data-scheme]){
+  --bg:#F7F3EA;--bg-alt:#EFE7D8;--surface:#FFFDF8;--surface-2:#F1E9DA;
+  --border:#DCD2BE;--border-strong:#A99B7C;--text:#26221A;--text-body:#35301F;
+  --text-dim:#554E3D;--text-faint:#5F5747;--accent:#1E5C3A;--accent-dim:#3E7A55;
+  --accent-soft:#1E5C3A;--accent-glow:rgba(30,92,58,.12);--on-accent:#FFFDF8;
+  --term-flag:#7A4D00;--shadow-soft:0 14px 34px -20px rgba(74,62,38,.28);
+}
+:root[data-theme="light"] .term-prompt{color:var(--accent)}
+:root[data-theme="light"] .term-cmd{color:var(--text)}
+:root[data-theme="light"] .term-flag{color:var(--term-flag);font-weight:600}
+:root[data-theme="light"] .term-path{color:var(--text-dim)}
+:root[data-theme="light"] :is(.bento-card,.project-card,.achieve-card,.rec-card,.cert-card,.teaching-card,.timeline__card,.now-card,.contrib-card){
+  border-color:var(--border);box-shadow:0 10px 28px -18px rgba(74,62,38,.30),0 2px 6px -4px rgba(74,62,38,.18)}
+:root[data-theme="light"] .packet-trace__track{background:#C9BFA6}
+:root[data-theme="light"] .packet-trace__hop{color:var(--accent);background:var(--surface);border-color:var(--border-strong);box-shadow:0 4px 14px -8px rgba(74,62,38,.45)}
+:root[data-theme="light"] .packet-trace__node{background:var(--bg);border-color:#A99B7C}
+:root[data-theme="light"] :is(.iterm,.cv-term){background:#0D1110;border-color:#2A3330;color:#DADADA;box-shadow:0 18px 40px -24px rgba(38,34,26,.55)}
+:root[data-theme="light"] .iterm__bar{border-bottom-color:#2A3330;color:#A5A5A5}
+:root[data-theme="light"] .iterm__out{color:#DADADA}
+:root[data-theme="light"] .iterm__out .cmd{color:#79CDA5}
+:root[data-theme="light"] .iterm__form{border-top-color:#2A3330}
+:root[data-theme="light"] .iterm__prompt{color:#79CDA5}
+:root[data-theme="light"] .iterm__input{color:#F5F5F5}
+:root[data-theme="light"] .cv-term pre{color:#DADADA}

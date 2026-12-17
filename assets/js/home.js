@@ -773,9 +773,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   function scroll(){nav?.classList.toggle('is-scrolled',scrollY>12);top?.classList.toggle('is-visible',scrollY>480);}
   let queued=false;scroll();window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{scroll();queued=false;});}},{passive:true});top?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.PortfolioPreferences?.reduced?'auto':'smooth'}));
   const theme=$('themeToggle');
-  function syncTheme(){theme?.setAttribute('aria-pressed',String(root.getAttribute('data-theme')==='light'));}
+  function syncTheme(){theme?.setAttribute('aria-pressed',String(root.getAttribute('data-theme')==='light'));const pref=window.PortfolioPreferences?.theme||'dark';theme?.setAttribute('title','Theme: '+pref+' (click to change)');theme?.setAttribute('aria-label','Theme: '+pref+'. Activate to change theme');}
   syncTheme();window.addEventListener('portfolio:preferences',syncTheme);
-  theme?.addEventListener('click',()=>window.PortfolioPreferences?.setTheme(root.getAttribute('data-theme')==='light'?'dark':'light'));
+  theme?.addEventListener('click',()=>{const P=window.PortfolioPreferences;if(!P)return;const order=['dark','light','system'];P.setTheme(order[(order.indexOf(P.theme)+1)%3]);});
   const form=$('contactForm'),note=$('formNote');if(form&&note)form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;note.textContent='Your email app will open. Send the message there to complete delivery.';const subject=encodeURIComponent('Portfolio inquiry from '+form.elements.name.value),body=encodeURIComponent(form.elements.message.value+'\n\nReply email: '+form.elements.email.value);location.href='mailto:indrajithbandarasl@gmail.com?subject='+subject+'&body='+body;});
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyEmailStatus = document.getElementById('copyEmailStatus');
