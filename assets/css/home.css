@@ -1802,6 +1802,7 @@ html[data-motion="reduce"] .footer__destination.packet-pop{animation:none}
 :root[data-theme="light"] .iterm__out .cmd{color:#79CDA5}
 :root[data-theme="light"] .iterm__form{border-top-color:#2A3330}
 :root[data-theme="light"] .iterm__prompt{color:#79CDA5}
+:root[data-theme="light"] .iterm .btn--outline{border-color:#8DAE9B;color:#79CDA5}
 :root[data-theme="light"] .iterm__input{color:#F5F5F5}
 :root[data-theme="light"] .cv-term pre{color:#DADADA}
 
