@@ -2,7 +2,13 @@
       --bg: #000000; --text: #F5F5F5; --text-dim: #A5A5A5;
       --accent: #79CDA5; --border: #252525;
     }
-   :root[data-theme="light"] { --bg: #F8F9F5; --text: #293630; --text-dim: #596960; --accent: #365B48; --border: #DCE4DD; }
+   :root[data-theme="light"] { --bg: #F7F3EA; --text: #26221A; --text-dim: #554E3D; --accent: #1E5C3A; --border: #A99B7C; }
+    :root[data-scheme="phosphor"]{--bg:#020a04;--text:#d9ffe2;--text-dim:#8fe3a6;--accent:#33ff77;--border:#1f6b34}
+    :root[data-theme="light"][data-scheme="phosphor"]{--bg:#eef7ee;--text:#0d2b16;--text-dim:#2c5236;--accent:#0b6b2f;--border:#7fae8a}
+    :root[data-scheme="amber"]{--bg:#0d0700;--text:#ffedc9;--text-dim:#e8bd72;--accent:#ffb000;--border:#7a5218}
+    :root[data-theme="light"][data-scheme="amber"]{--bg:#fdf6e9;--text:#38260a;--text-dim:#6b4d1a;--accent:#8a5600;--border:#c19a4e}
+    :root[data-scheme="solarized"]{--bg:#002b36;--text:#fdf6e3;--text-dim:#b8c9c4;--accent:#2dd4bf;--border:#1e6a7a}
+    :root[data-theme="light"][data-scheme="solarized"]{--bg:#fdf6e3;--text:#073642;--text-dim:#43565c;--accent:#0b6e63;--border:#a99a72}
 * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       background: var(--bg); color: var(--text);
