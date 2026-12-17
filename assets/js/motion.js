@@ -321,7 +321,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const go = behavior => sec.scrollIntoView({ behavior, block: 'start' });
         go(reduce.matches ? 'auto' : 'smooth');
         [700, 1600].forEach(t => setTimeout(() => {
-          if (location.hash === '#' + sec.id && Math.abs(sec.getBoundingClientRect().top) > 80) go(reduce.matches ? 'auto' : 'smooth');
+          /* Sections carry scroll-margin-top for the fixed header, so a
+             correct landing sits at that offset, not at y=0. Read it from
+             the section instead of hard-coding a second copy here. */
+          const want = parseFloat(getComputedStyle(sec).scrollMarginTop) || 0;
+          if (location.hash === '#' + sec.id && Math.abs(sec.getBoundingClientRect().top - want) > 80) go(reduce.matches ? 'auto' : 'smooth');
         }, t));
       });
       trace.append(n);

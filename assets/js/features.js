@@ -384,19 +384,41 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const articles = document.getElementById('articles-container');
   if (articles && !articles.children.length) {
+    articles.textContent = ''; /* the "loads when visible" line shouldn't sit beside the skeletons */
     articles.append(srOnly('Loading latest articles…'));
-    for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'blog-card skeleton-card'; c.append(skel('skeleton--card', 4)); articles.append(c); }
+    for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'project-card skeleton-card skeleton-card--article'; c.append(skel('skeleton--card', 5)); articles.append(c); }
+  }
+  /* Reserve the space the real content will take (2026-12-17 audit).
+     The directory renders 8 stats and a page of 18 cards; six short
+     skeletons meant the page grew by thousands of pixels under anyone
+     already reading below it. Counts and heights (features.css) now
+     match the real cards at phone and desktop widths, and the empty
+     containers reserve the same space before this script runs. */
+  const cdStats = document.getElementById('cd-stats');
+  if (cdStats && !cdStats.children.length) {
+    for (let i = 0; i < 8; i++) { const c = document.createElement('div'); c.className = 'cd-stat skeleton-card skeleton-card--stat'; c.append(skel('skeleton--card', 2)); cdStats.append(c); }
   }
   const cdGrid = document.getElementById('cd-grid');
   if (cdGrid && !cdGrid.children.length) {
-    for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'skeleton-card'; c.append(skel('skeleton--card', 3)); cdGrid.append(c); }
+    for (let i = 0; i < 18; i++) {
+      const c = document.createElement('div');
+      c.className = 'cd-card skeleton-card skeleton-card--credential';
+      const top = document.createElement('div'); top.className = 'cd-card-top';
+      const badge = document.createElement('span'); badge.className = 'skeleton__badge'; badge.setAttribute('aria-hidden', 'true');
+      top.append(badge); c.append(top, skel('skeleton--card', 6)); cdGrid.append(c);
+    }
+  }
+  const ghProjects = document.getElementById('github-recent-projects');
+  if (ghProjects && !ghProjects.children.length) {
+    ghProjects.append(srOnly('Loading recent repositories…'));
+    for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'project-card skeleton-card skeleton-card--repo'; c.append(skel('skeleton--card', 5)); ghProjects.append(c); }
   }
   const contrib = document.getElementById('contribGraph');
   if (contrib && !contrib.querySelector('.contrib-grid, svg, canvas')) {
     const grid = document.createElement('div');
     grid.className = 'skeleton skeleton--contrib';
     grid.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 52 * 4; i++) grid.append(document.createElement('span'));
+    for (let i = 0; i < 52 * 7; i++) grid.append(document.createElement('span'));
     contrib.append(grid);
     const mo = new MutationObserver(() => {
       if (contrib.querySelector('.contrib-grid, svg, canvas') || /unavailable|Snapshot/i.test(contrib.textContent)) { grid.remove(); mo.disconnect(); }

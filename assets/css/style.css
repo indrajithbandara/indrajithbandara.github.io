@@ -1903,3 +1903,13 @@ main a[href^="http"]::after,footer a[href^="http"]::after{content:" (" attr(href
 pre{white-space:pre-wrap;word-break:break-word;font-size:9.5pt}
 details{page-break-inside:avoid}
 }
+
+/* Fixed-header anchor offset (2026-12-17 audit): the tour already aimed
+   8px below the 72px nav, but plain anchors, the palette, g-shortcuts
+   and hop dots landed section tops at y=0, tucking mobile eyebrows
+   (52px section padding) at least 20px under the header. scroll-margin
+   covers anchors and scrollIntoView alike. Scoped to pages that actually
+   have the fixed .nav (the homepage); the platform header is static and
+   keeps its own 12px. The header height is fixed at 72px at every text
+   size, so no font-scale adjustment is needed. */
+body:has(.nav) :is(main section[id],footer[id],#main-content){scroll-margin-top:80px}
