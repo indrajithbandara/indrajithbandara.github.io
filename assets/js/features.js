@@ -16,31 +16,6 @@
     });
   }
 
-  /* ---------- boot sequence (once per session, skippable) ---------- */
-  try {
-    if (!reduced() && !sessionStorage.getItem('ib-booted')) {
-      sessionStorage.setItem('ib-booted', '1');
-      const overlay = document.createElement('div');
-      overlay.className = 'boot-overlay';
-      overlay.setAttribute('aria-hidden', 'true');
-      const lines = [
-        'indrajith@portfolio:~$ ./boot --fast',
-        '[ok] networking ......... online',
-        '[ok] cybersecurity ...... online',
-        '[ok] teaching ........... 7,000+ students',
-        'packet delivered ✓'
-      ];
-      overlay.innerHTML = '<div class="boot-overlay__box">' +
-        lines.map(l => `<p class="boot-overlay__line">${l}</p>`).join('') +
-        '<p class="boot-overlay__skip">click or press any key to skip</p></div>';
-      document.body.append(overlay);
-      const kill = () => { overlay.remove(); removeEventListener('keydown', kill, true); };
-      overlay.addEventListener('click', kill);
-      addEventListener('keydown', kill, true);
-      setTimeout(kill, 400);
-    }
-  } catch (_) { /* sessionStorage unavailable: no boot overlay */ }
-
   /* ---------- sections registry (palette + shortcuts) ---------- */
   const targets = [
     ['home', 'Home'], ['overview', 'Platform Architecture'], ['terminal', 'Interactive Terminal'],
