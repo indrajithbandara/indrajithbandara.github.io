@@ -64,8 +64,13 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion]) { scroll-behavior: auto; }
-  html:not([data-motion]) * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  html:not([data-motion]) * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* Screen-reader-only text, e.g. the text-size status. This lived only in
+   home.css, so pages on style.css rendered "Text size 100 percent" in
+   the footer. Keep it in step with the home.css copy. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 body {
   background: var(--bg);
