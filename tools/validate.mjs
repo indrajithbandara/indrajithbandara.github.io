@@ -135,4 +135,42 @@ for(const page of ['index.html','about/index.html','work/index.html','platform.h
   const src=readFileSync(page,'utf8');
   assert.ok(src.includes('class="site-map"')&&src.includes('site-map.js'),page+' lost its footer site map');
 }
+
+/* The traceroute at the end of /credentials/ is baked in, so it
+   works without JavaScript and offline — which also means it could
+   drift away from the directory it claims to draw. This recomputes
+   every hop from credential-directory.json and compares it with
+   the data attributes in the HTML. One record gets one colour:
+   teaching titles first, then the first (primary) inferred domain,
+   mapped into six named topics plus everything else. If the
+   directory changes, this fails until the picture is regenerated. */
+{
+  const topicOf=r=>{
+    if(/Getting Ready to Teach|Instructor 1 Year of Service/.test(r.title))return 'teach';
+    return {'Computer Networking':'net','Linux and Open Source':'linux','Cybersecurity':'sec',
+      'Cloud Computing':'cloud','DevOps':'cloud','Artificial Intelligence':'ai',
+      'Generative AI':'ai','Data Science and Analytics':'ai'}[r.domains[0]]||'rest';
+  };
+  const order=['net','linux','sec','cloud','ai','teach','rest'];
+  const page=readFileSync('credentials/index.html','utf8');
+  const hops=[...page.matchAll(/data-year="(\d{4})" data-records="(\d+)" data-issuers="(\d+)" data-cumulative="(\d+)" data-months="([\d,]+)" data-topics="([^"]+)"/g)];
+  const years=[...new Set(data.records.map(r=>r.issueDate.slice(0,4)))].sort();
+  assert.deepEqual(hops.map(h=>h[1]),years,'Traceroute hops do not match the directory years');
+  let cumulative=0;
+  for(const [index,year] of years.entries()){
+    const rows=data.records.filter(r=>r.issueDate.startsWith(year));cumulative+=rows.length;
+    const months=Array.from({length:12},(_,m)=>rows.filter(r=>Number(r.issueDate.slice(5,7))===m+1).length);
+    const topics=order.map(k=>k+':'+rows.filter(r=>topicOf(r)===k).length).join(',');
+    const hop=hops[index];
+    assert.equal(Number(hop[2]),rows.length,year+' traceroute record count is stale');
+    assert.equal(Number(hop[3]),new Set(rows.map(r=>r.issuer)).size,year+' traceroute issuer count is stale');
+    assert.equal(Number(hop[4]),cumulative,year+' traceroute running total is stale');
+    assert.equal(hop[5],months.join(','),year+' traceroute months are stale');
+    assert.equal(hop[6],topics,year+' traceroute topic colours are stale');
+  }
+  assert.equal(cumulative,data.records.length,'Traceroute does not reach the directory total');
+  assert.ok(page.includes('href="#traceroute"')&&page.includes('id="traceroute"'),'/credentials/ lost the traceroute or its jump link');
+  assert.ok(page.indexOf('id="traceroute"')>page.indexOf('id="cd-grid"'),'The traceroute crept above the searchable list');
+}
+
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

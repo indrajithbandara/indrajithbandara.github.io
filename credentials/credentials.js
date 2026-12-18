@@ -159,3 +159,26 @@
   }
   load();
 })();
+
+/* The traceroute lights up as the packet passes. The graph itself
+   is baked into the HTML and fully readable without this file —
+   lighting a hop only fills its node, so nothing here can hide a
+   count. Reduced motion, a missing observer, or a visitor who
+   jumps straight to the bottom all end the same way: lit. */
+(() => {
+  'use strict';
+  const hops = document.querySelectorAll('.tr-hop');
+  if (!hops.length) return;
+  const light = hop => hop.classList.add('is-lit');
+  const reduced = () => document.documentElement.dataset.motion === 'reduce'
+    || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced() || !('IntersectionObserver' in window)) { hops.forEach(light); return; }
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+        light(entry.target); io.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -18% 0px', threshold: 0.05 });
+  hops.forEach(hop => io.observe(hop));
+})();
