@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://media2.dev.to https://cdn.hashnode.com; connect-src 'self' https://dev.to; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Indrajith Post — Writing by Indrajith Bandara</title>
+<meta name="description" content="Everything Indrajith Bandara has published on DEV Community and Hashnode, set like a front page: a lead story on tracing a network-planning agent, then networking, security, AI and systems, back to 2022.">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://indrajithbandara.is-a.dev/writing/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indrajithbandara.is-a.dev/writing/">
+<meta property="og:title" content="The Indrajith Post — Writing by Indrajith Bandara">
+<meta property="og:description" content="My complete DEV and Hashnode archive as a newspaper: lead story, latest dispatches, networking, security, AI, and every piece back to 2022. Titles and opening words exactly as published.">
+<meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/js/preferences.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/text-size.css">
+<link rel="stylesheet" href="./writing.css">
+<script src="../assets/js/text-size.js" defer></script>
+</head>
+<body class="writing-page">
+<a class="w-skip" href="#writingMain" data-i18n="skip">Skip to the front page</a>
+<header class="w-top">
+  <a class="w-brand" href="../">&lt;IB/&gt; <span>indrajithbandara</span></a>
+  <nav class="w-top__actions" aria-label="Writing">
+    <div class="w-lang" role="group" aria-label="Language / භාෂාව">
+      <button type="button" data-writing-lang="en" aria-pressed="true">EN</button><button type="button" data-writing-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+    <a class="w-top__link" href="../lab/">lab</a>
+    <a class="w-top__link" href="../games/">games</a>
+    <a class="w-top__link" href="../">← home</a>
+    <button type="button" class="w-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
+  </nav>
+</header>
+
+<main class="writing" id="writingMain">
+  <p class="eyebrow term-heading w-command" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cat</span> <span class="term-path">~/writing/today</span> <span class="term-flag">--front-page</span> <span class="term-caret">▋</span></p>
+
+  <div class="sheet">
+    <!-- ============================= masthead ============================= -->
+    <div class="masthead">
+      <div class="folio folio--top">
+        <span data-i18n="folioPlace">Diyathalawa · Sri Lanka</span>
+        <span class="folio__mid" id="folio-date"></span>
+        <span class="folio__right"><span id="folio-clock"></span> <span class="folio__tz">LKT</span></span>
+      </div>
+      <h1>The <span class="masthead__accent">Indrajith</span> Post<span class="masthead__dot">.</span></h1>
+      <p class="masthead__tagline" data-i18n="tagline">Networks, security, and the occasional packet that never arrived — everything I've published on DEV Community and Hashnode, set like a front page.</p>
+      <div class="folio folio--bottom">
+        <span id="folio-counts"></span>
+        <span class="folio__mid" data-i18n="folioMotto">Titles and opening words exactly as published</span>
+        <span class="folio__right" id="folio-years"></span>
+      </div>
+      <nav class="section-index" aria-label="Sections" id="section-index"></nav>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">
+        <p>This edition is set in your browser from a snapshot of my articles, so it needs JavaScript to lay out the page. The writing itself lives in two places, and both are complete there:</p>
+        <p><a href="https://dev.to/indrajithbandara">DEV Community →</a> &nbsp;·&nbsp; <a href="https://indrajithbandara.hashnode.dev">Hashnode →</a></p>
+      </div>
+    </noscript>
+
+    <p class="edition-error" id="edition-error" hidden></p>
+
+    <!-- ============================= front page =========================== -->
+    <section class="front" id="front" aria-labelledby="front-h">
+      <h2 class="sr-only" id="front-h" data-i18n="frontPage">Front page</h2>
+      <div class="front__grid">
+        <article class="lead" id="lead"></article>
+        <aside class="rail" aria-labelledby="rail-h">
+          <h3 class="rail__title" id="rail-h"><span data-i18n="latest">Latest dispatches</span></h3>
+          <ol class="dispatches" id="dispatches"></ol>
+          <div class="numbers" id="numbers"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =============================== grep =============================== -->
+    <section class="grep-section" id="grep" aria-labelledby="grep-h">
+      <div class="section-head">
+        <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">grep</span> <span class="term-flag">-ri</span> <span class="term-path">"…" ~/writing</span> <span class="term-caret">▋</span></p>
+        <h2 class="section__title" id="grep-h" data-i18n="grepTitle">Search the archive</h2>
+        <p class="section__lede" data-i18n="grepLede">A newspaper you can grep. Titles, opening words and tags all count, and the filters narrow by platform or section. Press / anywhere on the page to jump here.</p>
+      </div>
+      <div class="terminal grep-window">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">indrajith@indrajith-post: ~/writing</span><span class="window-num" id="grep-num"></span></div>
+        <div class="grep-body">
+          <label class="grep-line">
+            <span class="grep-prompt" aria-hidden="true">$ grep -ri</span>
+            <span class="sr-only" data-i18n="grepLabel">Search articles by title, opening words or tag</span>
+            <input type="search" id="grep-input" autocomplete="off" spellcheck="false" placeholder='"subnet"'>
+            <kbd class="grep-kbd" aria-hidden="true">/</kbd>
+          </label>
+          <div class="grep-filters">
+            <div class="filter-group" role="group" aria-labelledby="filter-platform-label">
+              <span class="filter-label" id="filter-platform-label" data-i18n="platform">Platform</span>
+              <span class="filter-chips" id="filter-platform"></span>
+            </div>
+            <div class="filter-group" role="group" aria-labelledby="filter-topic-label">
+              <span class="filter-label" id="filter-topic-label" data-i18n="section">Section</span>
+              <span class="filter-chips" id="filter-topic"></span>
+            </div>
+          </div>
+          <p class="grep-status" id="grep-status" role="status"></p>
+        </div>
+      </div>
+      <div class="grep-results" id="grep-results" hidden></div>
+    </section>
+
+    <!-- ============================= sections ============================= -->
+    <div id="sections"></div>
+
+    <!-- ============================== archive ============================= -->
+    <section class="archive" id="archive" aria-labelledby="archive-h">
+      <div class="section-head">
+        <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-flag">-R</span> <span class="term-path">~/writing/archive</span> <span class="term-caret">▋</span></p>
+        <h2 class="section__title" id="archive-h" data-i18n="archiveTitle">Back issues, by year</h2>
+        <p class="section__lede" data-i18n="archiveLede">Every piece in the archive, newest year first. A few articles ran on both platforms; they appear once here, with the other copy linked beside them.</p>
+      </div>
+      <div id="archive-years"></div>
+    </section>
+
+    <!-- ============================= colophon ============================= -->
+    <section class="colophon" aria-labelledby="colophon-h">
+      <h2 class="sr-only" id="colophon-h" data-i18n="colophon">Colophon</h2>
+      <div class="terminal colophon-window">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ cat colophon.txt</span><span class="window-num" data-i18n="howMade">how this page is made</span></div>
+        <div class="colophon-body" id="colophon-body"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="w-foot">
+    <p class="w-foot__prose" data-i18n="footProse">Written and built by Indrajith Bandara in Diyathalawa, Sri Lanka. The articles live on DEV Community and Hashnode; this page is just where I keep them in one place, and nothing here tracks you.</p>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelWriting">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelWriting"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
+    <p class="w-foot__meta"><span>packet delivered ✓</span><a href="../" data-i18n="footHome">← home</a><a href="../lab/" data-i18n="footLab">the Lab</a><a href="../games/">games</a><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV ↗</a><a href="https://indrajithbandara.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode ↗</a><span data-i18n="footNote">no cookies · no tracking</span></p>
+  </footer>
+</main>
+
+<script src="./writing.js"></script>
+</body>
+</html>

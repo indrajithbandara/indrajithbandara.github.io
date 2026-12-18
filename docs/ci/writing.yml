@@ -1,0 +1,58 @@
+# Copy this file to .github/workflows/writing.yml to activate it.
+# It lives in docs/ci/ because the GitHub App used to push this repository
+# doesn't have the workflows permission, so a human has to make that copy —
+# the same arrangement as docs/ci/feeds.yml and docs/ci/link-check.yml.
+#
+# Once a day it re-reads DEV Community and Hashnode and commits
+# writing/articles.json if anything actually changed. Most days nothing has,
+# and the snapshot script is built so that an unchanged day produces identical
+# bytes (generatedAt only moves when the data does), so the commit step finds
+# a clean tree and stops. No empty commits, no daily noise in the history.
+#
+# If one platform is down, the script keeps that platform's previous entries
+# and marks them stale in the JSON rather than emptying the page. It only
+# exits non-zero when nothing at all could be read and there was no previous
+# snapshot, which is the one case where a red run is worth looking at.
+#
+# One thing to know about the commit: pushes made with GITHUB_TOKEN don't
+# trigger other workflows. GitHub Pages still rebuilds from the branch, but
+# the quality and deploy workflows won't run off this commit. That's fine
+# here — the change is one generated JSON file — and it's also what stops the
+# job from looping on itself.
+name: Writing snapshot
+on:
+  schedule:
+    # 01:20 UTC daily, which is 06:50 in Sri Lanka (Asia/Colombo, UTC+5:30).
+    # Early enough that a piece published the evening before is on the site by
+    # breakfast, and off the hour, when GitHub's scheduler is least crowded.
+    - cron: '20 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: writing-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Credentials stay in place this time: this job pushes.
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Read DEV and Hashnode
+        run: node scripts/writing/snapshot.mjs
+      - name: Commit the snapshot if it changed
+        run: |
+          if git diff --quiet -- writing/articles.json; then
+            echo "No new writing today; articles.json is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add writing/articles.json
+          git commit -m "Update writing snapshot"
+          git push

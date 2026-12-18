@@ -56,8 +56,9 @@ assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSi
    pages must also stay in the service worker and the sitemap, or the
    offline promise and the search listing quietly lose a tool. */
 const gamesPages=['games/index.html','games/snakes-and-ladders/index.html'];
+const writingPages=['writing/index.html'];
 const labPages=['lab/index.html','lab/subnet/index.html','lab/vlsm/index.html','lab/packet/index.html','lab/ports/index.html','lab/practice/index.html'];
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages]){
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages,...writingPages]){
   const dir=page.slice(0,page.lastIndexOf('/')+1);
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
     const parts=(dir+m[1]).split('/'),resolved=[];
@@ -68,11 +69,36 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   }
 }
 const swJs=readFileSync('sw.js','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
-for(const page of [...labPages,...gamesPages]){
+for(const page of [...labPages,...gamesPages,...writingPages]){
   const path='/'+page.replace(/index\.html$/,'');
   assert.ok(swJs.includes("'"+path+"'"),'sw.js does not precache '+path);
   assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+path+'<'),'sitemap.xml is missing '+path);
 }
+
+/* The writing page prints only what the snapshot can prove, so the
+   snapshot gets checked like data, not trusted like prose: complete
+   DEV and Hashnode archives, unique ids, covers only from the two hosts
+   the CSP allows, and no Medium entries at all — the owner deferred
+   Medium links on 2026-12-15, and a daily workflow shouldn't be able
+   to undo that quietly. */
+const writing=JSON.parse(readFileSync('writing/articles.json','utf8'));
+assert.ok(writing.articles.length>0,'Writing snapshot is empty');
+assert.equal(new Set(writing.articles.map(a=>a.id)).size,writing.articles.length,'Duplicate article ids');
+assert.ok(writing.articles.some(a=>a.id===writing.leadId),'Writing leadId points at nothing');
+for(const a of writing.articles){
+  assert.ok(['dev','hashnode'].includes(a.platform),'Writing snapshot holds a platform the page must not print: '+a.id);
+  assert.ok(a.title&&a.url&&a.datePublished,'Article missing title, url or date: '+a.id);
+  assert.equal(new URL(a.url).protocol,'https:');
+  for(const key of ['coverImage','socialImage'])if(a[key])assert.ok(['media2.dev.to','cdn.hashnode.com'].includes(new URL(a[key]).hostname),'Cover host outside the CSP: '+a.id+' '+a[key]);
+}
+for(const key of ['dev','hashnode']){
+  assert.equal(writing.platforms[key].count,writing.articles.filter(a=>a.platform===key).length,'Writing '+key+' count disagrees with its articles');
+}
+assert.ok(!readFileSync('scripts/writing/snapshot.mjs','utf8').includes('fetchMedium'),'Snapshot script regained a Medium fetcher');
+assert.ok(readFileSync('sw.js','utf8').includes("'/writing/articles.json'"),'sw.js does not precache the writing snapshot');
+const writingJs=readFileSync('writing/writing.js','utf8');
+assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(writingJs),'Unsafe dynamic execution/rendering: writing/writing.js');
+assert.ok(readFileSync('_headers','utf8').includes('https://media2.dev.to https://cdn.hashnode.com'),'_headers img-src lost the writing cover hosts');
 
 /* Footer "Updated" fallback must match the service-worker version date;
    extras.js reads the same version at runtime, so the two can't drift. */
