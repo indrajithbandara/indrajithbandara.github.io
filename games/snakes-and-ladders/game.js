@@ -379,10 +379,19 @@
       winTitleHuman: "You beat the Site Agent!",
       winTitleAgent: "The Site Agent takes this one",
       winTitleDuo: "{name} wins!",
-      winDetail: "{name} reached 100 on {board} in {rolls} rolls, meeting {snakes} snakes and {ladders} ladders on the way.",
-      shareTextHuman: "I beat the Site Agent at Snakes and Ladders on {board} in {rolls} rolls — {snakes} snakes swallowed me and I still got home first. 🐍",
-      shareTextAgent: "The Site Agent beat me at Snakes and Ladders on {board} in {rolls} rolls. The snake on the way down was very smug about it. 🐍",
-      shareTextDuo: "{name} won our Snakes and Ladders game on {board} in {rolls} rolls. {snakes} snakes, {ladders} ladders, one very smug winner. 🐍",
+      /* Counted things arrive as whole phrases, because "1 snakes" is
+         what happens otherwise. English needs the same phrase in the
+         card and in the share text; Sinhala doesn't, so both sets of
+         keys exist in both languages. */
+      countRollsOne: "1 roll", countRollsMany: "{n} rolls",
+      countSnakesMetOne: "1 snake", countSnakesMetMany: "{n} snakes",
+      countLaddersMetOne: "1 ladder", countLaddersMetMany: "{n} ladders",
+      countSnakesOne: "1 snake", countSnakesMany: "{n} snakes",
+      countLaddersOne: "1 ladder", countLaddersMany: "{n} ladders",
+      winDetail: "{name} reached 100 on {board} in {rolls}, meeting {snakesMet} and {laddersMet} on the way.",
+      shareTextHuman: "I beat the Site Agent at Snakes and Ladders on {board} in {rolls} — {snakes} swallowed me and I still got home first. 🐍",
+      shareTextAgent: "The Site Agent beat me at Snakes and Ladders on {board} in {rolls}. The snake on the way down was very smug about it. 🐍",
+      shareTextDuo: "{name} won our Snakes and Ladders game on {board} in {rolls}. {snakes}, {ladders}, one very smug winner. 🐍",
       langButton: "සිංහල"
     },
     si: {
@@ -452,10 +461,19 @@
       winTitleHuman: "ඔයා Site Agent ව පැරැද්දුවා!",
       winTitleAgent: "මේක Site Agent ගන්නවා",
       winTitleDuo: "{name} දිනනවා!",
-      winDetail: "{name} {board} පුවරුවේ වට {rolls}කින් 100ට ආවා, අතරමගදී සර්පයෝ {snakes} දෙනෙකුයි ඉණිමං {ladders}කුයි හම්බවුණා.",
-      shareTextHuman: "මම {board} පුවරුවේ වට {rolls}කින් Site Agent ව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා — සර්පයෝ {snakes} දෙනෙක් මාව ගිලලත් මම තමයි මුලින්ම ගෙදර ආවේ. 🐍",
-      shareTextAgent: "{board} පුවරුවේ වට {rolls}කින් Site Agent මාව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා. පල්ලෙහාට එනකොට හම්බවුණු සර්පයා ඒ ගැන හරිම ආඩම්බරෙන් හිටියා. 🐍",
-      shareTextDuo: "{board} පුවරුවේ අපේ සර්පයෝ සහ ඉණිමං සෙල්ලම වට {rolls}කින් {name} දින්නා. සර්පයෝ {snakes}, ඉණිමං {ladders}, හරිම ආඩම්බර ජයග්‍රාහකයෙක්. 🐍",
+      /* සර්පයෝ are animate, so they take දෙනෙක්; ඉණිමං don't, so they take
+         ක්; and the "met X and Y" sentence joins both with -යි. One of
+         anything drops the numeral altogether — සර්පයෙක්, ඉණිමඟක්,
+         එක වටයකින් — because that's how you'd actually say it. */
+      countRollsOne: "එක වටයකින්", countRollsMany: "වට {n}කින්",
+      countSnakesMetOne: "සර්පයෙකුයි", countSnakesMetMany: "සර්පයෝ {n} දෙනෙකුයි",
+      countLaddersMetOne: "ඉණිමඟකුයි", countLaddersMetMany: "ඉණිමං {n}කුයි",
+      countSnakesOne: "සර්පයෙක්", countSnakesMany: "සර්පයෝ {n} දෙනෙක්",
+      countLaddersOne: "ඉණිමඟක්", countLaddersMany: "ඉණිමං {n}ක්",
+      winDetail: "{name} {board} පුවරුවේ {rolls} 100ට ආවා, අතරමගදී {snakesMet} {laddersMet} හම්බවුණා.",
+      shareTextHuman: "මම {board} පුවරුවේ {rolls} Site Agent ව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා — {snakes} මාව ගිලලත් මම තමයි මුලින්ම ගෙදර ආවේ. 🐍",
+      shareTextAgent: "{board} පුවරුවේ {rolls} Site Agent මාව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා. පල්ලෙහාට එනකොට හම්බවුණු සර්පයා ඒ ගැන හරිම ආඩම්බරෙන් හිටියා. 🐍",
+      shareTextDuo: "{board} පුවරුවේ අපේ සර්පයෝ සහ ඉණිමං සෙල්ලම {rolls} {name} දින්නා. {snakes}, {ladders}, හරිම ආඩම්බර ජයග්‍රාහකයෙක්. 🐍",
       langButton: "English"
     }
   };
@@ -592,6 +610,12 @@
     });
     return s;
   }
+  /* A number and the thing it counts, together. The wording lives in
+     STRINGS, since Sinhala changes the ending with the sentence as well
+     as with the number. */
+  function counted(kind, n) {
+    return t("count" + kind + (n === 1 ? "One" : "Many"), { n: n });
+  }
   function boardName(board) { return prefs.lang === "si" ? board.nameSi : board.name; }
   function playerNames() {
     return prefs.mode === "duo" ? ["Human 1", "Human 2"] : ["Human", "Site Agent"];
@@ -721,7 +745,10 @@
 
   function tween(ms, fn, ease) {
     ease = ease || Ease.inOut;
-    if (reducedMotion() || ms <= 0) { fn(1); return Promise.resolve(); }
+    /* Both arguments, always: callbacks use the raw progress as well as
+       the eased one, and a missing second argument turns the token's
+       lift into NaN under reduced motion. */
+    if (reducedMotion() || ms <= 0) { fn(1, 1); return Promise.resolve(); }
     return new Promise(function (resolve) {
       var progress = 0, last = performance.now();
       function frame(now) {
@@ -2137,14 +2164,16 @@
     $("win-title").textContent = prefs.mode === "duo"
       ? t("winTitleDuo", { name: names[winner] })
       : t(winner === 0 ? "winTitleHuman" : "winTitleAgent");
-    $("win-detail").textContent = t("winDetail", {
-      name: names[winner], board: boardName(board), rolls: p.rolls,
-      snakes: p.snakes, ladders: p.ladders
-    });
-    lastShareText = t(prefs.mode === "duo" ? "shareTextDuo" : winner === 0 ? "shareTextHuman" : "shareTextAgent", {
-      name: names[winner], board: boardName(board), rolls: p.rolls,
-      snakes: p.snakes, ladders: p.ladders
-    });
+    var counts = {
+      name: names[winner], board: boardName(board),
+      rolls: counted("Rolls", p.rolls),
+      snakesMet: counted("SnakesMet", p.snakes),
+      laddersMet: counted("LaddersMet", p.ladders),
+      snakes: counted("Snakes", p.snakes),
+      ladders: counted("Ladders", p.ladders)
+    };
+    $("win-detail").textContent = t("winDetail", counts);
+    lastShareText = t(prefs.mode === "duo" ? "shareTextDuo" : winner === 0 ? "shareTextHuman" : "shareTextAgent", counts);
     $("win-share-preview").textContent = lastShareText;
     $("win-copied").textContent = "";
     $("win-share").hidden = !navigator.share;
@@ -2366,7 +2395,9 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (n) {
       n.setAttribute("aria-label", t(n.dataset.i18nAria));
     });
-    $("lang-toggle").textContent = t("langButton");
+    /* The chrome is the host site's to replace, buttons included, so
+       neither toggle is assumed to exist. */
+    if ($("lang-toggle")) $("lang-toggle").textContent = t("langButton");
     document.title = t("title") + " — Human vs Site Agent";
     if (!busy && game) renderBoard();
     renderPicker(); renderTokenPickers(); renderRules(); renderScoreboard(); renderLog();
@@ -2430,12 +2461,12 @@
         updateControls();
       });
     });
-    $("lang-toggle").addEventListener("click", function () {
+    if ($("lang-toggle")) $("lang-toggle").addEventListener("click", function () {
       prefs.lang = prefs.lang === "si" ? "en" : "si";
       store.prefs = prefs; saveStore();
       applyLanguage();
     });
-    $("theme-toggle").addEventListener("click", function () {
+    if ($("theme-toggle")) $("theme-toggle").addEventListener("click", function () {
       var html = document.documentElement;
       var now = html.dataset.theme ||
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");

@@ -258,6 +258,7 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 /* A wooden frame, tinted per board through custom properties that
    game.js sets (--frame-a/-b/-c, --sky-a/-b, --tile-a/-b, --board-ink). */
 .board-frame {
+  position: relative; /* the win card is centred on the frame */
   --frame-a: #8a5a33; --frame-b: #6e4525; --frame-c: #55331a;
   --sky-a: #f7e3bd; --sky-b: #e9c98f;
   --tile-a: rgba(253, 243, 220, .88); --tile-b: rgba(233, 205, 160, .8);
@@ -415,10 +416,16 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 }
 
 /* ------------------------------- win card ------------------------------ */
+/* Centred on the frame, deliberately allowed to be taller than it. The
+   board clips its own contents, so a card inside the board lost its
+   buttons on a phone, where the square is far shorter than the card.
+   Here nothing clips: at phone widths the card stands proud of the
+   frame, over the play bar, and the page scrolls to all of it. */
 
 .win-banner {
   position: absolute; inset: 0; z-index: 8;
   display: grid; place-items: center; padding: 16px;
+  border-radius: inherit;
   background: radial-gradient(90% 90% at 50% 45%, rgba(28, 18, 8, .12), rgba(28, 18, 8, .52));
 }
 .win-banner[hidden] { display: none; }
@@ -433,7 +440,7 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
   font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--accent); margin: 0;
 }
-.win-card h3 { font-family: var(--display); font-size: clamp(1.5rem, 4.6cqw, 2.1rem); margin: 6px 0 8px; line-height: 1.12; }
+.win-card h3 { font-family: var(--display); font-size: clamp(1.5rem, 4.6vw, 2.1rem); margin: 6px 0 8px; line-height: 1.12; }
 .win-detail { margin: 0; color: var(--ink-soft); }
 .win-share-preview {
   margin: 14px 0 0; padding: 10px 12px; border-radius: 12px;
@@ -693,6 +700,16 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
   .btn-roll kbd { display: none; }
   .play-side { gap: 6px; }
   .board-picker { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  /* A little of the card's air goes, none of its buttons' height: the
+     touch targets stay at 44px however narrow the phone is. */
+  .win-banner { padding: 10px; }
+  .win-card { padding: 18px 16px 14px; }
+  .win-card h3 { font-size: 1.5rem; }
+  .win-detail { font-size: .95rem; }
+  .win-share-preview { margin-top: 12px; }
+  .win-actions { gap: 8px; margin-top: 14px; }
+  .win-actions .btn { padding: 8px 14px; }
+  .win-copied { margin-top: 8px; }
   .speech { max-width: 86%; left: 8px; bottom: 8px; }
   .speech-text { font-size: .9rem; }
   .tod-label { font-size: .66rem; }

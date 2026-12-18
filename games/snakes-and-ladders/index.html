@@ -75,20 +75,26 @@
             <p class="speech-text" id="speech-text"></p>
           </div>
 
-          <div class="win-banner" id="win-banner" hidden role="dialog" aria-modal="false" aria-labelledby="win-title">
-            <div class="win-card">
-              <p class="win-kicker" data-i18n="gameOver">Game over</p>
-              <h3 id="win-title"></h3>
-              <p id="win-detail" class="win-detail"></p>
-              <p id="win-share-preview" class="win-share-preview"></p>
-              <div class="win-actions">
-                <button type="button" id="win-again" class="btn btn-primary" data-i18n="playAgain">Play again</button>
-                <button type="button" id="win-next" class="btn" data-i18n="nextBoard">Next board</button>
-                <button type="button" id="win-share" class="btn" data-i18n="share">Share result</button>
-                <button type="button" id="win-copy" class="btn" data-i18n="copy">Copy</button>
-              </div>
-              <p id="win-copied" class="win-copied" role="status"></p>
+        </div>
+
+        <!-- The win card lives in the frame, not in the board. The board is
+             a clipped square, and on a phone the card is taller than that
+             square; inside, its buttons were simply cut off. Out here the
+             card can stand proud of the frame and the page still scrolls
+             to every part of it. -->
+        <div class="win-banner" id="win-banner" hidden role="dialog" aria-modal="false" aria-labelledby="win-title">
+          <div class="win-card">
+            <p class="win-kicker" data-i18n="gameOver">Game over</p>
+            <h3 id="win-title"></h3>
+            <p id="win-detail" class="win-detail"></p>
+            <p id="win-share-preview" class="win-share-preview"></p>
+            <div class="win-actions">
+              <button type="button" id="win-again" class="btn btn-primary" data-i18n="playAgain">Play again</button>
+              <button type="button" id="win-next" class="btn" data-i18n="nextBoard">Next board</button>
+              <button type="button" id="win-share" class="btn" data-i18n="share">Share result</button>
+              <button type="button" id="win-copy" class="btn" data-i18n="copy">Copy</button>
             </div>
+            <p id="win-copied" class="win-copied" role="status"></p>
           </div>
         </div>
       </div>
