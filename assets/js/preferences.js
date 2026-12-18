@@ -33,7 +33,7 @@
     const a=document.activeElement;
     if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return true;
     /* Typed-but-unsent work counts even after the field loses focus. */
-    return [...document.querySelectorAll('#contactForm input,#contactForm textarea,.iterm__form input,textarea')].some(f=>f.type!=='hidden'&&f.value&&f.value.trim());
+    return [...document.querySelectorAll('#pkt input,#pkt textarea,.iterm__form input,textarea')].some(f=>f.type!=='hidden'&&f.value&&f.value.trim());
   }
   function prompt(){
     if(document.getElementById('sw-update'))return;

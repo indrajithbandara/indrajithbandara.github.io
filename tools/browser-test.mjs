@@ -48,7 +48,32 @@ try{
   await page.locator('#themeToggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   const {AxeBuilder}=require('@axe-core/playwright');
   for(const theme of ['light','dark']){if(theme==='dark')await page.locator('#themeToggle').click();const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();console.log('Axe '+theme+': '+JSON.stringify(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));assert.equal(results.violations.length,0,'Accessibility violations in '+theme);}
-  await page.locator('#name').fill('Portfolio QA');await page.locator('#email').fill('qa@example.invalid');await page.locator('#message').fill('Synthetic test only; no message is sent.');assert.match(await page.locator('#contactForm').getAttribute('action'),/^mailto:/);await page.locator('#contactForm button').click();assert.match(await page.locator('#formNote').innerText(),/Send the message there/);
+  /* "Send a packet" contact: the mailto: URL itself gets captured, so the subject is proven, not assumed. The sent state must stay honest — ready in the email app, never delivered. */
+  await page.evaluate(()=>{window.__mail=[];document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="mailto:"]');if(a&&a.href.includes('subject=')){window.__mail.push(a.href);e.preventDefault();}},true);});
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('[data-pkt-go="student"]').isVisible(),true);
+  await page.locator('[data-pkt-go="student"]').click();
+  assert.deepEqual(await page.locator('input[name="course"]').evaluateAll(r=>r.map(x=>x.value)),['CCNP','CCNA','DevNet Associate','CyberOps Associate','Network Security','Essential Course'],'Course order as approved');
+  await page.locator('#btn-ccnp').click();assert.equal(await page.locator('input[name="course"]:checked').count(),0,'Reading Details must not select');
+  await page.locator('#btn-devnet').click();assert.equal(await page.locator('.pkt-panel:not([hidden])').count(),1,'Only one description open');
+  await page.locator('#studentForm button[type="submit"]').click();assert.equal(await page.locator('#courseError').isVisible(),true,'Missing course gets an inline error');
+  await page.locator('.pkt-pick').nth(1).click();assert.equal(await page.locator('input[name="course"]:checked').getAttribute('value'),'CCNA');
+  await page.locator('#stName').fill('Portfolio QA');await page.locator('#stEmail').fill('qa@example.invalid');await page.locator('#stMsg').fill('Synthetic test only; no message is sent.');
+  assert.match(await page.locator('#studentForm').getAttribute('action'),/^mailto:/);
+  await page.locator('#studentForm button[type="submit"]').click();
+  assert.match(await page.locator('.pkt-delivered').innerText(),/your email app has it/);
+  await page.locator('[data-pkt-view="sent"] [data-pkt-go="chooser"]').click();
+  await page.locator('[data-pkt-go="institution"]').click();
+  await page.locator('#inOrg').fill('Example Academy');await page.locator('#inEmail').fill('qa@example.invalid');await page.locator('#inMsg').fill('Synthetic test only.');
+  await page.locator('#institutionForm button[type="submit"]').click();
+  await page.locator('[data-pkt-view="sent"] [data-pkt-go="chooser"]').click();
+  await page.locator('[data-pkt-go="research"]').click();
+  await page.locator('#reTopic').fill('Forgotten Networks data');await page.locator('#reEmail').fill('qa@example.invalid');await page.locator('#reMsg').fill('Synthetic test only.');
+  await page.locator('#researchForm button[type="submit"]').click();
+  const subjects=await page.evaluate(()=>window.__mail.map(u=>new URL(u).searchParams.get('subject')));
+  assert.deepEqual(subjects,['[Student · CCNA] Course question from Portfolio QA','[Institution] Example Academy','[Research] Forgotten Networks data'],'Captured mailto subjects: '+JSON.stringify(subjects));
+  assert.match(await page.locator('#pktClock').innerText(),/Diyathalawa — \w{3} \d{2}:\d{2} \(Asia\/Colombo\)/);
+  assert.equal(await page.locator('.pkt-port').count(),3);
   console.log('Directory, pagination, combined filters, details, CSV, sort, responsive widths and theme passed.');
   const normal=await browser.newContext({reducedMotion:'no-preference',viewport:{width:1440,height:900}}),motion=await normal.newPage(),errors=[];motion.on('pageerror',error=>errors.push(error.message));
   await motion.route('https://**',r=>r.abort());
@@ -65,6 +90,6 @@ try{
   await motion.setViewportSize({width:390,height:900});await motion.locator('#navToggle').click();assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'true');await motion.keyboard.press('Escape');assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'false');
   await motion.emulateMedia({reducedMotion:'reduce'});await motion.waitForFunction(()=>document.documentElement.dataset.motion==='reduce'&&getComputedStyle(document.getElementById('cmdCursor')).animationName==='none'&&!document.querySelector('.terminal-typed'));assert.equal(await motion.locator('#cmdCursor').evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await motion.locator('.terminal-typed').count(),0);assert.deepEqual(errors,[]);
   const mobile=await browser.newContext({reducedMotion:'no-preference',viewport:{width:320,height:640}}),mobilePage=await mobile.newPage();await mobilePage.route('https://**',r=>r.abort());await mobilePage.goto(process.env.PORTFOLIO_URL||'http://127.0.0.1:8000/');assert.ok(!(await mobilePage.locator('#terminalBody').getAttribute('class')).includes('terminal-animate'));await mobilePage.locator('#terminalBody').scrollIntoViewIfNeeded();await mobilePage.waitForFunction(()=>document.getElementById('terminalBody').classList.contains('terminal-animate'));assert.equal(await mobilePage.locator('#typedName .terminal-typed').getAttribute('aria-hidden'),'true');await mobilePage.waitForFunction(()=>document.querySelector('#typedRole .terminal-typed')?.textContent?.length>0);const roleText=await mobilePage.locator('#typedRole .terminal-typed').textContent();assert.ok('Networking · Cybersecurity · AI · Cloud'.startsWith(roleText));await mobilePage.waitForFunction(()=>!document.querySelector('#terminalBody').classList.contains('terminal-animate'));assert.equal(await mobilePage.locator('#typedRole').innerText(),'Networking · Cybersecurity · AI · Cloud');
-  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}}),fallback=await plain.newPage();await fallback.goto(process.env.PORTFOLIO_URL||'http://127.0.0.1:8000/');assert.equal(await fallback.locator('#typedName').innerText(),'Indrajith Bandara');assert.ok(await fallback.locator('.nav__link').first().isVisible());assert.ok(await fallback.locator('#about .about__copy[data-aos]').isVisible());assert.equal(await fallback.locator('#about .about__copy[data-aos]').evaluate(e=>getComputedStyle(e).opacity),'1');
+  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}}),fallback=await plain.newPage();await fallback.goto(process.env.PORTFOLIO_URL||'http://127.0.0.1:8000/');assert.equal(await fallback.locator('#typedName').innerText(),'Indrajith Bandara');assert.ok(await fallback.locator('.nav__link').first().isVisible());assert.ok(await fallback.locator('#about .about__copy[data-aos]').isVisible());assert.equal(await fallback.locator('#about .about__copy[data-aos]').evaluate(e=>getComputedStyle(e).opacity),'1');assert.ok(await fallback.locator('#studentForm').isVisible(),'No-JS keeps the plain student form');assert.ok(await fallback.locator('#desc-ccna').isVisible(),'No-JS shows course descriptions');assert.ok(await fallback.locator('.pkt-port').first().isVisible(),'No-JS keeps the ports row');
   console.log('Motion typing, once-only reveals, counters, normal-motion widths, mobile navigation, reduced motion and no-JS fallback passed.');
 }finally{await browser.close();}

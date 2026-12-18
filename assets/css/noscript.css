@@ -1,3 +1,8 @@
 @media(max-width:1180px){.nav{position:static}.nav__inner{height:auto;flex-wrap:wrap;padding-block:12px}.nav__links{position:static;visibility:visible;opacity:1;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px;padding:8px 0;width:100%}.nav__link{width:auto;padding:4px 6px}.nav__toggle{display:none}}
 #cd-status,.cd-controls,.cd-toolbar,.cd-pagination{display:none}
 [data-open-palette],.scheme-cycle,#install-app,#update-app{display:none!important}
+/* Contact without JS: the chooser can't choose, so the three real mailto forms stack in the open with every course description showing; the ports row was always plain links. */
+.pkt [data-pkt-view]{display:block!important}
+.pkt [data-pkt-view="chooser"],.pkt [data-pkt-view="sent"],.pkt-back,.pkt-details,.pkt .contact-copy__btn{display:none!important}
+.pkt .pkt-panel{display:block!important}
+.pkt [data-pkt-view]+[data-pkt-view]{margin-top:28px}

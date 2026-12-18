@@ -389,47 +389,96 @@
         <p class="eyebrow">$ ./connect --with-me</p>
         <h2 class="section__title">Get In <span class="text-accent">Touch</span></h2>
         <p class="section__lede">Open to training collaborations, mentorship, speaking, and open source work.</p>
-
-        <div class="contact__grid">
-          <form class="contact-form" id="contactForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain" novalidate aria-describedby="formNote">
-            <div class="form-row">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="nameError" /><p class="field-error" id="nameError" role="alert" hidden></p>
+        <div class="pkt" id="pkt">
+          <div class="pkt-bar" aria-hidden="true"><span class="pkt-dot"></span><span class="pkt-dot"></span><span class="pkt-dot"></span><span class="pkt-bar-t">~/contact — send a packet</span></div>
+          <div class="pkt-body">
+            <div data-pkt-view="chooser">
+              <h3 class="pkt-cmd" tabindex="-1"><span class="p">$</span> ./contact <span class="f">--who-are-you</span></h3>
+              <p class="pkt-out">One question first, so you only get the fields that matter.</p>
+              <div class="pkt-choices">
+                <button class="pkt-choice" type="button" data-pkt-go="student"><b aria-hidden="true">01</b><strong>I'm a student</strong><span>Courses, enrolment, and what to learn next.</span></button>
+                <button class="pkt-choice" type="button" data-pkt-go="institution"><b aria-hidden="true">02</b><strong>An institution</strong><span>Academies, schools, and training collaborations.</span></button>
+                <button class="pkt-choice" type="button" data-pkt-go="research"><b aria-hidden="true">03</b><strong>Research</strong><span>Studies, data, and publications.</span></button>
+              </div>
             </div>
-            <div class="form-row">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="emailError" /><p class="field-error" id="emailError" role="alert" hidden></p>
+            <div data-pkt-view="student" hidden>
+              <h3 class="pkt-cmd" tabindex="-1"><span class="p">$</span> ./contact <span class="f">--who-are-you student</span></h3>
+              <p class="pkt-out">Pick your course first, so my reply can start in the right place.</p>
+              <form class="pkt-form" id="studentForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain" novalidate>
+                <fieldset class="pkt-sel" aria-describedby="courseError">
+                  <legend>--course &nbsp;·&nbsp; pick one — or tap Details to read first</legend>
+                  <div class="pkt-cgrid">
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="CCNP"><span class="pkt-radio" aria-hidden="true"></span><strong>CCNP</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-ccnp" id="btn-ccnp" aria-label="Details for CCNP">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-ccnp" role="region" aria-labelledby="btn-ccnp" hidden>For learners who know core routing and want to go deeper into enterprise networks.</div></div>
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="CCNA"><span class="pkt-radio" aria-hidden="true"></span><strong>CCNA</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-ccna" id="btn-ccna" aria-label="Details for CCNA">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-ccna" role="region" aria-labelledby="btn-ccna" hidden>The starting point for networking — switching, routing, and the fundamentals.</div></div>
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="DevNet Associate"><span class="pkt-radio" aria-hidden="true"></span><strong>DevNet Associate</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-devnet" id="btn-devnet" aria-label="Details for DevNet Associate">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-devnet" role="region" aria-labelledby="btn-devnet" hidden>For networking people curious about Python, APIs, and automation.</div></div>
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="CyberOps Associate"><span class="pkt-radio" aria-hidden="true"></span><strong>CyberOps Associate</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-cyberops" id="btn-cyberops" aria-label="Details for CyberOps Associate">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-cyberops" role="region" aria-labelledby="btn-cyberops" hidden>For people drawn to security operations, monitoring, and incident work.</div></div>
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="Network Security"><span class="pkt-radio" aria-hidden="true"></span><strong>Network Security</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-netsec" id="btn-netsec" aria-label="Details for Network Security">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-netsec" role="region" aria-labelledby="btn-netsec" hidden>For learners who want to secure the networks they can already build.</div></div>
+                    <div class="pkt-acc"><div class="pkt-acc-head"><label class="pkt-pick"><input type="radio" name="course" value="Essential Course"><span class="pkt-radio" aria-hidden="true"></span><strong>Essential Course</strong><span class="pkt-state" aria-hidden="true"><span class="off">Select</span><span class="on">✓ Selected</span></span></label><button class="pkt-details" type="button" aria-expanded="false" aria-controls="desc-essential" id="btn-essential" aria-label="Details for Essential Course">Details <span class="pkt-chev" aria-hidden="true">▾</span></button></div><div class="pkt-panel" id="desc-essential" role="region" aria-labelledby="btn-essential" hidden>For complete beginners who need computer and IT foundations first.</div></div>
+                  </div>
+                  <p class="field-error" id="courseError" role="alert" hidden></p>
+                  <p class="pkt-fine">These are courses I teach. A course badge isn't a passed certification exam, and this site isn't endorsed by Cisco. No prices or dates here — ask, and I'll tell you what's actually running.</p>
+                  <p class="pkt-links"><a href="lab/practice/">Practice in the Lab →</a><a href="credentials/">My credential record →</a></p>
+                </fieldset>
+                <div class="pkt-grid2">
+                  <div class="form-row"><label for="stName">Your name</label><input id="stName" name="name" type="text" autocomplete="name" required data-err="Please enter your name." aria-describedby="stNameError"><p class="field-error" id="stNameError" role="alert" hidden></p></div>
+                  <div class="form-row"><label for="stEmail">Your email</label><input id="stEmail" name="email" type="email" autocomplete="email" required data-err="Please enter a valid email address, so I can reply." aria-describedby="stEmailError"><p class="field-error" id="stEmailError" role="alert" hidden></p></div>
+                </div>
+                <div class="form-row"><label for="stMsg">Your question</label><textarea id="stMsg" name="message" rows="3" required data-err="Please write your question." aria-describedby="stMsgError"></textarea><p class="field-error" id="stMsgError" role="alert" hidden></p></div>
+                <div class="form-honeypot" aria-hidden="true"><label for="stSite">Leave this field empty</label><input id="stSite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <button class="btn btn--solid btn--full" type="submit"><span>Send the packet</span></button>
+                <p class="form-note" role="status">This opens your email app with everything filled in. The site itself doesn't send or store messages.</p>
+              </form>
+              <button class="pkt-back" type="button" data-pkt-go="chooser">← choose again</button>
             </div>
-            <div class="form-row">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or question..." required aria-describedby="messageError"></textarea><p class="field-error" id="messageError" role="alert" hidden></p>
+            <div data-pkt-view="institution" hidden>
+              <h3 class="pkt-cmd" tabindex="-1"><span class="p">$</span> ./contact <span class="f">--who-are-you institution</span></h3>
+              <p class="pkt-out">Three fields. That's enough for me to reply usefully.</p>
+              <form class="pkt-form" id="institutionForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain" novalidate>
+                <div class="pkt-grid2">
+                  <div class="form-row"><label for="inOrg">Organisation</label><input id="inOrg" name="organisation" type="text" autocomplete="organization" required data-err="Please name your organisation." aria-describedby="inOrgError"><p class="field-error" id="inOrgError" role="alert" hidden></p></div>
+                  <div class="form-row"><label for="inEmail">Your email</label><input id="inEmail" name="email" type="email" autocomplete="email" required data-err="Please enter a valid email address, so I can reply." aria-describedby="inEmailError"><p class="field-error" id="inEmailError" role="alert" hidden></p></div>
+                </div>
+                <div class="form-row"><label for="inMsg">What do you need?</label><textarea id="inMsg" name="message" rows="4" required data-err="Please say briefly what you need." aria-describedby="inMsgError"></textarea><p class="field-error" id="inMsgError" role="alert" hidden></p></div>
+                <div class="form-honeypot" aria-hidden="true"><label for="inSite">Leave this field empty</label><input id="inSite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <button class="btn btn--solid btn--full" type="submit"><span>Send the packet</span></button>
+                <p class="form-note" role="status">This opens your email app with everything filled in. The site itself doesn't send or store messages.</p>
+              </form>
+              <button class="pkt-back" type="button" data-pkt-go="chooser">← choose again</button>
             </div>
-            <div class="form-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-            <button type="submit" class="btn btn--solid btn--full">
-              <span>Open email app</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </button>
-            <p class="form-note" id="formNote" role="status">This opens your email application; the site does not send messages.</p>
-          </form>
-
-          <div class="contact-info" data-aos>
-            <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="contact-link__icon">⌥</span>
-              <span><strong>GitHub</strong><br />github.com/indrajithbandara</span>
-            </a>
-            <a href="https://www.linkedin.com/in/indrajithbandara" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="contact-link__icon">in</span>
-              <span><strong>LinkedIn</strong><br />linkedin.com/in/indrajithbandara</span>
-            </a>
-            <a href="mailto:indrajithbandarasl@gmail.com" class="contact-link">
-              <span class="contact-link__icon">✉</span>
-              <span><strong>Email</strong><br />indrajithbandarasl@gmail.com</span>
-            </a>
-            <p class="contact-copy">
-              <button type="button" class="contact-copy__btn" data-copy-text="indrajithbandarasl@gmail.com" data-copy-status="contactCopyStatus" data-copy-done="Email address copied to clipboard." aria-label="Copy email address indrajithbandarasl@gmail.com">Copy email</button>
-              <span class="contact-copy__status" id="contactCopyStatus" role="status" aria-live="polite"></span>
-            </p>
-            
+            <div data-pkt-view="research" hidden>
+              <h3 class="pkt-cmd" tabindex="-1"><span class="p">$</span> ./contact <span class="f">--who-are-you research</span></h3>
+              <p class="pkt-out">Three fields. Point me at the study or the data, and I'll come back properly.</p>
+              <form class="pkt-form" id="researchForm" action="mailto:indrajithbandarasl@gmail.com" method="post" enctype="text/plain" novalidate>
+                <div class="pkt-grid2">
+                  <div class="form-row"><label for="reTopic">Topic</label><input id="reTopic" name="topic" type="text" required data-err="Please give the topic a short name." aria-describedby="reTopicError"><p class="field-error" id="reTopicError" role="alert" hidden></p></div>
+                  <div class="form-row"><label for="reEmail">Your email</label><input id="reEmail" name="email" type="email" autocomplete="email" required data-err="Please enter a valid email address, so I can reply." aria-describedby="reEmailError"><p class="field-error" id="reEmailError" role="alert" hidden></p></div>
+                </div>
+                <div class="form-row"><label for="reMsg">What would you like to discuss?</label><textarea id="reMsg" name="message" rows="4" required data-err="Please write a short message." aria-describedby="reMsgError"></textarea><p class="field-error" id="reMsgError" role="alert" hidden></p></div>
+                <div class="form-honeypot" aria-hidden="true"><label for="reSite">Leave this field empty</label><input id="reSite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <button class="btn btn--solid btn--full" type="submit"><span>Send the packet</span></button>
+                <p class="form-note" role="status">This opens your email app with everything filled in. The site itself doesn't send or store messages.</p>
+              </form>
+              <button class="pkt-back" type="button" data-pkt-go="chooser">← choose again</button>
+            </div>
+            <div data-pkt-view="sent" hidden>
+              <h3 class="pkt-cmd" tabindex="-1"><span class="p">$</span> ./contact <span class="f">--send</span></h3>
+              <div class="pkt-trace" aria-hidden="true"><div class="pkt-line"></div><div class="pkt-lit"></div><span class="pkt-hop" style="left:0%"><small>you</small></span><span class="pkt-hop" style="left:33%"><small>form</small></span><span class="pkt-hop" style="left:66%"><small>email app</small></span><span class="pkt-hop pending" style="left:100%"><small>Indrajith</small></span><span class="pkt-packet"></span></div>
+              <p class="pkt-delivered" role="status">✓ packet ready — your email app has it</p>
+              <div class="pkt-payload">Subject: <b id="pktSubject"></b><br><span id="pktPayload"></span></div>
+              <p class="pkt-note">Press send there and it's on its way. This site doesn't send or store your message, so I won't pretend it has already arrived.</p>
+              <button class="pkt-back" type="button" data-pkt-go="chooser">← send another</button>
+            </div>
+            <div class="pkt-meta"><span><span class="live" aria-hidden="true">●</span> <span id="pktClock">Diyathalawa (Asia/Colombo)</span></span><span>I read everything myself and usually reply within 24 hours. Teaching days are slow days, so it can sometimes take a little longer.</span></div>
+            <p class="pkt-dont"><b>Things I don't do:</b> sit an exam for someone, make or alter certificates, or write a CV claim I can't stand behind. Ask me how to prepare instead — I'm glad to help with that.</p>
+            <div class="pkt-ports-wrap">
+              <p class="pkt-ports-cmd"><span class="p">$</span> nmap --open indrajith &nbsp;<span>3 ports open</span></p>
+              <div class="pkt-ports">
+                <a class="pkt-port" href="mailto:indrajithbandarasl@gmail.com"><span><span class="num">587</span><span class="proto">/tcp</span><span class="open">open</span></span><span><strong><span class="ico" aria-hidden="true">✉</span>Email</strong><small>SMTP submission</small><small>indrajithbandarasl<wbr>@gmail.com</small></span></a>
+                <a class="pkt-port" href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer"><span><span class="num">443</span><span class="proto">/tcp</span><span class="open">open</span></span><span><strong><span class="ico" aria-hidden="true">⌥</span>GitHub</strong><small>HTTPS · code &amp; projects</small><small>/indrajithbandara</small></span></a>
+                <a class="pkt-port" href="https://www.linkedin.com/in/indrajithbandara" target="_blank" rel="noopener noreferrer"><span><span class="num">443</span><span class="proto">/tcp</span><span class="open">open</span></span><span><strong><span class="ico" aria-hidden="true">in</span>LinkedIn</strong><small>HTTPS · professional</small><small>/in/indrajithbandara</small></span></a>
+              </div>
+              <div class="pkt-ports-note"><button class="contact-copy__btn" type="button" data-copy-text="indrajithbandarasl@gmail.com" data-copy-status="contactCopyStatus" data-copy-done="Email address copied to clipboard." aria-label="Copy email address indrajithbandarasl@gmail.com">Copy email</button><span class="contact-copy__status" id="contactCopyStatus" role="status" aria-live="polite"></span><a href="lab/ports/">Why 587? Ports in the Lab →</a></div>
+            </div>
           </div>
         </div>
       </div>

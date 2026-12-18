@@ -25,6 +25,16 @@
 // gave up with interest. The 360 kB core budget didn't move, and the
 // core itself got smaller.
 //
+// Rebalanced 2026-12-18, "Send a packet" contact: the chooser, three
+// real mailto forms (six course disclosures included) and the ports row
+// are markup and CSS, so index.html and home.css grew on purpose.
+// home.js paid for most of it — its roadmap/skills/articles copies could
+// no longer run on the homepage (GitHub stats, skills and writing have
+// their own pages, which load the source files themselves), so about
+// 16 kB of dead bundle came out and its budget dropped with it. The
+// 360 kB core and the wire budget didn't move; the core went from
+// 341,986 to about 351,000 bytes.
+//
 // Measured at 6aa9240 (raw / gzip-9):
 //   index.html                 64,829 / 15,165
 //   assets/css/home.css       108,100 / 23,254
@@ -51,9 +61,9 @@ const root = rootFlag >= 0 && args[rootFlag + 1]
 // file -> { raw, gzip } byte budgets. gzip is null for already-compressed
 // files, where gzipping again only measures noise.
 const BUDGETS = {
-  'index.html': { raw: 66_000, gzip: 18_500 },
-  'assets/css/home.css': { raw: 129_000, gzip: 28_600 },
-  'assets/js/home.js': { raw: 113_000, gzip: 35_500 },
+  'index.html': { raw: 74_000, gzip: 19_200 },
+  'assets/css/home.css': { raw: 139_500, gzip: 31_200 },
+  'assets/js/home.js': { raw: 102_000, gzip: 32_500 },
   'assets/js/preferences.js': { raw: 8_000, gzip: 3_500 },
   'assets/images/profile.webp': { raw: 30_000, gzip: null },
   'sw.js': { raw: 6_000, gzip: 2_500 },

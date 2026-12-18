@@ -12,7 +12,52 @@ document.addEventListener('DOMContentLoaded',()=>{
   function syncTheme(){theme?.setAttribute('aria-pressed',String(root.getAttribute('data-theme')==='light'));const pref=window.PortfolioPreferences?.theme||'dark';theme?.setAttribute('title','Theme: '+pref+' (click to change)');theme?.setAttribute('aria-label','Theme: '+pref+'. Activate to change theme');}
   syncTheme();window.addEventListener('portfolio:preferences',syncTheme);
   theme?.addEventListener('click',()=>{const P=window.PortfolioPreferences;if(!P)return;const order=['dark','light','system'];P.setTheme(order[(order.indexOf(P.theme)+1)%3]);});
-  const form=$('contactForm'),note=$('formNote');if(form&&note){const errs={name:'Please enter your name.',email:'Please enter a valid email address.',message:'Please write a short message.'};const check=f=>{const el=form.elements[f],box=$(f+'Error'),bad=!el.value.trim()||(f==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',bad?'true':'false');if(box){box.textContent=bad?errs[f]:'';box.hidden=!bad;}return !bad;};['name','email','message'].forEach(f=>form.elements[f]?.addEventListener('input',()=>check(f)));form.addEventListener('submit',e=>{e.preventDefault();if(form.elements.website?.value)return;const ok=['name','email','message'].map(check);if(ok.includes(false)){note.textContent='Please fix the highlighted fields, then try again.';form.querySelector('[aria-invalid="true"]')?.focus();return;}note.textContent='✓ Your email app will open. Send the message there to complete delivery.';const subject=encodeURIComponent('Portfolio inquiry from '+form.elements.name.value.trim()),body=encodeURIComponent(form.elements.message.value.trim()+'\n\nReply email: '+form.elements.email.value.trim());location.href='mailto:indrajithbandarasl@gmail.com?subject='+subject+'&body='+body;});}
+  /* "Send a packet" contact (2026-12-18). The chooser and the three
+     paths are all real markup, so no-JS visitors get the three plain
+     mailto forms stacked (noscript.css); here JS just shows one view
+     at a time. Delivery is mailto: only — the CSP allows nothing else
+     and the site stores nothing — so the sent state says the packet
+     is ready in the visitor's email app, never that it arrived. */
+  const pkt=$('pkt');
+  if(pkt){
+    const views=[...pkt.querySelectorAll('[data-pkt-view]')];
+    const go=name=>{views.forEach(v=>v.hidden=v.dataset.pktView!==name);pkt.querySelector(`[data-pkt-view="${name}"] .pkt-cmd`)?.focus();};
+    pkt.querySelectorAll('[data-pkt-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pktGo)));
+    /* Course Details: reading never selects, selecting never opens,
+       and only one description stays open. Real radios underneath,
+       so arrow keys and the label work without any of this. */
+    const details=[...pkt.querySelectorAll('.pkt-details')];
+    details.forEach(btn=>btn.addEventListener('click',()=>{
+      const panel=$(btn.getAttribute('aria-controls')),open=btn.getAttribute('aria-expanded')!=='true';
+      details.forEach(b=>{b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).hidden=true;});
+      if(!open)return;
+      btn.setAttribute('aria-expanded','true');panel.hidden=false;
+      if(!window.PortfolioPreferences?.reduced){const h=panel.offsetHeight;panel.animate([{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'},{height:h+'px',opacity:1}],{duration:190,easing:'ease-out'});}
+    }));
+    const clockEl=$('pktClock');
+    if(clockEl){const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',weekday:'short'}),time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit',hour12:false});const tick=()=>{const n=new Date();clockEl.textContent=`Diyathalawa — ${day.format(n)} ${time.format(n)} (Asia/Colombo)`;};tick();setInterval(tick,20000);}
+    const paths={
+      studentForm:f=>{const c=f.elements.course.value;return{subject:`[Student · ${c}] Course question from ${f.elements.name.value.trim()}`,detail:`Course: ${c} — already in the message, so I won't ask again.`,lines:[`Course: ${c}`,`Name: ${f.elements.name.value.trim()}`]};},
+      institutionForm:f=>{const o=f.elements.organisation.value.trim();return{subject:`[Institution] ${o}`,detail:`Organisation: ${o} — already in the message, so I won't ask again.`,lines:[`Organisation: ${o}`]};},
+      researchForm:f=>{const t=f.elements.topic.value.trim();return{subject:`[Research] ${t}`,detail:`Topic: ${t} — already in the message, so I won't ask again.`,lines:[`Topic: ${t}`]};}
+    };
+    Object.keys(paths).forEach(id=>{
+      const form=$(id);if(!form)return;
+      const note=form.querySelector('.form-note'),fields=[...form.querySelectorAll('[data-err]')];
+      const check=el=>{const box=$(el.id+'Error'),bad=!el.value.trim()||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',bad?'true':'false');if(box){box.textContent=bad?el.dataset.err:'';box.hidden=!bad;}return !bad;};
+      fields.forEach(el=>el.addEventListener('input',()=>check(el)));
+      form.querySelectorAll('input[name="course"]').forEach(r=>r.addEventListener('change',()=>{const e=$('courseError');if(e){e.hidden=true;e.textContent='';}}));
+      form.addEventListener('submit',e=>{
+        e.preventDefault();if(form.elements.website?.value)return;
+        let ok=fields.map(check).every(Boolean);
+        if(form.elements.course&&!form.elements.course.value){const err=$('courseError');err.textContent='Pick a course first — Details explains each one.';err.hidden=false;ok=false;if(!form.querySelector('[aria-invalid="true"]')){note.textContent='Pick a course, then try again.';form.querySelector('input[name="course"]').focus();return;}}
+        if(!ok){note.textContent='Please fix the highlighted fields, then try again.';form.querySelector('[aria-invalid="true"]')?.focus();return;}
+        const p=paths[id](form),body=form.elements.message.value.trim()+'\n\n'+[...p.lines,`Reply email: ${form.elements.email.value.trim()}`].join('\n');
+        $('pktSubject').textContent=p.subject;$('pktPayload').textContent=p.detail;go('sent');
+        const a=document.createElement('a');a.href='mailto:indrajithbandarasl@gmail.com?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(body);document.body.append(a);a.click();a.remove();
+      });
+    });
+  }
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyEmailStatus = document.getElementById('copyEmailStatus');
   if (copyEmailBtn) {

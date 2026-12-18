@@ -1,148 +1,8 @@
-/* ===== roadmap.js ===== */
-document.addEventListener('DOMContentLoaded', () => {
-  const summary = document.getElementById('github-live-summary');
-  const languages = document.getElementById('github-live-languages');
-  const projects = document.getElementById('github-recent-projects');
-  if (!summary || !languages || !projects) return;
-
-  const base = 'https://api.github.com/users/indrajithbandara';
-  const CACHE_KEY = 'ib_github_stats_v1';
-  const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-
-  /* Dated fallback snapshot, verified against the GitHub API on
-     2026-12-16. Shown only when live data and cache are both
-     unavailable, and always labelled with its date. */
-  const SNAPSHOT = {
-    date: '16 Dec 2026',
-    profile: { public_repos: 46, followers: 1469, following: 9 },
-    sampleSize: 46,
-    stars: 3,
-    languages: [['HTML', 9], ['Python', 4], ['Kotlin', 1], ['TypeScript', 1], ['JavaScript', 1], ['C#', 1], ['CSS', 1]],
-    projects: [
-      ['nettrace-sentry-agent', 'NetTrace: a deterministic network-planning agent traced with Sentry Agent Tracing (DEV Sentry Challenge submission)', '2026-12-16', 'Python', 'https://github.com/indrajithbandara/nettrace-sentry-agent'],
-      ['Privacy-Lock-App', 'Offline-first open-source Android app lock — PIN + biometric, no internet permission, no tracking. Kotlin + Jetpack Compose.', '2026-12-14', 'Kotlin', 'https://github.com/indrajithbandara/Privacy-Lock-App'],
-      ['portfolio-thedevxyz-redirect', 'Public repository', '2026-12-03', 'HTML', 'https://github.com/indrajithbandara/portfolio-thedevxyz-redirect'],
-      ['digital-business-card', 'A premium, privacy-focused, interactive digital business card for Indrajith Bandara.', '2026-11-27', 'HTML', 'https://github.com/indrajithbandara/digital-business-card'],
-      ['link-shortener', 'Public repository', '2026-11-27', 'HTML', 'https://github.com/indrajithbandara/link-shortener'],
-      ['portfolio-gooddev-redirect', 'Public repository', '2026-11-27', 'HTML', 'https://github.com/indrajithbandara/portfolio-gooddev-redirect']
-    ]
-  };
-
-  const get = async url => {
-    const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!r.ok) throw Error('GitHub API unavailable');
-    return r.json();
-  };
-  function element(tag, text) { const e = document.createElement(tag); e.textContent = text; return e; }
-  function render(container, title, rows, note) {
-    container.replaceChildren(element('h3', title));
-    for (const [label, value] of rows) container.append(element('p', label + ': ' + value));
-    if (note) container.append(element('p', note));
-  }
-  function readCache() {
-    try {
-      const raw = localStorage.getItem(CACHE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Number.isFinite(parsed.savedAt)) return null;
-      return parsed;
-    } catch { return null; }
-  }
-  function writeCache(patch) {
-    try {
-      const current = readCache() || {};
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ...current, ...patch, savedAt: Date.now() }));
-    } catch { /* storage unavailable: live rendering still works */ }
-  }
-  function cacheNote(savedAt) {
-    const when = new Date(savedAt);
-    return 'Cached · ' + when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function renderProfile(u, note) {
-    render(summary, 'GitHub profile',
-      [['Public repositories', u.public_repos], ['Followers', u.followers], ['Following', u.following]], note);
-  }
-  async function profile() {
-    const cached = readCache();
-    if (cached?.profile && Date.now() - cached.savedAt < CACHE_TTL_MS) {
-      renderProfile(cached.profile, cacheNote(cached.savedAt));
-      return;
-    }
-    try {
-      const u = await get(base);
-      if (![u.public_repos, u.followers, u.following].every(Number.isFinite)) throw Error();
-      const data = { public_repos: u.public_repos, followers: u.followers, following: u.following };
-      writeCache({ profile: data });
-      renderProfile(data);
-    } catch {
-      if (cached?.profile) renderProfile(cached.profile, cacheNote(cached.savedAt));
-      else renderProfile(SNAPSHOT.profile, 'Snapshot · ' + SNAPSHOT.date + ' (live data unavailable)');
-    }
-  }
-
-  function renderRepos(data, note) {
-    render(languages, 'Recently updated public repositories',
-      [['Sample size', data.sampleSize], ['Stars in sample', data.stars], ...data.languages], note);
-    projects.replaceChildren();
-    for (const [name, description, updated, language, url] of data.projects) {
-      let u;
-      try {
-        u = new URL(url);
-        if (u.protocol !== 'https:' || u.hostname !== 'github.com' || !u.pathname.startsWith('/indrajithbandara/')) continue;
-      } catch { continue; }
-      const card = element('article', '');
-      card.className = 'project-card';
-      const a = element('a', 'Repository and documentation');
-      a.href = u.href; a.rel = 'noopener noreferrer'; a.target = '_blank';
-      card.append(element('h3', name), element('p', description),
-        element('p', 'Updated: ' + updated + ' · ' + language), a);
-      projects.append(card);
-    }
-    if (!projects.children.length) projects.textContent = 'No public project results available.';
-  }
-  async function repos() {
-    const cached = readCache();
-    if (cached?.repos && Date.now() - cached.savedAt < CACHE_TTL_MS) {
-      renderRepos(cached.repos, cacheNote(cached.savedAt));
-      return;
-    }
-    try {
-      const raw = await get(base + '/repos?per_page=100&sort=updated&direction=desc&type=owner');
-      if (!Array.isArray(raw)) throw Error();
-      const pub = raw.filter(r => r.private === false && r.owner?.login === 'indrajithbandara');
-      const counts = new Map();
-      for (const r of pub) if (!r.fork && r.language) counts.set(r.language, (counts.get(r.language) || 0) + 1);
-      const data = {
-        sampleSize: pub.length,
-        stars: pub.reduce((n, r) => n + (Number.isFinite(r.stargazers_count) ? r.stargazers_count : 0), 0),
-        languages: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8),
-        projects: pub.filter(r => !r.fork).slice(0, 6).map(r => [
-          r.name, r.description || 'Public repository',
-          r.updated_at?.slice(0, 10) || 'Unavailable',
-          r.language || 'Language unavailable', r.html_url
-        ])
-      };
-      writeCache({ repos: data });
-      renderRepos(data);
-    } catch {
-      if (cached?.repos) renderRepos(cached.repos, cacheNote(cached.savedAt));
-      else renderRepos(SNAPSHOT, 'Snapshot · ' + SNAPSHOT.date + ' (live data unavailable)');
-    }
-  }
-
-  function whenVisible(target, callback) {
-    if (!target || !('IntersectionObserver' in window)) { callback(); return; }
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); callback(); }
-    }, { rootMargin: '350px' });
-    io.observe(target);
-  }
-  whenVisible(summary, profile);
-  whenVisible(languages, repos);
-});
-
-;
+/* roadmap.js, skills.js and articles.js left the homepage bundle on
+   2026-12-18: GitHub stats live on /work/, the skills grid on /about/
+   and writing on its own page, and those pages load the source files
+   themselves. The copies here returned on their first line — they
+   only cost bytes, which the contact terminal needed. */
 /* ===== credentials story (2026-12-18) =====
    The directory lives at /credentials/ now. The homepage only needs
    three small things: send old directory links (?cd-topic=…#badges,
@@ -927,7 +787,52 @@ document.addEventListener('DOMContentLoaded',()=>{
   function syncTheme(){theme?.setAttribute('aria-pressed',String(root.getAttribute('data-theme')==='light'));const pref=window.PortfolioPreferences?.theme||'dark';theme?.setAttribute('title','Theme: '+pref+' (click to change)');theme?.setAttribute('aria-label','Theme: '+pref+'. Activate to change theme');}
   syncTheme();window.addEventListener('portfolio:preferences',syncTheme);
   theme?.addEventListener('click',()=>{const P=window.PortfolioPreferences;if(!P)return;const order=['dark','light','system'];P.setTheme(order[(order.indexOf(P.theme)+1)%3]);});
-  const form=$('contactForm'),note=$('formNote');if(form&&note){const errs={name:'Please enter your name.',email:'Please enter a valid email address.',message:'Please write a short message.'};const check=f=>{const el=form.elements[f],box=$(f+'Error'),bad=!el.value.trim()||(f==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',bad?'true':'false');if(box){box.textContent=bad?errs[f]:'';box.hidden=!bad;}return !bad;};['name','email','message'].forEach(f=>form.elements[f]?.addEventListener('input',()=>check(f)));form.addEventListener('submit',e=>{e.preventDefault();if(form.elements.website?.value)return;const ok=['name','email','message'].map(check);if(ok.includes(false)){note.textContent='Please fix the highlighted fields, then try again.';form.querySelector('[aria-invalid="true"]')?.focus();return;}note.textContent='✓ Your email app will open. Send the message there to complete delivery.';const subject=encodeURIComponent('Portfolio inquiry from '+form.elements.name.value.trim()),body=encodeURIComponent(form.elements.message.value.trim()+'\n\nReply email: '+form.elements.email.value.trim());location.href='mailto:indrajithbandarasl@gmail.com?subject='+subject+'&body='+body;});}
+  /* "Send a packet" contact (2026-12-18). The chooser and the three
+     paths are all real markup, so no-JS visitors get the three plain
+     mailto forms stacked (noscript.css); here JS just shows one view
+     at a time. Delivery is mailto: only — the CSP allows nothing else
+     and the site stores nothing — so the sent state says the packet
+     is ready in the visitor's email app, never that it arrived. */
+  const pkt=$('pkt');
+  if(pkt){
+    const views=[...pkt.querySelectorAll('[data-pkt-view]')];
+    const go=name=>{views.forEach(v=>v.hidden=v.dataset.pktView!==name);pkt.querySelector(`[data-pkt-view="${name}"] .pkt-cmd`)?.focus();};
+    pkt.querySelectorAll('[data-pkt-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pktGo)));
+    /* Course Details: reading never selects, selecting never opens,
+       and only one description stays open. Real radios underneath,
+       so arrow keys and the label work without any of this. */
+    const details=[...pkt.querySelectorAll('.pkt-details')];
+    details.forEach(btn=>btn.addEventListener('click',()=>{
+      const panel=$(btn.getAttribute('aria-controls')),open=btn.getAttribute('aria-expanded')!=='true';
+      details.forEach(b=>{b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).hidden=true;});
+      if(!open)return;
+      btn.setAttribute('aria-expanded','true');panel.hidden=false;
+      if(!window.PortfolioPreferences?.reduced){const h=panel.offsetHeight;panel.animate([{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'},{height:h+'px',opacity:1}],{duration:190,easing:'ease-out'});}
+    }));
+    const clockEl=$('pktClock');
+    if(clockEl){const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',weekday:'short'}),time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit',hour12:false});const tick=()=>{const n=new Date();clockEl.textContent=`Diyathalawa — ${day.format(n)} ${time.format(n)} (Asia/Colombo)`;};tick();setInterval(tick,20000);}
+    const paths={
+      studentForm:f=>{const c=f.elements.course.value;return{subject:`[Student · ${c}] Course question from ${f.elements.name.value.trim()}`,detail:`Course: ${c} — already in the message, so I won't ask again.`,lines:[`Course: ${c}`,`Name: ${f.elements.name.value.trim()}`]};},
+      institutionForm:f=>{const o=f.elements.organisation.value.trim();return{subject:`[Institution] ${o}`,detail:`Organisation: ${o} — already in the message, so I won't ask again.`,lines:[`Organisation: ${o}`]};},
+      researchForm:f=>{const t=f.elements.topic.value.trim();return{subject:`[Research] ${t}`,detail:`Topic: ${t} — already in the message, so I won't ask again.`,lines:[`Topic: ${t}`]};}
+    };
+    Object.keys(paths).forEach(id=>{
+      const form=$(id);if(!form)return;
+      const note=form.querySelector('.form-note'),fields=[...form.querySelectorAll('[data-err]')];
+      const check=el=>{const box=$(el.id+'Error'),bad=!el.value.trim()||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',bad?'true':'false');if(box){box.textContent=bad?el.dataset.err:'';box.hidden=!bad;}return !bad;};
+      fields.forEach(el=>el.addEventListener('input',()=>check(el)));
+      form.querySelectorAll('input[name="course"]').forEach(r=>r.addEventListener('change',()=>{const e=$('courseError');if(e){e.hidden=true;e.textContent='';}}));
+      form.addEventListener('submit',e=>{
+        e.preventDefault();if(form.elements.website?.value)return;
+        let ok=fields.map(check).every(Boolean);
+        if(form.elements.course&&!form.elements.course.value){const err=$('courseError');err.textContent='Pick a course first — Details explains each one.';err.hidden=false;ok=false;if(!form.querySelector('[aria-invalid="true"]')){note.textContent='Pick a course, then try again.';form.querySelector('input[name="course"]').focus();return;}}
+        if(!ok){note.textContent='Please fix the highlighted fields, then try again.';form.querySelector('[aria-invalid="true"]')?.focus();return;}
+        const p=paths[id](form),body=form.elements.message.value.trim()+'\n\n'+[...p.lines,`Reply email: ${form.elements.email.value.trim()}`].join('\n');
+        $('pktSubject').textContent=p.subject;$('pktPayload').textContent=p.detail;go('sent');
+        const a=document.createElement('a');a.href='mailto:indrajithbandarasl@gmail.com?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(body);document.body.append(a);a.click();a.remove();
+      });
+    });
+  }
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyEmailStatus = document.getElementById('copyEmailStatus');
   if (copyEmailBtn) {
@@ -1005,36 +910,7 @@ function search(items,query,limit=50){const terms=normalize(query).trim().split(
 })();
 
 ;
-/* ===== skills.js ===== */
-/* Public evidence, not proficiency ratings. Shared homepage and platform view. */
-(()=>{
-  const definitions=[
-    ['Computer Networking','Computer Networking',/\b(networking|network technician|packet tracer|routing|switching)\b/i,'network','Network foundations, routing and switching.'],
-    ['Cisco Technologies',null,/\b(cisco|ccna|ccnp|devnet|packet tracer)\b/i,'network','Cisco networking and DevNet learning.'],
-    ['Cybersecurity','Cybersecurity',null,'shield','Security foundations, network and API security.'],
-    ['Ethical Hacking',null,/\b(ethical hack(?:ing|er)?|penetration testing|pentest(?:ing)?)\b/i,'shield','Security education and authorized testing concepts.'],
-    ['Artificial Intelligence','Artificial Intelligence',null,'spark','AI foundations and applied learning.'],
-    ['Generative AI','Generative AI',null,'spark','Generative models and responsible AI learning.'],
-    ['AI Agents',null,/\b(agentic|ai agents?|autonomous agents?)\b/i,'spark','Agent-oriented AI learning and professional interest.'],
-    ['Cloud Computing','Cloud Computing',null,'cloud','Cloud platforms and infrastructure.'],
-    ['Software Development','Software Development',null,'code','Programming and development learning, including Python, JavaScript, C and C++.'],
-    ['Linux',null,/\blinux\b/i,'code','Linux systems and command-line learning.'],
-    ['DevOps','DevOps',null,'cloud','Automation and deployment concepts.'],
-    ['Open Source Technologies','Linux and Open Source',/\bopen.source\b/i,'code','Open-source tools and public development.'],
-    ['IT Support','IT Support',null,'network','Technical support and troubleshooting.'],
-    ['Digital Transformation',null,/\bdigital transformation\b/i,'cloud','Digital transformation and technology enablement.']
-  ];
-  const paths={network:'M4 5h16v9H4z M8 19h8 M12 14v5 M8 9h8',shield:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z M8 12l3 3 5-6',spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',cloud:'M6 18a4 4 0 1 1 0-8 6 6 0 0 1 11-2 5 5 0 0 1 1 10z',code:'M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16'};
-  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
-  function icon(type){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','skill-icon');p.setAttribute('d',paths[type]);svg.append(p);return svg;}
-  function link(text,url){const a=el('a',text);a.href=url;return a;}
-  const matches=(r,domain,pattern)=>(domain&&r.domains.includes(domain))||(pattern&&pattern.test([r.title,r.issuer,...r.skills].join(' ')));
-  async function mount(target){const D=window.PortfolioData;if(!D)return;const cards=el('div',null,'premium-skills-grid');const notice=el('p','Credential counts are overlapping matches from the public transcript, not proficiency scores. Bar length shows relative record count, not proficiency.','skills-evidence-note');const fragments=[];for(const [name,domain,pattern,type,desc] of definitions){const d=el('details',null,'premium-skill'),s=el('summary'),heading=el('span',null,'skill-heading'),count=el('span','Evidence loading…','skill-count'),line=el('span',null,'skill-accent-line'),body=el('div',null,'skill-evidence');d.dataset.category=type;heading.append(icon(type),el('span',name));line.setAttribute('aria-hidden','true');s.append(heading,count,line);body.append(el('p',desc),el('p','Loading related records…'));d.append(s,body);cards.append(d);fragments.push({d,count,body,domain,pattern,name,desc});}target.replaceChildren(notice,cards);
-    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('skill-in-view');observer.unobserve(entry.target);}},{threshold:.15});for(const {d} of fragments)observer.observe(d);}else for(const {d} of fragments)d.classList.add('skill-in-view');
-    try{const dataset=await D.credentials();const all=fragments.map(f=>dataset.records.filter(r=>matches(r,f.domain,f.pattern)));const max=Math.max(1,...all.map(r=>r.length));fragments.forEach((f,i)=>{const line=f.d.querySelector('.skill-accent-line');if(line)line.style.width=(all[i].length?Math.max(4,Math.round(all[i].length/max*100)):0)+'%';});for(const [fi,f] of fragments.entries()){const records=all[fi];f.count.textContent=records.length+' related records';let done=false;function draw(){if(done||!f.d.open)return;done=true;f.body.replaceChildren(el('p',f.desc));if(!records.length)f.body.append(el('p','Professional interest; no directly matched transcript record.'));else{const ul=el('ul');for(const r of records.slice(0,5)){const li=el('li');li.append(link(r.title,D.idLink(r.id)));const url=D.safeExternal(r.verificationUrl,['www.credly.com']);if(url){const v=link('Verify',url);v.rel='noopener noreferrer';li.append(document.createTextNode(' · '),v);}ul.append(li);}f.body.append(ul);if(records.length>5){const q=f.domain?'?cd-topic='+encodeURIComponent(f.domain):'?cd-search='+encodeURIComponent(f.name);f.body.append(link('Browse credential directory',(D.root||'')+'credentials/'+q));}}if(['Software Development','Open Source Technologies','DevOps','Cybersecurity'].includes(f.name))f.body.append(link('Explore related project case studies',(D.root||'')+'platform.html#projects'));}f.d.addEventListener('toggle',draw);draw();}}catch{for(const f of fragments){f.count.textContent='Evidence unavailable';f.body.replaceChildren(el('p',f.desc),link('Public credential profile','https://www.credly.com/users/indrajithbandara'));}}
-  }
-  window.PortfolioSkills={mount};document.addEventListener('DOMContentLoaded',()=>{const target=document.querySelector('#premium-skills');if(!target)return;if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();mount(target);}},{rootMargin:'240px'});io.observe(target);}else mount(target);});
-})();
+/* skills.js left the homepage bundle on 2026-12-18: the skills grid lives on /about/, which loads assets/js/skills.js itself, so the copy here could never run. */
 
 ;
 /* ===== platform-shell.js ===== */
@@ -1064,63 +940,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 ;
-/* ===== articles.js ===== */
-document.addEventListener("DOMContentLoaded", function () {
-  const container = document.getElementById("articles-container");
-  if (!container) return;
-  const status = message => { container.textContent = message; };
-  const CACHE_KEY="ib-dev-articles-cache-v1";
-  function render(articles,note){
-      if (!Array.isArray(articles) || !articles.length) { status("No articles found."); return false; }
-      container.textContent = "";
-      articles.forEach(article => {
-        const card = document.createElement("div");
-        card.className = "project-card";
-        const info = document.createElement("div");
-        info.className = "book-info";
-        const title = document.createElement("h3");
-        title.textContent = article.title || "";
-        const description = document.createElement("p");
-        description.className = "article-excerpt";
-        description.textContent = article.description || "";
-        const date = document.createElement("p");
-        date.textContent = article.published_at ? article.published_at.slice(0, 10) : "Publication date unavailable";
-        info.append(title, date, description);
-        try {
-          const url = new URL(article.url);
-          if (url.protocol === "https:" && url.hostname === "dev.to") {
-            const link = document.createElement("a");
-            link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer";
-            link.className = "btn btn--outline"; link.textContent = "Read on DEV.to";
-            info.appendChild(link);
-          }
-        } catch (_) {}
-        card.appendChild(info); container.appendChild(card);
-      });
-      if(note){const n=document.createElement("p");n.className="contrib-note";n.textContent=note;container.appendChild(n);}
-      return true;
-  }
-  function load(){
-    let cached=null;
-    try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch(_){}
-    const hasCached=Array.isArray(cached?.articles)&&cached.articles.length>0;
-    if(hasCached)render(cached.articles,"Cached "+cached.date+" · refreshing…");
-    else if(!container.querySelector(".skeleton-card"))status("Loading latest articles…"); /* skeletons stay until real content or a real failure — wiping them for one line of text collapsed the section just as it came into view */
-    container.setAttribute("aria-busy","true");
-    fetch("https://dev.to/api/articles?username=indrajithbandara&per_page=3",{signal:AbortSignal.timeout(8000)})
-    .then(response => { if (!response.ok) throw Error("Feed unavailable"); return response.json(); })
-    .then(articles => { container.removeAttribute("aria-busy");
-      if(render(articles)){
-        try{localStorage.setItem(CACHE_KEY,JSON.stringify({date:new Date().toISOString().slice(0,10),articles:articles.map(a=>({title:a.title,description:a.description,published_at:a.published_at,url:a.url}))}));}catch(_){}
-      }
-    }).catch(() => { container.removeAttribute("aria-busy");
-      if(hasCached)render(cached.articles,"Snapshot · "+cached.date+" (live data unavailable)");
-      else status("Unable to load articles right now. Read them on DEV Community: dev.to/indrajithbandara");
-    });}
-  status('Latest articles load when this section is visible.');
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'400px'});observer.observe(container);}else load();
-});
-
+/* articles.js left the homepage bundle on 2026-12-18: writing has its own page now and #articles-container no longer exists here, so this block only cost bytes. */
 
 ;
 /* ===== features.js ===== */
