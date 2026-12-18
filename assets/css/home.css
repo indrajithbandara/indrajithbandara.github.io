@@ -1285,9 +1285,6 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
     padding: 92px 0 56px;
     min-height: auto;
   }
-  .hero__portrait-frame {
-    max-width: 360px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1340,11 +1337,6 @@ html[data-motion="reduce"] .terminal-typed { display: none !important; }
 .footer__destination{color:var(--accent)}
 .footer__meta>span:not(:last-child)::after{content:'·';margin-left:14px}.footer__meta>span:not(:last-child){white-space:nowrap}.footer__chips{gap:8px}.footer__chips :is(.btn,.footer__top-link){min-height:44px;padding:0 13px;border-radius:999px;font-size:calc(12px*var(--font-scale,1));white-space:nowrap}.footer__chips :is(#offline-status,.install-help){flex:1 1 100%}
 @media(max-width:760px){.footer__nav-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){
-  .hero__portrait-caption{flex-direction:column;gap:4px;text-align:center;padding:12px 14px}
-  .hero__portrait-caption span{white-space:nowrap}
-  .hero__portrait-caption span:first-child{color:var(--text);letter-spacing:.14em}
-}
 @media(max-width:760px){
   .footer{padding:48px 0 24px}
   .footer__bottom{flex-direction:column;align-items:flex-start;gap:12px}
@@ -2060,7 +2052,7 @@ body *{color:#111!important;background:transparent!important;box-shadow:none!imp
 header.nav,.nav,#nav,.skip-link,.hero__socials,.hero__cta,.hero__terminal,.back-to-top,.section-label,.share-row,.contact-copy,.platform-actions,.contact-form,.footer__top-link,.footer__copy-btn,.term-caret,#terminal,#github-stats,.cred-all,button,.btn,canvas,video,iframe,[class*="palette"],[class*="packet"],.footer__packet-dot{display:none!important}
 main{display:block}
 .section,.hero,.hero--signature{min-height:0!important;padding:14pt 0!important;page-break-inside:auto}
-.container{max-width:none;padding:0}
+.container{padding:0}
 h1,.hero__title--signature{font-size:calc((24pt!important) * var(--font-scale,1));line-height:1.1!important}
 h2,.section__title{font-size:calc((15pt!important) * var(--font-scale,1));margin:0 0 6pt;page-break-after:avoid}
 h3{font-size:calc((12pt!important) * var(--font-scale,1));page-break-after:avoid}
@@ -2401,3 +2393,25 @@ html[data-motion=reduce] #localTime::after{display:none}
 }
 .platform-footer .site-map,.chrome-footer .site-map{max-width:1180px;margin:8px auto 0;padding-left:20px;padding-right:20px}
 @media print{.site-map{display:none}}
+
+/* Phone hero: under 640px the portrait sits beside the name instead
+   of below the fold. display:contents reorders; DOM and desktop stay. */
+@media(max-width:640px){
+.hero__grid--signature{grid-template-columns:minmax(0,1fr) clamp(108px,28vw,150px);gap:0 14px;align-items:start}
+.hero__content--signature,.hero__aside{display:contents}
+.hero__eyebrow,.hero__identity,.hero__mission,.hero__cta,.hero__socials,.hero__terminal{grid-column:1/-1}
+.hero__eyebrow{grid-row:1}.hero__identity{grid-row:4;margin:16px 0 12px}
+.hero__title--signature{grid-area:2/1;min-width:0;font-size:calc(clamp(30px,9.9vw,42px) * var(--font-scale,1));margin-bottom:12px}
+.hero__tagline{grid-area:3/1;min-width:0;margin:0}
+.hero__portrait-frame{grid-area:2/2/4;}
+.hero__portrait-frame::before{content:"● ● ●  ~/portrait";white-space:nowrap;overflow:hidden;padding:6px 8px;letter-spacing:0;font-size:calc(9px * var(--font-scale,1))}
+.hero__portrait-caption{display:none}
+.hero--signature .hero__mission{grid-row:5;margin-bottom:18px}
+.hero__cta{grid-row:6;flex-direction:row;flex-wrap:wrap;gap:10px 18px;margin-bottom:10px}
+.hero__cta .btn:nth-child(-n+2){flex:1 1 100%;justify-content:center;min-height:48px}
+.hero__cta .btn:nth-child(n+3){border:0;background:none;box-shadow:none;padding:0;min-height:44px;color:var(--accent);font-size:calc(13px * var(--font-scale,1));text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border-strong)}
+.hero__cta .btn:nth-child(n+3):hover{transform:none;background:none}
+.hero__socials{grid-row:7}.hero__socials a{width:44px;height:44px}
+.hero--signature .hero__terminal{grid-row:8;margin-top:24px;min-width:0}
+html[data-text-size="120"] .hero__grid--signature{grid-template-columns:minmax(0,1fr) 84px}
+html[data-text-size="110"] .hero__grid--signature{grid-template-columns:minmax(0,1fr) 96px}}
