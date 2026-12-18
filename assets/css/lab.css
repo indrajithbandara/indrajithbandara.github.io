@@ -70,7 +70,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-brand{font-family:var(--font-mono);font-weight:700;color:var(--accent);font-size:calc(15px * var(--font-scale,1));min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .lab-brand span{color:var(--text-dim);font-weight:400}
 .lab-top__actions{display:flex;align-items:center;gap:10px}
-.lab-home{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim);min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.lab-home{white-space:nowrap;font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim);min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
 .lab-home:hover{color:var(--accent)}
 .lab-lang{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lab-lang button{min-height:40px;padding:6px 14px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim)}
@@ -506,4 +506,6 @@ html[data-motion="reduce"] .lab-page *::after{animation:none!important;transitio
 /* Homepage light cards get a warm shadow; the Lab's windows and cards
    now take the same one instead of --shadow-soft alone. */
 :root[data-theme="light"] :is(.lab-tool,.lab-card){box-shadow:0 12px 30px -16px rgba(74,62,38,.38),0 2px 8px -3px rgba(74,62,38,.24)}
+@media (max-width:560px){.lab-top{gap:8px}.lab-top__actions{gap:6px}}
+@media (max-width:420px){html[data-text-size="120"] .lab-top__games,html[data-text-size="110"] .lab-top__games{display:none}}
 @media (max-width:380px){.lab-top__games{display:none}}
