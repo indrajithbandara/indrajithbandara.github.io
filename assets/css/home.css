@@ -565,13 +565,6 @@ body::before {
   color: var(--text-faint);
 }
 
-/* BLOG */
-.blog__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 22px;
-}
-
 /*    FOOTER
    ========================================================= */
 .footer { padding: 64px 0 36px; text-align: center; border-top: 1px solid var(--border); position: relative; z-index: 1; }
@@ -1387,8 +1380,8 @@ main p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px
    Stagger index comes from the --i custom property set by motion.js.
    ===================================================================== */
 
-/* 1. overview --bento · Platform Architecture: tiles pop in, hover sheen */
-#overview.sec-motion-in .bento-card {
+/* 1. ls ./site · Explore: tiles pop in, hover sheen */
+#explore.sec-motion-in .bento-card {
   animation: sec-pop 520ms var(--qp-ease) calc(var(--i, 0) * 70ms) both;
 }
 @keyframes sec-pop {
@@ -1546,16 +1539,6 @@ main p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px
 @keyframes sec-dots-spread {
   from { opacity: 0; transform: scale(0.4); transform-origin: top right; }
   to { opacity: 0.35; transform: scale(1); transform-origin: top right; }
-}
-
-/* 10. ls ./writing · Latest Writing: cards flip in like pages */
-#blog .blog__grid { perspective: 1000px; }
-#blog.sec-motion-in .blog__grid .project-card {
-  animation: sec-page-flip 640ms var(--qp-ease) calc(var(--i, 0) * 130ms) both;
-}
-@keyframes sec-page-flip {
-  from { opacity: 0; transform: rotateY(-11deg) translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: none; }
 }
 
 /* 11. ~/professional-recommendations · Voices: gentle rise, avatar ring */
@@ -2356,3 +2339,65 @@ html[data-text-size="120"] .btn{white-space:normal;text-align:center}
 @keyframes second-packet{0%{left:0;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{left:calc(100% - 4px);opacity:0}}
 html[data-motion=reduce]{transition:none}
 html[data-motion=reduce] #localTime::after{display:none}
+
+/* ===== shorter homepage, /about/ and /work/ (2026-12-18) =====
+   The homepage tells the story in ten sections; the detail moved to
+   two pages that load this same bundle, so nothing here invents a
+   second design language. */
+.page-hero{padding-top:calc(72px + clamp(36px,6vw,72px))}
+.page-hero__title{font-size:calc(clamp(34px,5vw,56px) * var(--font-scale,1))}
+.page-hero .section__lede{margin-bottom:22px}
+.page-hero__jumps{display:flex;flex-wrap:wrap;gap:8px}
+.page-hero__jumps a.chip{text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.page-hero__jumps a.chip:hover,.page-hero__jumps a.chip:focus-visible{border-color:var(--accent);color:var(--accent)}
+.section-more{color:var(--text-dim);line-height:1.7;max-width:44rem;margin-top:26px;font-size:calc(15px * var(--font-scale,1))}
+.section-more a:not(.btn){color:var(--accent)}
+.research-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-soft)}
+.research-card__meta{font-family:var(--font-mono);font-size:calc(11.5px * var(--font-scale,1));letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.research-card h3{font-family:var(--font-display);font-size:calc(24px * var(--font-scale,1));color:var(--text);margin-bottom:10px}
+.research-card p{color:var(--text-dim);line-height:1.7;max-width:46rem;font-size:calc(15.5px * var(--font-scale,1))}
+.research-card__links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px;font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1))}
+.research-card__links a{color:var(--accent);display:inline-flex;align-items:center;min-height:36px;overflow-wrap:anywhere}
+.footer__nav-groups--connect{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer__nav-groups--connect .footer__text-size{flex-direction:column;align-items:flex-start;gap:8px}
+@media(max-width:640px){.research-card__links{flex-direction:column;align-items:flex-start}.research-card__links span{display:none}}
+/* The portrait already fills the hero on a phone; repeating it one
+   screen later was ~500px of the old homepage's length. Desktop
+   keeps the framed photo beside the copy. */
+@media(max-width:820px){
+  .about__photo{display:none}
+  .research-card{padding:22px 20px}
+  .footer__nav-groups--connect{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){.footer__nav-groups--connect{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== footer site map (2026-12-18) =====
+   One grouped map in every footer, because the detail now lives on
+   /about/ and /work/ and a visitor shouldn't have to guess which.
+   Groups are <details>: closed in the HTML, opened by site-map.js
+   when there's room for columns, left as four quiet rows on a phone.
+   No JavaScript still works — the summaries just stay tappable.
+   Variables carry fallbacks for the game page, which can't load
+   style.css; keep this block identical in style.css, home.css and
+   games/snakes-and-ladders/game.css. */
+.site-map{border-top:1px solid var(--border,var(--card-edge));padding-top:22px;margin-top:8px;text-align:left}
+.site-map__cmd{font-family:var(--font-mono,var(--mono));font-size:calc(11px * var(--font-scale,1));letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim,var(--ink-soft));margin:0 0 14px}
+.site-map__groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 28px}
+.site-map__group{min-width:0}
+.site-map__group>summary{font-family:var(--font-mono,var(--mono));font-size:calc(11px * var(--font-scale,1));letter-spacing:.1em;text-transform:uppercase;color:var(--accent);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:4px 0}
+.site-map__group>summary::-webkit-details-marker{display:none}
+.site-map__group>summary::after{content:"+";font-size:calc(14px * var(--font-scale,1));color:var(--text-dim,var(--ink-soft));line-height:1}
+.site-map__group[open]>summary::after{content:"−"}
+.site-map__group>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.site-map__group ul{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column}
+.site-map .site-map__group a{display:inline-flex;align-items:center;min-height:36px;padding:2px 0;color:var(--text-body,var(--ink-soft));text-decoration:none;font-size:calc(14px * var(--font-scale,1));line-height:1.35}
+.site-map .site-map__group a:hover,.site-map__group a:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.site-map__groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .site-map__groups{grid-template-columns:minmax(0,1fr);gap:0}
+  .site-map__group{border-bottom:1px solid var(--border,var(--card-edge))}
+  .site-map__group>summary{min-height:48px}
+  .site-map .site-map .site-map__group a{min-height:44px}
+}
+.platform-footer .site-map,.chrome-footer .site-map{max-width:1180px;margin:8px auto 0;padding-left:20px;padding-right:20px}
+@media print{.site-map{display:none}}

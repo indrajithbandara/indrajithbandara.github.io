@@ -51,13 +51,12 @@
 
       <nav class="nav__links" id="navLinks">
         <a href="#about" class="nav__link">about</a>
-        <a href="#skills" class="nav__link">skills</a>
-        <a href="#experience" class="nav__link">experience</a>
-        <a href="#projects" class="nav__link">projects</a>
-        <a href="#github-stats" class="nav__link">github</a>
+        <a href="#teaching" class="nav__link">teaching</a>
         <a href="#badges" class="nav__link">credentials</a>
+        <a href="#research" class="nav__link">research</a>
+        <a href="work/" class="nav__link">work</a>
+        <a href="lab/" class="nav__link">lab</a>
         <a href="writing/" class="nav__link">writing</a>
-        <a href="#recommendations" class="nav__link">voices</a>
         <a href="games/" class="nav__link">games</a>
         <a href="#contact" class="nav__link nav__link--cta">contact</a>
         <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
@@ -97,7 +96,7 @@
         <a href="platform.html" class="btn btn--solid">Explore technology platform</a>
         <a href="#badges" class="btn btn--outline">Explore credentials</a>
         <a href="assets/cv/Indrajith-Bandara-CV.pdf" class="btn btn--outline" download>Download CV</a>
-        <a href="#projects" class="btn btn--ghost">
+        <a href="work/#projects" class="btn btn--ghost">
           <span>View Projects</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -150,82 +149,7 @@
   </a>
 </section>
 
-    <section class="section" id="overview" aria-labelledby="overview-title">
-      <div class="container">
-        <p class="eyebrow"><span class="eyebrow__dot"></span>$ overview --bento</p>
-        <h2 class="section__title" id="overview-title">Platform <span class="text-accent">Architecture</span></h2>
-        <div class="bento-grid">
-          <a class="bento-card bento-card--wide" href="platform.html">
-            <span class="bento-card__eyebrow">Professional Identity</span>
-            <h3 class="bento-card__title">H. M. Indrajith Bandara</h3>
-            <p class="bento-card__desc">Networking, Cybersecurity, Artificial Intelligence, and Cloud Computing — unified in an evidence-first technology platform.</p>
-            <span class="bento-card__meta">Open Technology Platform →</span>
-          </a>
-          <a class="bento-card" href="#badges">
-            <span class="bento-card__eyebrow">Digital Credentials</span>
-            <h3 class="bento-card__title"><span class="bento-num">280</span> Historical Records</h3>
-            <p class="bento-card__desc">Transcript records across 29 issuer names — course badges, teaching credentials and 18 expired, labelled as they are.</p>
-            <span class="bento-card__meta">Read the story →</span>
-          </a>
-          <a class="bento-card" href="#skills">
-            <span class="bento-card__eyebrow">Technical Matrix</span>
-            <h3 class="bento-card__title"><span class="bento-num">14</span> Skill Categories</h3>
-            <p class="bento-card__desc">Evidence-linked capabilities across Cisco, Linux, DevOps, AI Agents, and Ethical Hacking.</p>
-            <span class="bento-card__meta">Inspect Evidence →</span>
-          </a>
-          <a class="bento-card bento-card--wide" href="recommendations/">
-            <span class="bento-card__eyebrow">Professional Network</span>
-            <h3 class="bento-card__title"><span class="bento-num">36</span> Published Recommendations</h3>
-            <p class="bento-card__desc">Verbatim LinkedIn endorsements from colleagues, instructors, and engineering collaborators.</p>
-            <span class="bento-card__meta">Read All 36 Voices →</span>
-          </a>
-          <a class="bento-card" href="#projects">
-            <span class="bento-card__eyebrow">Open Source</span>
-            <h3 class="bento-card__title">Project Case Studies</h3>
-            <p class="bento-card__desc">Privacy-first engineering, Android tracking protection, and live GitHub activity metrics.</p>
-            <span class="bento-card__meta">View Projects →</span>
-          </a>
-          <a class="bento-card" href="#blog">
-            <span class="bento-card__eyebrow">Research &amp; Writing</span>
-            <h3 class="bento-card__title">Technical Articles</h3>
-            <p class="bento-card__desc">Published guides, release notes, and research syntheses with Zen Reading Mode support.</p>
-            <span class="bento-card__meta">Explore Writing →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    
-
-    <section class="section section--alt" id="terminal">
-      <div class="container">
-        <p class="eyebrow">$ ./terminal --interactive</p>
-        <h2 class="section__title">Interactive <span class="text-accent">Terminal</span></h2>
-        <p class="section__lede">Type a command — try <strong>help</strong>, <strong>whoami</strong>, <strong>projects</strong> or <strong>logo</strong>. Tab completes what you're typing, and <strong>history</strong> lists this session's commands. Press Ctrl+K anywhere for the command palette.</p>
-        <div class="iterm">
-          <div class="iterm__bar"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span>guest@indrajith — interactive</span></div>
-          <div class="iterm__out" id="itermOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
-          <form class="iterm__form" id="itermForm">
-            <label class="iterm__prompt" for="itermInput">guest@indrajith:~$</label>
-            <input class="iterm__input" id="itermInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type help and press Enter" aria-label="Terminal command input">
-            <button type="submit" class="btn btn--outline">Run</button>
-          </form>
-        </div>
-        <div class="iterm__chips">
-          <button type="button" class="iterm__chip" data-cmd="help">help</button>
-          <button type="button" class="iterm__chip" data-cmd="whoami">whoami</button>
-          <button type="button" class="iterm__chip" data-cmd="projects">projects</button>
-          <button type="button" class="iterm__chip" data-cmd="skills">skills</button>
-          <button type="button" class="iterm__chip" data-cmd="contact">contact</button>
-          <button type="button" class="iterm__chip" data-cmd="logo">logo</button>
-          <button type="button" class="iterm__chip" data-cmd="history">history</button>
-          <button type="button" class="iterm__chip" data-cmd="clear">clear</button>
-          <button type="button" class="iterm__chip" data-start-tour>▶ tour</button>
-        </div>
-        <noscript><p>The interactive terminal needs JavaScript. Everything it answers is also in the sections below.</p></noscript>
-      </div>
-    </section>
-
-    <section class="section" id="about">
+<section class="section" id="about">
       <div class="container">
         <p class="eyebrow">$ cat about.md</p>
         <h2 class="section__title">About <span class="text-accent">Me</span></h2>
@@ -284,114 +208,36 @@
                 <span class="stat__label">Transcript learning domains (inferred)</span>
               </div>
             </div>
+            <p class="section-more"><a class="btn btn--outline" href="about/">The longer story — journey, education, honours, CV →</a></p>
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- Edit this section in one place: update the cards + date below. -->
-    <section class="section section--alt" id="now">
+<section class="section" id="teaching">
       <div class="container">
-        <p class="eyebrow">$ cat now.md</p>
-        <h2 class="section__title">What I’m Doing <span class="text-accent">Now</span></h2>
-        <p class="now-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
-        <div class="now-grid">
-          <article class="now-card"><h3>Teaching</h3><p>Cisco Networking Academy courses and instructor support — networking, cybersecurity and IT Essentials for Sri Lankan learners.</p></article>
-          <article class="now-card"><h3>Building</h3><p>Privacy Lock, a privacy-first Android app with PIN and fingerprint unlock, and this terminal-style portfolio.</p></article>
-          <article class="now-card"><h3>Research</h3><p>Transparency and citizens’ rights research — Right to Information requests and comparative public-information work.</p></article>
-          <article class="now-card"><h3>Writing</h3><p>Weekly technical articles and community answers on DEV Community, Hashnode and GitHub.</p></article>
-        </div>
-      </div>
-    </section>
+        <p class="eyebrow">$ ./teach --impact</p>
+        <h2 class="section__title">Teaching &amp; <span class="text-accent">Training</span></h2>
 
-    <section class="section section--alt" id="skills">
-      <div class="container">
-        <p class="eyebrow">$ ./scan --skills</p>
-        <h2 class="section__title">Technical <span class="text-accent">Skills</span></h2>
-
-        <div id="premium-skills"><p class="skills-evidence-note">Explore technical learning by credential evidence. Accent lines are decorative, not proficiency scores.</p><div class="premium-skills-grid"><article class="premium-skill"><p class="skill-fallback">Computer Networking</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Cisco Technologies</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Cybersecurity</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Ethical Hacking</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Artificial Intelligence</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Generative AI</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">AI Agents</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Cloud Computing</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Software Development</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Linux</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">DevOps</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Open Source Technologies</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">IT Support</p><span class="skill-accent-line" aria-hidden="true"></span></article><article class="premium-skill"><p class="skill-fallback">Digital Transformation</p><span class="skill-accent-line" aria-hidden="true"></span></article></div></div>
-        <p><a href="platform.html#skills">Explore the full evidence-based skills matrix</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="container">
-        <p class="eyebrow">$ git log --experience</p>
-        <h2 class="section__title">Professional <span class="text-accent">Focus</span></h2>
-
-        <div class="timeline">
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">May 2024 — Present</span>
-              <h3>Cisco Instructor Trainer</h3>
-              <p class="timeline__org">As described in my public Credly profile</p>
-              <p>Technology education, networking, cybersecurity and hands-on learning. Around 7,000 students have taken my courses since this journey began on 21 December 2023.</p>
-            </div>
+        <div class="teaching__grid">
+          <div class="teaching-card" data-aos>
+            <h3>Instructor development</h3>
+            <p>Teaching and learning in Cisco networking and cybersecurity curricula.</p>
           </div>
-
-
-
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">Dec 2022 — Present</span>
-              <h3>Cisco Networking Academy instructor</h3>
-              <p class="timeline__org">IT Essentials, CCNA, CyberOps, DevNet and Network Security</p>
-              <p>Instructor roles across Cisco Networking Academy curricula, from IT Essentials (2022) to CCNA, CyberOps, DevNet and Network Security.</p>
-            </div>
+          <div class="teaching-card" data-aos>
+            <h3>Cloud education</h3>
+            <p>Cloud fundamentals and practical pathways into DevOps and IT careers.</p>
           </div>
-
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">Ongoing</span>
-              <h3>Cloud computing and AI</h3>
-              <p class="timeline__org">Independent professional development</p>
-              <p>Cloud fundamentals, artificial intelligence, AI agents and digital transformation.</p>
-            </div>
+          <div class="teaching-card" data-aos>
+            <h3>Student Mentorship</h3>
+            <p>Interest in guiding learners through programming and practical technical problem-solving.</p>
           </div>
-
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">Ongoing</span>
-              <h3>Open source and technology education</h3>
-              <p class="timeline__org">Independent projects and professional writing</p>
-              <p>Public work is available through GitHub and DEV Community.</p>
-            </div>
-          </div>
-
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">2019 — 2020</span>
-              <h3>Where it started</h3>
-              <p class="timeline__org">Ceylon Electricity Board</p>
-              <p>Data Entry Clerk, then Junior System Administrator — the first steps into IT, alongside NVQ Level 4 training in Computer Network Technology.</p>
-            </div>
+          <div class="teaching-card" data-aos>
+            <h3>Security awareness</h3>
+            <p>Defensive security, responsible technology use and practical cybersecurity learning.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="education">
-      <div class="container">
-        <p class="eyebrow">$ cat education.log</p>
-        <h2 class="section__title"><span class="text-accent">Education</span></h2>
-
-        <div class="timeline timeline--compact"><div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><span class="timeline__date">2019–2020</span><h3>NVQ Level 4 — Computer Network Technician</h3><p class="timeline__org">Technical College, Bandarawela</p><p>Vocational training in 2019. Assessment: 2 October 2020. Certificate received: 13 November 2026.</p></div></div>
-          <div class="timeline__item" data-aos>
-            <div class="timeline__dot"></div>
-            <div class="timeline__card">
-              <span class="timeline__date">Continuous Learning</span>
-              <h3>Cybersecurity &amp; Networking Specialization</h3>
-              <p class="timeline__org">Cisco Networking Academy · Oracle Academy · AWS Academy</p>
-              <p>Ongoing professional learning across security, networking, and cloud platforms.</p>
-            </div>
-          </div>
-        </div>
+        <p class="section-more">The evidence behind it — <a href="about/#skills">14 skill categories, linked to credential records</a> — and the ways to <a href="work/#services">work with me</a>: training, mentorship, speaking and collaboration.</p>
       </div>
     </section>
 
@@ -454,214 +300,91 @@
 <p class="ctl-note">This timeline counts records, not certifications. The 280 Credly records (23 March 2021 – 17 November 2026) include course completions, instructor training and conference and service badges, and six titles appear twice because they were issued again. A badge is evidence of learning; it isn’t proof of passing a certification exam, and CCNA and CCNP course badges here don’t mean CCNA or CCNP certification. Eighteen records are expired, one is marked active, and Credly doesn’t state a status for the rest, so no “active credentials” total is claimed. The 2019–2020 entries and milestone notes come from my LinkedIn record, which overlaps heavily with Credly — the two aren’t added together. 2026 is a partial year.</p></details>
 </div></section>
 
-
-
-
-
-
-
-
-
-
-
-
-    <section class="section" id="github-stats">
+    <section class="section section--alt" id="research">
       <div class="container">
-        <p class="eyebrow">$ curl api.github.com/users/indrajithbandara</p>
-        <h2 class="section__title">GitHub <span class="text-accent">Statistics</span></h2>
-        <p class="section__lede">Live activity, pulled straight from <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer" class="text-accent-soft">github.com/indrajithbandara</a>.</p>
-
-        <div class="ghstats__grid">
-          <div class="project-card" id="github-live-summary" role="status">Loading public GitHub statistics…</div>
-          <div class="project-card" id="github-live-languages" role="status">Loading public repository languages…</div>
-        </div>
-        <p class="ghstats__note">Profile totals come from GitHub. Language and star statistics are calculated from up to 100 recently updated public repositories and are not account-wide totals.</p>
-        <div id="github-recent-projects" class="projects__grid" role="status"></div>
-        <div class="contrib-card" id="contribGraph">
-          <h3>Contribution graph</h3>
-          <p>See the live contribution graph on <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">github.com/indrajithbandara</a>.</p>
-        </div>
+        <p class="eyebrow"><span class="eyebrow__dot"></span>$ cat research --summary</p>
+        <h2 class="section__title">Research, <span class="text-accent">with the limits stated</span></h2>
+        <article class="research-card">
+          <p class="research-card__meta">Preliminary Research Release v1.1-rc2 · Zenodo · 9 December 2026 · not peer reviewed</p>
+          <h3>The Forgotten Networks</h3>
+          <p>A claim-graded registry of global telecommunications discontinuation events, 1980–2026 — the networks that were switched off, and what can actually be proved about each one. It's a bounded registry with its evidence limitations disclosed in the publication, not a complete history, and I'd rather say that plainly than let a title imply more.</p>
+          <p class="research-card__links"><a href="https://doi.org/10.5281/zenodo.25003720">Preprint · doi:10.5281/zenodo.25003720</a><span aria-hidden="true">·</span><a href="research/">Dataset, monograph and verification report →</a></p>
+        </article>
+        <p class="section-more">The same habit runs through the rest of the work: Right to Information requests, transparency research, and this site's own credential record — sources first, scope stated, no totals the data can't carry.</p>
       </div>
     </section>
 
-    <section class="section section--alt" id="projects">
+    <section class="section" id="explore" aria-labelledby="explore-title">
       <div class="container">
-        <p class="eyebrow">$ ls ./projects --tree</p>
-        <h2 class="section__title">Featured <span class="text-accent">Projects</span></h2>
-
-        <div class="projects__grid">
-<article class="project-card"><h3>Undisturbed</h3><p>Android app tracking protection project. In development; protection functionality has not been independently validated.</p><div class="project-card__tags"><span>Android</span><span>Privacy</span><span>In development</span></div></article>
-<article class="project-card"><h3>Privacy Lock</h3><p>Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.</p><a href="https://github.com/indrajithbandara/Privacy-Lock-App" target="_blank" rel="noopener noreferrer">Source code and releases</a><div class="project-card__tags"><span>Android</span><span>Kotlin</span><span>Privacy</span></div></article>
-<article class="project-card"><h3>NetIntel AI</h3><p>AI-assisted network intelligence concept for analysing and explaining network behaviour.</p><div class="project-card__tags"><span>AI Agents</span><span>Networking</span><span>In development</span></div></article>
-<article class="project-card"><h3>Portfolio Website</h3><p>Framework-free professional website.</p><a href="https://github.com/indrajithbandara/indrajithbandara.github.io" target="_blank" rel="noopener noreferrer">Source code and history</a><div class="project-card__tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
-</div></div></section>
-
-    <section class="section section--alt" id="services">
-      <div class="container">
-        <p class="eyebrow">$ ./services --list</p>
-        <h2 class="section__title">Work <span class="text-accent">With Me</span></h2>
-        <div class="teaching__grid">
-          <div class="teaching-card" data-aos><h3>Training</h3><p>Networking and cybersecurity training built around Cisco Networking Academy curricula, for learners and institutions.</p></div>
-          <div class="teaching-card" data-aos><h3>Mentorship</h3><p>Guidance for students starting in IT, networking and cybersecurity — study paths, labs and practical problem-solving.</p></div>
-          <div class="teaching-card" data-aos><h3>Speaking</h3><p>Talks and sessions on networking, cybersecurity awareness, AI agents and open source.</p></div>
-          <div class="teaching-card" data-aos><h3>Collaboration</h3><p>Open-source and privacy-focused Android projects. Start with the <a href="#contact">contact section</a> below.</p></div>
+        <p class="eyebrow"><span class="eyebrow__dot"></span>$ ls ./site</p>
+        <h2 class="section__title" id="explore-title">Don't just read about it — <span class="text-accent">use it</span></h2>
+        <div class="bento-grid">
+          <a class="bento-card bento-card--wide" href="lab/">
+            <span class="bento-card__eyebrow">$ cd ~/lab · 5 tools</span>
+            <h3 class="bento-card__title">The Networking Lab</h3>
+            <p class="bento-card__desc">Five small tools I use when I teach subnetting — a subnet calculator with tappable bits, a VLSM planner, a packet's journey, ports worth knowing, and practice one question at a time. Free, offline, in English and Sinhala.</p>
+            <span class="bento-card__meta">Open the Lab →</span>
+          </a>
+          <a class="bento-card" href="writing/">
+            <span class="bento-card__eyebrow">Writing</span>
+            <h3 class="bento-card__title">The Indrajith Post</h3>
+            <p class="bento-card__desc">Everything I've published on DEV Community and Hashnode, set like a front page — networks, security, and the occasional packet that never arrived.</p>
+            <span class="bento-card__meta">Read the paper →</span>
+          </a>
+          <a class="bento-card" href="games/">
+            <span class="bento-card__eyebrow">Games</span>
+            <h3 class="bento-card__title">Snakes and Ladders</h3>
+            <p class="bento-card__desc">Ten Sri Lankan boards against the Site Agent, or share one phone between two humans. The snake really does swallow you.</p>
+            <span class="bento-card__meta">Play →</span>
+          </a>
+          <a class="bento-card bento-card--wide" href="work/">
+            <span class="bento-card__eyebrow">Work &amp; projects</span>
+            <h3 class="bento-card__title">Privacy Lock, Undisturbed, live GitHub</h3>
+            <p class="bento-card__desc">Featured projects with their status stated honestly — in development means in development — beside live public GitHub statistics and the ways to work with me.</p>
+            <span class="bento-card__meta">See the work →</span>
+          </a>
         </div>
+        <p class="section-more">Prefer the database view? The <a href="platform.html">technology platform</a> holds the credential explorer, skills matrix and knowledge graph, and <a href="feeds/">feeds</a> cover new writing and research without an account.</p>
       </div>
     </section>
 
-    <section class="section" id="teaching">
-      <div class="container">
-        <p class="eyebrow">$ ./teach --impact</p>
-        <h2 class="section__title">Teaching &amp; <span class="text-accent">Training</span></h2>
-
-        <div class="teaching__grid">
-          <div class="teaching-card" data-aos>
-            <h3>Instructor development</h3>
-            <p>Teaching and learning in Cisco networking and cybersecurity curricula.</p>
-          </div>
-          <div class="teaching-card" data-aos>
-            <h3>Cloud education</h3>
-            <p>Cloud fundamentals and practical pathways into DevOps and IT careers.</p>
-          </div>
-          <div class="teaching-card" data-aos>
-            <h3>Student Mentorship</h3>
-            <p>Interest in guiding learners through programming and practical technical problem-solving.</p>
-          </div>
-          <div class="teaching-card" data-aos>
-            <h3>Security awareness</h3>
-            <p>Defensive security, responsible technology use and practical cybersecurity learning.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="achievements">
-      <div class="container">
-        <p class="eyebrow">$ git log --achievements -p</p>
-        <h2 class="section__title">Achievements &amp; <span class="text-accent">Open Source</span></h2>
-
-        <div class="achieve__grid">
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">280</span>
-            <p>Credential records in official Credly transcript, 22 November 2026</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">NVQ 4</span>
-            <p>Computer Network Technician vocational qualification</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">13</span>
-            <p>Inferred learning domains represented in the transcript</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">OSS</span>
-            <p>Open-source project development and public technical writing</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">Top 10%</span>
-            <p>2025 Instructor Excellence, Expert Level, Cisco Networking Academy</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">Top 25%</span>
-            <p>2025 Instructor Excellence, Advanced Level, Cisco Networking Academy</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">1,800</span>
-            <p>Students offered Networking Essentials through the Dehiwala VTC CSR programme; 533 completed</p>
-          </div>
-          <div class="achieve-card" data-aos>
-            <span class="achieve-card__num">Free</span>
-            <p>Cybersecurity Essentials offered free to SLTMobitel Nebula Institute students; appreciation letter received</p>
-          </div>
-        </div>
-        <p class="section__lede">Through community groups such as “Cisco courses for everyone” and “Free Courses Hub”, I offer Cisco Networking Academy courses free of charge — around 7,000 students have taken my courses since 21 December 2023.</p>
-      </div>
-    </section>
-
-    
-
-    <section class="section" id="blog">
-      <div class="container">
-        <p class="eyebrow">$ ls ./writing</p>
-        <h2 class="section__title">Latest <span class="text-accent">Writing</span></h2>
-        <p class="section__lede">Articles on cybersecurity, networking and cloud, loaded from DEV Community.</p>
-
-            <div id="articles-container" class="blog__grid"></div>
-        <p class="section__lede">More articles on <a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a>.</p>
-        <nav class="share-row" aria-label="Share the writing section">
-          <span class="share-row__label">Share this writing:</span>
-          <a class="share-row__link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Findrajithbandara.is-a.dev%2F%23blog" target="_blank" rel="noopener noreferrer" aria-label="Share Latest Writing on LinkedIn (opens in a new tab)">LinkedIn</a>
-          <a class="share-row__link" href="https://wa.me/?text=Latest%20Writing%20%E2%80%94%20Indrajith%20Bandara%20%E2%80%94%20https%3A%2F%2Findrajithbandara.is-a.dev%2F%23blog" target="_blank" rel="noopener noreferrer" aria-label="Share Latest Writing on WhatsApp (opens in a new tab)">WhatsApp</a>
-          <button type="button" class="share-row__link" data-copy-text="https://indrajithbandara.is-a.dev/#blog" data-copy-status="shareBlogStatus" data-copy-done="Link copied to clipboard." aria-label="Copy link to Latest Writing">Copy link</button>
-          <span class="contact-copy__status" id="shareBlogStatus" role="status" aria-live="polite"></span>
-        </nav>
-   </div>
- </section>
-
-    <section class="section section--alt" id="recommendations"><div class="container">
-      <p class="eyebrow">$ ls ~/professional-recommendations</p><h2 class="section__title">Voices of My <span class="text-accent">Professional Network</span></h2><p class="section__lede">Authentic perspectives from professionals across my LinkedIn network.</p>
+<section class="section section--alt" id="recommendations"><div class="container">
+      <p class="eyebrow">$ ls ~/professional-recommendations</p><h2 class="section__title">Voices of My <span class="text-accent">Professional Network</span></h2><p class="section__lede">Authentic perspectives from professionals across my LinkedIn network. Two here; the archive holds them all, verbatim and dated.</p>
       <p class="rec-count"><!-- REC:summary:START --><strong>36</strong> published · 36 source records<!-- REC:summary:END --></p>
-      <div class="rec-grid" id="rec-featured"><!-- REC:featured:START --><article class="rec-card" data-date="2025-10-26" data-rec-id="1a2d44af8821e7e5742aaa72"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">DR</span><div><h3>Dulshan Rajeewa</h3><p>Freelance Graphic Designer · Fiverr Sellers</p></div></header><blockquote class="rec-excerpt">Indrajith Bandara is an excellent teacher with a clear and engaging teaching style. I highly recommend him to anyone looking to learn new skills, especially in the field of networking. His approach makes complex concepts easy to understand,… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">Indrajith Bandara is an excellent teacher with a clear and engaging teaching style. I highly recommend him to anyone looking to learn new skills, especially in the field of networking. His approach makes complex concepts easy to understand, and his dedication to helping students succeed is evident. Absolutely recommended!</blockquote></details><footer class="rec-meta"><time datetime="2025-10-26">2025-10-26</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-03" data-rec-id="51e6279dcb150e338e08532b"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">TR</span><div><h3>Tashen Rathnayaka</h3><p>Information Technology Executive · DJ Trust</p></div></header><blockquote class="rec-excerpt">I recently completed courses like IT Essentials, Ethical Hacking, and Cybersecurity Basics through Cisco Networking Academy, and I’m truly grateful to Mr. Indrajith Bandara for being such a dedicated instructor. Even though the classes were… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">I recently completed courses like IT Essentials, Ethical Hacking, and Cybersecurity Basics through Cisco Networking Academy, and I’m truly grateful to Mr. Indrajith Bandara for being such a dedicated instructor. Even though the classes were free, he gave his full effort to teach us clearly and share real-world knowledge. His passion for IT and helping students grow was very motivating. I learned a lot thanks to his guidance, and I highly recommend him to anyone starting their journey in IT.</blockquote></details><footer class="rec-meta"><time datetime="2025-08-03">2025-08-03</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-03" data-rec-id="4a300f6ac0b2f654fe0646ad"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">CR</span><div><h3>Charindu Rathnayake</h3><p>Associate Security Operations Engineer · Merchant Bank of Sri Lanka &amp; Finance PLC</p></div></header><blockquote class="rec-excerpt">Mr. Indrajith Bandara was my instructor at Cisco Networking Academy. He taught me IT Essentials, Junior Cybersecurity, and CCNA Introduction. His guidance and support greatly helped me build a strong foundation. A dedicated educator and tru… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">Mr. Indrajith Bandara was my instructor at Cisco Networking Academy. He taught me IT Essentials, Junior Cybersecurity, and CCNA Introduction. His guidance and support greatly helped me build a strong foundation. A dedicated educator and true motivator — highly recommended.</blockquote></details><footer class="rec-meta"><time datetime="2025-08-03">2025-08-03</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-03" data-rec-id="20345264be1094343b227ee2"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">SW</span><div><h3>Sajith Wickramasinha</h3><p>Communication Associate · Hashtag Generation </p></div></header><blockquote class="rec-excerpt">I’m sincerely grateful to Mr. Indrajith Bandara for providing us with three high-quality free courses — IT Essentials, Introduction to CCNA Networking, and Introduction to Cybersecurity. His dedication to sharing knowledge and supporting st… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">I’m sincerely grateful to Mr. Indrajith Bandara for providing us with three high-quality free courses — IT Essentials, Introduction to CCNA Networking, and Introduction to Cybersecurity. His dedication to sharing knowledge and supporting students without expecting anything in return is truly inspiring.  Mr. Indrajith has a remarkable ability to simplify complex IT concepts, making them easy to understand for beginners and experienced learners alike. His teaching style is clear, engaging, and motivating.  I highly recommend Mr. Indrajith Bandara to anyone looking to learn from a passionate, knowledgeable, and generous instructor. Thank you, sir, for your support and guidance!  Highly Recommend 💯</blockquote></details><footer class="rec-meta"><time datetime="2025-08-03">2025-08-03</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-02" data-rec-id="5b309509cd1fbafca3a332f9"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">AD</span><div><h3>Artha De Silva</h3><p>Associate Data Analyst · Inplay Matrix</p></div></header><blockquote class="rec-excerpt">I had the privilege of learning from Mr. Indrajith Bandara, an exceptionally skilled and dedicated Cisco Instructor, during my Cisco CCNA (v7) and IT Essentials courses. From the very beginning, his teaching approach was structured, clear, … <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">I had the privilege of learning from Mr. Indrajith Bandara, an exceptionally skilled and dedicated Cisco Instructor, during my Cisco CCNA (v7) and IT Essentials courses. From the very beginning, his teaching approach was structured, clear, and highly engaging. He went beyond simply covering the syllabus—he emphasized real-world applications, industry relevance, and effective exam strategies. His expertise in Networking, CyberOps, DevNet, and Network Security, combined with certifications such as CCNP, CCNA, and Cisco Instructor Trainer, made it clear that we were being guided by one of the best in the field.</blockquote></details><footer class="rec-meta"><time datetime="2025-08-02">2025-08-02</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-02" data-rec-id="a7811004d73d025a07ba72c7"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">PJ</span><div><h3>Pradeepa Nuwan Jayathilaka</h3><p>Information Systems Auditor · Bank of Ceylon</p></div></header><blockquote class="rec-excerpt">I recently completed the IT Essentials program offered through the Cisco Networking Academy, and I would like to express my appreciation for Mr. Indrajith Bandara, our instructor throughout the course.  Mr. Indrajith Bandara demonstrated a … <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">I recently completed the IT Essentials program offered through the Cisco Networking Academy, and I would like to express my appreciation for Mr. Indrajith Bandara, our instructor throughout the course.  Mr. Indrajith Bandara demonstrated a deep and up-to-date understanding of the IT industry, not only delivering the curriculum effectively but also enriching our learning experience with real-world insights and emerging technology trends. His teaching style was clear, structured, and highly engaging, making complex technical concepts easier to understand.  He consistently encouraged us to think critically and explore beyond the syllabus, helping us build a strong foundation in hardware, networking, and troubleshooting. His dedication to student success and passion for technology were evident in every session.  I’m grateful for the guidance and knowledge shared by Mr. Indrajith Bandara, and I would highly recommend him as an instructor for anyone pursuing a path in IT.</blockquote></details><footer class="rec-meta"><time datetime="2025-08-02">2025-08-02</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><!-- REC:featured:END --></div>
+      <div class="rec-grid" id="rec-featured"><!-- REC:featured:START --><article class="rec-card" data-date="2025-10-26" data-rec-id="1a2d44af8821e7e5742aaa72"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">DR</span><div><h3>Dulshan Rajeewa</h3><p>Freelance Graphic Designer · Fiverr Sellers</p></div></header><blockquote class="rec-excerpt">Indrajith Bandara is an excellent teacher with a clear and engaging teaching style. I highly recommend him to anyone looking to learn new skills, especially in the field of networking. His approach makes complex concepts easy to understand,… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">Indrajith Bandara is an excellent teacher with a clear and engaging teaching style. I highly recommend him to anyone looking to learn new skills, especially in the field of networking. His approach makes complex concepts easy to understand, and his dedication to helping students succeed is evident. Absolutely recommended!</blockquote></details><footer class="rec-meta"><time datetime="2025-10-26">2025-10-26</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><article class="rec-card" data-date="2025-08-03" data-rec-id="51e6279dcb150e338e08532b"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">TR</span><div><h3>Tashen Rathnayaka</h3><p>Information Technology Executive · DJ Trust</p></div></header><blockquote class="rec-excerpt">I recently completed courses like IT Essentials, Ethical Hacking, and Cybersecurity Basics through Cisco Networking Academy, and I’m truly grateful to Mr. Indrajith Bandara for being such a dedicated instructor. Even though the classes were… <span class="rec-label">(excerpt)</span></blockquote><details class="rec-details"><summary>Read full recommendation</summary><blockquote class="rec-quote">I recently completed courses like IT Essentials, Ethical Hacking, and Cybersecurity Basics through Cisco Networking Academy, and I’m truly grateful to Mr. Indrajith Bandara for being such a dedicated instructor. Even though the classes were free, he gave his full effort to teach us clearly and share real-world knowledge. His passion for IT and helping students grow was very motivating. I learned a lot thanks to his guidance, and I highly recommend him to anyone starting their journey in IT.</blockquote></details><footer class="rec-meta"><time datetime="2025-08-03">2025-08-03</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article><!-- REC:featured:END --></div>
       <div class="rec-actions"><a class="btn btn--outline" href="recommendations/">View All Recommendations</a><a class="btn btn--solid" href="https://www.linkedin.com/in/indrajithbandara/">Connect with me on LinkedIn</a></div>
     </div></section>
 
-    <section class="section section--alt" id="social">
+<section class="section section--alt" id="terminal">
       <div class="container">
-        <p class="eyebrow">$ ./connect --professional</p>
-        <h2 class="section__title">Connect <span class="text-accent">With Me</span></h2>
-        <p class="section__lede">Professional profiles, evidence of learning and published work.</p>
-        <div class="projects__grid">
-          <article class="project-card"><h3>GitHub</h3><p>Public repositories, projects and source history.</p><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">Visit GitHub profile</a></article>
-          <article class="project-card"><h3>LinkedIn</h3><p>Professional network and career updates.</p><a href="https://www.linkedin.com/in/indrajithbandara" target="_blank" rel="noopener noreferrer">Visit LinkedIn profile</a></article>
-          <article class="project-card"><h3>Credly</h3><p>Individual digital credential verification.</p><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Visit Credly profile</a></article>
-          <article class="project-card"><h3>DEV Community</h3><p>Technical writing and community learning.</p><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">Visit DEV profile</a></article>
+        <p class="eyebrow">$ ./terminal --interactive</p>
+        <h2 class="section__title">Interactive <span class="text-accent">Terminal</span></h2>
+        <p class="section__lede">Type a command — try <strong>help</strong>, <strong>whoami</strong>, <strong>projects</strong> or <strong>logo</strong>. Tab completes what you're typing, and <strong>history</strong> lists this session's commands. Press Ctrl+K anywhere for the command palette.</p>
+        <div class="iterm">
+          <div class="iterm__bar"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span>guest@indrajith — interactive</span></div>
+          <div class="iterm__out" id="itermOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="iterm__form" id="itermForm">
+            <label class="iterm__prompt" for="itermInput">guest@indrajith:~$</label>
+            <input class="iterm__input" id="itermInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type help and press Enter" aria-label="Terminal command input">
+            <button type="submit" class="btn btn--outline">Run</button>
+          </form>
         </div>
-      </div>
-    </section>
-    
-
-
-    <section class="section" id="cv">
-      <div class="container">
-        <p class="eyebrow">$ cat cv.txt</p>
-        <h2 class="section__title">Curriculum <span class="text-accent">Vitae</span></h2>
-        <div class="cv-wrap">
-          <div class="cv-term"><pre>INDRAJITH BANDARA
-Cisco Instructor Trainer · Academy Support Center Manager
-Sri Lanka · Networking / Cybersecurity / AI / Cloud / Linux
-
-EXPERIENCE
-  May 2024 — Present   Cisco Instructor Trainer
-  Dec 2022 — Present   Cisco Networking Academy instructor
-                       (IT Essentials, CCNA, CyberOps, DevNet, Network Security)
-  2019 — 2020          Ceylon Electricity Board
-                       Data Entry Clerk → Junior System Administrator
-
-EDUCATION
-  NVQ Level 4 — Computer Network Technician
-  Technical College, Bandarawela (assessment 2 Oct 2020)
-
-HONOURS
-  2025 Instructor Excellence, Expert Level — Cisco Networking Academy
-  2025 Instructor Excellence, Advanced Level — Cisco Networking Academy
-
-RESEARCH
-  "The Forgotten Networks" — failed/defunct telecom networks, 1980–2026
-  Preliminary research release v1.1-rc2 (Zenodo, 9 Dec 2026; not peer reviewed)
-
-IMPACT
-  7,000+ students since 21 Dec 2023 (self-reported)
-  280 credential records (Credly transcript, 22 Nov 2026)
-
-CONTACT
-  me@indrajithbandara.is-a.dev · github.com/indrajithbandara
-  linkedin.com/in/indrajithbandara</pre></div>
-          <p><a class="btn btn--solid" href="assets/cv/Indrajith-Bandara-CV.pdf" download>Download CV (PDF)</a></p>
+        <div class="iterm__chips">
+          <button type="button" class="iterm__chip" data-cmd="help">help</button>
+          <button type="button" class="iterm__chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="iterm__chip" data-cmd="projects">projects</button>
+          <button type="button" class="iterm__chip" data-cmd="skills">skills</button>
+          <button type="button" class="iterm__chip" data-cmd="contact">contact</button>
+          <button type="button" class="iterm__chip" data-cmd="logo">logo</button>
+          <button type="button" class="iterm__chip" data-cmd="history">history</button>
+          <button type="button" class="iterm__chip" data-cmd="clear">clear</button>
+          <button type="button" class="iterm__chip" data-start-tour>▶ tour</button>
         </div>
+        <noscript><p>The interactive terminal needs JavaScript. Everything it answers is also in the sections on this site.</p></noscript>
       </div>
     </section>
 
-    <section class="section" id="contact">
+<section class="section" id="contact">
       <div class="container">
         <p class="eyebrow">$ ./connect --with-me</p>
         <h2 class="section__title">Get In <span class="text-accent">Touch</span></h2>
@@ -711,7 +434,7 @@ CONTACT
         </div>
       </div>
     </section>
-  <section class="section" id="privacy"><div class="container"><p class="eyebrow">$ cat privacy.md</p><h2 class="section__title">Privacy &amp; Security</h2><p>This site uses local storage for theme preferences. Public GitHub, DEV Community and contribution-graph content loads when relevant sections are viewed; the contribution graph uses a public third-party API that mirrors the public GitHub profile. Official Credly badge images are requested from the Credly image service when needed. External providers may receive connection data. There is no site-owned analytics script. External links are governed by the destination provider. The contact form opens your email application; it does not submit to a website backend.</p><p>Report website security issues via the <a href="#contact">contact section</a>. See the <a href="https://github.com/indrajithbandara/indrajithbandara.github.io/commits/main/">website change history</a>.</p></div></section></main>
+</main>
 
 <footer class="footer footer--signature" id="footer">
   <div class="container footer__container">
@@ -730,27 +453,7 @@ CONTACT
           <span>Scan to save my contact</span>
         </a>
       </div>
-
-      <div class="footer__nav-groups">
-        <div class="footer__nav-col">
-          <p class="footer__nav-title">Explore</p>
-          <ul class="footer__nav-list">
-            <li><a href="#about">About</a></li>
-            <li><a href="platform.html">Platform</a></li>
-            <li><a href="#badges">Credentials</a></li>
-            <li><a href="credentials/">All 280 records</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#recommendations">Recommendations</a></li>
-            <li><a href="lab/">Networking Lab</a></li>
-            <li><a href="games/">Games</a></li>
-            <li><a href="research/">Research</a></li>
-            <li><a href="feeds/">Feeds</a></li>
-            <li><a href="accessibility/">Accessibility</a></li>
-            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li>
-            <li><button type="button" class="footer__shortcuts" data-start-tour>Guided tour</button></li>
-            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
-          </ul>
-        </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
         <div class="footer__nav-col">
           <p class="footer__nav-title">Connect</p>
           <ul class="footer__nav-list">
@@ -771,20 +474,62 @@ CONTACT
             <li><a href="rss.xml" aria-label="RSS feed">RSS</a></li>
             <li><a href="atom.xml" aria-label="Atom feed">Atom</a></li>
             <li><a href="feed.json" aria-label="JSON Feed">JSON Feed</a></li>
-            <li><a href="feeds/">Subscribe — all feeds</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><button type="button" class="footer__shortcuts" data-start-tour>Guided tour</button></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
           </ul>
         </div>
       </div>
     </div>
-
+    <nav class="site-map" aria-label="Site map">
+<p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
+<div class="site-map__groups">
+<details class="site-map__group"><summary>The story</summary><ul>
+<li><a href="./">Home</a></li>
+<li><a href="about/">About — the longer story</a></li>
+<li><a href="about/#now">What I'm doing now</a></li>
+<li><a href="about/#skills">Technical skills</a></li>
+<li><a href="about/#achievements">Achievements & honours</a></li>
+<li><a href="about/#cv">CV</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Work & record</summary><ul>
+<li><a href="work/">Work & projects</a></li>
+<li><a href="work/#github-stats">GitHub statistics</a></li>
+<li><a href="work/#services">Work with me</a></li>
+<li><a href="#badges">Credentials — the story</a></li>
+<li><a href="credentials/">All 280 credential records</a></li>
+<li><a href="research/">Research</a></li>
+<li><a href="recommendations/">Recommendations</a></li>
+<li><a href="platform.html">Technology platform</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Networking Lab</summary><ul>
+<li><a href="lab/">Lab — all five tools</a></li>
+<li><a href="lab/subnet/">Subnet calculator</a></li>
+<li><a href="lab/vlsm/">VLSM planner</a></li>
+<li><a href="lab/packet/">A packet's journey</a></li>
+<li><a href="lab/ports/">Ports worth knowing</a></li>
+<li><a href="lab/practice/">Practice</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Read, play, follow</summary><ul>
+<li><a href="writing/">Writing — The Indrajith Post</a></li>
+<li><a href="games/">Games</a></li>
+<li><a href="games/snakes-and-ladders/">Snakes and Ladders</a></li>
+<li><a href="feeds/">Feeds & subscriptions</a></li>
+<li><a href="accessibility/">Accessibility</a></li>
+<li><a href="about/#privacy">Privacy & security</a></li>
+</ul></details>
+</div></nav>
     <div class="footer__signature" data-aos>
       <p class="footer__signature-name">INDRAJITH BANDARA</p>
       <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
       <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
     </div>
-
     <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-18">18 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
-
     <div class="footer__bottom">
       <a href="#home" class="nav__logo" aria-label="<IB/> – Back to top">
         <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
@@ -800,5 +545,6 @@ CONTACT
   <script src="assets/js/home.js" defer></script>
   <script src="assets/js/extras.js" defer></script>
   <script src="assets/js/text-size.js" defer></script>
+  <script src="assets/js/site-map.js" defer></script>
 </body>
 </html>

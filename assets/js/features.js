@@ -27,7 +27,8 @@
   /* Command palette already exists in platform-shell.js (Ctrl+K,
      Search button, focus return). Reuse it; do not duplicate. */
   /* ---------- keyboard shortcuts ---------- */
-  const shortcutMap = { h: '#home', a: '#about', s: '#skills', p: '#projects', w: '#blog', c: '#contact', t: '#terminal', n: '#now', g: '#github-stats', r: '#recommendations' };
+  /* Detail sections keep their letters; the letters just travel to /about/, /work/ or /writing/ now. */
+  const shortcutMap = { h: '/', a: '/#about', s: '/about/#skills', p: '/work/#projects', w: '/writing/', c: '/#contact', t: '/#terminal', n: '/about/#now', g: '/work/#github-stats', r: '/#recommendations', l: '/lab/' };
   let pendingG = 0;
   const typing = () => {
     const el = document.activeElement;
@@ -37,7 +38,7 @@
 
   /* ---------- 12. keyboard shortcuts help dialog (2026-12-17) ---------- */
   let shortcutsDialog = null, shortcutsReturn = null;
-  const shortcutLabels = { h: 'Home', a: 'About', s: 'Technical Skills', p: 'Featured Projects', w: 'Latest Writing', c: 'Contact', t: 'Interactive Terminal', n: 'Now', g: 'GitHub Statistics', r: 'Voices of My Professional Network' };
+  const shortcutLabels = { h: 'Home', a: 'About', s: 'Technical Skills', p: 'Featured Projects', w: 'Latest Writing', c: 'Contact', t: 'Interactive Terminal', n: 'Now', g: 'GitHub Statistics', r: 'Voices of My Professional Network', l: 'Networking Lab' };
   const openShortcuts = () => {
     if (!shortcutsDialog) {
       const mk = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -71,8 +72,8 @@
           [['?'], 'This keyboard shortcuts help'],
           [['Esc'], 'Close this help, the palette, or the mobile menu']
         ]),
-        ...group('Jump to a section — press g, then a letter', Object.keys(shortcutMap)
-          .filter(k => document.querySelector(shortcutMap[k]))
+        ...group('Jump somewhere — press g, then a letter', Object.keys(shortcutMap)
+          .filter(k => shortcutMap[k])
           .map(k => [['g', k], shortcutLabels[k] || shortcutMap[k]])),
         ...group('Inside the command palette', [
           [['↑'], 'Previous result'], [['↓'], 'Next result'],
@@ -98,7 +99,7 @@
     if (pendingG && Date.now() - pendingG < 1200) {
       const dest = shortcutMap[e.key.toLowerCase()];
       pendingG = 0;
-      if (dest && document.querySelector(dest)) { e.preventDefault(); go(dest); }
+      if (dest) { e.preventDefault(); const here = dest.startsWith('/#') && /^\/(index\.html)?$/.test(location.pathname) ? dest.slice(1) : dest; if (here.startsWith('#') && !document.querySelector(here)) location.href = dest; else go(here); }
       return;
     }
     if (e.key.toLowerCase() === 'g') pendingG = Date.now();
@@ -108,18 +109,22 @@
   const termOut = $('#itermOut'), termForm = $('#itermForm'), termInput = $('#itermInput');
   if (termOut && termForm && termInput) {
     const answers = {
-      help: 'Commands: whoami · about · skills · projects · teaching · contact · socials · cv · now · ls · history · logo · tour · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
+      help: 'Commands: whoami · about · skills · projects · teaching · lab · writing · games · research · contact · socials · cv · now · ls · history · logo · tour · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
       whoami: 'Indrajith Bandara — Cisco Instructor Trainer · Academy Support Center Manager (Sri Lanka)',
       about: 'Sri Lankan technology educator: networking, cybersecurity, AI, cloud, Linux, open source. Around 7,000 students have taken my courses since 21 Dec 2023.',
-      skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (see Technical Skills section)',
-      projects: 'Undisturbed (in development) · Privacy Lock (Kotlin, PIN/fingerprint) · NetIntel AI (in development) · Portfolio Website — see Featured Projects',
+      skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (evidence for each: /about/#skills)',
+      projects: 'Undisturbed (in development) · Privacy Lock (Kotlin, PIN/fingerprint) · NetIntel AI (in development) · Portfolio Website — /work/#projects',
       teaching: 'Cisco Networking Academy instructor since Dec 2022; Instructor Trainer since May 2024. Free courses via community groups.',
       contact: 'Use the contact section below, or email me@indrajithbandara.is-a.dev',
       socials: 'GitHub github.com/indrajithbandara · LinkedIn /in/indrajithbandara · DEV.to/indrajithbandara · Credly /users/indrajithbandara',
-      cv: 'CV summary is in the CV section — PDF: assets/cv/Indrajith-Bandara-CV.pdf',
-      now: 'Teaching Cisco courses · building Privacy Lock · transparency/RTI research · writing on DEV.to (see Now section)',
+      cv: 'CV summary: /about/#cv — PDF: assets/cv/Indrajith-Bandara-CV.pdf',
+      now: 'Teaching Cisco courses · building Privacy Lock · transparency/RTI research · writing on DEV.to (/about/#now)',
       sudo: 'Nice try. This portfolio runs on least privilege. 😄',
-      ls: 'about/ skills/ projects/ teaching/ writing/ recommendations/ contact/'
+      lab: 'Five tools I teach subnetting with — subnet, VLSM, packet journey, ports, practice: /lab/',
+      writing: 'The Indrajith Post — DEV Community and Hashnode, set like a front page: /writing/',
+      games: 'Snakes and Ladders, ten Sri Lankan boards, you against the Site Agent: /games/',
+      research: 'The Forgotten Networks — preliminary research release v1.1-rc2, not peer reviewed: /research/',
+      ls: 'about/ work/ lab/ writing/ games/ research/ credentials/ recommendations/ feeds/'
     };
     const print = (text, cls) => {
       const line = document.createElement('div');
@@ -132,7 +137,8 @@
        Only the documented commands complete. The easter eggs stay hidden,
        because listing them on Tab would spoil the joke. */
     const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects',
-      'teaching', 'contact', 'socials', 'cv', 'now', 'ls', 'history',
+      'teaching', 'contact', 'socials', 'cv', 'now', 'lab', 'writing',
+      'games', 'research', 'ls', 'history',
       'logo', 'banner', 'tour', 'clear'];
     /* Pure, so it can be tested outside a browser. Returns null when Tab
        should keep its normal job: an empty prompt, a space already typed
@@ -225,7 +231,7 @@
       if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
       history.unshift(raw.trim()); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
-      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — eleven hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
+      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — ten hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
       if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */

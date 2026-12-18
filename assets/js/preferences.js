@@ -65,3 +65,29 @@
   }
   if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
+
+/* Old homepage anchors (2026-12-18). The homepage used to hold 21
+   sections; the detail now lives on /about/, /work/ and /writing/,
+   but links to /#skills and friends are out in the world — in feeds,
+   in other people's posts, in bookmarks. This runs before paint on
+   the homepage only, and forwards each moved anchor to the section
+   itself, not just its new page. history is replaced, so Back goes
+   where the visitor came from instead of bouncing through here. */
+(() => {
+  if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+  const moved = {
+    overview: '/#explore', blog: '/writing/',
+    now: '/about/#now', skills: '/about/#skills',
+    experience: '/about/#experience', education: '/about/#education',
+    achievements: '/about/#achievements', social: '/about/#social',
+    cv: '/about/#cv', privacy: '/about/#privacy',
+    'github-stats': '/work/#github-stats', projects: '/work/#projects',
+    services: '/work/#services'
+  };
+  const go = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (moved[id]) location.replace(moved[id]);
+  };
+  go();
+  addEventListener('hashchange', go);
+})();

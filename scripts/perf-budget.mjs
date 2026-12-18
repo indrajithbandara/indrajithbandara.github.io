@@ -11,6 +11,14 @@
 // deliberate change needs more room, raise the number here in the same
 // commit and say why in the commit message — don't delete the check.
 //
+// Rebalanced again 2026-12-18, shorter homepage: eleven sections moved
+// to /about/, /work/ and /writing/, so index.html gave up about 22 kB
+// and its budget dropped with it. home.css gained the footer site map
+// and the two new pages' hero (they load this bundle on purpose, so
+// they can't drift into a second design language), which cost about
+// 1 kB after dead blog CSS came out. The 360 kB core didn't move, and
+// the core itself fell from 355,343 to about 341,000 bytes.
+//
 // Rebalanced 2026-12-18, credentials rework: eight curated cards moved
 // content out of home.js/home.css (the directory left the homepage) and
 // into baked HTML, so index.html gained room that home.js and home.css
@@ -43,8 +51,8 @@ const root = rootFlag >= 0 && args[rootFlag + 1]
 // file -> { raw, gzip } byte budgets. gzip is null for already-compressed
 // files, where gzipping again only measures noise.
 const BUDGETS = {
-  'index.html': { raw: 84_000, gzip: 21_000 },
-  'assets/css/home.css': { raw: 126_000, gzip: 27_800 },
+  'index.html': { raw: 66_000, gzip: 18_500 },
+  'assets/css/home.css': { raw: 129_000, gzip: 28_600 },
   'assets/js/home.js': { raw: 113_000, gzip: 35_500 },
   'assets/js/preferences.js': { raw: 8_000, gzip: 3_500 },
   'assets/images/profile.webp': { raw: 30_000, gzip: null },

@@ -1,4 +1,4 @@
-/* tour.js — "$ tour --guided": an eleven-stop packet trace through the
+/* tour.js — "$ tour --guided": a ten-stop packet trace through the
    portfolio, in real page order. A non-modal caption card scrolls to
    each section and says, in one or two lines, why it's worth a look.
 
@@ -15,35 +15,32 @@
 (() => {
   'use strict';
 
-  /* Stops follow the DOM order of index.html. Key sections only:
-     overview, experience, education, github-stats,
-     services, achievements, social, cv and privacy are passed on the
-     way and named in captions where that helps, because a 21-stop
-     tour is a chore and nobody finishes one. Captions repeat only
+  /* Stops follow the DOM order of index.html, which since 2026-12-18
+     holds only the story — the detail moved to /about/ and /work/, and
+     captions name those pages where a visitor might want them instead
+     of pretending the tour still passes them. Captions repeat only
      claims the page itself already makes. */
   const STOPS = [
     ['home', '$ status --online', 'Start here',
       'This is Indrajith Bandara, a Sri Lankan technology educator working in networking, cybersecurity, cloud and AI. The tour takes about a minute, and you can leave at any stop.'],
-    ['terminal', '$ ./terminal --interactive', 'A terminal that answers back',
-      'Type help, whoami or logo, complete commands with Tab, and recall earlier ones with the arrow keys. Ctrl+K opens the command palette from anywhere on the page.'],
     ['about', '$ cat about.md', 'About',
-      'The short version of the story, including the teaching work that started in December 2023. Around 7,000 students have taken his courses since then.'],
-    ['now', '$ cat now.md', 'What he’s doing now',
-      'Current teaching, building and research, kept separate from the permanent biography so it can change without rewriting the record.'],
-    ['skills', '$ ./scan --skills', 'Technical skills, with evidence',
-      'Skills are grouped by credential evidence rather than self-scored bars. Open a card to see what actually sits behind each topic.'],
+      'The short version of the story, including the teaching work that started in December 2023. Around 7,000 students have taken his courses since then. The journey, education, honours and CV live on /about/ now.'],
+    ['teaching', '$ ./teach --impact', 'Teaching and training',
+      'Cisco Networking Academy instructor since December 2022 and Instructor Trainer since May 2024, with free courses run through community groups.'],
     ['badges', '$ cat credentials --story', 'From learning it to teaching it',
       'Eight entries carry the arc of 280 Credly transcript records, from the 2022 CCNA courses to the credentials for teaching them. Course badges say so, expired ones stay labelled, and the full searchable directory has its own page.'],
     ['credential-timeline', '$ git log --credentials --stat', 'How the learning grew',
       'It started with Google Analytics in 2019, turned to networking in March 2021, and peaked at 81 records in 2023. Pick a year to see what was actually earned in it.'],
-    ['projects', '$ ls ./projects --tree', 'Featured projects',
-      'Privacy Lock for Android, plus Undisturbed and NetIntel AI in development. The GitHub statistics just above this section load live from the public profile.'],
-    ['teaching', '$ ./teach --impact', 'Teaching and training',
-      'Cisco Networking Academy instructor since December 2022 and Instructor Trainer since May 2024, with free courses run through community groups.'],
+    ['research', '$ cat research --summary', 'Research, with the limits stated',
+      'The Forgotten Networks, a claim-graded registry of telecommunications discontinuation events. A preliminary release, not peer reviewed — the page says so before anyone has to ask.'],
+    ['explore', '$ ls ./site', 'Use it, don’t just read it',
+      'The Networking Lab’s five tools, the writing set like a front page, Snakes and Ladders, and the work and projects page with live GitHub statistics.'],
     ['recommendations', '$ ls ~/professional-recommendations', 'Voices of his professional network',
-      'Recommendations from students and colleagues, quoted in full with dates. Latest writing sits just above this section if you’d rather read articles.'],
+      'Two recommendations here, quoted with dates; the archive page holds all of them verbatim.'],
+    ['terminal', '$ ./terminal --interactive', 'A terminal that answers back',
+      'Type help, whoami or logo, complete commands with Tab, and recall earlier ones with the arrow keys. Ctrl+K opens the command palette from anywhere on the page.'],
     ['contact', '$ ./connect --with-me', 'Destination reached',
-      'The form opens your own email application — this static site has no backend and collects nothing. The CV section is a little further up if you need the paper version.']
+      'The form opens your own email application — this static site has no backend and collects nothing. The footer below is a full site map if you want to keep going.']
   ];
 
   const reduced = () => window.PortfolioPreferences?.reduced ??
@@ -78,7 +75,7 @@
     card.querySelector('.tour__text').textContent = text;
     card.querySelector('.tour__hop').textContent =
       `hop ${String(at + 1).padStart(2, '0')}/${String(stops.length).padStart(2, '0')} · ${id}`;
-    /* Packet-trace dots: decorative, because eleven extra tab stops
+    /* Packet-trace dots: decorative, because ten extra tab stops
        would punish keyboard visitors. The hop counter above says
        the same thing in words. */
     [...card.querySelector('.tour__dots').children].forEach((d, i) => {

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://images.credly.com data:; connect-src 'self' https://api.github.com https://dev.to https://github-contributions-api.jogruber.de; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0d0c">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script src="../assets/js/preferences.js"></script>
+  <!-- home.css on purpose: these pages carry sections that used to live on
+       the homepage, so they load the homepage's own bundle rather than an
+       approximation of it. It's usually cached from the front page. -->
+  <link rel="stylesheet" href="../assets/css/home.css" />
+  <title>Work & Projects — Indrajith Bandara</title>
+  <meta name="description" content="Projects and live public GitHub statistics from Indrajith Bandara: Privacy Lock, Undisturbed, NetIntel AI and this website, with status stated honestly." />
+  <meta name="author" content="Indrajith Bandara" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://indrajithbandara.is-a.dev/work/" />
+  <link rel="alternate" type="application/rss+xml" title="Indrajith Bandara — RSS" href="https://indrajithbandara.is-a.dev/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Indrajith Bandara — Atom" href="https://indrajithbandara.is-a.dev/atom.xml" />
+  <link rel="alternate" type="application/feed+json" title="Indrajith Bandara — JSON Feed" href="https://indrajithbandara.is-a.dev/feed.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://indrajithbandara.is-a.dev/work/" />
+  <meta property="og:title" content="Work & Projects — Indrajith Bandara" />
+  <meta property="og:description" content="Privacy-first Android work, open source, and the live GitHub record." />
+  <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Indrajith Bandara — Technology Portfolio" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Work & Projects — Indrajith Bandara" />
+  <meta property="twitter:description" content="Privacy-first Android work, open source, and the live GitHub record." />
+  <meta property="twitter:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://indrajithbandara.is-a.dev/work/#page","url":"https://indrajithbandara.is-a.dev/work/","name":"Work and projects — Indrajith Bandara","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indrajithbandara.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Work and projects","item":"https://indrajithbandara.is-a.dev/work/"}]}]}</script></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="../about/" class="nav__link">about</a>
+        <a href="../#teaching" class="nav__link">teaching</a>
+        <a href="../#badges" class="nav__link">credentials</a>
+        <a href="../research/" class="nav__link">research</a>
+        <a href="../work/" class="nav__link" aria-current="page">work</a>
+        <a href="../lab/" class="nav__link">lab</a>
+        <a href="../writing/" class="nav__link">writing</a>
+        <a href="../games/" class="nav__link">games</a>
+        <a href="../#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section page-hero" id="top">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>$ ls ./work</p>
+        <h1 class="section__title page-hero__title">Work &amp; <span class="text-accent">projects</span></h1>
+        <p class="section__lede">Privacy-first Android work, open source, and the live public GitHub record underneath it. Status labels mean what they say: in development isn't shipped, and nothing here claims independent validation it doesn't have.</p>
+        <nav class="page-hero__jumps" aria-label="On this page">
+          <a class="chip" href="#projects">projects</a><a class="chip" href="#github-stats">github</a><a class="chip" href="#services">work with me</a><a class="chip" href="../lab/">the Lab →</a><a class="chip" href="../games/">games →</a>
+        </nav>
+      </div>
+    </section>
+
+<section class="section section--alt" id="projects">
+      <div class="container">
+        <p class="eyebrow">$ ls ./projects --tree</p>
+        <h2 class="section__title">Featured <span class="text-accent">Projects</span></h2>
+
+        <div class="projects__grid">
+<article class="project-card"><h3>Undisturbed</h3><p>Android app tracking protection project. In development; protection functionality has not been independently validated.</p><div class="project-card__tags"><span>Android</span><span>Privacy</span><span>In development</span></div></article>
+<article class="project-card"><h3>Privacy Lock</h3><p>Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.</p><a href="https://github.com/indrajithbandara/Privacy-Lock-App" target="_blank" rel="noopener noreferrer">Source code and releases</a><div class="project-card__tags"><span>Android</span><span>Kotlin</span><span>Privacy</span></div></article>
+<article class="project-card"><h3>NetIntel AI</h3><p>AI-assisted network intelligence concept for analysing and explaining network behaviour.</p><div class="project-card__tags"><span>AI Agents</span><span>Networking</span><span>In development</span></div></article>
+<article class="project-card"><h3>Portfolio Website</h3><p>Framework-free professional website.</p><a href="https://github.com/indrajithbandara/indrajithbandara.github.io" target="_blank" rel="noopener noreferrer">Source code and history</a><div class="project-card__tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+</div></div></section>
+
+<section class="section" id="github-stats">
+      <div class="container">
+        <p class="eyebrow">$ curl api.github.com/users/indrajithbandara</p>
+        <h2 class="section__title">GitHub <span class="text-accent">Statistics</span></h2>
+        <p class="section__lede">Live activity, pulled straight from <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer" class="text-accent-soft">github.com/indrajithbandara</a>.</p>
+
+        <div class="ghstats__grid">
+          <div class="project-card" id="github-live-summary" role="status">Loading public GitHub statistics…</div>
+          <div class="project-card" id="github-live-languages" role="status">Loading public repository languages…</div>
+        </div>
+        <p class="ghstats__note">Profile totals come from GitHub. Language and star statistics are calculated from up to 100 recently updated public repositories and are not account-wide totals.</p>
+        <div id="github-recent-projects" class="projects__grid" role="status"></div>
+        <div class="contrib-card" id="contribGraph">
+          <h3>Contribution graph</h3>
+          <p>See the live contribution graph on <a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">github.com/indrajithbandara</a>.</p>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--alt" id="services">
+      <div class="container">
+        <p class="eyebrow">$ ./services --list</p>
+        <h2 class="section__title">Work <span class="text-accent">With Me</span></h2>
+        <div class="teaching__grid">
+          <div class="teaching-card" data-aos><h3>Training</h3><p>Networking and cybersecurity training built around Cisco Networking Academy curricula, for learners and institutions.</p></div>
+          <div class="teaching-card" data-aos><h3>Mentorship</h3><p>Guidance for students starting in IT, networking and cybersecurity — study paths, labs and practical problem-solving.</p></div>
+          <div class="teaching-card" data-aos><h3>Speaking</h3><p>Talks and sessions on networking, cybersecurity awareness, AI agents and open source.</p></div>
+          <div class="teaching-card" data-aos><h3>Collaboration</h3><p>Open-source and privacy-focused Android projects. Start with the <a href="../#contact">contact section</a> on the homepage.</p></div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="../business-card.vcf" download>
+          <img src="../assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="../rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="../atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="../feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="../#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="site-map" aria-label="Site map">
+<p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
+<div class="site-map__groups">
+<details class="site-map__group"><summary>The story</summary><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About — the longer story</a></li>
+<li><a href="../about/#now">What I'm doing now</a></li>
+<li><a href="../about/#skills">Technical skills</a></li>
+<li><a href="../about/#achievements">Achievements & honours</a></li>
+<li><a href="../about/#cv">CV</a></li>
+<li><a href="../#contact">Contact</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Work & record</summary><ul>
+<li><a href="../work/">Work & projects</a></li>
+<li><a href="../work/#github-stats">GitHub statistics</a></li>
+<li><a href="../work/#services">Work with me</a></li>
+<li><a href="../#badges">Credentials — the story</a></li>
+<li><a href="../credentials/">All 280 credential records</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../recommendations/">Recommendations</a></li>
+<li><a href="../platform.html">Technology platform</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Networking Lab</summary><ul>
+<li><a href="../lab/">Lab — all five tools</a></li>
+<li><a href="../lab/subnet/">Subnet calculator</a></li>
+<li><a href="../lab/vlsm/">VLSM planner</a></li>
+<li><a href="../lab/packet/">A packet's journey</a></li>
+<li><a href="../lab/ports/">Ports worth knowing</a></li>
+<li><a href="../lab/practice/">Practice</a></li>
+</ul></details>
+<details class="site-map__group"><summary>Read, play, follow</summary><ul>
+<li><a href="../writing/">Writing — The Indrajith Post</a></li>
+<li><a href="../games/">Games</a></li>
+<li><a href="../games/snakes-and-ladders/">Snakes and Ladders</a></li>
+<li><a href="../feeds/">Feeds & subscriptions</a></li>
+<li><a href="../accessibility/">Accessibility</a></li>
+<li><a href="../about/#privacy">Privacy & security</a></li>
+</ul></details>
+</div></nav>
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-18">18 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#top" class="nav__logo" aria-label="<IB/> – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#top" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="../platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>
+
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="../assets/js/roadmap.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/platform-data.js" defer></script>
+  <script src="../assets/js/platform-shell.js" defer></script>
+  <script src="../assets/js/features.js" defer></script>
+  <script src="../assets/js/extras.js" defer></script>
+  <script src="../assets/js/text-size.js" defer></script>
+  <script src="../assets/js/site-map.js" defer></script>
+</body>
+</html>

@@ -56,7 +56,7 @@ def card(r, featured=False):
 
 def blocks(records):
     approved = sorted((r for r in records if r['publicationApproval']=='approved'),key=lambda r:r['date'],reverse=True)
-    featured = [r for r in approved if r['featured']][:6]
+    featured = [r for r in approved if r['featured']][:2]  # homepage teaser since 2026-12-18; the archive holds them all
     def content(items):
         return ''.join(card(r) for r in items) or '<p class="rec-empty">No recommendations have been approved for republication yet. The original LinkedIn profile remains available.</p>'
     featured_html=content(featured) if featured or not approved else '<p class="rec-empty">No featured recommendations have been selected. Explore the approved archive.</p>'

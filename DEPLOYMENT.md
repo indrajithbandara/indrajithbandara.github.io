@@ -24,7 +24,7 @@ The `main` branch of `indrajithbandara/indrajithbandara.github.io` is the single
 1. Changes merge into `main` only after `Portfolio quality` passes.
 2. `Multi-platform deployment & verification` (`.github/workflows/deploy-multi-platform.yml`) runs after `Portfolio quality` succeeds on `main`, on `workflow_dispatch`, and weekly on Mondays at 03:30 UTC.
 3. `node tools/generate-version.mjs` writes `version.json` at build time without creating self-referencing commits.
-4. `node tools/verify-deployments.mjs` verifies HTTP status, `#overview`, `36 published`, `sw.js` version, and critical assets across all platforms.
+4. `node tools/verify-deployments.mjs` verifies HTTP status, `#explore`, `36 published`, `sw.js` version, and critical assets across all platforms.
 
 ## Required GitHub Actions Secrets (Names Only)
 

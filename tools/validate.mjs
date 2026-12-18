@@ -23,7 +23,7 @@ for(const m of platform.matchAll(/\b(?:href|src)="([^"#]+)"/g)){const url=m[1];i
 for(const icon of manifest.icons)assert.ok(existsSync(icon.src));assert.equal(manifest.display,'standalone');
 for(const file of ['assets/js/platform-data.js','assets/js/platform.js','assets/js/platform-shell.js','assets/js/preferences.js','sw.js']){const code=readFileSync(file,'utf8');assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(code),'Unsafe dynamic execution/rendering: '+file);}
 assert.ok(!readFileSync('sw.js','utf8').includes('academic_transcript'));assert.ok(existsSync('assets/images/business-card-qr.png'));
-const rec=readFileSync('recommendations/index.html','utf8');const count=Number(rec.match(/<!-- REC:summary:START --><strong>(\d+)<\/strong>/)?.[1]);assert.equal((rec.match(/class="rec-card"/g)||[]).length,count,'Public archive count mismatch');assert.ok((html.match(/class="rec-card"/g)||[]).length<=6,'Featured count exceeds six');assert.ok(!existsSync('Recommendations_Received.csv')&&!existsSync('recommendation-approval-ledger.json')&&!existsSync('recommendations-private'),'Private recommendations must not be in the repository');
+const rec=readFileSync('recommendations/index.html','utf8');const count=Number(rec.match(/<!-- REC:summary:START --><strong>(\d+)<\/strong>/)?.[1]);assert.equal((rec.match(/class="rec-card"/g)||[]).length,count,'Public archive count mismatch');assert.ok((html.match(/class="rec-card"/g)||[]).length<=2,'Featured count exceeds two');assert.ok(!existsSync('Recommendations_Received.csv')&&!existsSync('recommendation-approval-ledger.json')&&!existsSync('recommendations-private'),'Private recommendations must not be in the repository');
 
 /* Sections can't drift apart again (2026-12-17): the palette's canonical
    list and the 404's static list must both cover every homepage section,
@@ -58,8 +58,9 @@ assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSi
 const gamesPages=['games/index.html','games/snakes-and-ladders/index.html'];
 const writingPages=['writing/index.html'];
 const credentialPages=['credentials/index.html'];
+const detailPages=['about/index.html','work/index.html'];
 const labPages=['lab/index.html','lab/subnet/index.html','lab/vlsm/index.html','lab/packet/index.html','lab/ports/index.html','lab/practice/index.html'];
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages,...writingPages,...credentialPages]){
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages,...writingPages,...credentialPages,...detailPages]){
   const dir=page.slice(0,page.lastIndexOf('/')+1);
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
     const parts=(dir+m[1]).split('/'),resolved=[];
@@ -70,7 +71,7 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   }
 }
 const swJs=readFileSync('sw.js','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
-for(const page of [...labPages,...gamesPages,...writingPages,...credentialPages]){
+for(const page of [...labPages,...gamesPages,...writingPages,...credentialPages,...detailPages]){
   const path='/'+page.replace(/index\.html$/,'');
   assert.ok(swJs.includes("'"+path+"'"),'sw.js does not precache '+path);
   assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+path+'<'),'sitemap.xml is missing '+path);
@@ -118,4 +119,20 @@ assert.ok(/CORE=\[[^\]]*'\/credential-directory\.json'/.test(swJs),'sw.js does n
 const credJs=readFileSync('credentials/credentials.js','utf8');
 assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(credJs),'Unsafe dynamic execution/rendering: credentials/credentials.js');
 assert.ok(!html.includes('id="cd-grid"'),'The credential directory crept back onto the homepage');
+/* The homepage tells the story in ten sections (2026-12-18); the
+   detail lives on /about/ and /work/. Every moved anchor must keep a
+   shim in preferences.js and a real section to land on, and every
+   footer must carry the site map, or old links and lost visitors
+   quietly stop working. */
+const shim=readFileSync('assets/js/preferences.js','utf8');
+for(const [id,page] of Object.entries({now:'about',skills:'about',experience:'about',education:'about',achievements:'about',social:'about',cv:'about',privacy:'about','github-stats':'work',projects:'work',services:'work'})){
+  assert.ok(shim.includes(`'/${page}/#${id}'`),'preferences.js lost the /#'+id+' anchor shim');
+  assert.ok(readFileSync(page+'/index.html','utf8').includes(`id="${id}"`),page+'/ lost #'+id);
+  assert.ok(!sectionIds.includes(id),'#'+id+' crept back onto the homepage');
+}
+assert.ok(shim.includes("blog: '/writing/'")&&shim.includes("overview: '/#explore'"),'preferences.js lost the blog/overview shims');
+for(const page of ['index.html','about/index.html','work/index.html','platform.html','credentials/index.html','lab/index.html','games/index.html','writing/index.html','recommendations/index.html',...labPages.slice(1),'games/snakes-and-ladders/index.html']){
+  const src=readFileSync(page,'utf8');
+  assert.ok(src.includes('class="site-map"')&&src.includes('site-map.js'),page+' lost its footer site map');
+}
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

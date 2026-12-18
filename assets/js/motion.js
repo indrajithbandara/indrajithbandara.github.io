@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
      end of style.css under .sec-motion-in; this only sets the stagger
      index (--i) and flips the class. Reduced motion never triggers it. */
   const secMotion = {
-    overview: ['.bento-card'],
+    explore: ['.bento-card'],
     skills: ['.premium-skill'],
     experience: ['.timeline__item'],
     badges: ['.cc'],
@@ -249,7 +249,6 @@ document.addEventListener('DOMContentLoaded', () => {
     projects: ['.project-card'],
     services: ['.teaching-card'],
     teaching: ['.teaching-card'],
-    blog: ['.blog__grid .project-card'],
     recommendations: ['.rec-card']
   };
   function triggerSecMotion(section) {
@@ -286,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
      loads, and a rail laid out once at DOMContentLoaded ends up
      pointing at sections that have long since moved. */
   const traceStops = trackedSections;
-  const traceMajor = new Set(['home','about','skills','badges','credential-timeline','projects','blog','recommendations','contact']);
+  const traceMajor = new Set(['home','top','about','teaching','skills','badges','credential-timeline','research','explore','projects','recommendations','contact']);
   let traceFill = null, tracePacket = null, traceHop = null, traceNodes = [], hopTimer = 0;
   let traceTops = [], traceMax = 1, traceRail = null, traceCurrent = -1, traceDelivered = false;
   if (traceStops.length >= 4 && !document.querySelector('.platform-shell')) {

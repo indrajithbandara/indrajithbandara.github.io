@@ -29,7 +29,7 @@ async function checkHost(t) {
     role: t.role,
     status: 0,
     finalUrl: '',
-    hasOverview: false,
+    hasExplore: false,
     has36Recs: false,
     swVersion: '',
     synced: false,
@@ -39,7 +39,7 @@ async function checkHost(t) {
     const home = await fetchText(t.url);
     row.status = home.status;
     row.finalUrl = home.finalUrl;
-    row.hasOverview = home.text.includes('id="overview"');
+    row.hasExplore = home.text.includes('id="explore"');
     
 
     if (t.role === 'primary' || t.role === 'mirror') {
@@ -55,7 +55,7 @@ async function checkHost(t) {
       const localRecs=(readFileSync('recommendations/index.html','utf8').match(/<article\b[^>]*\bclass="rec-card"/g)||[]).length;
       row.has36Recs = recRes.ok && localRecs>0 && (recRes.text.match(/<article\b[^>]*\bclass="rec-card"/g) || []).length === localRecs; 
       const assetsOk = cssRes.ok && jsRes.ok && credRes.ok && recRes.ok;
-      row.synced = home.ok && assetsOk && row.hasOverview && row.has36Recs && (!expectedSw || row.swVersion === expectedSw);
+      row.synced = home.ok && assetsOk && row.hasExplore && row.has36Recs && (!expectedSw || row.swVersion === expectedSw);
     } else {
       row.synced = home.ok && new URL(row.finalUrl).origin === 'https://indrajithbandara.is-a.dev';
     }
@@ -66,8 +66,8 @@ async function checkHost(t) {
 }
 
 const results = await Promise.all(targets.map(checkHost));
-console.table(results.map(({ name, status, hasOverview, has36Recs, swVersion, synced, error }) => ({
-  name, status, hasOverview, has36Recs, swVersion, synced, error: error.slice(0, 48)
+console.table(results.map(({ name, status, hasExplore, has36Recs, swVersion, synced, error }) => ({
+  name, status, hasExplore, has36Recs, swVersion, synced, error: error.slice(0, 48)
 })));
 
 const primaryOk = results.find(r => r.role === 'primary')?.synced;
