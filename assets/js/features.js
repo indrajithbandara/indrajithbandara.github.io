@@ -385,26 +385,6 @@ document.addEventListener('DOMContentLoaded', () => {
     articles.append(srOnly('Loading latest articles…'));
     for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'project-card skeleton-card skeleton-card--article'; c.append(skel('skeleton--card', 5)); articles.append(c); }
   }
-  /* Reserve the space the real content will take (2026-12-17 audit).
-     The directory renders 8 stats and a page of 18 cards; six short
-     skeletons meant the page grew by thousands of pixels under anyone
-     already reading below it. Counts and heights (features.css) now
-     match the real cards at phone and desktop widths, and the empty
-     containers reserve the same space before this script runs. */
-  const cdStats = document.getElementById('cd-stats');
-  if (cdStats && !cdStats.children.length) {
-    for (let i = 0; i < 8; i++) { const c = document.createElement('div'); c.className = 'cd-stat skeleton-card skeleton-card--stat'; c.append(skel('skeleton--card', 2)); cdStats.append(c); }
-  }
-  const cdGrid = document.getElementById('cd-grid');
-  if (cdGrid && !cdGrid.children.length) {
-    for (let i = 0; i < 18; i++) {
-      const c = document.createElement('div');
-      c.className = 'cd-card skeleton-card skeleton-card--credential';
-      const top = document.createElement('div'); top.className = 'cd-card-top';
-      const badge = document.createElement('span'); badge.className = 'skeleton__badge'; badge.setAttribute('aria-hidden', 'true');
-      top.append(badge); c.append(top, skel('skeleton--card', 6)); cdGrid.append(c);
-    }
-  }
   const ghProjects = document.getElementById('github-recent-projects');
   if (ghProjects && !ghProjects.children.length) {
     ghProjects.append(srOnly('Loading recent repositories…'));

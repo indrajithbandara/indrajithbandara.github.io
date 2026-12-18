@@ -16,7 +16,7 @@
   'use strict';
 
   /* Stops follow the DOM order of index.html. Key sections only:
-     overview, experience, certifications, education, github-stats,
+     overview, experience, education, github-stats,
      services, achievements, social, cv and privacy are passed on the
      way and named in captions where that helps, because a 21-stop
      tour is a chore and nobody finishes one. Captions repeat only
@@ -32,8 +32,8 @@
       'Current teaching, building and research, kept separate from the permanent biography so it can change without rewriting the record.'],
     ['skills', '$ ./scan --skills', 'Technical skills, with evidence',
       'Skills are grouped by credential evidence rather than self-scored bars. Open a card to see what actually sits behind each topic.'],
-    ['badges', '$ ls ./credentials', 'Digital Credentials Center',
-      'A searchable directory of 280 credential records from the official Credly transcript dated 22 November 2026, expired ones included and labelled. Filters, sorting and exports all run in your browser.'],
+    ['badges', '$ cat credentials --story', 'From learning it to teaching it',
+      'Eight entries carry the arc of 280 Credly transcript records, from the 2022 CCNA courses to the credentials for teaching them. Course badges say so, expired ones stay labelled, and the full searchable directory has its own page.'],
     ['credential-timeline', '$ git log --credentials --stat', 'How the learning grew',
       'It started with Google Analytics in 2019, turned to networking in March 2021, and peaked at 81 records in 2023. Pick a year to see what was actually earned in it.'],
     ['projects', '$ ls ./projects --tree', 'Featured projects',

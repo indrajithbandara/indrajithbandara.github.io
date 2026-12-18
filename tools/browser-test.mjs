@@ -12,6 +12,13 @@ try{
   assert.equal(await page.locator('#typedName').innerText(),'Indrajith Bandara');
   assert.equal(await page.locator('#cmdCursor').evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.locator('#badges').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#badges .cc').count(),8,'Homepage keeps eight curated cards');
+  assert.equal(await page.locator('#cd-grid').count(),0,'Directory must not live on the homepage');
+  await page.locator('[data-issuer="Fortinet"] summary').click();
+  await page.waitForFunction(()=>document.querySelectorAll('[data-issuer="Fortinet"] .iss-list li').length===6);
+  assert.match(await page.locator('[data-issuer="Fortinet"]').innerText(),/expired/);
+  const homeUrl=page.url();
+  await page.goto(new URL('credentials/',homeUrl).href);
   await page.waitForFunction(()=>document.getElementById('cd-status').textContent==='Showing 1–18 of 280 records');
   assert.equal(await page.locator('.cd-card').count(),18);
   await page.locator('#cd-more').click();assert.match(await page.locator('#cd-status').innerText(),/19–36/);
@@ -22,6 +29,8 @@ try{
   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#cd-export').click()]);assert.equal(download.suggestedFilename(),'credentials-filtered.csv');
   const [json]=await Promise.all([page.waitForEvent('download'),page.locator('#cd-json').click()]);assert.equal(json.suggestedFilename(),'public-credentials.json');
   await page.locator('#cd-reset').click();await page.locator('#cd-sort').selectOption('old');assert.match(await page.locator('.cd-card').first().innerText(),/2021-03-23/);
+  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Credentials overflow at ${width}px`);}
+  await page.goto(homeUrl);
   for(const width of [320,360,375,390,414,430,768,1024,1440,1920]){await page.setViewportSize({width,height:900});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));const result=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).slice(0,12).map(e=>[e.tagName,String(e.className),e.clientWidth,e.scrollWidth])}));assert.ok(result.scrollWidth<=width+1,`Horizontal overflow at ${width}px: ${JSON.stringify(result)}`);}
   await page.locator('#github-stats').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.getElementById('github-live-languages').textContent.includes('unavailable'));
   await page.locator('#blog').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.getElementById('articles-container').textContent.includes('Unable'));
@@ -37,10 +46,10 @@ try{
   assert.equal(await motion.locator('#typedName .terminal-typed').getAttribute('aria-hidden'),'true');
   assert.equal(await motion.locator('#typedRole .terminal-typed').getAttribute('aria-hidden'),'true');
   assert.equal(await motion.locator('#typedName .terminal-source').textContent(),'Indrajith Bandara');
-  await motion.locator('#badges').scrollIntoViewIfNeeded();await motion.waitForFunction(()=>document.querySelector('#cd-status').textContent.includes('of 280 records'));
-  await motion.locator('.cd-card').first().scrollIntoViewIfNeeded();await motion.waitForFunction(()=>document.querySelector('.cd-card').classList.contains('motion-seen'));
-  await motion.waitForFunction(()=>!document.querySelector('.cd-card').classList.contains('motion-enter'));
-  await motion.locator('#cd-stats').scrollIntoViewIfNeeded();await motion.waitForFunction(()=>document.querySelector('#cd-stats .cd-stat').classList.contains('motion-seen')&&document.querySelector('#cd-stats strong').textContent==='280'&&!document.querySelector('#cd-stats strong').classList.contains('motion-count'));
+  await motion.locator('#badges').scrollIntoViewIfNeeded();
+  await motion.waitForFunction(()=>document.getElementById('badges').classList.contains('sec-motion-in'));
+  assert.equal(await motion.locator('#badges .cc').count(),8);
+  await motion.waitForFunction(()=>document.querySelectorAll('.packet-trace__node').length===document.querySelectorAll('main section[id], .hero[id]').length);
   for(const width of [320,360,375,390,414,430,768,1024,1440,1920]){await motion.setViewportSize({width,height:900});assert.ok(await motion.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Motion overflow at ${width}px`);}
   await motion.setViewportSize({width:390,height:900});await motion.locator('#navToggle').click();assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'true');await motion.keyboard.press('Escape');assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'false');
   await motion.emulateMedia({reducedMotion:'reduce'});await motion.waitForFunction(()=>document.documentElement.dataset.motion==='reduce'&&getComputedStyle(document.getElementById('cmdCursor')).animationName==='none'&&!document.querySelector('.terminal-typed'));assert.equal(await motion.locator('#cmdCursor').evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await motion.locator('.terminal-typed').count(),0);assert.deepEqual(errors,[]);

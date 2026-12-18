@@ -11,6 +11,12 @@
 // deliberate change needs more room, raise the number here in the same
 // commit and say why in the commit message — don't delete the check.
 //
+// Rebalanced 2026-12-18, credentials rework: eight curated cards moved
+// content out of home.js/home.css (the directory left the homepage) and
+// into baked HTML, so index.html gained room that home.js and home.css
+// gave up with interest. The 360 kB core budget didn't move, and the
+// core itself got smaller.
+//
 // Measured at 6aa9240 (raw / gzip-9):
 //   index.html                 64,829 / 15,165
 //   assets/css/home.css       108,100 / 23,254
@@ -37,9 +43,9 @@ const root = rootFlag >= 0 && args[rootFlag + 1]
 // file -> { raw, gzip } byte budgets. gzip is null for already-compressed
 // files, where gzipping again only measures noise.
 const BUDGETS = {
-  'index.html': { raw: 80_000, gzip: 19_000 },
-  'assets/css/home.css': { raw: 130_000, gzip: 28_000 },
-  'assets/js/home.js': { raw: 120_000, gzip: 37_000 },
+  'index.html': { raw: 84_000, gzip: 21_000 },
+  'assets/css/home.css': { raw: 126_000, gzip: 27_800 },
+  'assets/js/home.js': { raw: 113_000, gzip: 35_500 },
   'assets/js/preferences.js': { raw: 8_000, gzip: 3_500 },
   'assets/images/profile.webp': { raw: 30_000, gzip: null },
   'sw.js': { raw: 6_000, gzip: 2_500 },

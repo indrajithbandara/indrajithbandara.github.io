@@ -57,8 +57,9 @@ assert.deepEqual(bareSizes,[],'home.css font-size without --font-scale: '+bareSi
    offline promise and the search listing quietly lose a tool. */
 const gamesPages=['games/index.html','games/snakes-and-ladders/index.html'];
 const writingPages=['writing/index.html'];
+const credentialPages=['credentials/index.html'];
 const labPages=['lab/index.html','lab/subnet/index.html','lab/vlsm/index.html','lab/packet/index.html','lab/ports/index.html','lab/practice/index.html'];
-for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages,...writingPages]){
+for(const page of ['research/index.html','feeds/index.html','accessibility/index.html','recommendations/index.html',...labPages,...gamesPages,...writingPages,...credentialPages]){
   const dir=page.slice(0,page.lastIndexOf('/')+1);
   for(const m of readFileSync(page,'utf8').matchAll(/\b(?:href|src)="((?:\.\.|\.)\/[^"#]+)"/g)){
     const parts=(dir+m[1]).split('/'),resolved=[];
@@ -69,7 +70,7 @@ for(const page of ['research/index.html','feeds/index.html','accessibility/index
   }
 }
 const swJs=readFileSync('sw.js','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
-for(const page of [...labPages,...gamesPages,...writingPages]){
+for(const page of [...labPages,...gamesPages,...writingPages,...credentialPages]){
   const path='/'+page.replace(/index\.html$/,'');
   assert.ok(swJs.includes("'"+path+"'"),'sw.js does not precache '+path);
   assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+path+'<'),'sitemap.xml is missing '+path);
@@ -105,4 +106,16 @@ assert.ok(readFileSync('_headers','utf8').includes('https://media2.dev.to https:
 const swDate=readFileSync('sw.js','utf8').match(/VERSION='[^']*v(\d{4})(\d\d)(\d\d)/);
 assert.ok(swDate,'sw.js VERSION lost its vYYYYMMDD date');
 assert.equal(html.match(/id="siteUpdated" datetime="([^"]+)"/)?.[1],`${swDate[1]}-${swDate[2]}-${swDate[3]}`,'index.html siteUpdated fallback is stale vs sw.js VERSION — update it when bumping the version');
+/* The homepage tells the credentials story and /credentials/ holds the
+   database (2026-12-18). The curated cards must keep pointing at real
+   records — badges.json once held five links to the wrong badges, so
+   every Credly badge URL baked into index.html is checked against the
+   directory, and the corrupt file itself must stay empty. */
+const credUrls=new Set(data.records.map(r=>r.verificationUrl).filter(Boolean));
+for(const m of html.matchAll(/https:\/\/www\.credly\.com\/badges\/[0-9a-f-]+/g))assert.ok(credUrls.has(m[0]),'Homepage verification link is not in the credential directory: '+m[0]);
+assert.deepEqual(JSON.parse(readFileSync('badges.json','utf8')),[],'badges.json regained entries — its links were wrong; use credential-directory.json');
+assert.ok(/CORE=\[[^\]]*'\/credential-directory\.json'/.test(swJs),'sw.js does not precache the credential directory for offline /credentials/');
+const credJs=readFileSync('credentials/credentials.js','utf8');
+assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(credJs),'Unsafe dynamic execution/rendering: credentials/credentials.js');
+assert.ok(!html.includes('id="cd-grid"'),'The credential directory crept back onto the homepage');
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

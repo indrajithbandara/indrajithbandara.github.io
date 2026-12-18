@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pending = new Set();
 
   /* Only major display headings, signature hairlines, and key cards animate once on reveal; no ordinary paragraphs or full-section shifts. */
-  const original = '[data-aos],.hero__content,.section__title,.cd-card,.cd-stat';
+  const original = '[data-aos],.hero__content,.section__title';
   const selector = original + ',.platform-view > h2,.bento-card,.project-card,.rec-card';
   const signature = '#skills,#experience,#education,#projects,#achievements,#recommendations,.platform-view';
 
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     frame = requestAnimationFrame(tick);
   }
-  const counterSelector = '.stat__num, .achieve-card__num, .bento-num, .cd-stat strong';
+  const counterSelector = '.stat__num, .achieve-card__num, .bento-num';
   const counted = new WeakSet();
   const counterObserver = (!reduce.matches && 'IntersectionObserver' in window)
     ? new IntersectionObserver(entries => {
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
     overview: ['.bento-card'],
     skills: ['.premium-skill'],
     experience: ['.timeline__item'],
-    certifications: ['.cert-card', '.partner-pill'],
+    badges: ['.cc'],
     education: ['.timeline__item'],
     'github-stats': ['.ghstats__grid .project-card', '#github-recent-projects .project-card'],
     projects: ['.project-card'],

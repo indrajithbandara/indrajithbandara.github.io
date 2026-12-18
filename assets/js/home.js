@@ -143,41 +143,77 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 ;
-/* ===== credentials.js ===== */
-document.addEventListener('DOMContentLoaded', () => {
-  const $=id=>document.getElementById(id), grid=$('cd-grid'), status=$('cd-status'); if(!grid)return;
-  const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n;};
-  const states={active:'Active',expired:'Expired','no-expiration':'No expiration',unavailable:'Status unavailable'};
-  const safe=(value,host)=>{try{const u=new URL(value);return u.protocol==='https:'&&u.hostname===host?u.href:null;}catch{return null;}};
-  const link=(url,label)=>{const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
-  async function load(){status.textContent='Loading credentials…';
-  try {
-    const dataset=await (window.PortfolioData?window.PortfolioData.credentials():fetch('credential-directory.json').then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();})),data=dataset.records.map(r=>({...r,year:r.issueDate.slice(0,4)}));
-    const fields={'cd-issuer':'issuer','cd-org':'authorizingOrganization','cd-year':'year','cd-topic':'domains','cd-state':'status','cd-type':'type'};
-    const values=key=>[...new Set(data.flatMap(r=>r[key]??['Unavailable']))].sort();
-    for(const [id,key] of Object.entries(fields))for(const v of key==='status'?Object.keys(states):values(key))$(id).add(new Option(key==='status'?states[v]:v,v));
-    const count=key=>data.filter(r=>r.status===key).length;
-    $('cd-stats').replaceChildren(); /* drop loading skeletons */
-    for(const [label,value] of [['Transcript records',data.length],['Public Credly count',dataset.publicCredentialCount??'Unavailable'],['Active',count('active')],['Expired',count('expired')],['No expiration',count('no-expiration')],['Status unavailable',count('unavailable')],['Distinct issuer names',values('issuer').length],['Inferred domains',values('domains').length]]){const box=el('div',null,'cd-stat');box.append(el('strong',value),el('span',label));$('cd-stats').append(box);}
-    $('cd-sync').textContent='Transcript snapshot: '+dataset.transcriptDate+' · Last successful public-wallet snapshot: '+(dataset.lastSuccessfulSync?.slice(0,10)??'Not available')+' · External cards excluded: '+(dataset.otherPublicCredentialCount??'Unavailable')+' · Validity reflects observed data; issued alone does not imply active.';
-    for(const [label,key] of [['Credentials by year','year'],['Top issuers','issuer'],['Knowledge domains (inferred)','domains'],['Credential status','status']]){const section=el('section',null,'cd-chart');section.append(el('h3',label));const counts=values(key).map(v=>[v,data.filter(r=>Array.isArray(r[key])?r[key].includes(v):r[key]===v).length]);counts.sort(key==='year'?(a,b)=>b[0].localeCompare(a[0]):(a,b)=>b[1]-a[1]);const shown=counts.slice(0,key==='issuer'?8:30),max=Math.max(1,...shown.map(x=>x[1]));for(const [name,n] of shown){const row=el('div',null,'cd-bar-row'),text=key==='status'?states[name]:name,meter=el('progress');meter.max=max;meter.value=n;meter.setAttribute('aria-label',text+': '+n);row.append(el('span',text),el('strong',n),meter);section.append(row);}$('cd-analytics').append(section);}
-    const latest=el('section',null,'cd-chart');latest.append(el('h3','Latest transcript records'));for(const r of [...data].sort((a,b)=>b.issueDate.localeCompare(a.issueDate)).slice(0,5))latest.append(el('p',r.issueDate+' · '+r.title));$('cd-analytics').append(latest);
-    let page=1,filtered=[],compact=false,print=false;const size=18,ids=['cd-search',...Object.keys(fields),'cd-sort'],params=new URLSearchParams(location.search);
-    for(const id of ids){const v=params.get(id);if(v!==null&&($(id).tagName==='INPUT'||[...$(id).options].some(o=>o.value===v)))$(id).value=v;}
-    const dialog=$('cd-dialog');
-    function details(r){const body=$('cd-detail');body.replaceChildren(el('h2',r.title),el('p','Issuer: '+r.issuer),el('p','Authorizing organization: '+(r.authorizingOrganization??'Unavailable')),el('p','Issued: '+r.issueDate),el('p','Expiration: '+(r.expirationDate??'Unavailable')),el('p',states[r.status]),el('p','Type: '+(r.type??'Unavailable')),el('p','Domains (inferred): '+r.domains.join(', ')),el('p',r.description??'Description unavailable'),el('p','Skills: '+(r.skills.join(', ')||'Unavailable')),el('p','Source: '+r.source));const url=safe(r.verificationUrl,'www.credly.com');if(url)body.append(link(url,'Verify on Credly'));const deep=el('a','Open shareable credential page','btn btn--outline');deep.href='platform.html#credential/'+encodeURIComponent(r.id);body.append(deep);dialog.showModal();}
-    function card(r){const item=el('article',null,'cd-card'),top=el('div',null,'cd-card-top'),img=safe(r.badgeImage,'images.credly.com');if(img){const image=el('img',null,'cd-badge');image.src=img;image.alt='Official badge for '+r.title;image.loading='lazy';image.width=72;image.height=72;image.addEventListener('error',()=>image.replaceWith(el('span','Credential','cd-badge-fallback')),{once:true});top.append(image);}else top.append(el('span','Credential','cd-badge-fallback'));top.append(el('span',states[r.status],'cd-tag'));item.append(top,el('h3',r.title),el('p',r.issuer,'cd-issuer-name'));if(r.authorizingOrganization)item.append(el('p','Authorized by '+r.authorizingOrganization));item.append(el('time','Issued '+r.issueDate),el('p','Expiration: '+(r.expirationDate??'Unavailable'),'cd-note'),el('p',r.domains.join(' · '),'cd-note'));const url=safe(r.verificationUrl,'www.credly.com');if(url)item.append(link(url,'Verify credential'));else item.append(el('span','Individual verification unavailable','cd-note'));const btn=el('button','Credential details','btn btn--outline');btn.type='button';btn.addEventListener('click',()=>details(r));item.append(btn);return item;}
-    function render(){const q=$('cd-search').value.trim().toLowerCase().split(/\s+/).filter(Boolean),sort=$('cd-sort').value;filtered=data.filter(r=>Object.entries(fields).every(([id,key])=>!$(id).value||(Array.isArray(r[key])?r[key].includes($(id).value):(r[key]??'Unavailable')===$(id).value))&&q.every(w=>[r.title,r.issuer,r.authorizingOrganization,...r.domains].join(' ').toLowerCase().includes(w))).sort((a,b)=>sort==='az'?a.title.localeCompare(b.title):sort==='old'?a.issueDate.localeCompare(b.issueDate):b.issueDate.localeCompare(a.issueDate));const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.max(1,Math.min(page,pages));grid.replaceChildren(...(print?filtered:filtered.slice((page-1)*size,page*size)).map(card));grid.classList.toggle('cd-compact',compact);if(!filtered.length)grid.append(el('p','No matching credentials. Try changing the filters.','cd-empty'));status.textContent=filtered.length?'Showing '+((page-1)*size+1)+'–'+Math.min(page*size,filtered.length)+' of '+filtered.length+' records':'0 matching records';$('cd-page').textContent='Page '+page+' of '+pages;$('cd-prev').disabled=page===1;$('cd-more').disabled=page===pages;$('cd-export').disabled=!filtered.length;const target=new URL(location.href);for(const id of ids){target.searchParams.delete(id);if($(id).value&&!(id==='cd-sort'&&$(id).value==='new'))target.searchParams.set(id,$(id).value);}if(ids.some(id=>target.searchParams.has(id)))target.hash='#badges';history.replaceState(null,'',target);if(!print)$('credential-directory').dispatchEvent(new Event('portfolio:credentials-render',{bubbles:true}));}
-    for(const id of ids)$(id).addEventListener(id==='cd-search'?'input':'change',()=>{page=1;render();});$('cd-reset').addEventListener('click',()=>{for(const id of ids)$(id).value=id==='cd-sort'?'new':'';page=1;render();});$('cd-prev').addEventListener('click',()=>{page--;render();});$('cd-more').addEventListener('click',()=>{page++;render();});$('cd-view').addEventListener('click',()=>{compact=!compact;$('cd-view').setAttribute('aria-pressed',String(compact));$('cd-view').textContent=compact?'Card view':'Compact view';render();});
-    function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-    $('cd-export').addEventListener('click',()=>{const quote=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+@\-]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};download('\uFEFF'+[['Title','Issuer','Authorizing organization','Issued','Expiration','Status','Inferred domains','Verification link'],...filtered.map(r=>[r.title,r.issuer,r.authorizingOrganization,r.issueDate,r.expirationDate,states[r.status],r.domains.join('; '),r.verificationUrl])].map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8','credentials-filtered.csv');});$('cd-json').addEventListener('click',()=>download(JSON.stringify(dataset,null,2),'application/json','public-credentials.json'));$('cd-print').addEventListener('click',()=>window.print());window.addEventListener('beforeprint',()=>{print=true;render();});window.addEventListener('afterprint',()=>{print=false;render();});render();
-  }catch(error){status.textContent='Credential directory unavailable. Please visit the public Credly profile.';}
+/* ===== credentials story (2026-12-18) =====
+   The directory lives at /credentials/ now. The homepage only needs
+   three small things: send old directory links (?cd-topic=…#badges,
+   which skills and the knowledge graph used to mint) to the new page,
+   drop a badge image gracefully if Credly's CDN isn't reachable, and
+   fill an issuer's record list when someone actually opens it. That
+   last one reuses PortfolioData.credentials(), so it shares the skills
+   section's fetch instead of downloading the 309 kB directory again,
+   and nothing loads for a visitor who never expands an issuer. */
+(() => {
+  const params = new URLSearchParams(location.search);
+  if ([...params.keys()].some(k => k.startsWith('cd-'))) {
+    location.replace('credentials/' + location.search);
+    return;
   }
-  if(location.hash==='#badges'||new URLSearchParams(location.search).has('cd-search')||!('IntersectionObserver' in window))load();
-  else{status.textContent='The credential directory loads as you approach this section.';const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();load();}},{rootMargin:'350px'});io.observe(document.getElementById('badges'));}
-});
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.cc-t img').forEach(img =>
+      img.addEventListener('error', () => img.remove(), { once: true }));
+    const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+    const shown = new Set([...document.querySelectorAll('[data-issuer]')].map(d => d.dataset.issuer));
+    let data = null;
+    const load = () => data ??= window.PortfolioData.credentials().then(d => d.records);
+    function fill(box, records, issuer) {
+      const ul = el('ul', null, 'iss-list');
+      for (const r of [...records].sort((a, b) => b.issueDate.localeCompare(a.issueDate))) {
+        const li = el('li');
+        const url = window.PortfolioData.safeExternal(r.verificationUrl, ['www.credly.com']);
+        if (url) { const a = el('a', r.title); a.href = url; a.rel = 'noopener'; li.append(a); }
+        else li.append(el('span', r.title));
+        li.append(el('span', r.issueDate.slice(0, 7) + (r.status === 'expired' ? ' · expired' : r.status === 'active' ? ' · active' : ''), 'iss-d'));
+        ul.append(li);
+      }
+      const all = el('a', 'Search these in the full directory →', 'iss-all');
+      all.href = 'credentials/?issuer=' + encodeURIComponent(issuer);
+      box.replaceChildren(ul, all);
+    }
+    function wire(details) {
+      details.addEventListener('toggle', async () => {
+        const box = details.querySelector('.iss-b');
+        if (!details.open || box.dataset.done) return;
+        box.dataset.done = '1';
+        box.replaceChildren(el('p', 'Loading records…', 'iss-d'));
+        try {
+          const records = await load();
+          if (details.id === 'iss-more') {
+            const rest = [...new Set(records.map(r => r.issuer))].filter(n => !shown.has(n))
+              .map(n => [n, records.filter(r => r.issuer === n)])
+              .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+            box.replaceChildren(...rest.map(([name, items]) => {
+              const d = el('details', null, 'iss iss--sub');
+              const s = el('summary');
+              const t = el('span', null, 'iss-t'); t.append(el('strong', name));
+              s.append(el('span', String(items.length), 'iss-n'), t);
+              const b = el('div', null, 'iss-b');
+              d.append(s, b);
+              d.addEventListener('toggle', () => { if (d.open && !b.dataset.done) { b.dataset.done = '1'; fill(b, items, name); } });
+              return d;
+            }));
+          } else fill(box, records.filter(r => r.issuer === details.dataset.issuer), details.dataset.issuer);
+        } catch {
+          delete box.dataset.done;
+          const a = el('a', 'Records couldn’t load here — open the full directory instead →', 'iss-all');
+          a.href = 'credentials/';
+          box.replaceChildren(a);
+        }
+      });
+    }
+    document.querySelectorAll('#badges .iss').forEach(wire);
+  });
+})();
 
-;
 /* ===== motion.js ===== */
 /* Quiet Precision Motion System + Restored Original Terminal Typing + Kinetic Editorial Typography */
 document.addEventListener('DOMContentLoaded', () => {
@@ -186,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pending = new Set();
 
   /* Only major display headings, signature hairlines, and key cards animate once on reveal; no ordinary paragraphs or full-section shifts. */
-  const original = '[data-aos],.hero__content,.section__title,.cd-card,.cd-stat';
+  const original = '[data-aos],.hero__content,.section__title';
   const selector = original + ',.platform-view > h2,.bento-card,.project-card,.rec-card';
   const signature = '#skills,#experience,#education,#projects,#achievements,#recommendations,.platform-view';
 
@@ -338,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     frame = requestAnimationFrame(tick);
   }
-  const counterSelector = '.stat__num, .achieve-card__num, .bento-num, .cd-stat strong';
+  const counterSelector = '.stat__num, .achieve-card__num, .bento-num';
   const counted = new WeakSet();
   const counterObserver = (!reduce.matches && 'IntersectionObserver' in window)
     ? new IntersectionObserver(entries => {
@@ -424,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
     overview: ['.bento-card'],
     skills: ['.premium-skill'],
     experience: ['.timeline__item'],
-    certifications: ['.cert-card', '.partner-pill'],
+    badges: ['.cc'],
     education: ['.timeline__item'],
     'github-stats': ['.ghstats__grid .project-card', '#github-recent-projects .project-card'],
     projects: ['.project-card'],
@@ -946,7 +982,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 (()=>{
   const owner='indrajithbandara',site='https://indrajithbandara.is-a.dev/';
   const sections=[
-    ['Home','Indrajith Bandara · networking, cybersecurity, cloud and AI','index.html#home'],['Overview','Platform architecture at a glance','index.html#overview'],['Interactive terminal','Type commands — help, whoami, logo, tour','index.html#terminal'],['Now','What I am doing now','index.html#now'],['Certifications','Course certificates and learning paths','index.html#certifications'],['Credential timeline','How the learning grew, year by year · 280 Credly records, 2019 to 2026','index.html#credential-timeline'],['GitHub statistics','Live public profile and contribution graph','index.html#github-stats'],['Featured projects','Privacy Lock, Undisturbed and NetIntel AI','index.html#projects'],['Work with me','Teaching, training and advisory services','index.html#services'],['Latest writing','Recent articles on DEV Community','index.html#blog'],['Voices of my professional network','Recommendations from students and colleagues','index.html#recommendations'],['Find me online','LinkedIn, GitHub, Credly and writing profiles','index.html#social'],['CV','cat cv.txt · downloadable CV','index.html#cv'],['Get in touch','Contact form and email','index.html#contact'],['About','Professional profile · networking, cybersecurity, artificial intelligence and cloud computing','index.html#about'],['Skills','Technical skills and independent professional learning','index.html#skills'],['Professional focus','Cisco instruction and advisory work as described in the public Credly profile; independent professional development','index.html#experience'],['Education','NVQ Level 4 Computer Network Technician · Technical College, Bandarawela · 2019 training','index.html#education'],['Credentials','Historical transcript records, public badge verification and filters','index.html#badges'],['Projects','Portfolio and open-source project showcase','platform.html#projects'],['Teaching','Instructor development and technology education','index.html#teaching'],['Achievements','Professional learning and vocational qualifications','index.html#achievements'],['Articles','Public technical articles and DEV Community','platform.html#research'],['Recommendations','Voices of My Professional Network','recommendations/'],['Contact','Professional contact and collaboration','platform.html#contact'],['Privacy','Privacy and security notice','index.html#privacy'],['Dashboard','Professional statistics and evidence','platform.html#dashboard'],['Learning journey','Credential history and vocational milestones','platform.html#journey'],['Knowledge graph','Inferred domains, issuer and credential relationships','platform.html#graph'],['Skills matrix','Evidence-based skill categories','platform.html#skills'],['Issuers','Issuer directory and credential collections','platform.html#issuers'],['Release center','Public GitHub release information','platform.html#releases'],['Activity','Chronological public learning and project activity','platform.html#activity'],['Digital business card','Public professional links, QR and vCard','platform.html#card'],['Changelog','Public website changes','platform.html#changelog'],['Terminal','Simulated portfolio commands','platform.html#terminal']
+    ['Home','Indrajith Bandara · networking, cybersecurity, cloud and AI','index.html#home'],['Overview','Platform architecture at a glance','index.html#overview'],['Interactive terminal','Type commands — help, whoami, logo, tour','index.html#terminal'],['Now','What I am doing now','index.html#now'],['Credential timeline','How the learning grew, year by year · 280 Credly records, 2019 to 2026','index.html#credential-timeline'],['GitHub statistics','Live public profile and contribution graph','index.html#github-stats'],['Featured projects','Privacy Lock, Undisturbed and NetIntel AI','index.html#projects'],['Work with me','Teaching, training and advisory services','index.html#services'],['Latest writing','Recent articles on DEV Community','index.html#blog'],['Voices of my professional network','Recommendations from students and colleagues','index.html#recommendations'],['Find me online','LinkedIn, GitHub, Credly and writing profiles','index.html#social'],['CV','cat cv.txt · downloadable CV','index.html#cv'],['Get in touch','Contact form and email','index.html#contact'],['About','Professional profile · networking, cybersecurity, artificial intelligence and cloud computing','index.html#about'],['Skills','Technical skills and independent professional learning','index.html#skills'],['Professional focus','Cisco instruction and advisory work as described in the public Credly profile; independent professional development','index.html#experience'],['Education','NVQ Level 4 Computer Network Technician · Technical College, Bandarawela · 2019 training','index.html#education'],['Credentials','The eight that matter · 280 transcript records, honestly labelled','index.html#badges'],['All 280 credential records','Searchable full directory · filters, expired records, verification links','credentials/'],['Projects','Portfolio and open-source project showcase','platform.html#projects'],['Teaching','Instructor development and technology education','index.html#teaching'],['Achievements','Professional learning and vocational qualifications','index.html#achievements'],['Articles','Public technical articles and DEV Community','platform.html#research'],['Recommendations','Voices of My Professional Network','recommendations/'],['Contact','Professional contact and collaboration','platform.html#contact'],['Privacy','Privacy and security notice','index.html#privacy'],['Dashboard','Professional statistics and evidence','platform.html#dashboard'],['Learning journey','Credential history and vocational milestones','platform.html#journey'],['Knowledge graph','Inferred domains, issuer and credential relationships','platform.html#graph'],['Skills matrix','Evidence-based skill categories','platform.html#skills'],['Issuers','Issuer directory and credential collections','platform.html#issuers'],['Release center','Public GitHub release information','platform.html#releases'],['Activity','Chronological public learning and project activity','platform.html#activity'],['Digital business card','Public professional links, QR and vCard','platform.html#card'],['Changelog','Public website changes','platform.html#changelog'],['Terminal','Simulated portfolio commands','platform.html#terminal']
   ].map(([title,description,url])=>({kind:'Section',title,description,url}));
   const milestones=[{title:'Computer Network Technician training',description:'Technical College, Bandarawela · NVQ Level 4 vocational training',url:'index.html#education'},{title:'NVQ Level 4 assessment',description:'Computer Network Technician assessment',url:'index.html#education'},{title:'NVQ Level 4 certificate received',description:'Certificate physically collected at Technical College, Bandarawela',url:'index.html#education'},{title:'Portfolio motion and credential modernization',description:'Public source, quality validation and GitHub Pages deployment',url:'https://github.com/indrajithbandara/indrajithbandara.github.io/pull/5'}];
   const projectInfo=[{name:'Portfolio Website',slug:'indrajithbandara.github.io',description:'Professional technology portfolio and public credential directory.',web:site},{name:'Undisturbed',slug:'undisturbed',description:'Android app tracking protection project in development.'},{name:'Privacy Lock',slug:'Privacy-Lock-App',description:'Privacy-focused Android project.'}];
@@ -994,7 +1030,7 @@ function search(items,query,limit=50){const terms=normalize(query).trim().split(
   const matches=(r,domain,pattern)=>(domain&&r.domains.includes(domain))||(pattern&&pattern.test([r.title,r.issuer,...r.skills].join(' ')));
   async function mount(target){const D=window.PortfolioData;if(!D)return;const cards=el('div',null,'premium-skills-grid');const notice=el('p','Credential counts are overlapping matches from the public transcript, not proficiency scores. Bar length shows relative record count, not proficiency.','skills-evidence-note');const fragments=[];for(const [name,domain,pattern,type,desc] of definitions){const d=el('details',null,'premium-skill'),s=el('summary'),heading=el('span',null,'skill-heading'),count=el('span','Evidence loading…','skill-count'),line=el('span',null,'skill-accent-line'),body=el('div',null,'skill-evidence');d.dataset.category=type;heading.append(icon(type),el('span',name));line.setAttribute('aria-hidden','true');s.append(heading,count,line);body.append(el('p',desc),el('p','Loading related records…'));d.append(s,body);cards.append(d);fragments.push({d,count,body,domain,pattern,name,desc});}target.replaceChildren(notice,cards);
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('skill-in-view');observer.unobserve(entry.target);}},{threshold:.15});for(const {d} of fragments)observer.observe(d);}else for(const {d} of fragments)d.classList.add('skill-in-view');
-    try{const dataset=await D.credentials();const all=fragments.map(f=>dataset.records.filter(r=>matches(r,f.domain,f.pattern)));const max=Math.max(1,...all.map(r=>r.length));fragments.forEach((f,i)=>{const line=f.d.querySelector('.skill-accent-line');if(line)line.style.width=(all[i].length?Math.max(4,Math.round(all[i].length/max*100)):0)+'%';});for(const [fi,f] of fragments.entries()){const records=all[fi];f.count.textContent=records.length+' related records';let done=false;function draw(){if(done||!f.d.open)return;done=true;f.body.replaceChildren(el('p',f.desc));if(!records.length)f.body.append(el('p','Professional interest; no directly matched transcript record.'));else{const ul=el('ul');for(const r of records.slice(0,5)){const li=el('li');li.append(link(r.title,D.idLink(r.id)));const url=D.safeExternal(r.verificationUrl,['www.credly.com']);if(url){const v=link('Verify',url);v.rel='noopener noreferrer';li.append(document.createTextNode(' · '),v);}ul.append(li);}f.body.append(ul);if(records.length>5){const q=f.domain?'?cd-topic='+encodeURIComponent(f.domain):'?cd-search='+encodeURIComponent(f.name);f.body.append(link('Browse credential directory','index.html'+q+'#badges'));}}if(['Software Development','Open Source Technologies','DevOps','Cybersecurity'].includes(f.name))f.body.append(link('Explore related project case studies','platform.html#projects'));}f.d.addEventListener('toggle',draw);draw();}}catch{for(const f of fragments){f.count.textContent='Evidence unavailable';f.body.replaceChildren(el('p',f.desc),link('Public credential profile','https://www.credly.com/users/indrajithbandara'));}}
+    try{const dataset=await D.credentials();const all=fragments.map(f=>dataset.records.filter(r=>matches(r,f.domain,f.pattern)));const max=Math.max(1,...all.map(r=>r.length));fragments.forEach((f,i)=>{const line=f.d.querySelector('.skill-accent-line');if(line)line.style.width=(all[i].length?Math.max(4,Math.round(all[i].length/max*100)):0)+'%';});for(const [fi,f] of fragments.entries()){const records=all[fi];f.count.textContent=records.length+' related records';let done=false;function draw(){if(done||!f.d.open)return;done=true;f.body.replaceChildren(el('p',f.desc));if(!records.length)f.body.append(el('p','Professional interest; no directly matched transcript record.'));else{const ul=el('ul');for(const r of records.slice(0,5)){const li=el('li');li.append(link(r.title,D.idLink(r.id)));const url=D.safeExternal(r.verificationUrl,['www.credly.com']);if(url){const v=link('Verify',url);v.rel='noopener noreferrer';li.append(document.createTextNode(' · '),v);}ul.append(li);}f.body.append(ul);if(records.length>5){const q=f.domain?'?cd-topic='+encodeURIComponent(f.domain):'?cd-search='+encodeURIComponent(f.name);f.body.append(link('Browse credential directory','credentials/'+q));}}if(['Software Development','Open Source Technologies','DevOps','Cybersecurity'].includes(f.name))f.body.append(link('Explore related project case studies','platform.html#projects'));}f.d.addEventListener('toggle',draw);draw();}}catch{for(const f of fragments){f.count.textContent='Evidence unavailable';f.body.replaceChildren(el('p',f.desc),link('Public credential profile','https://www.credly.com/users/indrajithbandara'));}}
   }
   window.PortfolioSkills={mount};document.addEventListener('DOMContentLoaded',()=>{const target=document.querySelector('#premium-skills');if(!target)return;if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();mount(target);}},{rootMargin:'240px'});io.observe(target);}else mount(target);});
 })();
@@ -1013,7 +1049,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function schedule(){if(!queued){queued=true;requestAnimationFrame(readProgress);}}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);schedule();
   const dialog=el('dialog',null,'platform-palette');dialog.id='command-palette';dialog.setAttribute('aria-labelledby','palette-title');const title=el('h2','Command palette');title.id='palette-title';const close=button('Close',()=>dialog.close());const head=el('div',null,'palette-head');head.append(title,close);
   const label=el('label','Search commands or public portfolio information');label.htmlFor='palette-input';const input=el('input');input.type='search';input.id='palette-input';input.placeholder='Try: cybersecurity, credentials, projects, light';input.autocomplete='off';input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls','palette-results');input.setAttribute('aria-expanded','true');const help=el('p','Use ↑ and ↓ to select, Enter to open, Escape to close.','platform-note');const result=el('div',null,'palette-results');result.id='palette-results';result.setAttribute('role','listbox');result.setAttribute('aria-label','Search results');const state=el('p',null,'platform-note');state.setAttribute('role','status');dialog.append(head,label,input,help,state,result);document.body.append(dialog);
-  const commands=[...D.sections.map(s=>({...s,kind:'Go to',action:()=>navigate(s.url)})),...['dark','light','system'].map(v=>({kind:'Command',title:'Theme: '+v,description:'Set color preference',action:()=>P.setTheme(v)})),...['system','full','reduce'].map(v=>({kind:'Command',title:'Motion: '+v,description:'Set animation preference',action:()=>P.setMotion(v)})),...['default','phosphor','amber','solarized'].map(v=>({kind:'Command',title:'Scheme: '+v,description:'Set terminal colour scheme',action:()=>P.setScheme&&P.setScheme(v)})),{kind:'Command',title:'Guided tour',description:'Eleven stops through the portfolio — Esc leaves at any point',action:()=>{if(window.loadTour)window.loadTour().then(t=>t&&t.start()).catch(()=>{});else location.href='index.html#terminal';}},{kind:'Command',title:'Search credentials',description:'Open the Digital Credentials Center',action:()=>navigate('index.html#badges')},{kind:'Lab',title:'Networking Lab',description:'Subnet calculator, VLSM, packet journey, ports and practice',action:()=>location.href='lab/'}];
+  const commands=[...D.sections.map(s=>({...s,kind:'Go to',action:()=>navigate(s.url)})),...['dark','light','system'].map(v=>({kind:'Command',title:'Theme: '+v,description:'Set color preference',action:()=>P.setTheme(v)})),...['system','full','reduce'].map(v=>({kind:'Command',title:'Motion: '+v,description:'Set animation preference',action:()=>P.setMotion(v)})),...['default','phosphor','amber','solarized'].map(v=>({kind:'Command',title:'Scheme: '+v,description:'Set terminal colour scheme',action:()=>P.setScheme&&P.setScheme(v)})),{kind:'Command',title:'Guided tour',description:'Eleven stops through the portfolio — Esc leaves at any point',action:()=>{if(window.loadTour)window.loadTour().then(t=>t&&t.start()).catch(()=>{});else location.href='index.html#terminal';}},{kind:'Command',title:'Search credentials',description:'Search all 280 transcript records',action:()=>navigate('credentials/')},{kind:'Lab',title:'Networking Lab',description:'Subnet calculator, VLSM, packet journey, ports and practice',action:()=>location.href='lab/'}];
   let local=[],remote=[],loaded=false,loading=false,active=0,rows=[],lastFocus=null;
   function render(){const q=input.value.trim();rows=D.search([...commands,...local.filter(x=>x.kind!=='Section'),...remote],q,60);result.replaceChildren();active=0;state.textContent=loading?'Loading public index…':`${rows.length} result${rows.length===1?'':'s'}${rows.length===60?' (first 60)':''}`;input.removeAttribute('aria-activedescendant');if(!rows.length)state.textContent='No matching results. Try a credential title, issuer or command.';rows.forEach((row,i)=>{const b=el('div',null,'palette-result');b.id='palette-option-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));b.addEventListener('click',()=>activate(i));const title=el('strong'),description=el('span');mark(title,row.title,q);mark(description,row.description||row.kind,q);b.append(el('small',row.kind,'platform-tag'),title,description);if(i===active)b.classList.add('is-current');result.append(b);});if(rows.length)input.setAttribute('aria-activedescendant','palette-option-0');}
   function select(i){if(!rows.length)return;active=Math.max(0,Math.min(rows.length-1,i));[...result.children].forEach((b,n)=>{b.classList.toggle('is-current',n===active);b.setAttribute('aria-selected',String(n===active));});input.setAttribute('aria-activedescendant','palette-option-'+active);result.children[active]?.scrollIntoView({block:'nearest'});}
@@ -1537,26 +1573,6 @@ document.addEventListener('DOMContentLoaded', () => {
     articles.textContent = ''; /* the "loads when visible" line shouldn't sit beside the skeletons */
     articles.append(srOnly('Loading latest articles…'));
     for (let i = 0; i < 3; i++) { const c = document.createElement('div'); c.className = 'project-card skeleton-card skeleton-card--article'; c.append(skel('skeleton--card', 5)); articles.append(c); }
-  }
-  /* Reserve the space the real content will take (2026-12-17 audit).
-     The directory renders 8 stats and a page of 18 cards; six short
-     skeletons meant the page grew by thousands of pixels under anyone
-     already reading below it. Counts and heights (features.css) now
-     match the real cards at phone and desktop widths, and the empty
-     containers reserve the same space before this script runs. */
-  const cdStats = document.getElementById('cd-stats');
-  if (cdStats && !cdStats.children.length) {
-    for (let i = 0; i < 8; i++) { const c = document.createElement('div'); c.className = 'cd-stat skeleton-card skeleton-card--stat'; c.append(skel('skeleton--card', 2)); cdStats.append(c); }
-  }
-  const cdGrid = document.getElementById('cd-grid');
-  if (cdGrid && !cdGrid.children.length) {
-    for (let i = 0; i < 18; i++) {
-      const c = document.createElement('div');
-      c.className = 'cd-card skeleton-card skeleton-card--credential';
-      const top = document.createElement('div'); top.className = 'cd-card-top';
-      const badge = document.createElement('span'); badge.className = 'skeleton__badge'; badge.setAttribute('aria-hidden', 'true');
-      top.append(badge); c.append(top, skel('skeleton--card', 6)); cdGrid.append(c);
-    }
   }
   const ghProjects = document.getElementById('github-recent-projects');
   if (ghProjects && !ghProjects.children.length) {
