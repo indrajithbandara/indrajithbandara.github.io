@@ -27,7 +27,7 @@ html[data-lab-lang="si"] .lab-why,html[data-lab-lang="si"] .lab-lede,
 html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 
 /* ---------- one colour per tool ---------- */
-[data-tool="subnet"]{--tool:#5EE8A0;--on-tool:#03130B}
+[data-tool="subnet"]{--tool:#79CDA5;--on-tool:#03130B}
 [data-tool="vlsm"]{--tool:#7CC4FF;--on-tool:#04101F}
 [data-tool="packet"]{--tool:#FFB067;--on-tool:#1D0F00}
 [data-tool="ports"]{--tool:#C9A7FF;--on-tool:#140826}
@@ -43,36 +43,24 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 :root[data-scheme="amber"] [data-tool]{--tool:#FFB000;--on-tool:#1A1000}
 :root[data-theme="light"][data-scheme="amber"] [data-tool]{--tool:#8A5600;--on-tool:#FFFFFF}
 
-/* The tool's colour becomes the page's accent. On the launcher each card
-   and nav pill carries data-tool instead, so it colours only itself. */
-.lab-page[data-tool],.lab-card,.lab-nav a[data-tool]{
-  --accent:var(--tool);--accent-soft:var(--tool);--accent-dim:var(--tool);
-  --accent-glow:color-mix(in srgb,var(--tool) 13%,transparent);
-  --on-accent:var(--on-tool);
-}
+/* v3 (2026-12-18): the tool's colour no longer becomes the page's
+   accent. v2 overrode --accent on the body, so the <IB/> logo, the
+   EN/Sinhala switch, every button, focus ring and text selection
+   changed colour per tool — Indrajith looked at it and said it didn't
+   match the mother page at all, and he was right. The site's mint is
+   the accent everywhere, exactly as on the homepage; --tool survives
+   only where it carries data or identity inside a window (bits, hops,
+   port numbers, meters, number chips, nav dots). */
 
-/* ---------- the room the tools sit in ----------
-   style.css paints a masked grid behind every page; the lab replaces it.
-   Dark: scanlines over a glow in the tool's colour, so the subnet page
-   feels green before you've read a word. Light: graph paper, fine
-   squares inside heavier ones, because that's what subnetting was done
-   on long before it was done in a browser. The launcher has no single
-   tool, so its glow stays the site's own green. */
-.lab-page::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;mask-image:none;
-  background-image:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.021) 0 1px,transparent 1px 3px),
-    radial-gradient(820px 360px at 50% -70px,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%),
-    radial-gradient(ellipse 90% 70% at 50% 115%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 70%);
-}
-:root[data-theme="light"] .lab-page::before{
-  background-image:
-    linear-gradient(color-mix(in srgb,var(--text) 13%,transparent) 1px,transparent 1px),
-    linear-gradient(90deg,color-mix(in srgb,var(--text) 13%,transparent) 1px,transparent 1px),
-    linear-gradient(color-mix(in srgb,var(--text) 6%,transparent) 1px,transparent 1px),
-    linear-gradient(90deg,color-mix(in srgb,var(--text) 6%,transparent) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-}
+/* ---------- the room is the site's room ----------
+   v2 replaced style.css's quiet 64px grid with scanlines over a
+   coloured glow in dark and graph paper in light, so the Lab felt
+   like another website before you'd read a word. That override is
+   gone: body::before from style.css now paints these pages too.
+   The only glow left is the homepage hero's --dayglow, below. */
+.lab-main{position:relative}
+.lab-main::before{content:"";position:absolute;inset:0 0 auto;height:520px;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 75% 55% at 50% 0%,var(--dayglow),transparent 70%)}
 
 .lab-skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:12px 18px;font-family:var(--font-mono);z-index:20}
 .lab-skip:focus{left:12px;top:12px}
@@ -87,10 +75,14 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-lang{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lab-lang button{min-height:40px;padding:6px 14px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim)}
 .lab-lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.lab-theme{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:50%;color:var(--text-dim);font-size:15px;transition:color var(--transition),border-color var(--transition)}
+.lab-theme:hover{color:var(--accent);border-color:var(--accent)}
 
-.lab-main{max-width:960px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1}
-.lab-hero{padding:56px 0 30px}
-.lab-hero h1{font-family:var(--font-display);font-size:calc(clamp(34px,7vw,58px) * var(--font-scale,1));line-height:1.06;letter-spacing:-.02em;color:var(--text);margin-bottom:18px}
+.lab-main{max-width:var(--container);margin:0 auto;padding:0 24px 80px;z-index:1}
+.lab-hero{padding:64px 0 30px}
+.lab-hero .eyebrow{margin-bottom:18px}
+.lab-hero h1{font-family:var(--font-display);font-size:calc(clamp(40px,5.6vw,68px) * var(--font-scale,1));font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--text);margin-bottom:18px;text-wrap:balance}
+.lab-hero h1 .h1-accent,.lab-body h1 .h1-accent{color:var(--accent)}
 .lab-lede{font-size:calc(17px * var(--font-scale,1));line-height:1.7;color:var(--text-dim);max-width:42rem}
 .lab-hero__note{font-size:calc(13.5px * var(--font-scale,1));color:var(--text-faint);line-height:1.7;max-width:42rem;margin-top:22px}
 .lab-hero__note code,.lab-why code,.lab-card__desc code{white-space:nowrap;font-family:var(--font-mono);color:var(--accent-soft);background:var(--accent-glow);padding:1px 6px;border-radius:5px}
@@ -108,9 +100,9 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
   transition:border-color var(--transition),color var(--transition),transform var(--transition)}
 .lab-nav a:hover{transform:translateY(-1px);color:var(--text)}
 .lab-nav a[data-tool]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tool);flex:none}
-.lab-nav a[data-tool]:hover{border-color:var(--tool);color:var(--tool)}
-.lab-nav a[aria-current="page"]{background:var(--tool);border-color:var(--tool);color:var(--on-tool);font-weight:700}
-.lab-nav a[aria-current="page"]::before{background:var(--on-tool)}
+.lab-nav a[data-tool]:hover{border-color:var(--accent);color:var(--text)}
+.lab-nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.lab-nav a[aria-current="page"]::before{background:var(--tool);box-shadow:0 0 0 1.5px var(--on-accent)}
 .lab-nav__back{color:var(--text);font-weight:600;padding-left:14px}
 .lab-nav__back:hover{border-color:var(--accent)}
 .lab-nav__sep{width:1px;height:24px;background:var(--border-strong);margin:0 4px}
@@ -121,28 +113,27 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
    mode look like a form. Its colours are fixed for that reason, and
    they're the dark theme's, measured the same way. */
 .lab-term{border:1px solid var(--border-strong);border-radius:var(--radius-lg);overflow:hidden;
-  background:#070907;box-shadow:var(--shadow-soft);margin:8px 0 14px}
-.lab-term .lab-bar{background:#131613;border-bottom:1px solid #242824}
+  background:#0D1110;box-shadow:var(--shadow-soft);margin:8px 0 14px}
+.lab-term .lab-bar{background:#161616;border-bottom:1px solid #242824}
 .lab-term .lab-cmd{color:#9FB3A4}
 .lab-term__screen{position:relative;padding:20px 20px 16px;
-  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
-    radial-gradient(600px 220px at 50% -40px,rgba(94,232,160,.10),transparent 70%)}
+}
 .lab-term__out{font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));line-height:1.75;
   color:#C9D6CC;min-height:128px;max-height:440px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
 .lab-term__out .t-dim{color:#8FA295}
-.lab-term__out .t-ok{color:#5EE8A0}
+.lab-term__out .t-ok{color:#79CDA5}
 .lab-term__out .t-err{color:#FF8A8A}
 .lab-term__out .t-cmd{color:#F5F5F5}
-.lab-term__out a{color:#5EE8A0;text-decoration:underline;text-underline-offset:3px}
+.lab-term__out a{color:#79CDA5;text-decoration:underline;text-underline-offset:3px}
 .lab-term__form{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid #22261F}
-.lab-term__prompt{font-family:var(--font-mono);font-weight:700;color:#5EE8A0;font-size:calc(15px * var(--font-scale,1));flex:none}
+.lab-term__prompt{font-family:var(--font-mono);font-weight:700;color:#79CDA5;font-size:calc(15px * var(--font-scale,1));flex:none}
 .lab-page input.lab-term__input{flex:1;min-width:0;background:none;border:none;color:#F5F5F5;
-  font-family:var(--font-mono);font-size:max(16px,calc(15px * var(--font-scale,1)));min-height:48px;padding:6px 2px;caret-color:#5EE8A0}
+  font-family:var(--font-mono);font-size:max(16px,calc(15px * var(--font-scale,1)));min-height:48px;padding:6px 2px;caret-color:#79CDA5}
 .lab-term__input:focus{outline:none}
-.lab-term__form:focus-within{border-top-color:#5EE8A0}
+.lab-term__form:focus-within{border-top-color:#79CDA5}
 .lab-term__input::placeholder{color:#6E7F72}
 .lab-term__go{font-family:var(--font-mono);font-weight:700;font-size:calc(13px * var(--font-scale,1));
-  background:#5EE8A0;color:#03130B;border-radius:var(--radius);padding:10px 18px;min-height:48px;flex:none}
+  background:#79CDA5;color:#03130B;border-radius:var(--radius);padding:10px 18px;min-height:48px;flex:none}
 .lab-term__hint{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--text-faint);margin:0 2px 34px;line-height:1.8}
 .lab-term__hint button{font-family:var(--font-mono);font-size:inherit;color:var(--accent);border:1px solid var(--border-strong);
   background:var(--surface);border-radius:999px;padding:6px 13px;min-height:36px;margin:2px 2px 2px 0}
@@ -151,25 +142,26 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 /* ---------- the list of tools ---------- */
 .lab-list{display:grid;gap:14px;margin:6px 0 10px}
 .lab-card{display:grid;grid-template-columns:auto 1fr auto;gap:6px 20px;align-items:center;
-  border:1px solid var(--border);border-left:5px solid var(--tool);border-radius:var(--radius-lg);
+  border:1px solid var(--border);border-radius:var(--radius-lg);
   background:var(--surface);box-shadow:var(--shadow-soft);padding:24px 26px;
   transition:transform var(--transition),border-color var(--transition)}
-.lab-card:hover{transform:translateX(4px);border-color:var(--tool)}
+.lab-card:hover{transform:translateY(-3px);border-color:var(--border-strong)}
 .lab-card__num{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--tool);
   border:1px solid color-mix(in srgb,var(--tool) 55%,transparent);border-radius:999px;padding:5px 11px;align-self:start;margin-top:4px}
-.lab-card__cmd{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--tool);margin-bottom:5px}
-.lab-card__cmd::before{content:"$ ";color:var(--text-faint)}
+.lab-card__cmd{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text);font-weight:600;margin-bottom:5px}
+.lab-card__cmd .lab-flag{color:var(--term-flag);font-weight:400}
+.lab-card__cmd::before{content:"$ ";color:var(--accent);font-weight:700}
 .lab-card h2{font-family:var(--font-display);font-size:calc(clamp(21px,3.4vw,27px) * var(--font-scale,1));color:var(--text);letter-spacing:-.01em;line-height:1.2}
 .lab-card__desc{color:var(--text-dim);line-height:1.7;font-size:calc(14.5px * var(--font-scale,1));margin-top:7px;max-width:38rem}
-.lab-card__go{font-family:var(--font-mono);font-size:calc(20px * var(--font-scale,1));color:var(--tool);
-  width:48px;height:48px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--tool) 55%,transparent);
+.lab-card__go{font-family:var(--font-mono);font-size:calc(20px * var(--font-scale,1));color:var(--accent);
+  width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--border-strong);
   border-radius:50%;flex:none;transition:background var(--transition),color var(--transition)}
-.lab-card:hover .lab-card__go{background:var(--tool);color:var(--on-tool)}
+.lab-card:hover .lab-card__go{background:var(--accent);color:var(--on-accent)}
 
 /* ---------- a tool is a window, and it opens like one ---------- */
-.lab-boot{font-family:var(--font-mono);font-size:calc(14px * var(--font-scale,1));color:var(--accent);
+.lab-boot{font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));color:var(--text-dim);
   min-height:1.6em;margin:2px 2px 12px}
-.lab-boot::after{content:"▋";animation:lab-caret 1s steps(1) infinite;margin-left:2px}
+.lab-boot::after{content:"▋";color:var(--accent);animation:lab-caret 1s steps(1) infinite;margin-left:2px}
 .lab-boot.is-done::after{display:none}
 @keyframes lab-caret{50%{opacity:0}}
 .lab-tool{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);
@@ -182,9 +174,10 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-dots i{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
 .lab-dots i:first-child{background:#ff5f57}.lab-dots i:nth-child(2){background:#febc2e}.lab-dots i:nth-child(3){background:#28c840}
 .lab-cmd{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lab-num{margin-left:auto;font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;padding:2px 9px;flex:none}
+.lab-num{margin-left:auto;font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--tool,var(--accent));border:1px solid color-mix(in srgb,var(--tool,var(--accent)) 55%,transparent);border-radius:999px;padding:2px 9px;flex:none}
 .lab-body{padding:30px 30px 34px}
-.lab-body h1{font-family:var(--font-display);font-size:calc(clamp(28px,5vw,40px) * var(--font-scale,1));color:var(--text);letter-spacing:-.015em;line-height:1.12;margin-bottom:10px}
+.lab-body h1{font-family:var(--font-display);font-size:calc(clamp(28px,4vw,42px) * var(--font-scale,1));font-weight:600;color:var(--text);letter-spacing:-.01em;line-height:1.12;margin-bottom:18px}
+.lab-body h1::after{content:"";display:block;width:52px;height:2px;margin-top:10px;background:linear-gradient(90deg,var(--accent),transparent)}
 .lab-sub{font-family:var(--font-display);font-size:calc(21px * var(--font-scale,1));color:var(--text);margin:42px 0 8px;padding-top:30px;border-top:1px solid var(--border)}
 .lab-why{color:var(--text-dim);line-height:1.72;max-width:44rem;margin-bottom:28px;font-size:calc(15.5px * var(--font-scale,1))}
 .lab-why--tight{margin-bottom:18px}
@@ -218,8 +211,9 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
   font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--accent-soft);
   border:1px solid var(--border-strong);border-radius:999px;padding:9px 15px;min-height:44px;background:var(--bg-alt)}
 .lab-presets button:hover,.lab-rowactions button:hover,.lab-codebar button:hover{border-color:var(--accent);color:var(--accent)}
-.lab-run{font-family:var(--font-mono);font-weight:700;font-size:calc(13.5px * var(--font-scale,1));background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:12px 22px;min-height:50px;white-space:nowrap}
-.lab-run:hover{filter:brightness(1.08)}
+.lab-run{font-family:var(--font-mono);font-weight:500;font-size:calc(14px * var(--font-scale,1));background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:13px 24px;min-height:50px;white-space:nowrap;transition:transform var(--transition),box-shadow var(--transition)}
+.lab-run:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--accent-glow)}
+@media(hover:none){.lab-run:hover{transform:none;box-shadow:none}}
 .lab-error{border:1px solid var(--danger);color:var(--text);background:color-mix(in srgb,var(--danger) 10%,transparent);border-radius:var(--radius);padding:13px 16px;line-height:1.65;margin:6px 0 16px;font-size:calc(14px * var(--font-scale,1))}
 .lab-note{color:var(--text-dim);line-height:1.7;font-size:calc(14px * var(--font-scale,1));border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:20px 0}
 .lab-note:empty{display:none}
@@ -240,7 +234,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
    which answers move when you drag the prefix is half the lesson. */
 .lab-answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 12px}
 .lab-answers>div,.lab-grid>div{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
-.lab-answers>div{border-top:3px solid var(--accent);padding:18px 18px 16px;container-type:inline-size}
+.lab-answers>div{padding:18px 18px 16px;container-type:inline-size}
 .lab-answers dt,.lab-grid dt{font-family:var(--font-mono);font-size:calc(10.5px * var(--font-scale,1));letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:7px}
 .lab-answers dd{font-family:var(--font-mono);color:var(--text);line-height:1.15}
 /* 255.255.255.255 is fifteen mono characters, so the hero size is
@@ -271,10 +265,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
    about 47px wide on a desktop where two octets share a row. */
 .lab-binary{position:relative;font-family:var(--font-mono);background:var(--bg-alt);
   border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px 14px}
-:root[data-theme="light"] .lab-binary{background-color:var(--surface);
-  background-image:linear-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),
-    linear-gradient(90deg,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px);
-  background-size:24px 24px}
+:root[data-theme="light"] .lab-binary{background-color:var(--surface)}
 .lab-binary__octets{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px}
 .lab-octet__head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;
   font-size:calc(11px * var(--font-scale,1));letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint)}
@@ -288,7 +279,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-bit:hover .lab-bit__face{border-color:var(--accent)}
 .lab-bit:active .lab-bit__face{transform:scale(.92)}
 .lab-bit:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:11px}
-.lab-bit--net .lab-bit__face{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.lab-bit--net .lab-bit__face{background:var(--tool);color:var(--on-tool);border-color:var(--tool);font-weight:700}
 .lab-bit--host.lab-bit--on .lab-bit__face{color:var(--text);border-color:var(--text-dim);background:var(--surface-2);font-weight:700}
 .lab-bit__place{font-size:calc(9.5px * var(--font-scale,1));color:var(--text-faint);text-align:center;line-height:1}
 .lab-bit.is-flipped .lab-bit__face{animation:lab-bitflip .36s cubic-bezier(.22,1.4,.36,1)}
@@ -298,17 +289,17 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 /* Positioned against the whole panel rather than one octet, so crossing
    from one row to the next is still one continuous slide. */
 .lab-boundary{position:absolute;width:3px;margin-left:-1.5px;border-radius:2px;
-  background:var(--accent);box-shadow:0 0 12px var(--accent);z-index:2;pointer-events:none;
+  background:var(--tool);box-shadow:0 0 12px var(--tool);z-index:2;pointer-events:none;
   transition:left .38s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.22,1,.36,1),height .38s ease}
 .lab-boundary::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
-  border:6px solid transparent;border-top-color:var(--accent);border-bottom:none}
+  border:6px solid transparent;border-top-color:var(--tool);border-bottom:none}
 .lab-packet-dot{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;
-  background:var(--accent);box-shadow:0 0 0 4px var(--accent-glow),0 0 18px var(--accent);
+  background:var(--tool,var(--accent));box-shadow:0 0 0 4px var(--accent-glow),0 0 18px var(--tool,var(--accent));
   z-index:3;pointer-events:none;opacity:0}
 .lab-binary__key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-family:var(--font-mono);
   font-size:calc(11.5px * var(--font-scale,1));color:var(--text-faint);margin:12px 2px 4px;line-height:1.8}
 .lab-key{width:12px;height:12px;border-radius:4px;border:1px solid var(--border-strong);display:inline-block;flex:none}
-.lab-key--net{background:var(--accent);border-color:var(--accent)}
+.lab-key--net{background:var(--tool);border-color:var(--tool)}
 .lab-key--host{margin-left:14px}
 .lab-binary__hint{margin-left:auto;color:var(--accent)}
 
@@ -318,7 +309,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-split__label strong{color:var(--accent)}
 .lab-split__bar{display:flex;gap:3px}
 .lab-split__seg{flex:1;height:28px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);min-width:0}
-.lab-split__seg--me{background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px var(--accent-glow)}
+.lab-split__seg--me{background:var(--tool);border-color:var(--tool);box-shadow:0 0 14px var(--accent-glow)}
 .lab-split__ends{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--text-faint);margin-top:6px;gap:10px;flex-wrap:wrap}
 
 /* ---- code ---- */
@@ -343,16 +334,16 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-table td:first-child{min-width:158px}
 .lab-table td:first-child small{white-space:nowrap}
 .lab-table td small{display:block;color:var(--text-faint);font-size:calc(11.5px * var(--font-scale,1));margin-top:2px}
-.lab-table td .lab-cidr{color:var(--accent);font-weight:700;font-size:calc(15px * var(--font-scale,1))}
+.lab-table td .lab-cidr{color:var(--tool);font-weight:700;font-size:calc(15px * var(--font-scale,1))}
 .lab-meter{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;min-width:74px;margin-top:6px}
-.lab-meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.lab-meter i{display:block;height:100%;background:var(--tool);border-radius:99px}
 .lab-vlsm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 6px}
-.lab-vlsm-stats>div{background:var(--bg-alt);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.lab-vlsm-stats>div{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .lab-vlsm-stats dt{font-family:var(--font-mono);font-size:calc(10.5px * var(--font-scale,1));letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
 .lab-vlsm-stats dd{font-family:var(--font-mono);font-size:calc(clamp(20px,3.4vw,30px) * var(--font-scale,1));font-weight:700;color:var(--text);line-height:1.1;white-space:nowrap}
 .lab-vlsm-stats>div:first-child dd{color:var(--accent)}
 .lab-vlsm-map{display:flex;height:60px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-strong);margin:18px 0 8px;background:var(--surface-2)}
-.lab-vlsm-map span{display:grid;place-items:center;font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--on-accent);background:var(--accent);border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap;padding:0 4px;font-weight:700;min-width:0}
+.lab-vlsm-map span{display:grid;place-items:center;font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--on-tool);background:var(--tool);border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap;padding:0 4px;font-weight:700;min-width:0}
 .lab-vlsm-map span:nth-child(even){filter:brightness(.76)}
 .lab-vlsm-map span.lab-free{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text) 8%,transparent) 6px 12px);color:var(--text-faint);font-weight:400;filter:none}
 /* Blocks land largest-first, which is the order the planner carved
@@ -374,13 +365,13 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-hop::before{content:"";position:absolute;left:20px;top:26px;bottom:0;width:2px;background:var(--border-strong)}
 .lab-hop:last-child::before{display:none}
 .lab-hop.is-lit{opacity:1}
-.lab-hop.is-lit::before{background:var(--accent)}
+.lab-hop.is-lit::before{background:var(--tool)}
 .lab-hop__node{width:15px;height:15px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface);margin:6px 0 0 6px;z-index:1;transition:all .35s ease}
-.lab-hop.is-lit .lab-hop__node{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-glow),0 0 16px var(--accent-glow)}
+.lab-hop.is-lit .lab-hop__node{background:var(--tool);border-color:var(--tool);box-shadow:0 0 0 5px var(--accent-glow),0 0 16px var(--accent-glow)}
 .lab-hop.is-bad .lab-hop__node{background:var(--danger);border-color:var(--danger)}
 .lab-hop.is-bad::before{background:var(--danger)}
 .lab-hop h2,.lab-hop h3{font-size:calc(17.5px * var(--font-scale,1));color:var(--text);font-family:var(--font-display);display:flex;flex-wrap:wrap;gap:9px;align-items:center;line-height:1.3}
-.lab-hop__ttl{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;padding:3px 11px;font-weight:700}
+.lab-hop__ttl{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--tool);border:1px solid color-mix(in srgb,var(--tool) 55%,transparent);border-radius:999px;padding:3px 11px;font-weight:700}
 .lab-hop__addr{font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));color:var(--text-faint);margin:5px 0 8px;word-break:break-word}
 .lab-hop__addr b{color:var(--accent-soft);font-weight:400}
 .lab-hop p{color:var(--text-dim);line-height:1.75;font-size:calc(15px * var(--font-scale,1));max-width:40rem}
@@ -390,7 +381,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;margin-top:10px}
 .lab-port{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-alt);padding:18px}
 .lab-port__top{display:flex;align-items:baseline;gap:11px;margin-bottom:7px;flex-wrap:wrap}
-.lab-port__n{font-family:var(--font-mono);font-size:calc(34px * var(--font-scale,1));font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.02em}
+.lab-port__n{font-family:var(--font-mono);font-size:calc(34px * var(--font-scale,1));font-weight:700;color:var(--tool);line-height:1;letter-spacing:-.02em}
 .lab-port__s{font-weight:600;color:var(--text);font-size:calc(15px * var(--font-scale,1))}
 .lab-port__p{margin-left:auto;font-family:var(--font-mono);font-size:calc(10.5px * var(--font-scale,1));color:var(--text-faint);border:1px solid var(--border-strong);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .lab-port p{color:var(--text-dim);font-size:calc(13.5px * var(--font-scale,1));line-height:1.68}
@@ -398,12 +389,11 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 /* ---- practice ---- */
 .lab-score{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
 .lab-score div{border:1px solid var(--border);background:var(--bg-alt);border-radius:var(--radius);padding:14px 10px;text-align:center;min-width:0}
-.lab-score div:first-child{border-top:3px solid var(--accent)}
-.lab-score strong{display:block;font-family:var(--font-mono);font-size:calc(clamp(24px,4vw,34px) * var(--font-scale,1));color:var(--accent);line-height:1.1}
+.lab-score strong{display:block;font-family:var(--font-mono);font-size:calc(clamp(24px,4vw,34px) * var(--font-scale,1));color:var(--tool);line-height:1.1}
 .lab-score span{font-family:var(--font-mono);font-size:calc(10px * var(--font-scale,1));letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
 .lab-levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .lab-levels button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
-.lab-question{font-size:calc(20px * var(--font-scale,1));line-height:1.6;color:var(--text);background:var(--bg-alt);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.lab-question{font-size:calc(20px * var(--font-scale,1));line-height:1.6;color:var(--text);background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px}
 .lab-question code{font-family:var(--font-mono);color:var(--accent);font-weight:700}
 .lab-answer{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .lab-verdict{margin-top:18px;line-height:1.72;font-size:calc(14.5px * var(--font-scale,1))}
@@ -421,10 +411,10 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
 .lab-ttl::before{content:"";position:absolute;left:8px;right:8px;top:20px;height:2px;background:var(--border-strong)}
 .lab-ttl__hop{position:absolute;top:15px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
   border:2px solid var(--border-strong);background:var(--surface)}
-.lab-ttl__hop.is-lit{background:var(--accent);border-color:var(--accent)}
+.lab-ttl__hop.is-lit{background:var(--tool);border-color:var(--tool)}
 .lab-ttl__label{position:absolute;top:36px;font-family:var(--font-mono);font-size:calc(10.5px * var(--font-scale,1));color:var(--text-faint)}
 .lab-ttl__packet{position:absolute;top:20px;left:8px;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:5px;
-  background:var(--accent);box-shadow:0 0 0 4px var(--accent-glow),0 0 16px var(--accent);z-index:2}
+  background:var(--tool);box-shadow:0 0 0 4px var(--accent-glow),0 0 16px var(--tool);z-index:2}
 .lab-ttl.is-wrong .lab-ttl__packet{background:var(--danger);box-shadow:0 0 0 4px color-mix(in srgb,var(--danger) 18%,transparent)}
 
 .lab-foot{border-top:1px solid var(--border);padding-top:28px;margin-top:36px;color:var(--text-dim);line-height:1.75;font-size:calc(14px * var(--font-scale,1))}
@@ -447,9 +437,9 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
   .lab-score{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){
-  .lab-main{padding:0 8px 56px}
+  .lab-main{padding:0 12px 56px}
   .lab-top{padding:8px 12px}
-  .lab-hero{padding:36px 6px 24px}
+  .lab-hero{padding:40px 4px 24px}
   .lab-nav{padding:18px 2px 16px;gap:7px}
   .lab-nav a{padding:9px 13px 9px 11px}
   .lab-nav__sep{display:none}
@@ -457,7 +447,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
   .lab-brand span{display:none}
   /* The bits take the whole window. Every pixel of padding here is a
      pixel off a thumb target, and thumbs don't care about margins. */
-  .lab-binary{margin:0 -14px;border-left:none;border-right:none;border-radius:0;padding:18px 8px 12px}
+  .lab-binary{margin:0 -14px;border-left:none;border-right:none;border-radius:0;padding:18px 4px 12px}
   .lab-bit__face{height:56px}
   .lab-card{grid-template-columns:1fr auto;padding:20px 18px;gap:4px 14px}
   .lab-card__num{display:none}
@@ -479,8 +469,7 @@ html[data-lab-lang="si"] .lab-card__desc{line-height:1.85}
   .lab-table{min-width:0;display:block}
   .lab-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .lab-table tbody{display:grid;gap:12px}
-  .lab-table tr{display:block;border:1px solid var(--border);border-left:4px solid var(--accent);
-    border-radius:var(--radius);background:var(--bg-alt);padding:6px 16px 12px}
+  .lab-table tr{display:block;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-alt);padding:6px 16px 12px}
   .lab-table td{display:block;border:none;padding:7px 0 0;min-width:0!important}
   .lab-table td::before{content:attr(data-label);display:block;font-family:var(--font-mono);
     font-size:calc(10px * var(--font-scale,1));letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px}
@@ -510,6 +499,11 @@ html[data-motion="reduce"] .lab-page *::after{animation:none!important;transitio
 /* Practice wears red, but a correct answer shouldn't. The verdict
    borrows the subnet tool's green for "delivered" and keeps red for a
    dropped packet, so the colour means the outcome rather than the room. */
-.lab-verdict .is-right{--accent:#5EE8A0;--accent-glow:rgba(94,232,160,.12)}
+.lab-verdict .is-right{--accent:#79CDA5;--accent-glow:rgba(94,232,160,.12)}
 :root[data-theme="light"] .lab-verdict .is-right{--accent:#166B43;--accent-glow:rgba(22,107,67,.09)}
 :root[data-scheme="phosphor"] .lab-verdict .is-right,:root[data-scheme="amber"] .lab-verdict .is-right{--accent:var(--tool)}
+
+/* Homepage light cards get a warm shadow; the Lab's windows and cards
+   now take the same one instead of --shadow-soft alone. */
+:root[data-theme="light"] :is(.lab-tool,.lab-card){box-shadow:0 12px 30px -16px rgba(74,62,38,.38),0 2px 8px -3px rgba(74,62,38,.24)}
+@media (max-width:380px){.lab-top__games{display:none}}

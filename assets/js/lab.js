@@ -37,6 +37,11 @@
   langButtons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.labLang); }); });
   try { if (localStorage.getItem('ib-lab-lang') === 'si') setLang('si'); } catch (e) {}
   var si = function () { return document.documentElement.dataset.labLang === 'si'; };
+  var themeBtn = $('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var P = window.PortfolioPreferences;
+    if (P) P.setTheme(P.effectiveTheme === 'dark' ? 'light' : 'dark');
+  });
 
   /* ---------- the copy chip ----------
      "$ copied ✓" plus what was copied, popping in next to the button.

@@ -38,7 +38,9 @@
     <div class="lab-lang" role="group" aria-label="Explanation language">
       <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
     </div>
+    <a class="lab-home lab-top__games" href="/games/">games</a>
     <a class="lab-home" href="/">← home</a>
+    <button type="button" class="lab-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
   </div>
 </header>
 
@@ -59,7 +61,7 @@
   <section class="lab-tool" aria-labelledby="vlsmTitle">
     <div class="lab-bar"><span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-cmd">$ vlsm --plan</span><span class="lab-num">02 / 05</span></div>
     <div class="lab-body">
-      <h1 id="vlsmTitle">VLSM planner</h1>
+      <h1 id="vlsmTitle">VLSM <span class="h1-accent">planner</span></h1>
       <p class="lab-why">
         <span class="en">Give it a block and the networks you need. It carves largest-first, because that's what stops the address space fragmenting into pieces too small to use — and when a plan doesn't fit, it says which network ran out of room instead of quietly overlapping something.</span>
         <span class="si" lang="si">Block එකකුයි, ඕනි networks ටිකයි දෙන්න. මේක ලොකුම එකේ ඉඳන් කපනවා, මොකද address space එක පාවිච්චි කරන්න බැරි තරම් පොඩි කෑලි වලට කැඩෙන්නේ නැත්තේ එහෙම කළාම විතරයි. Plan එක ඉඩ මදි නම්, හොරෙන් overlap කරන්නේ නැතුව, කොයි network එකටද ඉඩ නැත්තේ කියලා කෙළින්ම කියනවා.</span>

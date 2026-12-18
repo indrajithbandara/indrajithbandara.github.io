@@ -37,20 +37,22 @@
     <div class="lab-lang" role="group" aria-label="Explanation language">
       <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
     </div>
+    <a class="lab-home lab-top__games" href="/games/">games</a>
     <a class="lab-home" href="/">← home</a>
+    <button type="button" class="lab-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
   </div>
 </header>
 
 <main id="labMain" class="lab-main">
   <section class="lab-hero">
-    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>$ cd ~/lab</p>
-    <h1>The Networking Lab</h1>
+    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/lab</span> <span class="term-flag">--five-tools</span> <span class="term-caret">▋</span></p>
+    <h1>The Networking <span class="h1-accent">Lab.</span></h1>
     <p class="lab-lede">
       <span class="en">Most portfolios ask you to read about the work. This page hands it to you instead. Five small tools I use when I teach subnetting, built so you can poke at them until the idea clicks — no sign-up, no tracking, and they keep working offline on a bus with no signal.</span>
       <span class="si" lang="si">ගොඩක් portfolio වලින් කියන්නේ වැඩේ ගැන කියවන්න කියලා. මේ පිටුවෙන් කරන්නේ වැඩේම ඔයාගේ අතට දෙන එකයි. මම subnetting උගන්වද්දී පාවිච්චි කරන පොඩි tools පහක් මෙතන තියෙනවා — අදහස හිතට වදිනකම්ම එහාට මෙහාට කරලා බලන්න පුළුවන් විදිහට හදලා. Sign-up නැහැ, tracking නැහැ, signal නැති බස් එකක වුණත් offline වැඩ කරනවා.</span>
     </p>
     <p class="lab-hero__note">
-      <span class="en">They used to share one long page, and honestly it was a crowd. Now each tool has its own page and its own colour, so there's one thing in front of you at a time. Type a command below, or just pick one from the list — both do exactly the same thing.</span>
+      <span class="en">They used to share one long page, and honestly it was a crowd. Now each tool has its own page, so there's one thing in front of you at a time. Type a command below, or just pick one from the list — both do exactly the same thing.</span>
       <span class="si" lang="si">කලින් මේ පහම එකම දිග පිටුවක තිබුණේ, ඇත්තම කිව්වොත් ඒක හරිම අවුල්. දැන් හැම tool එකකටම තමන්ගේම පිටුවකුයි තමන්ගේම පාටකුයි තියෙනවා, ඉතින් එක වෙලාවක ඉස්සරහ තියෙන්නේ එක දෙයයි. යටින් command එකක් ගහන්න, නැත්තම් list එකෙන් එකක් තෝරන්න — දෙකෙන්ම වෙන්නේ එකම දේ.</span>
     </p>
   </section>
@@ -90,7 +92,7 @@
     <a class="lab-card" href="vlsm/" data-tool="vlsm">
       <span class="lab-card__num">02</span>
       <span>
-        <span class="lab-card__cmd">vlsm --plan</span>
+        <span class="lab-card__cmd">vlsm <span class="lab-flag">--plan</span></span>
         <h2>VLSM planner</h2>
         <span class="lab-card__desc"><span class="en">Give it a block and the networks you need. It carves largest-first, and when a plan doesn't fit it says which network ran out of room.</span><span class="si" lang="si">Block එකකුයි, ඕනි networks ටිකයි දෙන්න. මේක ලොකුම එකේ ඉඳන් කපනවා. Plan එක ඉඩ මදි නම්, කොයි network එකටද ඉඩ නැත්තේ කියලා කෙළින්ම කියනවා.</span></span>
       </span>
@@ -99,7 +101,7 @@
     <a class="lab-card" href="packet/" data-tool="packet">
       <span class="lab-card__num">03</span>
       <span>
-        <span class="lab-card__cmd">trace --explain</span>
+        <span class="lab-card__cmd">trace <span class="lab-flag">--explain</span></span>
         <h2>A packet's journey</h2>
         <span class="lab-card__desc"><span class="en">A simulation, and it says so. What genuinely happens at each step — the ARP request nobody thinks about, NAT rewriting your address, why TTL counts down.</span><span class="si" lang="si">මේක simulation එකක්, ඒක එහෙමම කියලා තියෙනවා. හැම පියවරකදීම ඇත්තටම මොකද වෙන්නේ කියලා මෙතන තියෙනවා — ARP request එක, NAT එක address එක ආයේ ලියන මොහොත, සහ TTL එක අඩු වෙන්නේ ඇයි කියන එක.</span></span>
       </span>
@@ -108,7 +110,7 @@
     <a class="lab-card" href="ports/" data-tool="ports">
       <span class="lab-card__num">04</span>
       <span>
-        <span class="lab-card__cmd">ports --ccna</span>
+        <span class="lab-card__cmd">ports <span class="lab-flag">--ccna</span></span>
         <h2>Ports worth knowing</h2>
         <span class="lab-card__desc"><span class="en">Not all 65,535 of them — the ones an exam asks about, each with the sentence that makes the number stick. Binary, decimal and hex sit underneath.</span><span class="si" lang="si">65,535ම නෙවෙයි — විභාගයේ අහන ටිකයි, ඇත්ත වැඩේ පළවෙනි මාසේ හම්බවෙන ටිකයි විතරයි. හැම එකකම ඒ අංකය හිතේ රැඳෙන්න හේතු වෙන වාක්‍යයත් එක්කම තියෙනවා.</span></span>
       </span>
@@ -117,7 +119,7 @@
     <a class="lab-card" href="practice/" data-tool="practice">
       <span class="lab-card__num">05</span>
       <span>
-        <span class="lab-card__cmd">practice --subnetting</span>
+        <span class="lab-card__cmd">practice <span class="lab-flag">--subnetting</span></span>
         <h2>Practice, one question at a time</h2>
         <span class="lab-card__desc"><span class="en">Subnetting becomes easy somewhere around the fiftieth question. No account, no leaderboard — your streak lives on your own device.</span><span class="si" lang="si">Subnetting ලේසි වෙන්නේ පනස්වෙනි ප්‍රශ්නය හරියෙදී විතර, ඒ ප්‍රශ්න ටික නොකර යන්න කෙටි පාරකුත් නැහැ. Account එකක්වත් leaderboard එකක්වත් නැහැ.</span></span>
       </span>
