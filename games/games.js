@@ -305,9 +305,16 @@
     if (!saved || !saved.state || saved.state.winner !== null || !saved.state.totalRolls) {
       card.hidden = true; return;
     }
-    var board = C.boardById(saved.state.boardId);
-    var th = A.THEMES[board.id];
+    /* Prefer the board the game actually saved. Custom, daily, seasonal
+       and the different-sized boards have no entry boardById can find,
+       and its silent fallback used to draw Sinharaja with somebody
+       else's positions on it. Old saves (no embedded board) migrate
+       through core.js, which resolves them by id. */
+    var migrated = C.migrateState ? C.migrateState(saved.state) : null;
+    var board = (migrated && migrated.board) || saved.state.board || C.boardById(saved.state.boardId);
+    var th = A.THEMES[board.themeId || board.id] || A.THEMES.sinharaja;
     var names = saved.mode === "duo" ? ["Human 1", "Human 2"] : ["Human", "Site Agent"];
+    names = names.slice(0, (saved.state.players || []).length || 2);
     var tokens = saved.tokens || prefs.tokens;
     card.hidden = false;
     var thumb = $("resume-thumb");
@@ -316,10 +323,11 @@
     thumb.style.setProperty("--frame-c", th.frame[2]);
     thumb.className = "resume-thumb board-preview";
     var inner = $("resume-thumb-inner");
-    if (inner.dataset.board !== board.id) {
+    var boardKey = board.id + ":" + JSON.stringify([board.snakes, board.ladders, board.size || 100]);
+    if (inner.dataset.board !== boardKey) {
       inner.innerHTML = "";
       inner.appendChild(A.boardPreview(board));
-      inner.dataset.board = board.id;
+      inner.dataset.board = boardKey;
     }
     $("resume-title").textContent = L.resumeTitle(boardName(board));
     $("resume-where").innerHTML = names.map(function (name, i) {

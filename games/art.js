@@ -52,10 +52,16 @@
 
   /* The game's geometry, same numbers: 1000 x 1000 user units, a
      square is exactly 100 across, 1 at the bottom left. */
+  /* Previews can be 6x6, 10x10 or 11x11 now that the game saves the
+     board itself (First Race, the Upcountry Line, daily and custom
+     boards). boardPreview sets this for the length of one drawing;
+     everything else on the hub keeps the classic ten. */
+  var previewCols = 10;
   function squareCenter(n) {
-    if (n <= 0) return { x: 50, y: 962 };
-    var rc = C.squareToRowCol(n);
-    return { x: rc.col * 100 + 50, y: (9 - rc.row) * 100 + 50 };
+    var tile = 1000 / previewCols;
+    if (n <= 0) return { x: tile / 2, y: 1000 - tile * 0.38 };
+    var rc = C.squareToRowCol(n, previewCols);
+    return { x: rc.col * tile + tile / 2, y: (previewCols - 1 - rc.row) * tile + tile / 2 };
   }
 
   /* ======================================================================
@@ -964,32 +970,38 @@
      and the card's text carries the honest numbers instead. */
   var previewCounter = 0;
   function boardPreview(board) {
-    var th = THEMES[board.id];
+    var th = THEMES[board.themeId || board.id] || THEMES.sinharaja;
+    var cols = board.columns || (board.size === 36 ? 6 : board.size === 121 ? 11 : 10);
+    var tile = 1000 / cols, finish = board.size || 100;
+    previewCols = cols;
     var id = "pv" + (++previewCounter) + board.id;
     var svg = el("svg", { viewBox: "0 0 1000 1000", "aria-hidden": "true", focusable: "false" });
     var defs = el("defs", null, svg);
     var grad = el("linearGradient", { id: id + "sky", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
     el("stop", { offset: "0", "stop-color": th.sky[0] }, grad);
     el("stop", { offset: "1", "stop-color": th.sky[1] }, grad);
-    var pat = el("pattern", { id: id + "tiles", width: 200, height: 200, patternUnits: "userSpaceOnUse" }, defs);
+    var pat = el("pattern", { id: id + "tiles", width: tile * 2, height: tile * 2, patternUnits: "userSpaceOnUse" }, defs);
     /* Rounded, gapped tiles like the game's CSS grid, in the same phase:
        the top-left square (row 9, col 0) is the alt colour there too. */
-    [[0, 0, 1], [100, 0, 0], [0, 100, 0], [100, 100, 1]].forEach(function (t) {
-      el("rect", { x: t[0] + 3, y: t[1] + 3, width: 94, height: 94, rx: 15, fill: th.tile[t[2]] }, pat);
+    [[0, 0, 1], [tile, 0, 0], [0, tile, 0], [tile, tile, 1]].forEach(function (t) {
+      el("rect", { x: t[0] + 3, y: t[1] + 3, width: tile - 6, height: tile - 6, rx: 15, fill: th.tile[t[2]] }, pat);
     });
     el("rect", { width: 1000, height: 1000, fill: "url(#" + id + "sky)" }, svg);
     var sc = el("g", null, svg);
     sc.innerHTML = SCENERY[th.scenery](th);
     el("rect", { width: 1000, height: 1000, fill: "url(#" + id + "tiles)" }, svg);
-    /* The gold square, top left, with the game's own star. */
-    el("rect", { x: 3, y: 3, width: 94, height: 94, rx: 15, fill: "#e9b93f",
+    /* The gold finish square — top left on a ten, elsewhere when the
+       board isn't one — with the game's own star. */
+    var fc = squareCenter(finish);
+    el("rect", { x: fc.x - tile / 2 + 3, y: fc.y - tile / 2 + 3, width: tile - 6, height: tile - 6, rx: 15, fill: "#e9b93f",
                  stroke: "rgba(122,79,8,.55)", "stroke-width": 3 }, svg);
-    var star = el("g", { transform: "translate(18 14) scale(1.34)", color: "#8a5f10" }, svg);
+    var star = el("g", { transform: "translate(" + (fc.x - tile * 0.32) + " " + (fc.y - tile * 0.36) + ") scale(" + (tile / 100 * 1.34) + ")", color: "#8a5f10" }, svg);
     star.innerHTML = ICONS.star.replace(/^<svg[^>]*>|<\/svg>$/g, "");
     Object.keys(board.specials).forEach(function (n) {
       var c = squareCenter(Number(n));
       /* Bottom-right badge, game colours: again/miss/swap. */
       var badge = { again: ["#dff0e2", "#2e6b45"], miss: ["#e2e4f5", "#4a4d8a"], swap: ["#fbe3d3", "#a44d1c"] }[board.specials[n]];
+      if (!badge || !ICONS[board.specials[n]]) return;
       el("circle", { cx: c.x + 25, cy: c.y + 25, r: 24, fill: badge[0],
                      stroke: badge[1], "stroke-width": 3.4 }, svg);
       var g = el("g", { transform: "translate(" + (c.x + 25 - 17) + " " + (c.y + 25 - 17) + ") scale(0.708)" }, svg);
@@ -997,6 +1009,14 @@
     });
     var ladderLayer = el("g", { "class": "ladders" }, svg);
     var snakeLayer = el("g", { "class": "snakes" }, svg);
+    if (board.fog) {
+      /* Mist keeps its secrets on the hub too: a wash, not a map. */
+      el("rect", { width: 1000, height: 1000, fill: "rgba(205,220,222,.82)" }, svg);
+      var q = el("text", { x: 500, y: 560, "text-anchor": "middle", "font-size": 260, fill: "#33565e", "font-family": "Georgia, serif" }, svg);
+      q.textContent = "?";
+      previewCols = 10;
+      return svg;
+    }
     Object.keys(board.ladders).forEach(function (foot) {
       buildLadder(Number(foot), board.ladders[foot], th.ladder, ladderLayer);
     });
@@ -1006,6 +1026,7 @@
         var art = buildSnake(head, board.snakes[head], th.snakes[i % th.snakes.length], i, snakeLayer);
         art.group.classList.add("awake");   /* eyes open for the postcard */
       });
+    previewCols = 10;
     return svg;
   }
 

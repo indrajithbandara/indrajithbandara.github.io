@@ -330,7 +330,7 @@
       chooseBoardNote: "The boards get genuinely harder as you go. We simulated thousands of games on each one to make sure of it — the number on every card is the average rolls a lone player needs to finish.",
       rules: "The rules, honestly stated",
       fairTitle: "A fair die, and we can prove it",
-      fairBody: "Both players roll exactly the same die. The game draws it from your browser's cryptographic random source (crypto.getRandomValues), and it throws away the handful of values that would quietly bias faces 1 to 4, so every face is equally likely. The Site Agent gets no better rolls, no peek at what's coming and no say in the matter at all — it plays the number it was given, same as you. The rules engine is a separate, tested file (core.js), so anyone can read it and check.",
+      fairBody: "Both players roll exactly the same die. The game draws it from your browser's cryptographic random source (crypto.getRandomValues), and it throws away the handful of values that would quietly bias faces 1 to 4, so every face is equally likely. The Site Agent gets no better rolls, no peek at what's coming and no say in the matter at all — it plays the number it was given, same as you. The rules engine is a separate, tested file (core.js), so anyone can read it and check. Daily and link games deliberately use seeded dice instead, because everyone must get the same rolls; the page labels those modes, the seed is committed to before play, and the Site Agent still cannot see what is coming.",
       footerNote: "Built by H. M. Indrajith Bandara. No tracking, no network requests — your scoreboard never leaves this browser.",
       gameOver: "Game over", playAgain: "Play again", nextBoard: "Next board",
       share: "Share result", copy: "Copy", copied: "Copied — go and gloat.",
@@ -356,7 +356,7 @@
       avgNote: "average for a lone player",
       morning: "Morning in Colombo", day: "Daytime in Colombo",
       evening: "Evening in Colombo", night: "Night in Colombo",
-      boardDesc: "{board}, a 10 by 10 Snakes and Ladders board. Snakes run from {snakes}. Ladders climb from {ladders}. {specials} {positions}",
+      boardDesc: "{board}, a {cols} by {cols} Snakes and Ladders board. Snakes run from {snakes}. Ladders climb from {ladders}. {specials} {positions}",
       boardDescSpecials: "Special squares: {list}.",
       boardDescClassic: "Special squares are switched off, so this is the classic game.",
       specialAgainName: "roll again", specialMissName: "miss a turn", specialSwapName: "swap places",
@@ -364,8 +364,8 @@
       aRolled: "{name} rolled {die}.",
       aMoved: "{name} moved from {from} to {to}.",
       aEntered: "{name} came onto the board at {to}.",
-      aBounced: "Too many! {name} hit 100 and bounced back to {to}.",
-      aSnake: "A snake swallowed {name} on {from} and spat them out, dizzy, on {to}.",
+      aBounced: "Too many! {name} hit {size} and bounced back to {to}.",
+      aSnake: "{snake} swallowed {name} on {from} and spat them out, dizzy, on {to}.",
       aLadder: "{name} climbed a ladder from {from} to {to}.",
       aAgain: "Square {at} says roll again.",
       aMissSquare: "Square {at} is a siesta. {name} will miss the next turn.",
@@ -374,7 +374,7 @@
       aSix: "A six! {name} rolls again.",
       aForfeit: "Three sixes in one turn! The whole turn is cancelled and {name} goes back to {to}.",
       aMissTurn: "{name} is still asleep and misses this turn.",
-      aWin: "{name} landed exactly on 100 and wins the game!",
+      aWin: "{name} reached {size} and wins the game!",
       aNewGame: "New game on {board}. {name} goes first.",
       winTitleHuman: "You beat the Site Agent!",
       winTitleAgent: "The Site Agent takes this one",
@@ -388,10 +388,18 @@
       countLaddersMetOne: "1 ladder", countLaddersMetMany: "{n} ladders",
       countSnakesOne: "1 snake", countSnakesMany: "{n} snakes",
       countLaddersOne: "1 ladder", countLaddersMany: "{n} ladders",
-      winDetail: "{name} reached 100 on {board} in {rolls}, meeting {snakesMet} and {laddersMet} on the way.",
+      winDetail: "{name} reached {size} on {board} in {rolls}, meeting {snakesMet} and {laddersMet} on the way.",
       shareTextHuman: "I beat the Site Agent at Snakes and Ladders on {board} in {rolls} — {snakes} swallowed me and I still got home first. 🐍",
       shareTextAgent: "The Site Agent beat me at Snakes and Ladders on {board} in {rolls}. The snake on the way down was very smug about it. 🐍",
       shareTextDuo: "{name} won our Snakes and Ladders game on {board} in {rolls}. {snakes}, {ladders}, one very smug winner. 🐍",
+      aRouter: "The router on {from} read the die ({die}, {parity}) and forwarded {name} to {to}. {teaching}",
+      aCurrent: "The river is {season}, so the current on {from} carried {name} to {to}.",
+      aCamp: "The station camp at {to} caught the slide — progress banked.",
+      fogHidden: "Mist hides the snakes and ladders nobody has triggered yet. Revealed so far: {list}.",
+      fogNone: "nothing yet", fogHint: "Something shivers in the mist within three squares ahead.",
+      differentShelf: "Different ways to play",
+      differentNote: "Not harder — different. A first board for small children, sixteen ladders, sixteen snakes, routers, station camps and mist. The classic ten above haven't moved an inch.",
+      squaresN: "{n} squares",
       langButton: "සිංහල"
     },
     si: {
@@ -413,7 +421,7 @@
       chooseBoardNote: "ඉස්සරහට යන්න යන්න පුවරු ඇත්තටම අමාරු වෙනවා. ඒක සහතික කරගන්න අපි හැම පුවරුවකම සෙල්ලම් දහස් ගාණක් අනුකරණය කළා — හැම කාඩ් එකකම තියෙන අංකය තමයි තනියම සෙල්ලම් කරන කෙනෙකුට ඉවර කරන්න යන සාමාන්‍ය වට ගාණ.",
       rules: "නීති ටික, අවංකවම",
       fairTitle: "සාධාරණ දාදු කැටයක් — ඒක ඔප්පු කරන්නත් පුළුවන්",
-      fairBody: "දෙන්නම දාන්නේ එකම දාදු කැටය. සෙල්ලම ඒක ගන්නේ ඔයාගේ බ්‍රවුසරයේ ගුප්ත ලේඛන සසම්භාවී මූලාශ්‍රයෙන් (crypto.getRandomValues), 1 ඉඳන් 4 දක්වා මුහුණුවලට හොරෙන් වාසියක් දෙන අගයන් ටිකත් ඒක විසි කරනවා. ඒ නිසා හැම මුහුණුවකටම එකම ඉඩ. Site Agent ට හොඳ අංක ලැබෙන්නේ නෑ, ඉස්සරහට එන දේ බලාගන්නත් බෑ, මේ ගැන එයාට කිසිම කියන්න දෙයක් නෑ — ලැබුණු අංකයම තමයි එයාත් සෙල්ලම් කරන්නේ, ඔයා වගේම. නීති එන්ජිම වෙනම පරීක්ෂා කරපු ගොනුවක් (core.js), ඒ නිසා ඕනම කෙනෙකුට ඒක කියවලා බලන්න පුළුවන්.",
+      fairBody: "දෙන්නම දාන්නේ එකම දාදු කැටය. සෙල්ලම ඒක ගන්නේ ඔයාගේ බ්‍රවුසරයේ ගුප්ත ලේඛන සසම්භාවී මූලාශ්‍රයෙන් (crypto.getRandomValues), 1 ඉඳන් 4 දක්වා මුහුණුවලට හොරෙන් වාසියක් දෙන අගයන් ටිකත් ඒක විසි කරනවා. ඒ නිසා හැම මුහුණුවකටම එකම ඉඩ. Site Agent ට හොඳ අංක ලැබෙන්නේ නෑ, ඉස්සරහට එන දේ බලාගන්නත් බෑ, මේ ගැන එයාට කිසිම කියන්න දෙයක් නෑ — ලැබුණු අංකයම තමයි එයාත් සෙල්ලම් කරන්නේ, ඔයා වගේම. නීති එන්ජිම වෙනම පරීක්ෂා කරපු ගොනුවක් (core.js), ඒ නිසා ඕනම කෙනෙකුට ඒක කියවලා බලන්න පුළුවන්. අද පුවරුවයි සබැඳි සෙල්ලමුයි හිතාමතාම seed එකකින් එන අංක පාවිච්චි කරනවා, මොකද හැමෝටම එකම අංක ලැබෙන්න ඕනි නිසා; පිටුව ඒ ආකාර ලේබල් කරනවා, සෙල්ලමට කලින් seed එකට කැපවෙනවා, Site Agent ට තාමත් ඉස්සරහට එන දේ පේන්නේ නෑ.",
       footerNote: "H. M. Indrajith Bandara හදපු සෙල්ලමක්. ලුහුබැඳීමක් නෑ, ජාල ඉල්ලීම් නෑ — ඔයාගේ ලකුණු පුවරුව මේ බ්‍රවුසරයෙන් එළියට යන්නේම නෑ.",
       gameOver: "සෙල්ලම ඉවරයි", playAgain: "ආයෙත් සෙල්ලම් කරන්න", nextBoard: "ඊළඟ පුවරුව",
       share: "ප්‍රතිඵලය බෙදාගන්න", copy: "පිටපත් කරන්න", copied: "පිටපත් කළා — ගිහින් පාරම්බාන්න.",
@@ -439,15 +447,15 @@
       avgNote: "තනියම සෙල්ලම් කරන කෙනෙකුට සාමාන්‍යය",
       morning: "කොළඹට උදේ", day: "කොළඹට දවාල",
       evening: "කොළඹට හැන්දෑව", night: "කොළඹට රෑ",
-      boardDesc: "{board}, 10ට 10 සර්පයෝ සහ ඉණිමං පුවරුවක්. සර්පයෝ යන්නේ {snakes} ඉඳන්. ඉණිමං නගින්නේ {ladders} ඉඳන්. {specials} {positions}",
+      boardDesc: "{board}, {cols}ට {cols} සර්පයෝ සහ ඉණිමං පුවරුවක්. සර්පයෝ යන්නේ {snakes} ඉඳන්. ඉණිමං නගින්නේ {ladders} ඉඳන්. {specials} {positions}",
       boardDescSpecials: "විශේෂ කොටු: {list}.",
       boardDescClassic: "විශේෂ කොටු අක්‍රිය කරලා, ඒ නිසා මේක සාම්ප්‍රදායික සෙල්ලම.",
       specialAgainName: "ආයෙත් දාන්න", specialMissName: "වටයක් මගහැරෙන්න", specialSwapName: "තැන් මාරු වෙන්න",
       aRolled: "{name} ට {die}ක් ආවා.",
       aMoved: "{name} {from} ඉඳන් {to}ට ගියා.",
       aEntered: "{name} {to} කොටුවෙන් පුවරුවට ආවා.",
-      aBounced: "වැඩියි! {name} 100ට ගිහින් {to}ටම ආපස්සට පැන්නා.",
-      aSnake: "{from} කොටුවේදී සර්පයෙක් {name} ව ගිලලා, කරකැවිල්ලත් එක්කම {to} කොටුවට කෙළ ගැහුවා.",
+      aBounced: "වැඩියි! {name} {size}ට ගිහින් {to}ටම ආපස්සට පැන්නා.",
+      aSnake: "{from} කොටුවේදී {snake} {name} ව ගිලලා, කරකැවිල්ලත් එක්කම {to} කොටුවට කෙළ ගැහුවා.",
       aLadder: "{name} {from} ඉඳන් {to}ට ඉණිමඟක් නැග්ගා.",
       aAgain: "{at} කොටුව කියන්නේ ආයෙත් දාන්න කියලා.",
       aMissSquare: "{at} කොටුව දවාල නිද්‍රාවක්. {name} ට ඊළඟ වටය මගහැරෙනවා.",
@@ -456,7 +464,7 @@
       aSix: "හයක්! {name} ආයෙත් දානවා.",
       aForfeit: "එක වටයක හය තුනක්! මුළු වටයම අවලංගුයි, {name} {to} කොටුවටම ආපස්සට යනවා.",
       aMissTurn: "{name} තාම නිදාගෙන, මේ වටය මගහැරෙනවා.",
-      aWin: "{name} හරියටම 100ට ඇවිත් සෙල්ලම දිනනවා!",
+      aWin: "{name} {size}ට ඇවිත් සෙල්ලම දිනනවා!",
       aNewGame: "{board} පුවරුවේ අලුත් සෙල්ලමක්. {name} මුලින්ම යනවා.",
       winTitleHuman: "ඔයා Site Agent ව පැරැද්දුවා!",
       winTitleAgent: "මේක Site Agent ගන්නවා",
@@ -470,10 +478,18 @@
       countLaddersMetOne: "ඉණිමඟකුයි", countLaddersMetMany: "ඉණිමං {n}කුයි",
       countSnakesOne: "සර්පයෙක්", countSnakesMany: "සර්පයෝ {n} දෙනෙක්",
       countLaddersOne: "ඉණිමඟක්", countLaddersMany: "ඉණිමං {n}ක්",
-      winDetail: "{name} {board} පුවරුවේ {rolls} 100ට ආවා, අතරමගදී {snakesMet} {laddersMet} හම්බවුණා.",
+      winDetail: "{name} {board} පුවරුවේ {rolls} {size}ට ආවා, අතරමගදී {snakesMet} {laddersMet} හම්බවුණා.",
       shareTextHuman: "මම {board} පුවරුවේ {rolls} Site Agent ව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා — {snakes} මාව ගිලලත් මම තමයි මුලින්ම ගෙදර ආවේ. 🐍",
       shareTextAgent: "{board} පුවරුවේ {rolls} Site Agent මාව සර්පයෝ සහ ඉණිමං සෙල්ලමෙන් පැරැද්දුවා. පල්ලෙහාට එනකොට හම්බවුණු සර්පයා ඒ ගැන හරිම ආඩම්බරෙන් හිටියා. 🐍",
       shareTextDuo: "{board} පුවරුවේ අපේ සර්පයෝ සහ ඉණිමං සෙල්ලම {rolls} {name} දින්නා. {snakes}, {ladders}, හරිම ආඩම්බර ජයග්‍රාහකයෙක්. 🐍",
+      aRouter: "{from} ඉන්න රවුටරය කැටය කියෙව්වා ({die}, {parity}), {name} ව {to}ට යැව්වා. {teaching}",
+      aCurrent: "ගඟ {season}, ඒ නිසා {from} දියවැල {name} ව {to}ට ගෙනිච්චා.",
+      aCamp: "{to} දුම්රිය ස්ථාන කඳවුර ලිස්සීම නැවැත්තුවා — ප්‍රගතිය රැඳුණා.",
+      fogHidden: "තාම කවුරුත් අහුවෙලා නැති සර්පයෝයි ඉණිමංයි මීදුම හංගනවා. මෙතෙක් හෙළිවුණු ඒවා: {list}.",
+      fogNone: "තාම මොකුත් නෑ", fogHint: "ඉස්සරහ කොටු තුනක් ඇතුළත මීදුමේ මොකක් හරි ගැහෙනවා.",
+      differentShelf: "සෙල්ලම් කරන්න වෙනස් ක්‍රම",
+      differentNote: "අමාරු නෙවේ — වෙනස්. පොඩි ළමයින්ට පළමු පුවරුවක්, ඉණිමං දහසයක්, සර්පයෝ දහසයක්, රවුටර, දුම්රිය ස්ථාන කඳවුරු සහ මීදුම. උඩ තියෙන සාම්ප්‍රදායික දහය අඟලක්වත් හෙලවුණේ නෑ.",
+      squaresN: "කොටු {n}ක්",
       langButton: "English"
     }
   };
@@ -589,7 +605,7 @@
   }
 
   var prefs = Object.assign({
-    lang: "en", sound: true, specials: true, speed: 1,
+    lang: "en", sound: false, specials: true, speed: 1,
     mode: "agent", tokens: ["elephant", "cat"], boardId: "sinharaja", theme: null
   }, store.prefs || {});
 
@@ -599,6 +615,28 @@
   var logEntries = [];
   var idleTimer = null;
   var lastShareText = "";
+  /* A session is a mode that isn't a preference: daily, link, replay,
+     tournament, custom or choice. null means the ordinary local game. */
+  var session = null;
+  var agentMemory = null;
+  function escapeHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function currentTokens(){return (session&&session.tokens)||prefs.tokens;}
+  function resetAgentMemory(){
+    if(!window.SnakesPersonality){agentMemory=null;return;}
+    var b=game&&store.score.boards[game.boardId];
+    agentMemory=window.SnakesPersonality.createMemory({
+      daily:!!(session&&session.kind==="daily"),
+      record:b&&b.games?("Human "+b.human+" — "+b.agent+" Site Agent"):null});
+  }
+  function canLocalRoll(){
+    if(!game||game.winner!==null)return false;
+    if(session){
+      if(session.kind==="replay")return false;
+      if(session.localPlayer!=null&&game.current!==session.localPlayer)return false;
+      if(session.locked)return false;
+    }
+    return !isAgentTurn();
+  }
 
   var reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   function reducedMotion() { return reducedQuery.matches; }
@@ -618,9 +656,15 @@
   }
   function boardName(board) { return prefs.lang === "si" ? board.nameSi : board.name; }
   function playerNames() {
+    if (session && session.names) return session.names.slice(0, game ? game.players.length : 2);
     return prefs.mode === "duo" ? ["Human 1", "Human 2"] : ["Human", "Site Agent"];
   }
-  function isAgentTurn() { return prefs.mode === "agent" && game && game.current === 1; }
+  function isAgentTurn() {
+    if (!game) return false;
+    if (session) return session.agentPlayer != null && game.current === session.agentPlayer;
+    return prefs.mode === "agent" && game.current === 1;
+  }
+  function agentPresent() { return session ? !!session.commentate : prefs.mode === "agent"; }
 
   /* ======================================================================
      Sound, all synthesised. No files, nothing before the first touch or
@@ -686,7 +730,7 @@
         tone(160, 0.1, { delay: 0.68, type: "triangle", gain: 0.12 });
       },
       step: function (i) { tone(420 + i * 46, 0.09, { type: "triangle", gain: 0.1 }); noise(0.03, { freq: 2600, gain: 0.05 }); },
-      hiss: function () { noise(0.55, { freq: 5200, q: 0.4, gain: 0.13, filter: "highpass" }); },
+      hiss: function (pitch) { noise(0.55, { freq: 5200 * (pitch || 1), q: 0.4, gain: 0.13, filter: "highpass" }); },
       gulp: function () {
         tone(340, 0.34, { slideTo: 82, type: "sine", gain: 0.34 });
         tone(170, 0.3, { delay: 0.05, slideTo: 60, type: "triangle", gain: 0.18 });
@@ -773,21 +817,23 @@
      ====================================================================== */
 
   function squareCenter(n) {
-    if (n <= 0) return { x: 50, y: 962 };
-    var rc = C.squareToRowCol(n);
-    return { x: rc.col * 100 + 50, y: (9 - rc.row) * 100 + 50 };
+    var board = currentBoard(), cols = board.columns || 10, tile = 1000 / cols;
+    if (n <= 0) return { x: tile/2, y: 1000 - tile/3 };
+    var rc = C.squareToRowCol(n, cols);
+    return { x: rc.col * tile + tile/2, y: (cols - 1 - rc.row) * tile + tile/2 };
   }
 
   /* Where a token actually stands, including shuffling aside when both
      players share a square and waiting at the gate before the first roll. */
   function tokenHome(player, positions) {
     var pos = positions[player];
-    if (pos <= 0) return { x: player === 0 ? 34 : 92, y: 966, scale: 0.72 };
+    var cols = currentBoard().columns || 10, unit = 10 / cols;
+    if (pos <= 0) return { x: (player === 0 ? 34 : 92) * unit, y: 966, scale: 0.72 * unit };
     var c = squareCenter(pos);
-    if (positions[1 - player] === pos) {
-      return { x: c.x + (player === 0 ? -25 : 25), y: c.y + (player === 0 ? -6 : 8), scale: 0.86 };
+    if (positions.length > 1 && positions[1 - player] === pos) {
+      return { x: c.x + (player === 0 ? -25 : 25) * unit, y: c.y + (player === 0 ? -6 : 8), scale: 0.86 * unit };
     }
-    return { x: c.x, y: c.y, scale: 1 };
+    return { x: c.x, y: c.y, scale: unit };
   }
 
   /* ======================================================================
@@ -1388,11 +1434,12 @@
 
   var tokenEls = [], tokenState = [], effectsLayer = null, tokenLayer = null;
 
-  function currentBoard() { return C.boardById(game ? game.boardId : prefs.boardId); }
-  function currentTheme() { return THEMES[currentBoard().id]; }
+  function currentBoard() { return (game && game.board) || C.boardById(game ? game.boardId : prefs.boardId); }
+  function themeFor(board) { return THEMES[board.themeId || board.id] || THEMES.sinharaja; }
+  function currentTheme() { return themeFor(currentBoard()); }
 
   function renderBoard() {
-    var board = currentBoard(), th = THEMES[board.id];
+    var board = currentBoard(), th = themeFor(board);
     var frame = $("board-frame");
     frame.style.setProperty("--frame-a", th.frame[0]);
     frame.style.setProperty("--frame-b", th.frame[1]);
@@ -1402,22 +1449,38 @@
     frame.style.setProperty("--tile-a", th.tile[0]);
     frame.style.setProperty("--tile-b", th.tile[1]);
     frame.style.setProperty("--board-ink", th.ink);
-    $("board").classList.toggle("specials-off", !prefs.specials);
+    $("board").classList.toggle("specials-off", game ? !game.specials : !prefs.specials);
     $("board-name").textContent = boardName(board);
-    $("board-mood").textContent = prefs.lang === "si" ? th.moodSi : th.mood;
+    $("board-mood").textContent = prefs.lang === "si" ? (board.moodSi || th.moodSi) : (board.mood || th.mood);
     $("scenery").innerHTML = scenerySVG(th);
 
     var squares = $("squares");
     squares.innerHTML = "";
-    for (var row = 9; row >= 0; row--) {
-      for (var col = 0; col < 10; col++) {
-        var n = row % 2 === 0 ? row * 10 + col + 1 : row * 10 + (10 - col);
+    var cols = board.columns || 10, size = C.boardSize(board);
+    squares.style.gridTemplateColumns = "repeat(" + cols + ",1fr)";
+    squares.style.gridTemplateRows = "repeat(" + cols + ",1fr)";
+    squares.className = "squares cols-" + cols;
+    /* Fog hints: a static mist mark (not motion alone) within the hint
+       radius behind an unrevealed head. */
+    var hintSquares = {};
+    if (board.fog && game) Object.keys(board.snakes).map(Number).forEach(function(head){
+      if ((game.revealed||[]).indexOf("snake:"+head)>=0) return;
+      if (game.players.some(function(p){return head-p.pos>0 && head-p.pos<=board.fog.hintRadius;})) hintSquares[head]=true;
+    });
+    for (var row = cols-1; row >= 0; row--) {
+      for (var col = 0; col < cols; col++) {
+        var n = row % 2 === 0 ? row * cols + col + 1 : row * cols + (cols - col);
         var sq = document.createElement("div");
         sq.className = "square" + ((row + col) % 2 ? " alt" : "") +
-          (n === 100 ? " goal" : "") + (n === 1 ? " start" : "");
+          (n === size ? " goal" : "") + (n === 1 ? " start" : "") +
+          ((board.checkpoints||[]).indexOf(n)>=0 ? " camp" : "") +
+          (hintSquares[n] ? " mist-hint" : "") +
+          (board.routers && board.routers[n] ? " router-square" : "");
         if (board.specials[n]) sq.dataset.special = board.specials[n];
         sq.innerHTML = '<div class="tile"></div><span class="num">' + n + "</span>" +
-          (n === 100 ? '<span class="goal-star">' + ICONS.star + "</span>" : "") +
+          (n === size ? '<span class="goal-star">' + ICONS.star + "</span>" : "") +
+          ((board.checkpoints||[]).indexOf(n)>=0 ? '<span class="camp-mark" aria-hidden="true">⌂</span>' : "") +
+          (hintSquares[n] ? '<span class="mist-mark" aria-hidden="true">≈</span>' : "") +
           (board.specials[n]
             ? '<span class="special-badge" title="' + t("special" + board.specials[n][0].toUpperCase() + board.specials[n].slice(1) + "Name") + '">' + ICONS[board.specials[n]] + "</span>"
             : "");
@@ -1433,14 +1496,38 @@
     tokenLayer = el("g", { "class": "tokens" }, overlay);
     effectsLayer = el("g", { "class": "effects" }, overlay);
 
+    var revealed = game ? (game.revealed||[]) : [];
+    function fogHidden(kind,n){return board.fog && revealed.indexOf(kind+":"+n)<0;}
     Object.keys(board.ladders).forEach(function (foot) {
+      if (fogHidden("ladder",foot)) return;
       ladderArt[foot] = buildLadder(Number(foot), board.ladders[foot], th.ladder, ladderLayer);
+    });
+    if (board.routers) Object.keys(board.routers).map(Number).forEach(function(r){
+      var c=squareCenter(r);
+      ["odd","even"].forEach(function(k,i){
+        var d=squareCenter(board.routers[r][k]);
+        el("path",{d:"M"+c.x+" "+c.y+" Q"+((c.x+d.x)/2+(i?40:-40))+" "+((c.y+d.y)/2)+" "+d.x+" "+d.y,
+          fill:"none",stroke:i?"#14665c":"#c98a1b","stroke-width":5,"stroke-dasharray":"2 12","stroke-linecap":"round",opacity:.8},ladderLayer);
+        el("circle",{cx:d.x,cy:d.y,r:9,fill:i?"#14665c":"#c98a1b"},ladderLayer);
+      });
+      var g=el("g",{"class":"router-node"},snakeLayer);
+      el("circle",{cx:c.x,cy:c.y,r:34,fill:"#173a3a",stroke:"#4fc3b2","stroke-width":5},g);
+      el("circle",{cx:c.x,cy:c.y,r:10,fill:"#4fc3b2"},g);
+      [0,90,180,270].forEach(function(a){var rad=a*Math.PI/180;
+        el("path",{d:"M"+(c.x+Math.cos(rad)*14)+" "+(c.y+Math.sin(rad)*14)+" L"+(c.x+Math.cos(rad)*30)+" "+(c.y+Math.sin(rad)*30),stroke:"#4fc3b2","stroke-width":5,"stroke-linecap":"round"},g);});
+      var rt=el("title",{},g); rt.textContent=(board.routerLabels&&board.routerLabels[r])||("Router "+r);
     });
     /* Longest snakes first, so a big head never buries a small neighbour. */
     Object.keys(board.snakes).map(Number)
       .sort(function (a, b) { return (b - board.snakes[b]) - (a - board.snakes[a]); })
+      .filter(function(head){return !fogHidden("snake",head);})
       .forEach(function (head, i) {
         snakeArt[head] = buildSnake(head, board.snakes[head], th.snakes[i % th.snakes.length], i, snakeLayer);
+        var meta = C.snakeMeta(board, head);
+        snakeArt[head].meta = meta;
+        var title = el("title", {}, snakeArt[head].group);
+        title.textContent = (prefs.lang === "si" ? meta.nameSi : meta.name) + " · " +
+          C.TEMPERAMENTS[meta.temperament][prefs.lang === "si" ? "labelSi" : "label"] + " · " + head + " → " + board.snakes[head];
       });
 
     buildTokens();
@@ -1454,7 +1541,7 @@
       return Object.keys(map).map(Number).sort(function (a, b) { return a - b; })
         .map(function (k) { return k + " → " + map[k]; }).join(", ");
     }
-    var specials = prefs.specials
+    var specials = (game ? game.specials : prefs.specials)
       ? t("boardDescSpecials", {
           list: Object.keys(board.specials).map(Number).sort(function (a, b) { return a - b; }).map(function (k) {
             var kind = board.specials[k];
@@ -1466,20 +1553,27 @@
     var positions = game ? names.map(function (name, i) {
       return name + ": " + (game.players[i].pos ? t("onSquare", { n: game.players[i].pos }) : t("offBoard")) + ".";
     }).join(" ") : "";
+    if (board.fog) {
+      var rev=(game&&game.revealed)||[];
+      var hint = game && Object.keys(board.snakes).map(Number).some(function(head){
+        return rev.indexOf("snake:"+head)<0 && game.players.some(function(p){return head-p.pos>0&&head-p.pos<=board.fog.hintRadius;});});
+      $("board-desc").textContent = boardName(board)+". "+t("fogHidden",{list:rev.length?rev.join(", "):t("fogNone")})+" "+(hint?t("fogHint")+" ":"")+positions;
+      return;
+    }
     $("board-desc").textContent = t("boardDesc", {
-      board: boardName(board), snakes: pairs(board.snakes),
+      cols: board.columns||10, board: boardName(board), snakes: Object.keys(board.snakes).map(Number).sort(function(a,b){return a-b;}).map(function(h){var m=C.snakeMeta(board,h);return (prefs.lang==="si"?m.nameSi:m.name)+" "+h+" → "+board.snakes[h];}).join(", "),
       ladders: pairs(board.ladders), specials: specials, positions: positions
     });
   }
 
   function buildTokens() {
     tokenEls = []; tokenState = [];
-    [0, 1].forEach(function (player) {
+    (game ? game.players.map(function(_,i){return i;}) : [0,1]).forEach(function (player) {
       var g = el("g", { "class": "token", "data-player": player }, tokenLayer);
       var shadow = el("ellipse", { cx: 0, cy: 40, rx: 34, ry: 9, fill: "rgba(46,28,10,.32)" }, g);
       var body = el("g", { "class": "token-body" }, g);
       body.innerHTML = '<svg x="-47" y="-54" width="94" height="94" viewBox="0 0 100 100">' +
-        tokenMarkup(prefs.tokens[player], player) + "</svg>";
+        tokenMarkup(currentTokens()[player]||"elephant", player) + "</svg>";
       tokenEls.push({ group: g, body: body, shadow: shadow });
       tokenState.push({ x: 50, y: 950, scale: 1, lift: 0, rot: 0, opacity: 1, sx: 1, sy: 1 });
     });
@@ -1505,7 +1599,7 @@
 
   function snapTokens() {
     var positions = game.players.map(function (p) { return p.pos; });
-    [0, 1].forEach(function (player) {
+    game.players.forEach(function (_, player) {
       var home = tokenHome(player, positions);
       setToken(player, { x: home.x, y: home.y, scale: home.scale, lift: 0, rot: 0, opacity: 1, sx: 1, sy: 1 });
     });
@@ -1524,7 +1618,7 @@
       var art = snakeArt[head];
       if (art.group.classList.contains("eating")) return;
       var awake = game.players.some(function (p) {
-        return p.pos > 0 && head - p.pos > 0 && head - p.pos <= 6;
+        var wake = art.meta ? C.TEMPERAMENTS[art.meta.temperament].wake : 6; return p.pos > 0 && head - p.pos > 0 && head - p.pos <= wake;
       });
       art.group.classList.toggle("awake", awake);
     });
@@ -1644,7 +1738,7 @@
   var speechTimer = null;
   function say(text, holdMs) {
     var bubble = $("speech");
-    $("speech-avatar").innerHTML = tokenSVG(prefs.tokens[1], 1);
+    $("speech-avatar").innerHTML = tokenSVG(currentTokens()[1]||prefs.tokens[1], 1);
     $("speech-text").innerHTML = '<span class="who">Site Agent</span>' +
       text.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
     bubble.hidden = false;
@@ -1656,7 +1750,7 @@
     }, holdMs || 3400);
   }
   function agentSays(kind, chance) {
-    if (prefs.mode !== "agent") return;
+    if (!agentPresent()) return;
     if (chance !== undefined && Math.random() > chance) return;
     var pool = LINES[kind][prefs.lang] || LINES[kind].en;
     say(pool[Math.floor(Math.random() * pool.length)]);
@@ -1675,7 +1769,7 @@
   function renderLog() {
     var log = $("log");
     log.innerHTML = logEntries.map(function (e) {
-      return '<li><span class="log-token">' + tokenSVG(prefs.tokens[e.player], e.player) +
+      return '<li><span class="log-token">' + tokenSVG(currentTokens()[e.player]||"elephant", e.player) +
         "</span><span>" + e.text.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }) + "</span></li>";
     }).join("");
     $("log-empty").hidden = logEntries.length > 0;
@@ -1796,9 +1890,9 @@
         var last = i === path.length - 1;
         var dest = last ? tokenHome(player, positions) : squareCenter(square);
         if (!reducedMotion()) Sound.step(i);
-        if (bounced && square === 100 && !reducedMotion()) {
+        if (bounced && square === C.boardSize(currentBoard()) && !reducedMotion()) {
           Sound.bounce();
-          var c = squareCenter(100);
+          var c = squareCenter(C.boardSize(currentBoard()));
           ringEffect(c.x, c.y, "#e3ac3e");
         }
         return moveToken(player, { x: dest.x, y: dest.y, scale: dest.scale || 1 }, last ? 230 : 195,
@@ -1848,7 +1942,8 @@
     art.group.parentNode.appendChild(art.group);   /* this snake, front and centre */
     art.group.classList.add("awake", "eating");
     raiseToken(player);
-    Sound.hiss();
+    var temper = art.meta ? C.TEMPERAMENTS[art.meta.temperament] : {pace:1,hiss:1};
+    Sound.hiss(temper.hiss);
 
     var facing = art.facing();
     var startle = {
@@ -1902,10 +1997,13 @@
       })
       .then(function () {
         /* Down the body, peristalsis and all. */
-        var duration = clamp(620 + art.length * 0.95, 900, 1750);
+        var boardNow=currentBoard(), dest=positions[player];
+        var endT = dest>boardNow.snakes[head] ? Math.max(.25,Math.min(.92,(head-dest)/Math.max(1,head-boardNow.snakes[head]))) : 0.975;
+        art._endT=endT;
+        var duration = clamp((620 + art.length * 0.95 * endT) * temper.pace, 650, 2100);
         var lastPulse = -1;
         return tween(duration, function (e, x) {
-          var tt = lerp(0.015, 0.975, e);
+          var tt = lerp(0.015, art._endT||0.975, e);
           var pulse = 1 + Math.sin(x * Math.PI * 7) * 0.09;
           art.setBulge(tt, pulse * (tt > 0.93 ? 1 - (tt - 0.93) * 5 : 1));
           var p = art.pointAt(tt);
@@ -1923,7 +2021,7 @@
         art.setBulge(null);
         Sound.pop();
         var home = tokenHome(player, positions);
-        var tip = art.pointAt(1);
+        var tip = art.pointAt(art._endT||1);
         setToken(player, { x: tip.x, y: tip.y, scale: 0.42, opacity: 1, rot: 0 });
         sparkles(tip.x, tip.y, shade(art.base, 0.2));
         return moveToken(player, home, 460, { height: 96, ease: Ease.out });
@@ -1964,12 +2062,20 @@
       var name = names[ev.player];
       if (ev.type === "roll") parts.push(t("aRolled", { name: name, die: ev.die }));
       else if (ev.type === "move") {
-        if (ev.bounced) parts.push(t("aBounced", { name: name, to: ev.to }));
+        if (ev.bounced) parts.push(t("aBounced", { name: name, to: ev.to, size: C.boardSize(currentBoard()) }));
         else if (ev.from === 0) parts.push(t("aEntered", { name: name, to: ev.to }));
         else parts.push(t("aMoved", { name: name, from: ev.from, to: ev.to }));
       }
-      else if (ev.type === "snake") parts.push(t("aSnake", { name: name, from: ev.from, to: ev.to }));
-      else if (ev.type === "ladder") parts.push(t("aLadder", { name: name, from: ev.from, to: ev.to }));
+      else if (ev.type === "snake") { var sm=C.snakeMeta(currentBoard(),ev.from); parts.push(t("aSnake", { snake: prefs.lang==="si"?sm.nameSi:sm.name, name: name, from: ev.from, to: ev.to }));
+        if(sm.teaching)parts.push(prefs.lang==="si"?sm.teachingSi:sm.teaching);
+        if(ev.caught)parts.push(t("aCamp",{to:ev.to})); }
+      else if (ev.type === "ladder") { parts.push(t("aLadder", { name: name, from: ev.from, to: ev.to }));
+        var ll=currentBoard().ladderLabels&&currentBoard().ladderLabels[ev.from];
+        if(ll&&typeof ll==="object")parts.push((prefs.lang==="si"?ll.labelSi:ll.label)+". "+(prefs.lang==="si"?ll.teachingSi:ll.teaching)); }
+      else if (ev.type === "router") parts.push(t("aRouter",{name:name,from:ev.from,to:ev.to,die:ev.die,
+        parity:prefs.lang==="si"?(ev.parity==="odd"?"ඔත්තේ":"ඉරට්ටේ"):ev.parity,
+        teaching:(currentBoard().routerLabels&&currentBoard().routerLabels[ev.from])||""}));
+      else if (ev.type === "current") parts.push(t("aCurrent",{name:name,from:ev.from,to:ev.to,season:ev.season}));
       else if (ev.type === "special") {
         if (ev.kind === "again") parts.push(t("aAgain", { at: ev.at }));
         else if (ev.kind === "miss") parts.push(t("aMissSquare", { name: name, at: ev.at }));
@@ -1982,7 +2088,7 @@
         parts.push(t("aForfeit", { name: name, to: mine ? mine.to : 0 }));
       }
       else if (ev.type === "missTurn") parts.push(t("aMissTurn", { name: name }));
-      else if (ev.type === "win") parts.push(t("aWin", { name: name }));
+      else if (ev.type === "win") parts.push(t("aWin", { name: name, size: C.boardSize(currentBoard()) }));
     });
     return parts;
   }
@@ -1999,15 +2105,21 @@
           updatePlayers(positions);
           return animatePath(ev.player, ev.path, positions, ev.bounced);
         });
-      } else if (ev.type === "snake") {
+      } else if (ev.type === "snake" || ev.type === "ladder") {
         chain = chain.then(function () {
+          if (currentBoard().fog && ((ev.type==="snake"&&!snakeArt[ev.from])||(ev.type==="ladder"&&!ladderArt[ev.from]))) {
+            var keep=positions.slice(); renderBoard();
+            game.players.forEach(function(_,i){var h=tokenHome(i,keep);setToken(i,{x:h.x,y:h.y,scale:h.scale,opacity:1});});
+          }
           positions[ev.player] = ev.to;
-          return animateSwallow(ev.player, ev.from, positions);
+          return ev.type==="snake" ? animateSwallow(ev.player, ev.from, positions) : animateLadder(ev.player, ev.from, positions);
         }).then(function () { updatePlayers(positions); });
-      } else if (ev.type === "ladder") {
+      } else if (ev.type === "router" || ev.type === "current") {
         chain = chain.then(function () {
-          positions[ev.player] = ev.to;
-          return animateLadder(ev.player, ev.from, positions);
+          positions[ev.player]=ev.to;
+          var c=squareCenter(ev.from); Sound.chime(); ringEffect(c.x,c.y,"#14665c");
+          if (reducedMotion()) { snapToHome(ev.player,positions); return Promise.resolve(); }
+          return pause(280).then(function(){return moveToken(ev.player,tokenHome(ev.player,positions),620,{height:90,ease:Ease.inOut});});
         }).then(function () { updatePlayers(positions); });
       } else if (ev.type === "special") {
         chain = chain.then(function () {
@@ -2054,8 +2166,20 @@
   }
 
   /* The Site Agent comments on what just happened — sometimes. */
-  function commentOn(events) {
-    if (prefs.mode !== "agent") return;
+  function commentOn(events, beforePositions) {
+    if (!agentPresent()) return;
+    if (agentMemory && window.SnakesPersonality && beforePositions) {
+      var choice = window.SnakesPersonality.choose(agentMemory, events, beforePositions,
+        game.players.map(function(p){return p.pos;}),
+        function(head){return C.snakeMeta(currentBoard(),head);});
+      if (choice) {
+        say(window.SnakesPersonality.render(choice, prefs.lang, function(temp,lang){
+          var x=C.TEMPERAMENTS[temp]||C.TEMPERAMENTS.patient; return lang==="si"?x.labelSi:x.label;
+        }));
+        return;
+      }
+      if (session && session.kind === "daily") return; /* daily commentary is memory-led only */
+    }
     var has = function (type, player) {
       return events.some(function (e) { return e.type === type && (player === undefined || e.player === player); });
     };
@@ -2070,13 +2194,14 @@
     if (has("ladder", 1)) return agentSays("ladderSelf", 0.55);
     if (has("ladder", 0)) return agentSays("ladderHuman", 0.55);
     if (game && game.winner === null) {
-      if (game.players[1].pos >= 91 && move && move.player === 1) return agentSays("nearWinSelf", 0.7);
-      if (game.players[0].pos >= 91 && move && move.player === 0) return agentSays("nearWinHuman", 0.7);
+      if (game.players[1] && game.players[1].pos >= C.boardSize(currentBoard())-9 && move && move.player === 1) return agentSays("nearWinSelf", 0.7);
+      if (game.players[0].pos >= C.boardSize(currentBoard())-9 && move && move.player === 0) return agentSays("nearWinHuman", 0.7);
     }
     agentSays("idle", 0.045);
   }
 
   function persistGame() {
+    if (session) { store.prefs = prefs; saveStore(); return; }
     store.saved = (game && game.winner === null && game.totalRolls > 0)
       ? { state: game, mode: prefs.mode, tokens: prefs.tokens.slice(), log: logEntries.slice(0, 24), at: Date.now() }
       : null;
@@ -2086,11 +2211,30 @@
 
   function doRoll(forcedDie) {
     if (busy || !game || game.winner !== null) return Promise.resolve();
+    if (!forcedDie && session && session.kind !== "replay" && session.localPlayer != null && game.current !== session.localPlayer) return Promise.resolve();
+    if (!forcedDie && session && session.dicePairs) {
+      var pair = session.dicePairs[game.totalRolls];
+      if (!pair) { updateControls(); return Promise.resolve(); }
+      return window.SnakesModes.chooseDie(pair, C.choiceOptions(game, pair)).then(function(die){
+        return die ? doRoll(die) : Promise.resolve();
+      });
+    }
+    if (!forcedDie && game.rules === "choice") {
+      var dice = [C.rollDie(), C.rollDie()];
+      if (isAgentTurn()) return doRoll(C.bestChoice(game, dice));
+      if (window.SnakesModes && window.SnakesModes.chooseDie) {
+        return window.SnakesModes.chooseDie(dice, C.choiceOptions(game, dice)).then(function(die){
+          return die ? doRoll(die) : Promise.resolve();
+        });
+      }
+      return doRoll(dice[0]);
+    }
     busy = true; hurry = false;
     clearTimeout(idleTimer);
     updateControls();
-    var die = forcedDie || C.rollDie();
+    var die = forcedDie || (session && session.dice ? session.dice() : C.rollDie());
     var positions = game.players.map(function (p) { return p.pos; });
+    var positionsBefore = positions.slice();
     var roller = game.current;
 
     return throwDice(die).then(function () {
@@ -2099,6 +2243,7 @@
       var names = playerNames();
       var sentences = describeEvents(result.events, names);
       return animateEvents(result.events, positions).then(function () {
+        if (currentBoard().fog) renderBoard();
         snapTokens();
         updatePlayers();
         updateSnakeMoods();
@@ -2107,12 +2252,13 @@
         var text = sentences.join(" ");
         addLog(roller, text);
         announce(text + " " + statusText());
-        commentOn(result.events);
+        commentOn(result.events, positionsBefore);
         persistGame();
         busy = false; hurry = false;
         updateControls();
+        if (session && session.onRoll) session.onRoll(result.events);
         if (game.winner !== null) { finishGame(); return; }
-        scheduleAgent();
+        if (!(session && session.suppressAgent)) scheduleAgent();
         scheduleIdle();
       });
     });
@@ -2130,7 +2276,7 @@
 
   function scheduleIdle() {
     clearTimeout(idleTimer);
-    if (prefs.mode !== "agent") return;
+    if (!agentPresent()) return;
     idleTimer = setTimeout(function () {
       if (!busy && game && game.winner === null && game.totalRolls > 2) agentSays("idle", 0.75);
     }, 26000);
@@ -2148,7 +2294,10 @@
     /* Scoreboard: the Human-vs-Agent rivalry is the headline, two-human
        games get their own count so they don't muddy it. */
     var entry = store.score.boards[board.id] || { games: 0, human: 0, agent: 0 };
-    if (prefs.mode === "duo") {
+    var sessionResult = session && session.onFinish ? session.onFinish() : null;
+    if (session && !session.score) {
+      /* daily/link/replay/tournament keep their own records */
+    } else if (prefs.mode === "duo" && !session) {
       store.score.duo += 1;
     } else {
       store.score.games += 1;
@@ -2157,28 +2306,30 @@
       else { store.score.agent += 1; entry.agent += 1; }
       store.score.boards[board.id] = entry;
     }
-    store.saved = null;
+    if (!session) store.saved = null;
     saveStore();
     renderScoreboard();
+    if (session && session.suppressWin) { updatePlayers(); updateControls(); return; }
 
-    $("win-title").textContent = prefs.mode === "duo"
+    $("win-title").textContent = (sessionResult && sessionResult.title) || (session || prefs.mode === "duo"
       ? t("winTitleDuo", { name: names[winner] })
-      : t(winner === 0 ? "winTitleHuman" : "winTitleAgent");
+      : t(winner === 0 ? "winTitleHuman" : "winTitleAgent"));
     var counts = {
-      name: names[winner], board: boardName(board),
+      name: names[winner], board: boardName(board), size: C.boardSize(board),
       rolls: counted("Rolls", p.rolls),
       snakesMet: counted("SnakesMet", p.snakes),
       laddersMet: counted("LaddersMet", p.ladders),
       snakes: counted("Snakes", p.snakes),
       ladders: counted("Ladders", p.ladders)
     };
-    $("win-detail").textContent = t("winDetail", counts);
-    lastShareText = t(prefs.mode === "duo" ? "shareTextDuo" : winner === 0 ? "shareTextHuman" : "shareTextAgent", counts);
+    $("win-detail").textContent = (sessionResult && sessionResult.detail) || t("winDetail", counts);
+    lastShareText = (sessionResult && sessionResult.share) || t((session || prefs.mode === "duo") ? "shareTextDuo" : winner === 0 ? "shareTextHuman" : "shareTextAgent", counts);
+    if (window.SnakesModes) window.SnakesModes.rememberReplay();
     $("win-share-preview").textContent = lastShareText;
     $("win-copied").textContent = "";
     $("win-share").hidden = !navigator.share;
     var idx = C.BOARDS.findIndex(function (b) { return b.id === board.id; });
-    $("win-next").hidden = idx >= C.BOARDS.length - 1;
+    $("win-next").hidden = !!session || idx < 0 || idx >= C.BOARDS.length - 1;
     setTimeout(function () {
       $("win-banner").hidden = false;
       $("win-again").focus({ preventScroll: true });
@@ -2189,6 +2340,8 @@
 
   function newGame(boardId, options) {
     options = options || {};
+    session = null;
+    if (window.SnakesModes) window.SnakesModes.sessionChanged();
     prefs.boardId = boardId || prefs.boardId;
     game = C.createGame({ boardId: prefs.boardId, specials: prefs.specials });
     logEntries = [];
@@ -2203,11 +2356,40 @@
     updateTension();
     persistGame();
     announce(t("aNewGame", { board: boardName(currentBoard()), name: playerNames()[0] }));
+    resetAgentMemory();
     if (!options.quiet) agentSays("start", 0.8);
   }
 
+  /* The small explicit interface modes.js talks through. It can start a
+     session or show a state; it cannot reach into animation internals. */
+  function startSession(opts) {
+    session = opts;
+    game = opts.state || C.createGame({ board: opts.board, boardId: opts.boardId,
+      playerCount: opts.playerCount || 2, specials: opts.specials !== false, rules: opts.rules });
+    if (game.board && C.findBoard(game.boardId) && !opts.board) prefs.boardId = game.boardId;
+    logEntries = opts.log || [];
+    busy = false; hurry = false;
+    $("win-banner").hidden = true; $("speech").hidden = true; $("resume-banner").hidden = true;
+    renderBoard(); renderLog(); renderPicker(); updatePlayers(); updateControls(); updateTension();
+    resetAgentMemory();
+    if (window.SnakesModes) window.SnakesModes.sessionChanged();
+    announce((opts.announce || statusText()));
+    if (opts.scroll !== false) $("board-frame").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+    if (isAgentTurn() && !opts.suppressAgent) scheduleAgent();
+  }
+  function showState(state) {
+    game = state; busy = false;
+    $("win-banner").hidden = true;
+    renderBoard(); updatePlayers(); updateControls(); updateTension(); describeBoard();
+  }
+  function playRolls(rolls) {
+    var chain = Promise.resolve();
+    (rolls || []).forEach(function(die){ chain = chain.then(function(){ return doRoll(die); }); });
+    return chain;
+  }
+
   function updateTension() {
-    var tense = game && game.winner === null && game.players.some(function (p) { return p.pos >= 91; });
+    var tense = game && game.winner === null && game.players.some(function (p) { return p.pos >= C.boardSize(currentBoard())-9; });
     $("board-frame").classList.toggle("tense", !!tense);
     Sound.heartbeat(!!tense && prefs.sound);
   }
@@ -2224,23 +2406,24 @@
     if (isAgentTurn()) return t("agentTurn");
     if (game.totalRolls === 0) return t("waitingStart", { name: names[game.current] });
     if (game.sixesInTurn > 0) return t("extraTurn", { name: names[game.current] });
-    return prefs.mode === "agent"
+    if (session && session.status) { var custom=session.status(); if(custom) return custom; }
+    return (!session && prefs.mode === "agent") || (session && session.localPlayer === game.current)
       ? t("yourTurn", { name: names[game.current] })
       : t("turnOf", { name: names[game.current] });
   }
 
   function updatePlayers(positions) {
     var names = playerNames();
-    $("player-strip").innerHTML = [0, 1].map(function (i) {
+    $("player-strip").innerHTML = game.players.map(function (_, i) {
       var pos = positions ? positions[i] : game.players[i].pos;
       var flag = game.winner === i ? t("winnerFlag")
         : game.players[i].skip > 0 ? t("sleepingFlag")
         : game.current === i && game.winner === null ? t("turnFlag") : "";
-      var where = pos === 100 ? t("finished") : pos ? t("onSquare", { n: pos }) : t("offBoard");
+      var where = pos === C.boardSize(currentBoard()) ? t("finished") : pos ? t("onSquare", { n: pos }) : t("offBoard");
       return '<div class="player-card' + (game.current === i && game.winner === null ? " active" : "") +
         (game.winner === i ? " winner" : "") + '">' +
-        '<span class="player-token">' + tokenSVG(prefs.tokens[i], i) + "</span>" +
-        '<span class="player-meta"><p class="player-name">' + names[i] + "</p>" +
+        '<span class="player-token">' + tokenSVG(currentTokens()[i]||"elephant", i) + "</span>" +
+        '<span class="player-meta"><p class="player-name">' + escapeHtml(names[i]) + "</p>" +
         '<p class="player-where">' + where + "</p></span>" +
         (flag ? '<span class="player-flag">' + flag + "</span>" : "") + "</div>";
     }).join("");
@@ -2249,7 +2432,7 @@
   function updateControls() {
     $("status").textContent = statusText();
     var roll = $("roll");
-    roll.disabled = busy || !game || game.winner !== null || isAgentTurn();
+    roll.disabled = busy || !canLocalRoll();
     roll.querySelector("span").textContent =
       game && game.sixesInTurn > 0 && !isAgentTurn() ? t("rollAgainBtn") : t("roll");
     var sound = $("sound-toggle");
@@ -2322,6 +2505,20 @@
           '<span class="board-card-meta"><span>' + t("boardSnakes", { s: Object.keys(board.snakes).length, l: Object.keys(board.ladders).length }) + "</span></span>" +
         "</span></button>";
     }).join("");
+    var shelf=$("different-picker");
+    if (shelf) {
+      shelf.innerHTML = C.NEW_BOARDS.map(function(board){
+        var th=themeFor(board);
+        return '<button type="button" class="board-card different-card" data-board="'+board.id+'" aria-pressed="'+String(game&&game.boardId===board.id)+'">'
+          +'<span class="mini different-mini" style="background:linear-gradient(160deg,'+th.sky[0]+','+th.sky[1]+')">'
+          +'<span class="different-badge">'+t("squaresN",{n:C.boardSize(board)})+'</span>'
+          +'<span class="different-art" aria-hidden="true">'+(board.routers?"◉—◉—◉":board.checkpoints?"⌂ · ⌂ · ⌂":board.fog?"≈ ≈ ≈":board.id==="first-race"?"1 → 36":Object.keys(board.snakes).length>10?"🐍 ×16":"🪜 ×16")+'</span></span>'
+          +'<span class="board-card-body"><span class="board-card-name">'+escapeHtml(boardName(board))+'</span>'
+          +'<span class="board-card-mood">'+escapeHtml(prefs.lang==="si"?board.moodSi:board.mood)+'</span>'
+          +'<span class="board-card-meta"><span>'+t("boardMeta",{avg:board.avg})+'</span><span>'+t("boardSnakes",{s:Object.keys(board.snakes).length,l:Object.keys(board.ladders).length})+'</span></span>'
+          +'</span></button>';
+      }).join("");
+    }
     document.querySelectorAll(".board-card").forEach(function (card) {
       card.addEventListener("click", function () {
         var id = card.dataset.board;
@@ -2403,6 +2600,7 @@
     renderPicker(); renderTokenPickers(); renderRules(); renderScoreboard(); renderLog();
     if (game) { updatePlayers(); describeBoard(); }
     updateControls(); updateTimeOfDay();
+    document.dispatchEvent(new CustomEvent("snakes:language", {detail:{lang:prefs.lang}}));
   }
 
   /* -------------------------------- wiring ------------------------------ */
@@ -2428,7 +2626,8 @@
     $("new-game").addEventListener("click", function () {
       if (busy) return;
       if (game.totalRolls > 0 && game.winner === null && !confirm(t("newGameConfirm"))) return;
-      newGame(game.boardId);
+      if (session && window.SnakesModes && window.SnakesModes.restartSession()) return;
+      newGame(C.findBoard(game.boardId) ? game.boardId : prefs.boardId);
     });
     $("sound-toggle").addEventListener("click", function () {
       prefs.sound = !prefs.sound;
@@ -2451,7 +2650,7 @@
         prefs.mode = btn.dataset.mode;
         store.prefs = prefs; saveStore();
         renderTokenPickers();
-        newGame(game.boardId);
+        newGame(C.findBoard(game.boardId)?game.boardId:prefs.boardId);
       });
     });
     document.querySelectorAll("#speed-group .seg").forEach(function (btn) {
@@ -2475,7 +2674,10 @@
       store.prefs = prefs; saveStore();
     });
 
-    $("win-again").addEventListener("click", function () { newGame(game.boardId); });
+    $("win-again").addEventListener("click", function () {
+      if (session && window.SnakesModes && window.SnakesModes.restartSession()) return;
+      newGame(C.findBoard(game.boardId) ? game.boardId : prefs.boardId);
+    });
     $("win-next").addEventListener("click", function () {
       var idx = C.BOARDS.findIndex(function (b) { return b.id === game.boardId; });
       newGame(C.BOARDS[Math.min(idx + 1, C.BOARDS.length - 1)].id);
@@ -2503,7 +2705,7 @@
       if (!saved) return;
       prefs.mode = saved.mode || prefs.mode;
       prefs.tokens = saved.tokens || prefs.tokens;
-      game = saved.state;
+      game = C.migrateState(saved.state); if(!game) return; session=null;
       prefs.boardId = game.boardId;
       prefs.specials = game.specials;
       logEntries = saved.log || [];
@@ -2524,7 +2726,8 @@
   function offerResume() {
     var saved = store.saved;
     if (!saved || !saved.state || saved.state.winner !== null || !saved.state.totalRolls) return false;
-    var board = C.boardById(saved.state.boardId);
+    var migrated=C.migrateState(saved.state); if(!migrated) return false; saved.state=migrated;
+    var board = migrated.board;
     var names = saved.mode === "duo" ? ["Human 1", "Human 2"] : ["Human", "Site Agent"];
     $("resume-text").textContent = t("resumeText", {
       board: boardName(board), a: names[0], pa: saved.state.players[0].pos || 0,
@@ -2539,8 +2742,7 @@
   (function init() {
     var params = new URLSearchParams(location.search);
     if (params.get("lang")) prefs.lang = params.get("lang") === "si" ? "si" : "en";
-    var explicitBoard = params.get("board") && THEMES[params.get("board")] ? params.get("board") : null;
-    if (explicitBoard) prefs.boardId = explicitBoard;
+    if (params.get("board") && C.findBoard(params.get("board"))) prefs.boardId = params.get("board");
     /* The site owns the theme when it has already set one. */
     if (!document.documentElement.dataset.theme && prefs.theme) {
       document.documentElement.dataset.theme = prefs.theme;
@@ -2550,16 +2752,11 @@
     wire();
     applyLanguage();
     updatePlayers(); updateControls(); updateTension();
-    /* Deep links from /games/. An explicit ?board= starts that board
-       directly and doesn't throw the resume banner over it — the saved
-       game stays exactly as it was in storage until a roll in the new
-       game replaces it, so going back to /games/ still offers the
-       resume. ?resume=1 is the other half: that page's resume card
-       lands you in the unfinished game itself, not on a banner asking
-       a question you already answered. */
-    var offered = !explicitBoard && offerResume();
-    if (offered && params.get("resume") === "1") $("resume-yes").click();
-    else if (!offered) agentSays("start", 0.75);
+    resetAgentMemory();
+    var explicitBoard = !!params.get("board");
+    if (params.get("resume") === "1" && offerResume()) $("resume-yes").click();
+    else if (explicitBoard) agentSays("start", 0.75);
+    else if (!offerResume()) agentSays("start", 0.75);
     scheduleIdle();
   })();
 
@@ -2594,5 +2791,15 @@
     bulge: function (head, tt) { if (snakeArt[head]) snakeArt[head].setBulge(tt, 1); },
     art: function () { return snakeArt; },
     busy: function () { return busy; }
+  };
+  window.SnakesGame = {
+    core:C, state:function(){return game;}, session:function(){return session;},
+    prefs:function(){return prefs;}, store:function(){return store;}, saveStore:saveStore,
+    t:t, boardName:boardName, playerNames:playerNames, currentBoard:currentBoard,
+    startSession:startSession, showState:showState, playRolls:playRolls, roll:doRoll,
+    newGame:newGame, announce:announce, say:say, updateControls:updateControls,
+    renderPicker:renderPicker, themeFor:themeFor, themes:THEMES, reducedMotion:reducedMotion,
+    tokenSVG:tokenSVG, escapeHtml:escapeHtml, busy:function(){return busy;},
+    setShareText:function(v){lastShareText=v;}
   };
 })();

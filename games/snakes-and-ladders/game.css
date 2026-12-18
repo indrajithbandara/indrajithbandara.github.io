@@ -767,3 +767,58 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 }
 .platform-footer .site-map,.chrome-footer .site-map{max-width:1180px;margin:8px auto 0;padding-left:20px;padding-right:20px}
 @media print{.site-map{display:none}}
+
+/* New modes, different boards, editor. Phone first; every control 44px. */
+.session-bar,.choice-bar{background:var(--card);border:1.5px solid var(--teal);border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.session-bar p,.choice-bar p{margin:.25rem 0}
+.choice-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice-die{min-height:64px;display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg-soft);border:1.5px solid var(--card-edge);border-radius:14px;padding:10px}
+.choice-die:hover{border-color:var(--accent)} .choice-num{font-size:2rem;font-family:var(--display);font-weight:700}
+.more-ways{margin-top:58px}
+.more-ways h2{font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.3rem);margin:0 0 8px;line-height:1.12}
+#different-title{margin-top:48px}
+.mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.mode-tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--card-edge);background:var(--card)}
+.mode-tabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mode-panel{background:var(--card);border:1px solid var(--card-edge);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.mode-panel h3{font-family:var(--display);margin-top:0}
+.mode-note{color:var(--ink-soft);font-size:.93rem}
+.mode-stats{display:flex;flex-wrap:wrap;gap:8px}.mode-stats span{background:var(--bg-soft);padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:.86rem}
+.mode-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.mode-actions .btn,.mode-list .btn,.mode-card .btn{min-height:44px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.mode-field{display:grid;gap:6px;font-weight:600}
+.mode-field input,.mode-field select,.mode-field textarea,.link-text{min-height:44px;padding:9px 12px;border:1.5px solid var(--card-edge);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.mode-card{border:1px solid var(--card-edge);border-radius:16px;padding:16px;background:var(--bg)}
+.mode-list{list-style:none;padding:0;display:grid;gap:10px}
+.mode-list li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--card-edge);border-radius:14px;padding:10px 14px;flex-wrap:wrap}
+.link-box{margin:12px 0}.link-text{font-family:var(--mono);font-size:.78rem;word-break:break-all}
+.editor-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.editor-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.editor-cell{height:48px;border:1px solid var(--card-edge);border-radius:8px;background:var(--bg);display:grid;place-items:center;padding:2px;font-family:var(--mono)}
+.editor-cell small{font-size:.62rem;line-height:1}
+.editor-cell.has-snake{background:#e6d4e8;color:#40244a}.editor-cell.has-ladder{background:#d8ead6;color:#234a28}
+.editor-cell.has-special{background:#f7e3b8;color:#5c4210}.editor-cell.pending{outline:3px solid var(--accent)}
+.editor-errors{color:#a8321f}.editor-valid{color:var(--teal);font-weight:700}
+.warn-strong{color:#a8321f}
+.replay-controls{display:flex;gap:8px;align-items:center}.replay-controls .btn{min-height:44px;min-width:44px}
+.replay-controls input[type=range]{flex:1;min-height:44px}
+.chip{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--card-edge);background:var(--bg-soft)}
+.different-mini{position:relative;display:grid;place-items:center;min-height:110px}
+.different-badge{position:absolute;top:10px;left:10px;background:rgba(20,30,28,.82);color:#fff;padding:4px 10px;border-radius:999px;font-family:var(--mono);font-size:.78rem}
+.different-art{font-size:1.5rem;letter-spacing:.1em;background:rgba(253,248,238,.88);padding:10px 16px;border-radius:999px}
+.square.camp .tile{box-shadow:inset 0 0 0 3px #14665c,0 0 12px rgba(20,102,92,.45)}
+.camp-mark{position:absolute;right:6%;top:2%;font-size:clamp(12px,3cqw,22px);color:#14665c;font-weight:700}
+.mist-hint .tile{background:repeating-linear-gradient(135deg,rgba(220,228,228,.95) 0 6px,rgba(170,190,195,.9) 6px 12px)}
+.mist-mark{position:absolute;inset:28% 0 auto;text-align:center;font-size:clamp(16px,4cqw,30px);color:#33565e;font-weight:700}
+.cols-6 .num{font-size:clamp(13px,3.6cqw,26px)}
+.cols-11 .num{font-size:clamp(7px,1.8cqw,15px)}
+.season-greeting{font-family:var(--display);font-size:1.1rem;color:var(--teal)}
+.player-strip:has(>:only-child){grid-template-columns:1fr}
+@media (max-width:560px){.choice-options{grid-template-columns:1fr}.mode-panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){.mist-hint .tile{animation:none}}
+
+/* The shared site-map block above stays identical to style.css and
+   home.css, but on this page's warm cream its accent summaries measure
+   4.44:1 in axe. Teal is the game's own link colour here anyway. */
+.chrome-footer .site-map__group>summary{color:var(--teal)}

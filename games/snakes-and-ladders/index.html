@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snakes and Ladders — Human vs Site Agent</title>
-<meta name="description" content="A warm, hand-drawn Snakes and Ladders game across ten Sri Lankan boards. Play against the Site Agent or share one phone between two humans. The snake really does swallow you.">
+<meta name="description" content="A warm, hand-drawn Snakes and Ladders game across Sri Lankan boards — the ten-board climb, a board of the day, boards you build and share by link, replays and tournaments. The snake really does swallow you.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://indrajithbandara.is-a.dev/games/snakes-and-ladders/">
 <meta property="og:title" content="Snakes and Ladders — Human vs Site Agent">
-<meta property="og:description" content="Ten Sri Lankan boards, fair dice, and snakes that actually swallow you whole. Play the Site Agent, or share one phone.">
+<meta property="og:description" content="Sri Lankan boards, a daily climb, your own boards by link, and snakes that actually swallow you whole. No account, no tracking.">
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../../assets/js/preferences.js"></script>
@@ -53,6 +53,9 @@
       </div>
 
       <div class="player-strip" id="player-strip"></div>
+      <section id="incoming" class="session-bar" hidden aria-live="polite"></section>
+      <section id="session-bar" class="session-bar" hidden></section>
+      <section id="choice-bar" class="choice-bar" hidden></section>
 
       <div class="board-head">
         <div>
@@ -169,6 +172,16 @@
     <h2 id="boards-title" data-i18n="chooseBoard">Choose your climb</h2>
     <p class="section-note" data-i18n="chooseBoardNote">The boards get genuinely harder as you go. We simulated thousands of games on each one to make sure of it — the number on every card is the average rolls a lone player needs to finish.</p>
     <div class="board-picker" id="board-picker"></div>
+    <h2 id="different-title" data-i18n="differentShelf">Different ways to play</h2>
+    <p class="section-note" data-i18n="differentNote">Not harder — different.</p>
+    <div class="board-picker" id="different-picker"></div>
+  </section>
+
+  <section class="more-ways" id="more-ways" aria-labelledby="more-title">
+    <h2 id="more-title">More ways to climb</h2>
+    <p class="section-note" id="more-note"></p>
+    <div class="mode-tabs" id="mode-tabs" role="tablist"></div>
+    <div class="mode-panel" id="mode-panel"></div>
   </section>
 
   <section class="rules" aria-labelledby="rules-title">
@@ -231,7 +244,10 @@
 <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
 
 <script src="core.js"></script>
+<script src="links.js"></script>
+<script src="personality.js"></script>
 <script src="game.js"></script>
+<script src="modes.js"></script>
 <script src="../../assets/js/site-map.js" defer></script>
 </body>
 </html>
