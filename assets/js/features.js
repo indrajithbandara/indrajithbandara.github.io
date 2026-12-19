@@ -109,7 +109,7 @@
   const termOut = $('#itermOut'), termForm = $('#itermForm'), termInput = $('#itermInput');
   if (termOut && termForm && termInput) {
     const answers = {
-      help: 'Commands: whoami · about · skills · projects · teaching · lab · writing · games · research · contact · socials · cv · now · ls · history · logo · tour · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
+      help: 'Commands: whoami · about · skills · projects · teaching · courses · lab · writing · games · research · contact · socials · cv · now · ls · history · logo · tour · clear …and a few hidden ones, if you go looking.\nTab completes a command (Tab again lists the matches) · ↑/↓ recall earlier commands.\nShortcuts: Ctrl+K palette · g then p/c/s… jump · ? keyboard shortcuts',
       whoami: 'Indrajith Bandara — Cisco Instructor Trainer · Academy Support Center Manager (Sri Lanka)',
       about: 'Sri Lankan technology educator: networking, cybersecurity, AI, cloud, Linux, open source. Around 7,000 students have taken my courses since 21 Dec 2023.',
       skills: 'Computer Networking · Cisco Technologies · Cybersecurity · Ethical Hacking · AI Agents · Cloud · Linux · DevOps (evidence for each: /about/#skills)',
@@ -120,11 +120,12 @@
       cv: 'CV summary: /about/#cv — PDF: assets/cv/Indrajith-Bandara-CV.pdf',
       now: 'Teaching Cisco courses · building Privacy Lock · transparency/RTI research · writing on DEV.to (/about/#now)',
       sudo: 'Nice try. This portfolio runs on least privilege. 😄',
+      courses: 'The Learning Navigator — 91 current Cisco Networking Academy courses (57 free) as one map, with a finder that explains your route: /courses/ (independent guide, not an official Cisco site)',
       lab: 'Five tools I teach subnetting with — subnet, VLSM, packet journey, ports, practice: /lab/',
       writing: 'The Indrajith Post — DEV Community and Hashnode, set like a front page: /writing/',
       games: 'Snakes and Ladders, eighteen Sri Lankan boards (classic ten, six different, two seasonal), you against the Site Agent: /games/',
       research: 'The Forgotten Networks — preliminary research release v1.1-rc2, not peer reviewed: /research/',
-      ls: 'about/ work/ lab/ writing/ games/ research/ credentials/ recommendations/ feeds/'
+      ls: 'about/ work/ courses/ lab/ writing/ games/ research/ credentials/ recommendations/ feeds/'
     };
     const print = (text, cls) => {
       const line = document.createElement('div');
@@ -137,7 +138,7 @@
        Only the documented commands complete. The easter eggs stay hidden,
        because listing them on Tab would spoil the joke. */
     const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects',
-      'teaching', 'contact', 'socials', 'cv', 'now', 'lab', 'writing',
+      'teaching', 'contact', 'socials', 'cv', 'now', 'courses', 'lab', 'writing',
       'games', 'research', 'ls', 'history',
       'logo', 'banner', 'tour', 'clear'];
     /* Pure, so it can be tested outside a browser. Returns null when Tab

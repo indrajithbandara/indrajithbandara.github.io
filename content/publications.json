@@ -24,6 +24,16 @@
       "visibility": "public"
     },
     {
+      "id": "project-learning-navigator",
+      "title": "The Learning Navigator — courses, pathways and free routes",
+      "summary": "An independent bilingual guide to Cisco Networking Academy's current catalogue: 91 generally available courses, 57 of them free, across 10 pathways, with a Course Finder that explains every step of the route it builds. Not an official Cisco website; unverified fees and durations stay unverified, and no classes, prices or dates are offered.",
+      "url": "https://indrajithbandara.is-a.dev/courses/",
+      "datePublished": "2026-12-19",
+      "categories": ["projects", "technology"],
+      "language": "en", "type": "project", "tags": ["Cisco Networking Academy", "CCNA", "Learning", "Sinhala"],
+      "status": "published", "visibility": "public"
+    },
+    {
       "id": "project-undisturbed",
       "title": "Undisturbed",
       "summary": "Android app tracking protection project. In development; protection functionality has not been independently validated.",

@@ -5,8 +5,18 @@
     <link>https://indrajithbandara.is-a.dev/</link>
     <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://indrajithbandara.is-a.dev/feeds/changelog.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Site update: The Learning Navigator</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-19-the-learning-navigator</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Added `/courses/`, an independent guide to Cisco Networking Academy&apos;s current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren&apos;t shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages w</description>
+    </item>
     <item>
       <title>Site update: Content and Accessibility Fixes</title>
       <link>https://indrajithbandara.is-a.dev/</link>

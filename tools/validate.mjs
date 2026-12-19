@@ -173,4 +173,67 @@ for(const page of ['index.html','about/index.html','work/index.html','platform.h
   assert.ok(page.indexOf('id="traceroute"')>page.indexOf('id="cd-grid"'),'The traceroute crept above the searchable list');
 }
 
+/* The Learning Navigator (2026-12-19). /courses/ is generated from
+   courses/data/*.json, so the checks here are the ones that stop the
+   committed pages, the sitemap, the service worker and the fifteen
+   footer copies drifting apart — plus the two promises the section
+   makes to students: his own classes stay unpublished until he
+   confirms them, and beta listings never reach the sitemap. */
+{
+  const {execFileSync}=await import('node:child_process');
+  const {readdirSync}=await import('node:fs');
+  const manifest=JSON.parse(readFileSync('courses/generated-manifest.json','utf8'));
+  // Drift: every committed page still matches the data it came from.
+  execFileSync(process.execPath,['scripts/generate-courses.mjs','--check'],{stdio:'pipe'});
+  execFileSync(process.execPath,['scripts/validate-courses.mjs'],{stdio:'pipe'});
+  // The workflow's syntax glob doesn't reach courses/ yet (docs/ci/
+  // still needs copying), so a typo there gets caught here instead.
+  const coursesJs=readdirSync('courses').filter(f=>f.endsWith('.js')).map(f=>'courses/'+f);
+  assert.ok(coursesJs.length>=6,'courses scripts went missing');
+  for(const file of [...coursesJs,'scripts/generate-courses.mjs','scripts/validate-courses.mjs','scripts/courses.test.mjs']){
+    execFileSync(process.execPath,['--check',file],{stdio:'pipe'});
+    const code=readFileSync(file,'utf8');
+    assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(code),'Unsafe dynamic execution/rendering: '+file);
+  }
+  // Sitemap carries exactly the generated entries, beta excluded.
+  for(const e of manifest.sitemapEntries)
+    assert.ok(sitemap.includes('https://indrajithbandara.is-a.dev'+e.path+'</loc><lastmod>'+e.lastmod+'</lastmod>'),'sitemap.xml is missing or misdates '+e.path);
+  for(const p of manifest.noindex)
+    assert.ok(!sitemap.includes('https://indrajithbandara.is-a.dev'+p+'<'),'sitemap.xml lists a noindex courses page: '+p);
+  assert.equal((sitemap.match(/indrajithbandara\.is-a\.dev\/courses\//g)||[]).length,manifest.sitemapEntries.length,'sitemap courses count disagrees with the manifest');
+  // Worker: hub, tools, stylesheet, scripts and data precached; the
+  // course pages themselves only through the one narrow runtime rule.
+  for(const p of ['/courses/','/courses/find/','/courses/compare/','/courses/roadmap/','/courses/courses.css',...coursesJs.map(f=>'/'+f),...readdirSync('courses/data').filter(f=>f.endsWith('.json')).map(f=>'/courses/data/'+f)])
+    assert.ok(new RegExp("CORE=\\[[^\\]]*'"+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+"'").test(swJs),'sw.js does not precache '+p);
+  assert.ok(swJs.includes("url.pathname.startsWith('/courses/')"),'sw.js lost the narrow /courses/ runtime rule');
+  assert.ok(!/\/courses\/course\//.test(swJs),'sw.js started precaching individual course pages');
+  // Text size: SVG node text and two fixed circles are the deliberate
+  // exceptions (the map zooms instead of scaling its type).
+  const bareCourses=readFileSync('courses/courses.css','utf8').split('\n')
+    .filter(l=>/font-size\s*:/.test(l)&&!l.includes('--font-scale')&&!l.includes('.crs-stage-label')&&!l.includes('.crs-node')&&!l.includes('.crs-theme')&&!l.includes('.crs-route>li::before'));
+  assert.deepEqual(bareCourses,[],'courses.css font-size without --font-scale: '+bareCourses.join(' | '));
+  // His own classes: empty and unpublished until he confirms courses,
+  // fees and dates. Shipping the navigator doesn't change that.
+  assert.equal(manifest.instructorOfferings.published,false,'Instructor offerings got published without confirmation');
+  assert.equal(manifest.instructorOfferings.offerings,0,'Instructor offerings appeared without confirmation');
+  // Every footer copy carries the same four courses links, and the
+  // three real headers carry the nav link.
+  for(const page of ['index.html','about/index.html','work/index.html','platform.html','credentials/index.html','lab/index.html','games/index.html','writing/index.html','recommendations/index.html',...labPages.slice(1),'games/snakes-and-ladders/index.html']){
+    const src=readFileSync(page,'utf8');
+    for(const label of ['Courses — the Learning Navigator','Course Finder','Compare courses','My roadmap'])
+      assert.ok(src.includes(label),page+' footer lost: '+label);
+  }
+  for(const [page,href] of [['index.html','courses/'],['about/index.html','../courses/'],['work/index.html','../courses/']])
+    assert.ok(readFileSync(page,'utf8').includes('<a href="'+href+'" class="nav__link">courses</a>'),page+' lost the courses nav link');
+  // Duplicated terminal and palette code means both copies or neither.
+  for(const file of ['assets/js/features.js','assets/js/home.js']){
+    const code=readFileSync(file,'utf8');
+    assert.ok(code.includes("courses: 'The Learning Navigator")&&code.includes("'courses', 'lab'"),file+' lost the terminal courses command');
+  }
+  for(const file of ['assets/js/platform-data.js','assets/js/home.js','assets/js/404.js'])
+    assert.ok(readFileSync(file,'utf8').includes('courses/find/'),file+' lost the courses discovery entries');
+  // The homepage stays ten sections; the navigator is a card, not a section.
+  assert.equal(sectionIds.length,10,'Homepage is no longer ten sections');
+}
+
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

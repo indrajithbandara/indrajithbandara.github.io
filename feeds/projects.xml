@@ -5,8 +5,23 @@
     <link>https://indrajithbandara.is-a.dev/</link>
     <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://indrajithbandara.is-a.dev/feeds/projects.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Learning Navigator — courses, pathways and free routes</title>
+      <link>https://indrajithbandara.is-a.dev/courses/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-learning-navigator</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Cisco Networking Academy</category>
+      <category>CCNA</category>
+      <category>Learning</category>
+      <category>Sinhala</category>
+      <description>An independent bilingual guide to Cisco Networking Academy&apos;s current catalogue: 91 generally available courses, 57 of them free, across 10 pathways, with a Course Finder that explains every step of the route it builds. Not an official Cisco website; unverified fees and durations stay unverified, and no classes, prices or dates are offered.</description>
+    </item>
     <item>
       <title>NetIntel AI</title>
       <link>https://indrajithbandara.is-a.dev/#projects</link>

@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-19 — The Learning Navigator
+- Added `/courses/`, an independent guide to Cisco Networking Academy's current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren't shown as current.
+- Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it.
+- 123 generated pages work without JavaScript, with sources and access dates on each course. Unverified fees, durations and availability stay unverified. Indrajith's own classes aren't listed — he hasn't confirmed courses taught, fees or dates, so no price, date or enrolment appears anywhere.
+- Header and footer links, Ctrl+K, the 404 search, the terminal `courses` command, 117 sitemap entries and offline support (the hub and tools precached, course pages kept on visit) all came with it. The service worker's raw perf budget rose from 6,000 to 7,600 bytes in the same commit, with the reason written down: it was already over before this work, and the explicit allowlist is worth keeping.
 ## 2026-12-15 — Light-Mode Audit Fixes
 - On-accent text token for solid buttons/selection, visible hero grid in light mode, softer terminal shadow, stronger light borders and dim text, underlined prose links, readable placeholders, card shadows in light mode, shared skip-link styling (recommendations page showed it permanently), tighter mobile section spacing.
 ## 2026-12-15 — Footer Completion

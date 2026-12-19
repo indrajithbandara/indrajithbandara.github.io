@@ -35,6 +35,23 @@
 // 360 kB core and the wire budget didn't move; the core went from
 // 341,986 to about 351,000 bytes.
 //
+// sw.js raw raised 6,000 -> 7,600 on 2026-12-19 for the Learning
+// Navigator, and only the raw number. It was already failing before
+// this work (6,186 bytes at 792b5bc, games pushed it over), so part
+// of the raise is admitting that rather than pretending courses did
+// it all. The rest is the explicit allowlist: 21 /courses/ paths in
+// PATHS, 17 of them precached, plus one narrow runtime rule so the
+// 95 course pages cache on visit instead of being listed — listing
+// them would have cost several kilobytes more. An explicit list is
+// the security property here (the worker caches nothing it wasn't
+// told about, that one /courses/ page rule excepted), so shortening
+// it with globs would trade the property for the budget. Measured
+// now: 7,429 raw / about 2.1 kB gzipped. The gzip budget didn't
+// move, and neither did the 360 kB core or the wire budget — the
+// navigator added roughly 2.5 kB to the homepage critical path
+// (a card, a nav link, four footer links, a terminal command) and
+// the core sits at about 353.6 kB.
+//
 // Measured at 6aa9240 (raw / gzip-9):
 //   index.html                 64,829 / 15,165
 //   assets/css/home.css       108,100 / 23,254
@@ -66,7 +83,7 @@ const BUDGETS = {
   'assets/js/home.js': { raw: 102_000, gzip: 32_500 },
   'assets/js/preferences.js': { raw: 8_000, gzip: 3_500 },
   'assets/images/profile.webp': { raw: 30_000, gzip: null },
-  'sw.js': { raw: 6_000, gzip: 2_500 },
+  'sw.js': { raw: 7_600, gzip: 2_500 },
 };
 
 // The home page critical path: index.html, every local stylesheet and script

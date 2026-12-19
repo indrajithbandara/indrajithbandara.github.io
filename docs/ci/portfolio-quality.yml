@@ -31,7 +31,8 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: for file in assets/js/*.js tools/*.mjs sw.js; do node --check "$file"; done
+      - run: for file in assets/js/*.js tools/*.mjs courses/*.js scripts/*.mjs sw.js; do node --check "$file"; done
+      - run: node --test scripts/courses.test.mjs && node scripts/validate-courses.mjs && node scripts/generate-courses.mjs --check
       - run: node tools/validate.mjs
       - run: python3 tools/test_recommendations.py
       - run: python3 -m json.tool badges.json > /dev/null

@@ -5,8 +5,35 @@
   <subtitle>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</subtitle>
   <link href="https://indrajithbandara.is-a.dev/"/>
   <link href="https://indrajithbandara.is-a.dev/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author><name>Indrajith Bandara</name><uri>https://indrajithbandara.is-a.dev/</uri></author>
+  <entry>
+    <id>https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-19-the-learning-navigator</id>
+    <title>Site update: The Learning Navigator</title>
+    <link href="https://indrajithbandara.is-a.dev/"/>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <author><name>Indrajith Bandara</name></author>
+    <summary>Added `/courses/`, an independent guide to Cisco Networking Academy&apos;s current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren&apos;t shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages w</summary>
+      <dc:type>changelog</dc:type>
+    <category term="changelog"/>
+  </entry>
+  <entry>
+    <id>https://indrajithbandara.is-a.dev/feeds/entries/project-learning-navigator</id>
+    <title>The Learning Navigator — courses, pathways and free routes</title>
+    <link href="https://indrajithbandara.is-a.dev/courses/"/>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <author><name>Indrajith Bandara</name></author>
+    <summary>An independent bilingual guide to Cisco Networking Academy&apos;s current catalogue: 91 generally available courses, 57 of them free, across 10 pathways, with a Course Finder that explains every step of the route it builds. Not an official Cisco website; unverified fees and durations stay unverified, and no classes, prices or dates are offered.</summary>
+      <dc:type>project</dc:type>
+    <category term="projects"/>
+    <category term="technology"/>
+    <category term="Cisco Networking Academy"/>
+    <category term="CCNA"/>
+    <category term="Learning"/>
+    <category term="Sinhala"/>
+  </entry>
   <entry>
     <id>https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-15-content-and-accessibility-fixes</id>
     <title>Site update: Content and Accessibility Fixes</title>

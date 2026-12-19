@@ -2228,7 +2228,7 @@ html[data-motion="reduce"] :is(.ctl-bar,.ctl-mile,.ctl-year,.ctl-replay){transit
    The hamburger rules repeat the 2026-12-17 mobile header fix. */
 html[data-text-size="110"] .nav__inner{max-width:1320px}
 html[data-text-size="120"] .nav__inner{max-width:1460px}
-@media (max-width:1340px){
+@media (max-width:1460px){
   html[data-text-size="110"] .nav__links .text-size{display:flex;width:100%;gap:12px;padding:14px 0 4px}
   html[data-text-size="110"] .nav__links .text-size__group{margin-left:auto}
   html[data-text-size="110"] .nav__inner{gap:12px}
@@ -2243,7 +2243,7 @@ html[data-text-size="120"] .nav__inner{max-width:1460px}
   html[data-text-size="110"] .nav__links .scheme-picker__label{display:inline;font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
   html[data-text-size="110"] .nav__links .scheme-picker select{flex:1;min-width:0;min-height:44px}
 }
-@media (max-width:1480px){
+@media (max-width:1600px){
   html[data-text-size="120"] .nav__links .text-size{display:flex;width:100%;gap:12px;padding:14px 0 4px}
   html[data-text-size="120"] .nav__links .text-size__group{margin-left:auto}
   html[data-text-size="120"] .nav__inner{gap:12px}
@@ -2486,3 +2486,22 @@ html[data-motion="reduce"] .pkt-chev{transition:none}
 }
 @media(max-width:340px){.pkt-state .off{display:none}.pkt-details{min-width:82px;padding:0 8px}.pkt-body{padding:14px}}
 @media print{.pkt [data-pkt-view],.pkt-ports-note{display:none!important}}
+
+/* ===== Courses nav link (2026-12-19) =====
+   A tenth link doesn't fit the 1180px container, so the header alone
+   gets a wider one; page content keeps its measure. Between 1181 and
+   1320px the gaps tighten and the scheme picker's word drops (the
+   select keeps its aria-label), because dropping a real destination
+   to save a label would be backwards. The 110/120% steps widen and
+   hand over to the hamburger earlier for the same reason. */
+.nav__inner{max-width:1400px}
+html[data-text-size="110"] .nav__inner{max-width:1500px}
+html[data-text-size="120"] .nav__inner{max-width:1620px}
+@media(min-width:1181px) and (max-width:1320px){
+  .nav__inner{gap:12px;padding:0 16px}
+  .nav__links{gap:9px}
+  .nav__links .scheme-picker__label{display:none}
+  .nav__links .scheme-picker select{padding:7px 4px}
+  .nav__actions{gap:8px}
+}
+@media(min-width:1181px){.nav__link{white-space:nowrap}}

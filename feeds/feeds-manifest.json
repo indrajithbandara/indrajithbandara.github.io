@@ -8,22 +8,22 @@
       "path": "/rss.xml",
       "format": "rss",
       "title": "Indrajith Bandara",
-      "entries": 24,
-      "latest": "2026-12-15"
+      "entries": 26,
+      "latest": "2026-12-19"
     },
     {
       "path": "/atom.xml",
       "format": "atom",
       "title": "Indrajith Bandara",
-      "entries": 24,
-      "latest": "2026-12-15"
+      "entries": 26,
+      "latest": "2026-12-19"
     },
     {
       "path": "/feed.json",
       "format": "json",
       "title": "Indrajith Bandara",
-      "entries": 24,
-      "latest": "2026-12-15"
+      "entries": 26,
+      "latest": "2026-12-19"
     },
     {
       "path": "/feeds/research.xml",
@@ -36,29 +36,29 @@
       "path": "/feeds/projects.xml",
       "format": "rss",
       "title": "Indrajith Bandara — Projects",
-      "entries": 4,
-      "latest": "2026-12-15"
+      "entries": 5,
+      "latest": "2026-12-19"
     },
     {
       "path": "/feeds/technology.xml",
       "format": "rss",
       "title": "Indrajith Bandara — Technology",
-      "entries": 5,
-      "latest": "2026-12-15"
+      "entries": 6,
+      "latest": "2026-12-19"
     },
     {
       "path": "/feeds/changelog.xml",
       "format": "rss",
       "title": "Indrajith Bandara — Changelog",
-      "entries": 19,
-      "latest": "2026-12-15"
+      "entries": 20,
+      "latest": "2026-12-19"
     },
     {
       "path": "/feeds/en.xml",
       "format": "rss",
       "title": "Indrajith Bandara — EN",
-      "entries": 24,
-      "latest": "2026-12-15"
+      "entries": 26,
+      "latest": "2026-12-19"
     }
   ],
   "skipped": [
