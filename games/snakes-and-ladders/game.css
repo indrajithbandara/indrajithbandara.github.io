@@ -391,19 +391,33 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 .snake.awake .zzz, .snake.eating .zzz { opacity: 0; }
 
 /* ----------------------------- speech bubble --------------------------- */
+/* It used to float inside the board, over the bottom two rows — the
+   starting squares, where a new player's eyes already are. The bubble
+   lives in the play dock now, just above the die, with a little tail
+   pointing down at it. It stays until the next line rather than
+   vanishing on a timer, so the die underneath never jumps. */
 
+.play-dock { margin-top: 16px; }
 .speech {
-  position: absolute; z-index: 7;
-  left: 12px; bottom: 12px; max-width: min(78%, 380px);
+  position: relative;
+  width: fit-content; max-width: min(100%, 620px);
   display: flex; gap: 10px; align-items: flex-start;
-  background: color-mix(in srgb, var(--card) 96%, transparent);
+  background: var(--card);
   border: 1.5px solid var(--card-edge);
   border-radius: 18px 18px 18px 6px;
   padding: 10px 14px 10px 10px;
-  box-shadow: 0 12px 30px rgba(30, 18, 6, .32);
-  pointer-events: none;
-  opacity: 0; transform: translateY(10px) scale(.97);
+  margin-bottom: 10px;
+  box-shadow: 0 8px 22px rgba(30, 18, 6, .16);
+  opacity: 0; transform: translateY(8px) scale(.98);
   transition: opacity .28s ease, transform .28s cubic-bezier(.2, 1.3, .4, 1);
+}
+.speech::after {
+  content: ""; position: absolute; left: 34px; bottom: -6px;
+  width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit;
+  border-right: 1.5px solid var(--card-edge);
+  border-bottom: 1.5px solid var(--card-edge);
+  border-bottom-right-radius: 3px;
 }
 .speech.show { opacity: 1; transform: none; }
 .speech-avatar { width: 44px; height: 44px; flex: none; }
@@ -455,7 +469,7 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 .play-bar {
   display: flex; align-items: center; gap: 18px;
   background: var(--card); border: 1px solid var(--card-edge);
-  border-radius: 20px; padding: 14px 18px; margin-top: 16px;
+  border-radius: 20px; padding: 14px 18px;
   box-shadow: var(--shadow);
 }
 .play-main { flex: 1; min-width: 0; }
@@ -710,7 +724,6 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
   .win-actions { gap: 8px; margin-top: 14px; }
   .win-actions .btn { padding: 8px 14px; }
   .win-copied { margin-top: 8px; }
-  .speech { max-width: 86%; left: 8px; bottom: 8px; }
   .speech-text { font-size: .9rem; }
   .tod-label { font-size: .66rem; }
 }
@@ -822,3 +835,157 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
    home.css, but on this page's warm cream its accent summaries measure
    4.44:1 in axe. Teal is the game's own link colour here anyway. */
 .chrome-footer .site-map__group>summary{color:var(--teal)}
+
+/* ===== one screen on a phone, die included (2026-12-19) =====
+   The audit's first phone screen ended mid-board: a 240px title, a
+   mood line and a clock pushed the die a full scroll below the fold,
+   so every roll meant scrolling down to the die and back up to watch
+   the move. The fix is mostly honesty about what a phone screen is
+   for. The title says its piece in two lines, the board keeps its
+   name and leaves its mood to the board cards below, and the board
+   itself is sized by the height that's actually left rather than by
+   width alone — so players, board, the Site Agent's comment and the
+   die share one screen at load, not just after careful scrolling.
+   The dock sticks to the bottom as a safety net for the states that
+   run taller than the budget: a long comment, a session bar, a
+   browser with more chrome than the one measured here. */
+
+.tagline-short { display: none; }
+.hint-touch { display: none; }
+/* "Space or Enter rolls" is no help at all without a keyboard. */
+@media (pointer: coarse) {
+  .hint-keys, .btn-roll kbd, .choice-die kbd { display: none; }
+  .hint-touch { display: block; }
+}
+/* The win card stands proud of the frame on a phone; the sticky dock
+   must never sit on top of its buttons. */
+.board-frame:has(> .win-banner:not([hidden])) { z-index: 7; }
+
+@media (max-width: 640px) {
+  .chrome-bar { padding: 6px 12px; }
+  /* The prompt is decoration, and the full tagline is waiting on any
+     screen with room for it. Here the title earns its keep in two
+     lines, because the board is the point of the page. */
+  .chrome-prompt { display: none; }
+  .chrome-title { padding-top: 10px; padding-bottom: 9px; }
+  .chrome-title h1 { font-size: 1.38rem; margin: 0; }
+  .chrome-title .tagline { display: none; }
+  .chrome-title .tagline-short {
+    display: block; margin-top: 2px;
+    font-size: .88rem; line-height: 1.35;
+  }
+  main { padding-top: 8px; }
+  .layout { gap: 20px; }
+
+  .player-strip { gap: 8px; margin-bottom: 8px; }
+  .player-card { min-height: 54px; padding: 6px 10px; gap: 8px; border-radius: 14px; }
+  .player-token { width: 38px; height: 38px; }
+  .player-name { font-size: .94rem; }
+  .player-where { font-size: .7rem; }
+
+  /* The mood and the Colombo clock are lovely on a desktop. On a
+     phone they were 66px of the reason the die didn't fit, and the
+     mood still appears on every board card below. */
+  .board-mood, .tod-label { display: none; }
+  .board-head { margin-bottom: 6px; }
+  .board-head h2 { font-size: 1.12rem; }
+
+  /* The height budget. 458px covers the chrome bar, the two-line
+     title, the player cards, the board's name, the longest comment
+     the Site Agent can make in either language and the play bar —
+     the tallest the ordinary game gets — plus breathing room at the
+     bottom. Whatever a session or a resume banner adds above the
+     board comes off the board, so starting the daily doesn't quietly
+     break the one-screen promise. svh, not dvh: the board shouldn't
+     resize itself while the browser's own chrome collapses. */
+  .board-column {
+    --above-session: 0px; --above-resume: 0px; --above-incoming: 0px;
+    --play-reserve: calc(458px + var(--above-session) + var(--above-resume) + var(--above-incoming));
+    --board-w: min(100%, max(260px, calc(100vh - var(--play-reserve))));
+  }
+  @supports (height: 100svh) {
+    .board-column { --board-w: min(100%, max(260px, calc(100svh - var(--play-reserve)))); }
+  }
+  .board-column:has(> #session-bar:not([hidden])) { --above-session: 92px; }
+  .board-column:has(> #resume-banner:not([hidden])) { --above-resume: 148px; }
+  .board-column:has(> #incoming:not([hidden])) { --above-incoming: 140px; }
+  .board-head, .board-frame { width: var(--board-w); margin-inline: auto; }
+
+  .session-bar, .choice-bar { padding: 10px 12px; margin-bottom: 8px; font-size: .9rem; }
+  .session-bar p, .choice-bar p { margin: .15rem 0; }
+  /* Two dice side by side, the way the choice actually looks. Stacked
+     they were taller than the comment and the status put together. */
+  .choice-options { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice-die { min-height: 56px; padding: 8px; gap: 8px; font-size: .86rem; }
+  .choice-num { font-size: 1.6rem; }
+  .resume-banner { padding: 10px 12px; margin-bottom: 8px; font-size: .9rem; }
+
+  /* The dock sticks to the bottom of the screen for as long as the
+     game column is in view, then scrolls away with it — the setup
+     cards and board picker below don't need a die hovering over them.
+     The safe-area inset keeps it clear of a phone's home indicator. */
+  .play-dock {
+    position: sticky; z-index: 6; margin-top: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .speech {
+    width: 100%; max-width: none; align-items: center;
+    gap: 9px; padding: 8px 12px 8px 9px; margin-bottom: 8px;
+    border-radius: 16px 16px 16px 6px;
+  }
+  .speech::after { left: 30px; }
+  .speech-avatar { width: 34px; height: 34px; }
+  .speech-text { font-size: .88rem; line-height: 1.32; padding-top: 0; }
+  .speech-text .who { display: inline; margin: 0 7px 0 0; }
+
+  /* Die on the left spanning both rows, status across the top, and
+     the roll button sharing its row with sound and new game. The old
+     vertical icon column was what made the bar 125px tall. Every
+     touch target keeps its 44px; the roll button keeps 52. */
+  .play-bar {
+    display: grid; align-items: center;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    grid-template-areas: "die status status" "die roll side";
+    column-gap: 10px; row-gap: 6px;
+    padding: 9px 12px; border-radius: 18px;
+  }
+  .play-main { display: contents; }
+  .dice-scene { grid-area: die; --die: 48px; width: 60px; height: 68px; }
+  .status {
+    grid-area: status; margin: 0;
+    font-size: .9rem; line-height: 1.3; min-height: 2.6em;
+    display: flex; align-items: center;
+  }
+  .btn-roll { grid-area: roll; padding: 8px 10px; }
+  .play-side { grid-area: side; flex-direction: row; gap: 7px; }
+  .hint { margin: 8px 4px 0; font-size: .68rem; }
+  /* Sinhala needs a little more room per word than English does, and
+     the mono stack has no Sinhala in it at all — the fallback was
+     wide enough to truncate the player cards on its own. */
+  :lang(si) .player-where { font-family: var(--sans); font-size: .72rem; }
+  :lang(si) .status { font-size: .88rem; }
+  :lang(si) .btn-roll { font-size: .94rem; padding: 8px 6px; }
+  :lang(si) .speech-text { font-size: .86rem; }
+}
+
+/* On a short phone even the two-line intro is a luxury: those 21px
+   go to the board instead, which is what the player came for. The
+   title stays, and the boards below still introduce themselves. */
+@media (max-width: 640px) and (max-height: 780px) {
+  .chrome-title .tagline-short { display: none; }
+  .board-column {
+    --play-reserve: calc(437px + var(--above-session) + var(--above-resume) + var(--above-incoming));
+  }
+}
+
+/* The dock steps aside when something above the board is the thing
+   being used. While a player picks one of two dice the roll button is
+   disabled anyway, and a sticky dock would sit over the board's lower
+   rows at exactly the moment they're deciding where to land; an
+   incoming invite is a form, not a game. Both close on their own, and
+   the dock sticks again the moment they do. */
+@media (max-width: 640px) {
+  .board-column:has(> #choice-bar:not([hidden])) .play-dock,
+  .board-column:has(> #incoming:not([hidden])) .play-dock,
+  .play-dock[data-locked="true"] { position: static; }
+}

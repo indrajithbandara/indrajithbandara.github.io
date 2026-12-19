@@ -56,8 +56,8 @@
   var STRINGS = {
     en: {
       h1a: "Games,", h1b: "just for playing.",
-      lede: "The Lab is where I teach, so this corner had to be somewhere else entirely. There's no lesson hidden inside anything here — just games I wanted to exist, built to run offline on a phone, with no sign-up and no tracking. First up: Snakes and Ladders against the Site Agent, who rolls for itself and has opinions about the snakes.",
-      caption: "Yes, that's the game's actual snake — the same spine, bands and hinged jaw it draws on the board, undulating along its own spine. The token it's eating is yours, by the way. Sorry.",
+      lede: "The Lab teaches; this corner doesn't. Just Snakes and Ladders against the Site Agent — offline, no sign-up, no tracking.",
+      caption: "Yes, that's the game's actual snake — same spine, bands and hinged jaw. The token it's eating is yours, by the way. Sorry.",
       playNow: "Play Snakes and Ladders",
       chipBoards: "18 Sri Lankan boards", windowBoards: "18 boards", skip: "Skip to the games", navLab: "lab", navHome: "← home", textSize: "Text size",
       themeAria: "Switch light or dark theme", gamesNavAria: "Games", scoreAria: "Scoreboard: Human versus Site Agent",
@@ -114,8 +114,8 @@
     },
     si: {
       h1a: "Games,", h1b: "සෙල්ලම් කරන්නම විතරයි.",
-      lede: "Lab එක තමයි මම උගන්වන තැන, ඉතින් මේ කොන වෙනම තැනක් වෙන්නම ඕනි වුණා. මෙතන තියෙන කිසිම දෙයක් ඇතුළේ පාඩමක් හංගලා නැහැ — මට තියෙන්න ඕනි කියලා හිතුණු games විතරයි, phone එකේ offline වුණත් දුවන විදිහට හදලා, sign-up නැතුව, tracking නැතුව. මුලින්ම: Site Agent එක්ක සර්පයෝ සහ ඉණිමං. එයා තමන්ටම දාදු දානවා, සර්පයෝ ගැන අදහසුත් තියෙනවා.",
-      caption: "ඔව්, ඒ සෙල්ලමේ ඉන්න ඇත්ත සර්පයාම තමයි — පුවරුවේ අඳින ඒ කොන්දම, ඒ ඉරිම, ඒ හක්කම, තමන්ගේම කොන්ද දිගේ රැළි ගහනවා. එයා කන කෑල්ල ඔයාගේ එක, ඒකත් කියන්න ඕනි. සමාවෙන්න.",
+      lede: "Lab එකේ උගන්වනවා; මේ කොනේ එහෙම නෑ. Site Agent එක්ක සර්පයෝ සහ ඉණිමං විතරයි — offline, sign-up නෑ, tracking නෑ.",
+      caption: "ඔව්, ඒ සෙල්ලමේ ඇත්ත සර්පයාම තමයි — ඒ කොන්දම, ඒ ඉරිම, ඒ හක්කම. එයා කන කෑල්ල ඔයාගේ එක, ඒකත් කියන්න ඕනි. සමාවෙන්න.",
       playNow: "සර්පයෝ සහ ඉණිමං සෙල්ලම් කරන්න",
       chipBoards: "ශ්‍රී ලාංකික පුවරු 18ක්", windowBoards: "පුවරු 18ක්", skip: "සෙල්ලම්වලට යන්න", navLab: "Lab එක", navHome: "← මුලට", textSize: "අකුරු ප්‍රමාණය",
       themeAria: "ආලෝක හෝ අඳුරු තේමාව මාරු කරන්න", gamesNavAria: "සෙල්ලම්", scoreAria: "ලකුණු පුවරුව: Human සහ Site Agent",

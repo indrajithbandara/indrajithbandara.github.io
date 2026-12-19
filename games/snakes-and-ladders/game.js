@@ -314,10 +314,12 @@
     en: {
       title: "Snakes and Ladders",
       tagline: "Eighteen boards — the classic climb from Sinharaja to Sri Pada, six different ways to play, and two seasonal boards you can open all year. The snakes here don't just send you back — they swallow you whole, and you can watch yourself travel down.",
+      taglineShort: "Eighteen boards. Snakes that swallow you.",
       resume: "Resume", freshStart: "Start fresh",
       resumeText: "There's an unfinished game waiting on {board} — {a} on {pa}, {b} on {pb}. Pick it up where you left it?",
       roll: "Roll the die", rollAgainBtn: "Roll again",
       keyboardHint: "Space or Enter rolls. Tap the board during an animation to hurry it along.",
+      touchHint: "Tap the board during an animation to hurry it along.",
       setup: "Set up the game", whoPlays: "Who's playing?",
       vsAgent: "Human vs Site Agent", twoHumans: "Two humans",
       specials: "Special squares",
@@ -337,7 +339,7 @@
       copyFailed: "Couldn't copy automatically; the text is right there to select.",
       newGame: "Start a new game", soundOn: "Sound on", soundOff: "Sound off",
       tokenFor: "{name}'s token",
-      offBoard: "not on the board yet", onSquare: "square {n}", finished: "finished!",
+      offBoard: "not started", onSquare: "square {n}", finished: "finished!",
       turnFlag: "to roll", winnerFlag: "winner", sleepingFlag: "asleep",
       yourTurn: "Your turn, {name}.", turnOf: "{name} to roll.",
       agentTurn: "The Site Agent is rolling…",
@@ -409,10 +411,12 @@
     si: {
       title: "සර්පයෝ සහ ඉණිමං",
       tagline: "පුවරු දහඅටක් — සිංහරාජයේ ඉඳන් ශ්‍රී පාදය දක්වා සාම්ප්‍රදායික නැග්ම, සෙල්ලම් කරන්න වෙනස් ක්‍රම හයක්, අවුරුද්ද පුරාම අරින්න පුළුවන් ඍතු පුවරු දෙකක්. මෙහෙ සර්පයෝ ඔයාව ආපස්සට යවනවා විතරක් නෙවේ — ඔයාව සම්පූර්ණයෙන්ම ගිලිනවා, ඔයාටම පේනවා ඔයා උගේ ඇඟ දිගේ පල්ලෙහාට යන හැටි.",
+      taglineShort: "පුවරු දහඅටක්. ඔයාව ගිලින සර්පයෝ.",
       resume: "ඉදිරියට යන්න", freshStart: "අලුතින් පටන් ගන්න",
       resumeText: "{board} පුවරුවේ ඉවර නොවුණු සෙල්ලමක් බලන් ඉන්නවා — {a} {pa} කොටුවේ, {b} {pb} කොටුවේ. නැවැත්තුව තැනින්ම ඉදිරියට යමුද?",
       roll: "දාදු කැටය දාන්න", rollAgainBtn: "ආයෙත් දාන්න",
       keyboardHint: "Space හරි Enter හරි එබුවම කැටය වැටෙනවා. සජීවීකරණයක් යන අතරතුර පුවරුව තට්ටු කළොත් ඒක ඉක්මන් වෙනවා.",
+      touchHint: "සජීවීකරණයක් යන අතරතුර පුවරුව තට්ටු කළොත් ඒක ඉක්මන් වෙනවා.",
       setup: "සෙල්ලම හදාගන්න", whoPlays: "කවුද සෙල්ලම් කරන්නේ?",
       vsAgent: "Human සහ Site Agent", twoHumans: "දෙන්නෙක් එකට",
       specials: "විශේෂ කොටු",
@@ -432,7 +436,7 @@
       copyFailed: "ඉබේම පිටපත් කරන්න බැරි වුණා; පෙළ ඔතනම තියෙනවා, තෝරලා ගන්න.",
       newGame: "අලුත් සෙල්ලමක් පටන් ගන්න", soundOn: "ශබ්දය ඇත", soundOff: "ශබ්දය නැත",
       tokenFor: "{name} ගේ ඉත්තා",
-      offBoard: "තාම පුවරුවට ඇවිත් නෑ", onSquare: "{n} කොටුව", finished: "ඉවර කළා!",
+      offBoard: "පටන් ගෙන නෑ", onSquare: "{n} කොටුව", finished: "ඉවර කළා!",
       turnFlag: "දාන්න ඉන්නේ", winnerFlag: "ජයග්‍රාහකයා", sleepingFlag: "නිදාගෙන",
       yourTurn: "ඔයාගේ වටය, {name}.", turnOf: "{name} දාන්න ඉන්නේ.",
       agentTurn: "Site Agent කැටය දානවා…",
@@ -1745,22 +1749,25 @@
 
   /* -------------------------- speech and log ---------------------------- */
 
-  var speechTimer = null, lastAgentLine = null;
-  function say(text, holdMs) {
+  var lastAgentLine = null;
+  function say(text) {
     /* Quiet means quiet: no bubble at all. It doesn't touch prefs.sound —
        the die's own toggle still decides whether anything makes a noise. */
     if (prefs.agentQuiet || !text) return;
     var bubble = $("speech");
+    /* The bubble lives in the play dock now, not over the starting
+       squares, so it doesn't need to vanish on a timer. Staying until
+       the next line is kinder in every way: nobody races a 3.4-second
+       clock to read it, and the die below it doesn't jump up and down
+       the screen each time the Site Agent has an opinion. A new game,
+       a language change or the Quiet toggle still clears it. */
+    bubble.hidden = false; /* unhide before writing, so the live region announces it */
     $("speech-avatar").innerHTML = tokenSVG(currentTokens()[1]||prefs.tokens[1], 1);
-    $("speech-text").innerHTML = '<span class="who">Site Agent</span>' +
+    $("speech-text").innerHTML = '<span class="who">Site Agent</span> ' +
       text.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
-    bubble.hidden = false;
-    requestAnimationFrame(function () { bubble.classList.add("show"); });
-    clearTimeout(speechTimer);
-    speechTimer = setTimeout(function () {
-      bubble.classList.remove("show");
-      setTimeout(function () { bubble.hidden = true; }, 320);
-    }, holdMs || 3400);
+    bubble.classList.remove("show");
+    void bubble.offsetWidth; /* let a fresh line arrive, not just swap */
+    bubble.classList.add("show");
   }
   function agentSays(kind, chance) {
     if (!agentPresent()) return;
@@ -2272,7 +2279,7 @@
         persistGame();
         busy = false; hurry = false;
         updateControls();
-        if (session && session.onRoll) session.onRoll(result.events);
+        if (session && session.onRoll) { session.onRoll(result.events); updateControls(); }
         if (game.winner !== null) { finishGame(); return; }
         if (!(session && session.suppressAgent)) scheduleAgent();
         scheduleIdle();
@@ -2450,6 +2457,11 @@
     $("status").textContent = statusText();
     var roll = $("roll");
     roll.disabled = busy || !canLocalRoll();
+    /* A replay or a link game waiting on the other player has no roll
+       to offer, and its controls sit above the board. The stylesheet
+       uses this to stop the dock sticking over the board's lower rows
+       for as long as that's true. */
+    $("play-dock").dataset.locked = String(!!(session && session.locked));
     roll.querySelector("span").textContent =
       game && game.sixesInTurn > 0 && !isAgentTurn() ? t("rollAgainBtn") : t("roll");
     var sound = $("sound-toggle");
@@ -2569,6 +2581,7 @@
         store.prefs = prefs; saveStore();
         renderTokenPickers();
         if (!busy) { buildTokens(); }
+        if (!$("speech").hidden) $("speech-avatar").innerHTML = tokenSVG(currentTokens()[1]||prefs.tokens[1], 1);
         updatePlayers(); renderLog();
       });
     });
@@ -2606,6 +2619,8 @@
 
   function applyLanguage() {
     document.documentElement.lang = prefs.lang === "si" ? "si" : "en";
+    /* A standing comment would be in the language just left behind. */
+    $("speech").hidden = true; $("speech").classList.remove("show");
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (n) {
       n.setAttribute("aria-label", t(n.dataset.i18nAria));
@@ -2664,7 +2679,7 @@
     if ($("quiet-toggle")) $("quiet-toggle").addEventListener("click", function () {
       prefs.agentQuiet = !prefs.agentQuiet;
       store.prefs = prefs; saveStore();
-      if (prefs.agentQuiet) { clearTimeout(speechTimer); clearTimeout(idleTimer); $("speech").hidden = true; $("speech").classList.remove("show"); }
+      if (prefs.agentQuiet) { clearTimeout(idleTimer); $("speech").hidden = true; $("speech").classList.remove("show"); }
       updateControls();
     });
     document.querySelectorAll("#mode-group .seg").forEach(function (btn) {

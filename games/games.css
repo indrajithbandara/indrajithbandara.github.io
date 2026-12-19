@@ -63,9 +63,9 @@ html[lang="si"] :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
 .games-top__link { font-family: var(--font-mono); font-size: calc(13px * var(--font-scale, 1)); color: var(--text-dim); min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; white-space: nowrap; }
 .games-top__link:hover { color: var(--accent); }
 .games-lang { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; overflow: hidden; background: var(--surface); flex: none; }
-.games-lang button { min-height: 40px; padding: 6px 14px; font-family: var(--font-mono); font-size: calc(12.5px * var(--font-scale, 1)); color: var(--text-dim); white-space: nowrap; }
+.games-lang button { min-height: 44px; min-width: 44px; padding: 6px 14px; font-family: var(--font-mono); font-size: calc(12.5px * var(--font-scale, 1)); color: var(--text-dim); white-space: nowrap; }
 .games-lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.games-theme { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text-dim); font-size: 15px; transition: color var(--transition), border-color var(--transition); }
+.games-theme { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text-dim); font-size: 15px; transition: color var(--transition), border-color var(--transition); }
 .games-theme:hover { color: var(--accent); border-color: var(--accent); }
 
 /* The Lab narrows to 960px because one tool at a time reads better
@@ -155,15 +155,39 @@ html[lang="si"] :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
   .games-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 44px; }
   .hero-lede { max-width: 42rem; }
   .hero-actions, .hero-stage { grid-column: auto; grid-row: auto; }
+  /* Stacked, the snake no longer needs the whole column: capped and
+     centred it reads as a picture in the page, and Play stops being
+     a scroll away on a tablet as well as a phone. */
+  .hero-stage { width: 100%; max-width: 620px; justify-self: center; }
 }
+
+/* The first phone screen has one job: say what this is, show the
+   snake, and let someone be playing within five seconds. The lede
+   itself is three lines now, so this block only has to stop the air
+   around it eating the saving — the hero keeps the mother page's
+   components and its order (words, window, Play), just at phone
+   spacing, with the window a little smaller than the column. Play
+   ends up fully inside a 360x740 screen in both languages; the
+   chips are what peeks below the fold, which is the right thing to
+   peek. Cropping the scene instead would have cost the gold 100 or
+   the token popping out of the tail, so the whole window shrinks
+   and the art stays intact. */
 @media (max-width: 560px) {
   .games { padding: 0 8px 56px; }
   .games-top { padding: 8px 12px; gap: 8px; }
   .games-brand span { display: none; }
   .games-top__actions { gap: 6px; }
   .games-lang button { padding: 6px 11px; }
-  .games-hero { padding: 36px 6px 4px; }
-  .hero-actions .play-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .games-hero { padding: 16px 6px 4px; gap: 14px; }
+  .games-hero .eyebrow { margin-bottom: 11px; }
+  .games-hero h1 { margin-bottom: 11px; }
+  .hero-lede { font-size: calc(16px * var(--font-scale, 1)); line-height: 1.65; }
+  .hero-window { width: 88%; margin-inline: auto; }
+  .hero-caption { margin-top: 9px; }
+  .hero-actions { gap: 14px; }
+  /* Narrower padding, not smaller type: the Sinhala label then fits
+     on one line at 360px instead of wrapping the button taller. */
+  .hero-actions .play-btn { width: 100%; min-height: 54px; padding-inline: 14px; justify-content: center; white-space: normal; text-align: center; }
   .tod-chip { top: 8px; right: 8px; padding: 4px 9px; font-size: calc(10.5px * var(--font-scale, 1)); }
 }
 @media (max-width: 380px) { .games-top__link[href$="lab/"] { display: none; } }
