@@ -59,7 +59,9 @@
       lede: "The Lab is where I teach, so this corner had to be somewhere else entirely. There's no lesson hidden inside anything here — just games I wanted to exist, built to run offline on a phone, with no sign-up and no tracking. First up: Snakes and Ladders against the Site Agent, who rolls for itself and has opinions about the snakes.",
       caption: "Yes, that's the game's actual snake — the same spine, bands and hinged jaw it draws on the board, undulating along its own spine. The token it's eating is yours, by the way. Sorry.",
       playNow: "Play Snakes and Ladders",
-      chipBoards: "10 Sri Lankan boards", chipVersus: "Human vs Site Agent",
+      chipBoards: "18 Sri Lankan boards", windowBoards: "18 boards", skip: "Skip to the games", navLab: "lab", navHome: "← home", textSize: "Text size",
+      themeAria: "Switch light or dark theme", gamesNavAria: "Games", scoreAria: "Scoreboard: Human versus Site Agent",
+      heroAria: "A painted fragment of the Snakes and Ladders board. A big green banded snake keeps swallowing the player's token whole, and you can watch the bulge travel down its body before the token pops out of the tail, dizzy. The Site Agent's cat watches from the corner.", chipVersus: "Human vs Site Agent",
       chipDuo: "2 players, 1 phone", chipOffline: "offline", chipFair: "fair dice",
       rivalryTitle: "The rivalry",
       rivalryIntro: "The Site Agent keeps score in your browser and nowhere else, and its mood on this page comes straight from that scoreboard. It asked me to say the dice are fair. They are — the die below is the engine's own, crypto-random with the biased bytes thrown away.",
@@ -85,16 +87,21 @@
       resumeTitle: function (b) { return "An unfinished game is waiting on " + b; },
       resumeBtn: "Resume the game",
       onSquare: function (n) { return "on " + n; }, offBoard: "at the gate",
-      boardsTitle: "Ten boards, ten climbs",
-      boardsIntro: "Every preview is the real board — the same scenery, snakes and ladders the game will draw when you open it, because this page borrows the game's own drawing code and reads the layouts from its rules engine. Difficulty isn't a feeling, either: the engine played thousands of solo games on each board, and the ≈ number is the average rolls it took to reach 100. Tap a board and you'll start on it.",
+      boardsTitle: "Eighteen boards, eighteen climbs",
+      classicTitle: "The classic ten", classicNote: "A hundred squares each, genuinely harder as you go — the dots are simulated difficulty, not a feeling.",
+      differentTitle: "Different ways to play", differentNote: "Not harder — different. Sizes change too, so the squares are stated on every card.",
+      seasonalTitle: "Seasonal, playable all year", seasonalNote: "The dates come from Sri Lanka's gazetted holiday lists. The boards themselves don't lock when the season passes.",
+      seasonalTag: "Seasonal · playable all year",
+      moreTitle: "More ways to climb", moreBody: "There's also a board of the day, an editor for boards of your own, local tournaments, replays, named snakes, and turn-by-turn play by link — that last one isn't live, and it isn't cheat-proof, and the game says so itself. Sound starts off, and the game itself works offline.",
+      boardsIntro: "The classic ten haven't moved an inch. Six more play differently — a first board of 36 squares, sixteen ladders, sixteen snakes, routers, station camps on 121 squares, and mist — and Avurudu and the Full Moon are seasonal, but you can open them all year. Every preview is the real board, drawn by the game's own code from its rules engine; the mist keeps its secrets on purpose. The ≈ number is the simulated average rolls for a lone player to finish. Tap a board and you'll start on it.",
       play: "play →",
       avg: function (n) { return "≈" + n + " rolls"; },
-      avgTitle: "Simulated average rolls for a lone player to reach 100",
+      avgTitle: function (size) { return "Simulated average rolls for a lone player to reach " + size; }, squares: function (n) { return n + " squares"; },
       difficultyOf: function (n) { return "Difficulty " + n + " of 5"; },
       snakesLadders: function (s, l) { return s + " snakes · " + l + " ladders"; },
       boardScore: function (h, a) { return "Human " + h + " — " + a + " Site Agent"; },
       unplayed: "not played yet",
-      boardAria: function (name, avg, d) { return "Play " + name + " — difficulty " + d + " of 5, about " + avg + " rolls for a lone player"; },
+      boardAria: function (name, avg, d, size) { return "Play " + name + " — " + size + " squares" + (d ? ", difficulty " + d + " of 5" : "") + ", about " + avg + " rolls for a lone player"; },
       shelfTitle: "The shelf so far",
       shelfIntro: "One game, honestly labelled. I'd rather show you a shelf with one good game on it than a grid of coming-soon cards.",
       emptyTitle: "Room for the next one",
@@ -110,7 +117,9 @@
       lede: "Lab එක තමයි මම උගන්වන තැන, ඉතින් මේ කොන වෙනම තැනක් වෙන්නම ඕනි වුණා. මෙතන තියෙන කිසිම දෙයක් ඇතුළේ පාඩමක් හංගලා නැහැ — මට තියෙන්න ඕනි කියලා හිතුණු games විතරයි, phone එකේ offline වුණත් දුවන විදිහට හදලා, sign-up නැතුව, tracking නැතුව. මුලින්ම: Site Agent එක්ක සර්පයෝ සහ ඉණිමං. එයා තමන්ටම දාදු දානවා, සර්පයෝ ගැන අදහසුත් තියෙනවා.",
       caption: "ඔව්, ඒ සෙල්ලමේ ඉන්න ඇත්ත සර්පයාම තමයි — පුවරුවේ අඳින ඒ කොන්දම, ඒ ඉරිම, ඒ හක්කම, තමන්ගේම කොන්ද දිගේ රැළි ගහනවා. එයා කන කෑල්ල ඔයාගේ එක, ඒකත් කියන්න ඕනි. සමාවෙන්න.",
       playNow: "සර්පයෝ සහ ඉණිමං සෙල්ලම් කරන්න",
-      chipBoards: "ශ්‍රී ලාංකික පුවරු 10ක්", chipVersus: "Human vs Site Agent",
+      chipBoards: "ශ්‍රී ලාංකික පුවරු 18ක්", windowBoards: "පුවරු 18ක්", skip: "සෙල්ලම්වලට යන්න", navLab: "Lab එක", navHome: "← මුලට", textSize: "අකුරු ප්‍රමාණය",
+      themeAria: "ආලෝක හෝ අඳුරු තේමාව මාරු කරන්න", gamesNavAria: "සෙල්ලම්", scoreAria: "ලකුණු පුවරුව: Human සහ Site Agent",
+      heroAria: "සර්පයෝ සහ ඉණිමං පුවරුවේ පාට කරපු කොටසක්. ලොකු කොළ පාට ඉරි සර්පයෙක් ක්‍රීඩකයාගේ ඉත්තා සම්පූර්ණයෙන්ම ගිලිනවා, ඉත්තා කරකැවිල්ලත් එක්ක වලිගයෙන් එළියට එන්න කලින් ගැටය ඇඟ දිගේ යන හැටි බලාගන්න පුළුවන්. Site Agent ගේ පූසා කොනක ඉඳන් බලන් ඉන්නවා.", chipVersus: "Human vs Site Agent",
       chipDuo: "දෙන්නෙක්, එක phone එකක්", chipOffline: "offline", chipFair: "සාධාරණ දාදු",
       rivalryTitle: "තරඟය",
       rivalryIntro: "Site Agent ලකුණු තියාගන්නේ ඔයාගේ browser එකේ විතරයි, වෙන කොහෙවත් නෙවෙයි. මේ පිටුවේ එයාගේ මනෝභාවය එන්නේ කෙළින්ම ඒ ලකුණු පුවරුවෙන්. දාදු සාධාරණයි කියලා කියන්න එයා මගෙන් ඉල්ලුවා. ඒක ඇත්ත — පහළ තියෙන්නේ engine එකේම දාදුව, පක්ෂපාතී අගයන් විසි කරලා දාන crypto-random එකක්.",
@@ -136,16 +145,21 @@
       resumeTitle: function (b) { return b + " පුවරුවේ ඉවර නොවුණු සෙල්ලමක් බලන් ඉන්නවා"; },
       resumeBtn: "සෙල්ලම ඉදිරියට යන්න",
       onSquare: function (n) { return n + " කොටුවේ"; }, offBoard: "දොරටුව ළඟ",
-      boardsTitle: "පුවරු දහයක්, නැග්මවල් දහයක්",
-      boardsIntro: "හැම පෙරදසුනක්ම ඇත්ත පුවරුවම තමයි — ඔයා ඒක ඇරියාම සෙල්ලම අඳින ඒ දර්ශනයම, ඒ සර්පයෝම, ඒ ඉණිමංම. මොකද මේ පිටුව සෙල්ලමේම ඇඳීමේ කේතය ණයට අරන්, සැකැස්ම කියවන්නේ එයාගේම නීති engine එකෙන්. අමාරුකමත් හැඟීමක් නෙවෙයි: engine එක හැම පුවරුවකම තනි සෙල්ලම් දහස් ගාණක් සෙල්ලම් කළා, ≈ අංකය තමයි 100ට යන්න ගිය සාමාන්‍ය වට ගාණ. පුවරුවක් ඔබන්න, ඔයා පටන් ගන්නේ ඒකෙන්මයි.",
+      boardsTitle: "පුවරු දහඅටක්, නැග්මවල් දහඅටක්",
+      classicTitle: "සාම්ප්‍රදායික දහය", classicNote: "එකකට කොටු සීයක්, ඉස්සරහට යන්න යන්න ඇත්තටම අමාරුයි — තිත් ටික හැඟීමක් නෙවේ, අනුකරණය කරලා මැනපු අමාරුකම.",
+      differentTitle: "සෙල්ලම් කරන්න වෙනස් ක්‍රම", differentNote: "අමාරු නෙවේ — වෙනස්. ප්‍රමාණයනුත් වෙනස් වෙනවා, ඒ නිසා හැම කාඩ් එකකම කොටු ගාණ කියලා තියෙනවා.",
+      seasonalTitle: "ඍතු පුවරු, අවුරුද්ද පුරාම", seasonalNote: "දිනයන් එන්නේ ශ්‍රී ලංකාවේ ගැසට් කරපු නිවාඩු ලැයිස්තුවලින්. ඍතුව ගියාම පුවරු අගුළු වැටෙන්නේ නෑ.",
+      seasonalTag: "ඍතු පුවරුවක් · අවුරුද්ද පුරාම සෙල්ලම් කළ හැකියි",
+      moreTitle: "නගින්න තවත් ක්‍රම", moreBody: "ඊට අමතරව අද පුවරුවක්, ඔයාගේම පුවරු හදන්න සංස්කාරකයක්, මේ දුරකථනයේම තරගාවලි, නැවත බැලීම්, නම් තියෙන සර්පයෝ, සබැඳියෙන් වටෙන් වට සෙල්ලම් කිරීමත් තියෙනවා — අන්තිම එක සජීවී නෑ, වංචාවට ඔරොත්තු දෙනවා කියලත් කියන්නේ නෑ; සෙල්ලමම ඒක එහෙමම කියනවා. ශබ්දය මුලින් අක්‍රියයි, සෙල්ලමම offline වැඩ කරනවා.",
+      boardsIntro: "සාම්ප්‍රදායික දහය අඟලක්වත් හෙලවුණේ නෑ. තවත් හයක් වෙනස් විදිහට සෙල්ලම් වෙනවා — කොටු 36ක පළමු පුවරුවක්, ඉණිමං දහසයක්, සර්පයෝ දහසයක්, රවුටර, කොටු 121ක් උඩ දුම්රිය ස්ථාන කඳවුරු, මීදුම. අලුත් අවුරුද්දයි පුර හඳයි ඍතු පුවරු, හැබැයි අවුරුද්ද පුරාම ඒවා අරින්න පුළුවන්. හැම පෙරදසුනක්ම ඇත්ත පුවරුවම තමයි, සෙල්ලමේම නීති එන්ජිමෙන් කියවලා සෙල්ලමේම කේතයෙන් ඇඳලා; මීදුම එයාගේ රහස් හිතාමතාම තියාගන්නවා. ≈ අංකය තමයි තනියම සෙල්ලම් කරන කෙනෙකුට ඉවර කරන්න අනුකරණය කරපු සාමාන්‍ය වට ගාණ. පුවරුවක් ඔබන්න, ඔයා පටන් ගන්නේ ඒකෙන්මයි.",
       play: "සෙල්ලම් කරන්න →",
       avg: function (n) { return "වට ≈" + n + "ක්"; },
-      avgTitle: "තනියම සෙල්ලම් කරන කෙනෙකුට 100ට යන්න අනුකරණය කරපු සාමාන්‍ය වට ගාණ",
+      avgTitle: function (size) { return "තනියම සෙල්ලම් කරන කෙනෙකුට " + size + "ට යන්න අනුකරණය කරපු සාමාන්‍ය වට ගාණ"; }, squares: function (n) { return "කොටු " + n + "ක්"; },
       difficultyOf: function (n) { return "අමාරුකම 5න් " + n; },
       snakesLadders: function (s, l) { return "සර්පයෝ " + s + " · ඉණිමං " + l; },
       boardScore: function (h, a) { return "Human " + h + " — " + a + " Site Agent"; },
       unplayed: "තාම සෙල්ලම් කරලා නෑ",
-      boardAria: function (name, avg, d) { return name + " සෙල්ලම් කරන්න — අමාරුකම 5න් " + d + ", තනියම යන කෙනෙකුට වට " + avg + "ක් විතර"; },
+      boardAria: function (name, avg, d, size) { return name + " සෙල්ලම් කරන්න — කොටු " + size + "ක්" + (d ? ", අමාරුකම 5න් " + d : "") + ", තනියම යන කෙනෙකුට වට " + avg + "ක් විතර"; },
       shelfTitle: "මෙතෙක් රාක්කය",
       shelfIntro: "එක සෙල්ලමයි, අවංකවම ලේබල් කරලා. එන්න තියෙනවා කියන කාඩ් ගොඩකට වඩා, හොඳ එක සෙල්ලමක් තියෙන රාක්කයක් පෙන්වන එක මම කැමතියි.",
       emptyTitle: "ඊළඟ එකට ඉඩ",
@@ -339,29 +353,43 @@
   }
 
   /* ======================================================================
-     The ten boards. The cards exist in the HTML already (links and all,
+     All eighteen boards. The cards exist in the HTML already (links and all,
      for anyone without JavaScript); this paints the true preview into
      each one and keeps the words in the chosen language.
      ====================================================================== */
 
-  var DIFFICULTY = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5];   /* the game's own, game.js */
+  /* Difficulty dots belong to the classic ten only, and the engine
+     carries them on those boards. The different and seasonal boards
+     state their squares instead of borrowing a difficulty nobody
+     simulated for them. */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".board-card"));
 
 
   function renderCards() {
     var L = t();
-    cards.forEach(function (card, i) {
-      var board = C.boardById(card.dataset.board), th = A.THEMES[board.id];
+    cards.forEach(function (card) {
+      var board = C.findBoard(card.dataset.board) || C.boardById(card.dataset.board);
+      var th = A.THEMES[board.themeId || board.id] || A.THEMES.sinharaja;
+      var size = C.boardSize(board), avgRolls = board.avg || th.avg;
       card.querySelector(".board-name").textContent = boardName(board);
       var alt = card.querySelector(".board-name-alt");
       alt.textContent = prefs.lang === "si" ? board.name : board.nameSi;
       alt.lang = prefs.lang === "si" ? "en" : "si";
-      card.querySelector(".board-mood").textContent = prefs.lang === "si" ? th.moodSi : th.mood;
+      /* New and seasonal boards carry their own mood in core.js; the
+         classic ten keep theirs with the paint, in art.js. */
+      card.querySelector(".board-mood").textContent =
+        prefs.lang === "si" ? (board.moodSi || th.moodSi) : (board.mood || th.mood);
       var dots = card.querySelector(".difficulty");
-      dots.setAttribute("aria-label", L.difficultyOf(DIFFICULTY[i]));
-      dots.title = L.difficultyOf(DIFFICULTY[i]);
+      if (dots && board.difficulty) {
+        dots.setAttribute("aria-label", L.difficultyOf(board.difficulty));
+        dots.title = L.difficultyOf(board.difficulty);
+      }
+      var squares = card.querySelector(".board-squares");
+      if (squares) squares.textContent = L.squares(size);
+      var tag = card.querySelector('[data-tag="seasonal"]');
+      if (tag) tag.textContent = L.seasonalTag;
       var avg = card.querySelector(".board-avg");
-      avg.textContent = L.avg(th.avg); avg.title = L.avgTitle;
+      avg.textContent = L.avg(avgRolls); avg.title = L.avgTitle(size);
       card.querySelector(".board-counts").textContent =
         L.snakesLadders(Object.keys(board.snakes).length, Object.keys(board.ladders).length);
       var e = store.score.boards[board.id];
@@ -373,7 +401,7 @@
         chip.textContent = L.unplayed;
         chip.classList.add("unplayed");
       }
-      card.setAttribute("aria-label", L.boardAria(boardName(board), th.avg, DIFFICULTY[i]));
+      card.setAttribute("aria-label", L.boardAria(boardName(board), avgRolls, board.difficulty, size));
     });
   }
 
@@ -714,6 +742,10 @@
       var v = L[n.dataset.i18n];
       if (typeof v === "string") n.textContent = v;
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (n) {
+      var v = L[n.dataset.i18nAria];
+      if (typeof v === "string") n.setAttribute("aria-label", v);
+    });
     document.querySelectorAll("[data-games-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.gamesLang === prefs.lang));
     });
@@ -739,7 +771,7 @@
   });
 
   /* Previews after the words, in idle slices if the browser offers
-     them, so ten painted boards never hold up the first paint. */
+     them, so eighteen painted boards never hold up the first paint. */
   applyLanguage();
   heroSync();
   setInterval(updateTimeOfDay, 5 * 60 * 1000);
@@ -748,7 +780,7 @@
     var card = queue.shift();
     if (!card) return;
     var inner = card.querySelector(".preview-inner");
-    if (!inner.querySelector("svg")) inner.appendChild(A.boardPreview(C.boardById(card.dataset.board)));
+    if (!inner.querySelector("svg")) inner.appendChild(A.boardPreview(C.findBoard(card.dataset.board) || C.boardById(card.dataset.board)));
     if (queue.length) {
       if (window.requestIdleCallback) requestIdleCallback(paintNext, { timeout: 400 });
       else setTimeout(paintNext, 16);

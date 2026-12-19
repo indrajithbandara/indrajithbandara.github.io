@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games — Indrajith Bandara</title>
-<meta name="description" content="A small corner of the site that exists just for playing. First up: Snakes and Ladders against the Site Agent, on ten Sri Lankan boards — with the scoreboard, the Agent's mood, and a snake that really swallows you.">
+<meta name="description" content="A small corner of the site that exists just for playing. First up: Snakes and Ladders against the Site Agent, on eighteen Sri Lankan boards — the classic ten, six different ways to play and two seasonal boards, with the scoreboard, the Agent's mood, and a snake that really swallows you.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://indrajithbandara.is-a.dev/games/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://indrajithbandara.is-a.dev/games/">
 <meta property="og:title" content="Games — Indrajith Bandara">
-<meta property="og:description" content="Not the Lab, and no lesson hidden inside. Just games — starting with Snakes and Ladders, Human vs Site Agent, on ten Sri Lankan boards.">
+<meta property="og:description" content="Not the Lab, and no lesson hidden inside. Just games — starting with Snakes and Ladders, Human vs Site Agent, on eighteen Sri Lankan boards, seasonal ones included.">
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/js/preferences.js"></script>
@@ -31,16 +31,16 @@
 </style></noscript>
 </head>
 <body class="games-page">
-<a class="games-skip" href="#gamesMain">Skip to the games</a>
+<a class="games-skip" href="#gamesMain" data-i18n="skip">Skip to the games</a>
 <header class="games-top">
   <a class="games-brand" href="../">&lt;IB/&gt; <span>indrajithbandara</span></a>
-  <nav class="games-top__actions" aria-label="Games">
+  <nav class="games-top__actions" data-i18n-aria="gamesNavAria" aria-label="Games">
     <div class="games-lang" role="group" aria-label="Language / භාෂාව">
       <button type="button" data-games-lang="en" aria-pressed="true">EN</button><button type="button" data-games-lang="si" aria-pressed="false" lang="si">සිංහල</button>
     </div>
-    <a class="games-top__link" href="../lab/">lab</a>
-    <a class="games-top__link" href="../">← home</a>
-    <button type="button" class="games-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
+    <a class="games-top__link" href="../lab/" data-i18n="navLab">lab</a>
+    <a class="games-top__link" href="../" data-i18n="navHome">← home</a>
+    <button type="button" class="games-theme" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Switch light or dark theme">◐</button>
   </nav>
 </header>
 
@@ -54,9 +54,9 @@
 
     <div class="hero-stage">
       <div class="terminal hero-window">
-      <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">indrajith@games: ~/games/snakes-and-ladders</span><span class="window-num">10 boards</span></div>
+      <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">indrajith@games: ~/games/snakes-and-ladders</span><span class="window-num" data-i18n="windowBoards">18 boards</span></div>
       <div class="board-frame">
-        <div class="hero-scene" id="hero-scene" role="img" aria-label="A painted fragment of the Snakes and Ladders board. A big green banded snake keeps swallowing the player's token whole, and you can watch the bulge travel down its body before the token pops out of the tail, dizzy. The Site Agent's cat watches from the corner.">
+        <div class="hero-scene" id="hero-scene" role="img" data-i18n-aria="heroAria" aria-label="A painted fragment of the Snakes and Ladders board. A big green banded snake keeps swallowing the player's token whole, and you can watch the bulge travel down its body before the token pops out of the tail, dizzy. The Site Agent's cat watches from the corner.">
           <div class="tod-overlay" id="tod-overlay" aria-hidden="true"></div>
           <span class="tod-chip" id="tod-chip"></span>
         </div>
@@ -68,7 +68,7 @@
     <div class="hero-actions">
       <a class="btn btn--solid play-btn" href="snakes-and-ladders/"><span aria-hidden="true">▶</span> <span data-i18n="playNow">Play Snakes and Ladders</span></a>
       <div class="hero-chips">
-        <span class="chip" data-i18n="chipBoards">10 Sri Lankan boards</span>
+        <span class="chip" data-i18n="chipBoards">18 Sri Lankan boards</span>
         <span class="chip" data-i18n="chipVersus">Human vs Site Agent</span>
         <span class="chip" data-i18n="chipDuo">2 players, 1 phone</span>
         <span class="chip">සිංහල</span>
@@ -99,7 +99,7 @@
             <p class="mood-line" id="mood-line" aria-live="polite"></p>
           </div>
         </div>
-        <div class="scoreboard" role="group" aria-label="Scoreboard: Human versus Site Agent">
+        <div class="scoreboard" role="group" data-i18n-aria="scoreAria" aria-label="Scoreboard: Human versus Site Agent">
           <div class="score-side">
             <span class="score-num" id="score-human">0</span>
             <span class="score-who"><span class="token-mini" id="token-human" aria-hidden="true"></span>Human</span>
@@ -142,12 +142,14 @@
   <section class="games-section" id="boards" aria-labelledby="boards-h">
     <div class="section-head">
       <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">games</span> <span class="term-flag">--list</span> <span class="term-path">boards</span> <span class="term-caret">▋</span></p>
-      <h2 class="section__title" id="boards-h" data-i18n="boardsTitle">Ten boards, ten climbs</h2>
-      <p class="section__lede" data-i18n="boardsIntro">Every preview is the real board — the same scenery, snakes and ladders the game will draw when you open it, because this page borrows the game's own drawing code and reads the layouts from its rules engine. Difficulty isn't a feeling, either: the engine played thousands of solo games on each board, and the ≈ number is the average rolls it took to reach 100. Tap a board and you'll start on it.</p>
+      <h2 class="section__title" id="boards-h" data-i18n="boardsTitle">Eighteen boards, eighteen climbs</h2>
+      <p class="section__lede" data-i18n="boardsIntro">The classic ten haven't moved an inch. Six more play differently — a first board of 36 squares, sixteen ladders, sixteen snakes, routers, station camps on 121 squares, and mist — and Avurudu and the Full Moon are seasonal, but you can open them all year. Every preview is the real board, drawn by the game's own code from its rules engine; the mist keeps its secrets on purpose. The ≈ number is the simulated average rolls for a lone player to finish. Tap a board and you'll start on it.</p>
     </div>
+    <h3 class="boards-subhead" data-i18n="classicTitle">The classic ten</h3>
+    <p class="boards-subnote" data-i18n="classicNote">A hundred squares each, genuinely harder as you go — the dots are simulated difficulty, not a feeling.</p>
     <div class="boards-grid">
       <a class="board-card" data-board="sinharaja" href="snakes-and-ladders/?board=sinharaja" aria-label="Play Sinharaja Forest — difficulty 1 of 5, about 38 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sinharaja</span><span class="window-num">01 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sinharaja</span><span class="window-num">01 / 18</span></div>
         <div class="board-preview" style="--frame-a:#7a5a36;--frame-b:#5d4125;--frame-c:#463017" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#cfe0c0;--sky-b:#8fb08a"></div>
         </div>
@@ -164,7 +166,7 @@
         </div>
       </a>
       <a class="board-card" data-board="colombo" href="snakes-and-ladders/?board=colombo" aria-label="Play Colombo — difficulty 1 of 5, about 43 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/colombo</span><span class="window-num">02 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/colombo</span><span class="window-num">02 / 18</span></div>
         <div class="board-preview" style="--frame-a:#8a5a33;--frame-b:#6e4525;--frame-c:#55331a" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f8d9ae;--sky-b:#eda97c"></div>
         </div>
@@ -181,7 +183,7 @@
         </div>
       </a>
       <a class="board-card" data-board="galle" href="snakes-and-ladders/?board=galle" aria-label="Play Galle Fort — difficulty 2 of 5, about 45 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/galle</span><span class="window-num">03 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/galle</span><span class="window-num">03 / 18</span></div>
         <div class="board-preview" style="--frame-a:#7c5638;--frame-b:#62422a;--frame-c:#4a301c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f6ddb4;--sky-b:#e6b57e"></div>
         </div>
@@ -198,7 +200,7 @@
         </div>
       </a>
       <a class="board-card" data-board="hillcountry" href="snakes-and-ladders/?board=hillcountry" aria-label="Play Hill Country — difficulty 2 of 5, about 48 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/hillcountry</span><span class="window-num">04 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/hillcountry</span><span class="window-num">04 / 18</span></div>
         <div class="board-preview" style="--frame-a:#6e5230;--frame-b:#573e22;--frame-c:#402c16" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f3e3b8;--sky-b:#b9cf96"></div>
         </div>
@@ -215,7 +217,7 @@
         </div>
       </a>
       <a class="board-card" data-board="sea" href="snakes-and-ladders/?board=sea" aria-label="Play Under the Sea — difficulty 3 of 5, about 53 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sea</span><span class="window-num">05 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sea</span><span class="window-num">05 / 18</span></div>
         <div class="board-preview" style="--frame-a:#5d6b52;--frame-b:#46523d;--frame-c:#333d2c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#9fd4d2;--sky-b:#3f8a96"></div>
         </div>
@@ -232,7 +234,7 @@
         </div>
       </a>
       <a class="board-card" data-board="yala" href="snakes-and-ladders/?board=yala" aria-label="Play Yala — difficulty 3 of 5, about 55 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/yala</span><span class="window-num">06 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/yala</span><span class="window-num">06 / 18</span></div>
         <div class="board-preview" style="--frame-a:#7a5228;--frame-b:#5f3e1e;--frame-c:#462d14" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f8dda6;--sky-b:#e0a55c"></div>
         </div>
@@ -249,7 +251,7 @@
         </div>
       </a>
       <a class="board-card" data-board="sigiriya" href="snakes-and-ladders/?board=sigiriya" aria-label="Play Sigiriya — difficulty 4 of 5, about 60 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sigiriya</span><span class="window-num">07 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/sigiriya</span><span class="window-num">07 / 18</span></div>
         <div class="board-preview" style="--frame-a:#6e4525;--frame-b:#55331a;--frame-c:#3e2511" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#f6d3a0;--sky-b:#d98f5c"></div>
         </div>
@@ -266,7 +268,7 @@
         </div>
       </a>
       <a class="board-card" data-board="monsoon" href="snakes-and-ladders/?board=monsoon" aria-label="Play Monsoon — difficulty 4 of 5, about 62 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/monsoon</span><span class="window-num">08 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/monsoon</span><span class="window-num">08 / 18</span></div>
         <div class="board-preview" style="--frame-a:#4d5560;--frame-b:#3a414a;--frame-c:#2a2f36" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#b8c4c4;--sky-b:#6b858c"></div>
         </div>
@@ -283,7 +285,7 @@
         </div>
       </a>
       <a class="board-card" data-board="adamspeak" href="snakes-and-ladders/?board=adamspeak" aria-label="Play Adam's Peak — difficulty 5 of 5, about 69 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/adamspeak</span><span class="window-num">09 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/adamspeak</span><span class="window-num">09 / 18</span></div>
         <div class="board-preview" style="--frame-a:#5d4a52;--frame-b:#46363e;--frame-c:#32262c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#e8c4b8;--sky-b:#8a6b96"></div>
         </div>
@@ -300,7 +302,7 @@
         </div>
       </a>
       <a class="board-card" data-board="lastclimb" href="snakes-and-ladders/?board=lastclimb" aria-label="Play The Last Climb — difficulty 5 of 5, about 82 rolls for a lone player">
-        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/lastclimb</span><span class="window-num">10 / 10</span></div>
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/lastclimb</span><span class="window-num">10 / 18</span></div>
         <div class="board-preview" style="--frame-a:#3d3a52;--frame-b:#2c2a3e;--frame-c:#1e1c2c" aria-hidden="true">
           <div class="preview-inner" style="--sky-a:#4a548a;--sky-b:#232a52"></div>
         </div>
@@ -317,6 +319,156 @@
         </div>
       </a>
     </div>
+    <h3 class="boards-subhead" data-i18n="differentTitle">Different ways to play</h3>
+    <p class="boards-subnote" data-i18n="differentNote">Not harder — different. Sizes change too, so the squares are stated on every card.</p>
+    <div class="boards-grid boards-grid--compact">
+      <a class="board-card" data-board="first-race" href="snakes-and-ladders/?board=first-race" aria-label="Play First Race — 36 squares, about 11 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/first-race</span><span class="window-num">11 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#6e5230;--frame-b:#573e22;--frame-c:#402c16" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#f3e3b8;--sky-b:#b9cf96"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">First Race</h3>
+          <p class="board-name-alt" lang="si">පළමු තරගය</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">36 squares for ages four to six. Any roll home wins, and nobody loses a whole turn. The youngest starts.</p>
+          <div class="board-meta">
+            <span class="board-squares">36 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 36">≈11 rolls</span>
+            <span class="board-counts">3 snakes · 5 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="ladder-festival" href="snakes-and-ladders/?board=ladder-festival" aria-label="Play Ladder Festival — 100 squares, about 23 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/ladder-festival</span><span class="window-num">12 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#8a5a33;--frame-b:#6e4525;--frame-c:#55331a" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#f8d9ae;--sky-b:#eda97c"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">Ladder Festival</h3>
+          <p class="board-name-alt" lang="si">ඉණිමං උළෙල</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">Sixteen ladders, five apologetic snakes, and an exact finish. The race is fast; the top row is the drama.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈23 rolls</span>
+            <span class="board-counts">5 snakes · 16 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="snake-garden" href="snakes-and-ladders/?board=snake-garden" aria-label="Play The Snake Garden — 100 squares, about 49 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/snake-garden</span><span class="window-num">13 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#7a5a36;--frame-b:#5d4125;--frame-c:#463017" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#cfe0c0;--sky-b:#8fb08a"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">The Snake Garden</h3>
+          <p class="board-name-alt" lang="si">සර්ප උයන</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">Sixteen named neighbours. You will be bitten constantly and ruined rarely.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈49 rolls</span>
+            <span class="board-counts">16 snakes · 6 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="packet-trace" href="snakes-and-ladders/?board=packet-trace" aria-label="Play Packet Trace — 100 squares, about 40 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/packet-trace</span><span class="window-num">14 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#8a5a33;--frame-b:#6e4525;--frame-c:#55331a" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#f8d9ae;--sky-b:#eda97c"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">Packet Trace</h3>
+          <p class="board-name-alt" lang="si">පැකට් ගමන් මඟ</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">You are a packet. Routers forward you on every crossing — odd takes the local road, even finds the express.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈40 rolls</span>
+            <span class="board-counts">7 snakes · 4 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="upcountry-line" href="snakes-and-ladders/?board=upcountry-line" aria-label="Play The Upcountry Line — 121 squares, about 38 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/upcountry-line</span><span class="window-num">15 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#6e5230;--frame-b:#573e22;--frame-c:#402c16" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#f3e3b8;--sky-b:#b9cf96"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">The Upcountry Line</h3>
+          <p class="board-name-alt" lang="si">කඳුකර දුම්රිය මඟ</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">121 squares into the hills, with station camps at 30, 58 and 84. A snake can never send you below the highest camp you reached.</p>
+          <div class="board-meta">
+            <span class="board-squares">121 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 121">≈38 rolls</span>
+            <span class="board-counts">8 snakes · 7 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="horton-mist" href="snakes-and-ladders/?board=horton-mist" aria-label="Play Mist over Horton Plains — 100 squares, about 32 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/horton-mist</span><span class="window-num">16 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#4d5560;--frame-b:#3a414a;--frame-c:#2a2f36" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#b8c4c4;--sky-b:#6b858c"></div>
+        </div>
+        <div class="board-body">
+          <div class="board-title"><div><h3 class="board-name">Mist over Horton Plains</h3>
+          <p class="board-name-alt" lang="si">හෝර්ටන් තැන්නේ මීදුම</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">Snakes and ladders hide in mist until someone triggers them. A mark warns you within three squares of a head; the last row stays honest.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈32 rolls</span>
+            <span class="board-counts">8 snakes · 8 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+    </div>
+    <h3 class="boards-subhead" data-i18n="seasonalTitle">Seasonal, playable all year</h3>
+    <p class="boards-subnote" data-i18n="seasonalNote">The dates come from Sri Lanka's gazetted holiday lists. The boards themselves don't lock when the season passes.</p>
+    <div class="boards-grid boards-grid--compact boards-grid--two">
+      <a class="board-card" data-board="avurudu" href="snakes-and-ladders/?board=avurudu" aria-label="Play Avurudu — 100 squares, about 35 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/avurudu</span><span class="window-num">17 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#6e5230;--frame-b:#573e22;--frame-c:#402c16" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#f3e3b8;--sky-b:#b9cf96"></div>
+        </div>
+        <div class="board-body">
+          <span class="board-tag" data-tag="seasonal">Seasonal · playable all year</span>
+          <div class="board-title"><div><h3 class="board-name">Avurudu</h3>
+          <p class="board-name-alt" lang="si">අලුත් අවුරුද්ද</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">Erabadu, raban, kokis and one more house to visit. A warm family board, in season or out.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈35 rolls</span>
+            <span class="board-counts">7 snakes · 8 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+      <a class="board-card" data-board="poya-moon" href="snakes-and-ladders/?board=poya-moon" aria-label="Play The Full Moon — 100 squares, about 28 rolls for a lone player">
+        <div class="terminal__bar board-bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">boards/poya-moon</span><span class="window-num">18 / 18</span></div>
+        <div class="board-preview" style="--frame-a:#3d3a52;--frame-b:#2c2a3e;--frame-c:#1e1c2c" aria-hidden="true">
+          <div class="preview-inner" style="--sky-a:#4a548a;--sky-b:#232a52"></div>
+        </div>
+        <div class="board-body">
+          <span class="board-tag" data-tag="seasonal">Seasonal · playable all year</span>
+          <div class="board-title"><div><h3 class="board-name">The Full Moon</h3>
+          <p class="board-name-alt" lang="si">පුර හඳ</p></div><span class="board-go" aria-hidden="true">→</span></div>
+          <p class="board-mood">Lanterns, vines and drifting clouds. Gentle on purpose, with no miss-a-turn and no swaps.</p>
+          <div class="board-meta">
+            <span class="board-squares">100 squares</span>
+            <span class="board-avg" title="Simulated average rolls for a lone player to reach 100">≈28 rolls</span>
+            <span class="board-counts">6 snakes · 7 ladders</span>
+          </div>
+          <span class="board-score unplayed">not played yet</span>
+        </div>
+      </a>
+    </div>
+    <div class="more-ways">
+      <h3 data-i18n="moreTitle">More ways to climb</h3>
+      <p data-i18n="moreBody">There's also a board of the day, an editor for boards of your own, local tournaments, replays, named snakes, and turn-by-turn play by link — that last one isn't live, and it isn't cheat-proof, and the game says so itself. Sound starts off, and the game itself works offline.</p>
+    </div>
   </section>
 
   <section class="games-section" aria-labelledby="shelf-h">
@@ -329,7 +481,7 @@
       <div class="term-card">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>indrajith@site: ~/games</span></div>
         <pre><span class="p">$</span> ls -la ./games
-<span class="d">drwxr-xr-x</span>  <a href="snakes-and-ladders/">snakes-and-ladders/</a>   <span class="c"># playable, offline, 10 boards</span>
+<span class="d">drwxr-xr-x</span>  <a href="snakes-and-ladders/">snakes-and-ladders/</a>   <span class="c"># playable, offline, 18 boards</span>
 <span class="p">$</span> games <span class="f">--count</span>
 1
 <span class="p">$</span> <span class="c"># more will turn up here when they exist, not before</span></pre>
@@ -343,7 +495,7 @@
 
   <footer class="games-foot">
     <p class="games-foot__prose"><span data-i18n="footProse">Built by Indrajith Bandara in Diyathalawa, Sri Lanka. Everything here runs in your browser: the score, the saved game and the cat's mood never leave your device, and nothing is tracked.</span></p>
-    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelGames">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelGames"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
+    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelGames" data-i18n="textSize">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelGames"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
     <p class="games-foot__meta"><span>packet delivered ✓</span><a href="../" data-i18n="footHome">← home</a><a href="../lab/" data-i18n="footLab">the Lab</a><a href="snakes-and-ladders/">snakes-and-ladders/</a><span data-i18n="footNote">no cookies · no tracking · score lives in your browser</span></p>
   <nav class="site-map" aria-label="Site map">
 <p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>

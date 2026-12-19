@@ -122,7 +122,7 @@
       sudo: 'Nice try. This portfolio runs on least privilege. 😄',
       lab: 'Five tools I teach subnetting with — subnet, VLSM, packet journey, ports, practice: /lab/',
       writing: 'The Indrajith Post — DEV Community and Hashnode, set like a front page: /writing/',
-      games: 'Snakes and Ladders, ten Sri Lankan boards, you against the Site Agent: /games/',
+      games: 'Snakes and Ladders, eighteen Sri Lankan boards (classic ten, six different, two seasonal), you against the Site Agent: /games/',
       research: 'The Forgotten Networks — preliminary research release v1.1-rc2, not peer reviewed: /research/',
       ls: 'about/ work/ lab/ writing/ games/ research/ credentials/ recommendations/ feeds/'
     };

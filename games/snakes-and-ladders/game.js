@@ -313,7 +313,7 @@
   var STRINGS = {
     en: {
       title: "Snakes and Ladders",
-      tagline: "Ten boards from Sinharaja to the last climb up Sri Pada. The snakes here don't just send you back — they swallow you whole, and you can watch yourself travel down.",
+      tagline: "Eighteen boards — the classic climb from Sinharaja to Sri Pada, six different ways to play, and two seasonal boards you can open all year. The snakes here don't just send you back — they swallow you whole, and you can watch yourself travel down.",
       resume: "Resume", freshStart: "Start fresh",
       resumeText: "There's an unfinished game waiting on {board} — {a} on {pa}, {b} on {pb}. Pick it up where you left it?",
       roll: "Roll the die", rollAgainBtn: "Roll again",
@@ -400,11 +400,15 @@
       differentShelf: "Different ways to play",
       differentNote: "Not harder — different. A first board for small children, sixteen ladders, sixteen snakes, routers, station camps and mist. The classic ten above haven't moved an inch.",
       squaresN: "{n} squares",
+      quietAgent: "Quiet Site Agent",
+      quietAgentNote: "Hides the comments. Sound keeps its own setting by the die, and starts off either way.",
+      chromeGames: "← games", chromeHome: "home", themeAria: "Switch light or dark theme",
+      boardAria: "Game board", specialsAria: "Special squares", speedAria: "Animation speed", quietAria: "Quiet Site Agent",
       langButton: "සිංහල"
     },
     si: {
       title: "සර්පයෝ සහ ඉණිමං",
-      tagline: "සිංහරාජයේ ඉඳන් ශ්‍රී පාදයේ අවසන් නැග්ම දක්වා පුවරු දහයක්. මෙහෙ සර්පයෝ ඔයාව ආපස්සට යවනවා විතරක් නෙවේ — ඔයාව සම්පූර්ණයෙන්ම ගිලිනවා, ඔයාටම පේනවා ඔයා උගේ ඇඟ දිගේ පල්ලෙහාට යන හැටි.",
+      tagline: "පුවරු දහඅටක් — සිංහරාජයේ ඉඳන් ශ්‍රී පාදය දක්වා සාම්ප්‍රදායික නැග්ම, සෙල්ලම් කරන්න වෙනස් ක්‍රම හයක්, අවුරුද්ද පුරාම අරින්න පුළුවන් ඍතු පුවරු දෙකක්. මෙහෙ සර්පයෝ ඔයාව ආපස්සට යවනවා විතරක් නෙවේ — ඔයාව සම්පූර්ණයෙන්ම ගිලිනවා, ඔයාටම පේනවා ඔයා උගේ ඇඟ දිගේ පල්ලෙහාට යන හැටි.",
       resume: "ඉදිරියට යන්න", freshStart: "අලුතින් පටන් ගන්න",
       resumeText: "{board} පුවරුවේ ඉවර නොවුණු සෙල්ලමක් බලන් ඉන්නවා — {a} {pa} කොටුවේ, {b} {pb} කොටුවේ. නැවැත්තුව තැනින්ම ඉදිරියට යමුද?",
       roll: "දාදු කැටය දාන්න", rollAgainBtn: "ආයෙත් දාන්න",
@@ -490,6 +494,10 @@
       differentShelf: "සෙල්ලම් කරන්න වෙනස් ක්‍රම",
       differentNote: "අමාරු නෙවේ — වෙනස්. පොඩි ළමයින්ට පළමු පුවරුවක්, ඉණිමං දහසයක්, සර්පයෝ දහසයක්, රවුටර, දුම්රිය ස්ථාන කඳවුරු සහ මීදුම. උඩ තියෙන සාම්ප්‍රදායික දහය අඟලක්වත් හෙලවුණේ නෑ.",
       squaresN: "කොටු {n}ක්",
+      quietAgent: "නිහඬ Site Agent",
+      quietAgentNote: "අදහස් ටික හංගනවා. ශබ්දයට කැටය ළඟ එයාගේම සැකසුමක් තියෙනවා, කොහොම වුණත් ඒක මුලින් අක්‍රියයි.",
+      chromeGames: "← සෙල්ලම්", chromeHome: "මුලට", themeAria: "ආලෝක හෝ අඳුරු තේමාව මාරු කරන්න",
+      boardAria: "සෙල්ලම් පුවරුව", specialsAria: "විශේෂ කොටු", speedAria: "සජීවීකරණ වේගය", quietAria: "නිහඬ Site Agent",
       langButton: "English"
     }
   };
@@ -605,7 +613,7 @@
   }
 
   var prefs = Object.assign({
-    lang: "en", sound: false, specials: true, speed: 1,
+    lang: "en", sound: false, agentQuiet: false, specials: true, speed: 1,
     mode: "agent", tokens: ["elephant", "cat"], boardId: "sinharaja", theme: null
   }, store.prefs || {});
 
@@ -626,6 +634,8 @@
     var b=game&&store.score.boards[game.boardId];
     agentMemory=window.SnakesPersonality.createMemory({
       daily:!!(session&&session.kind==="daily"),
+      boardId:game&&game.boardId,
+      score:{human:store.score.human,agent:store.score.agent,games:store.score.games},
       record:b&&b.games?("Human "+b.human+" — "+b.agent+" Site Agent"):null});
   }
   function canLocalRoll(){
@@ -1735,8 +1745,11 @@
 
   /* -------------------------- speech and log ---------------------------- */
 
-  var speechTimer = null;
+  var speechTimer = null, lastAgentLine = null;
   function say(text, holdMs) {
+    /* Quiet means quiet: no bubble at all. It doesn't touch prefs.sound —
+       the die's own toggle still decides whether anything makes a noise. */
+    if (prefs.agentQuiet || !text) return;
     var bubble = $("speech");
     $("speech-avatar").innerHTML = tokenSVG(currentTokens()[1]||prefs.tokens[1], 1);
     $("speech-text").innerHTML = '<span class="who">Site Agent</span>' +
@@ -1753,7 +1766,10 @@
     if (!agentPresent()) return;
     if (chance !== undefined && Math.random() > chance) return;
     var pool = LINES[kind][prefs.lang] || LINES[kind].en;
-    say(pool[Math.floor(Math.random() * pool.length)]);
+    /* Never the same line twice in a row when there's a choice. */
+    var options = pool.length > 1 ? pool.filter(function (x) { return x !== lastAgentLine; }) : pool;
+    lastAgentLine = options[Math.floor(Math.random() * options.length)];
+    say(lastAgentLine);
   }
 
   function announce(text) {
@@ -2328,8 +2344,9 @@
     $("win-share-preview").textContent = lastShareText;
     $("win-copied").textContent = "";
     $("win-share").hidden = !navigator.share;
-    var idx = C.BOARDS.findIndex(function (b) { return b.id === board.id; });
-    $("win-next").hidden = !!session || idx < 0 || idx >= C.BOARDS.length - 1;
+    var allBoards = C.BOARDS.concat(C.NEW_BOARDS, C.SEASONAL_BOARDS);
+    var idx = allBoards.findIndex(function (b) { return b.id === board.id; });
+    $("win-next").hidden = !!session || idx < 0 || idx >= allBoards.length - 1;
     setTimeout(function () {
       $("win-banner").hidden = false;
       $("win-again").focus({ preventScroll: true });
@@ -2443,6 +2460,7 @@
     $("new-game").innerHTML = ICONS.restart;
     $("new-game").title = t("newGame");
     $("specials-toggle").setAttribute("aria-checked", String(prefs.specials));
+    if ($("quiet-toggle")) $("quiet-toggle").setAttribute("aria-checked", String(!!prefs.agentQuiet));
     document.querySelectorAll("#mode-group .seg").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.mode === prefs.mode));
     });
@@ -2453,7 +2471,7 @@
 
   function renderScoreboard() {
     var s = store.score;
-    var rows = C.BOARDS.filter(function (b) { return s.boards[b.id] && s.boards[b.id].games; })
+    var rows = C.BOARDS.concat(C.NEW_BOARDS, C.SEASONAL_BOARDS).filter(function (b) { return s.boards[b.id] && s.boards[b.id].games; })
       .map(function (b) {
         var e = s.boards[b.id];
         return "<p><span>" + boardName(b) + '</span><span class="n">Human ' + e.human + " — " + e.agent + " Site Agent</span></p>";
@@ -2643,6 +2661,12 @@
       store.prefs = prefs; saveStore();
       updateControls(); describeBoard(); persistGame();
     });
+    if ($("quiet-toggle")) $("quiet-toggle").addEventListener("click", function () {
+      prefs.agentQuiet = !prefs.agentQuiet;
+      store.prefs = prefs; saveStore();
+      if (prefs.agentQuiet) { clearTimeout(speechTimer); clearTimeout(idleTimer); $("speech").hidden = true; $("speech").classList.remove("show"); }
+      updateControls();
+    });
     document.querySelectorAll("#mode-group .seg").forEach(function (btn) {
       btn.addEventListener("click", function () {
         if (busy || btn.dataset.mode === prefs.mode) return;
@@ -2679,8 +2703,9 @@
       newGame(C.findBoard(game.boardId) ? game.boardId : prefs.boardId);
     });
     $("win-next").addEventListener("click", function () {
-      var idx = C.BOARDS.findIndex(function (b) { return b.id === game.boardId; });
-      newGame(C.BOARDS[Math.min(idx + 1, C.BOARDS.length - 1)].id);
+      var allBoards = C.BOARDS.concat(C.NEW_BOARDS, C.SEASONAL_BOARDS);
+      var idx = allBoards.findIndex(function (b) { return b.id === game.boardId; });
+      newGame(allBoards[Math.min(Math.max(idx, 0) + 1, allBoards.length - 1)].id);
     });
     $("win-share").addEventListener("click", function () {
       if (navigator.share) navigator.share({ title: t("title"), text: lastShareText }).catch(function () {});

@@ -79,7 +79,7 @@
       todaySeason:"Today in Colombo: {name}.", noSeason:"No seasonal day today — the boards are here anyway.",
       gazette:"2026: Gazette Extraordinary 2438/22. 2027: Gazette Extraordinary 2493/05. Table runs through {through}.",
       incomingBoard:"Someone shared a board", saveCopy:"Save a copy", editCopy:"Edit a copy",
-      close:"Close", snakesLadders:"{s} snakes · {l} ladders",
+      close:"Close", toolsAria:"Editor tools", snakesLadders:"{s} snakes · {l} ladders",
       invalid_headRange:"A snake head is out of range (square {square}).",
       invalid_snakeDirection:"The snake at {square} doesn't go downwards.",
       invalid_headOnFoot:"Square {square} is both a snake head and a ladder foot.",
@@ -171,7 +171,7 @@
       todaySeason:"අද කොළඹට: {name}.", noSeason:"අද ඍතු දවසක් නෑ — පුවරු කොහොමත් මෙතන තියෙනවා.",
       gazette:"2026: අතිවිශේෂ ගැසට් 2438/22. 2027: අතිවිශේෂ ගැසට් 2493/05. වගුව {through} දක්වා.",
       incomingBoard:"කවුරු හරි පුවරුවක් බෙදාගත්තා", saveCopy:"පිටපතක් සුරකින්න", editCopy:"පිටපතක් සංස්කරණය කරන්න",
-      close:"වහන්න", snakesLadders:"සර්පයෝ {s} · ඉණිමං {l}",
+      close:"වහන්න", toolsAria:"සංස්කාරක මෙවලම්", snakesLadders:"සර්පයෝ {s} · ඉණිමං {l}",
       invalid_headRange:"සර්ප ඔළුවක් පරාසයෙන් එළියේ ({square} කොටුව).",
       invalid_snakeDirection:"{square} ඉන්න සර්පයා පල්ලෙහාට යන්නේ නෑ.",
       invalid_headOnFoot:"{square} කොටුව සර්ප ඔළුවකුයි ඉණිමං පාමුලකුයි දෙකම.",
@@ -398,7 +398,7 @@
       +'<div class="mode-grid"><label class="mode-field">'+tt("boardName")+'<input id="ed-name" maxlength="40" value="'+esc(lang()==="si"?draft.nameSi:draft.name)+'"></label>'
       +'<label class="mode-field">'+tt("scenery")+'<select id="ed-theme">'+C.BOARDS.map(function(b){return '<option value="'+b.id+'"'+(b.id===draft.themeId?" selected":"")+'>'+esc(G.boardName(b))+"</option>";}).join("")+"</select></label>"
       +'<label class="mode-field">'+tt("copyOf")+'<select id="ed-copy"><option value="">—</option>'+boardOptions("")+"</select></label></div>"
-      +'<div class="mode-actions" role="group" aria-label="tools">'
+      +'<div class="mode-actions" role="group" aria-label="'+tt("toolsAria")+'">'
       +["snake","ladder","again","miss","swap","erase"].map(function(k){return '<button type="button" class="btn" data-tool="'+k+'" aria-pressed="'+String(tool===k)+'">'+tt(k)+"</button>";}).join("")
       +'</div><p role="status">'+(pending?tt("tapEnd",{n:pending}):tt("tapStart"))+'</p>'
       +'<div class="editor-scroll"><div class="editor-grid">'+cells+"</div></div>"
