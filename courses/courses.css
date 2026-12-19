@@ -1,0 +1,281 @@
+/* courses.css — /courses/, the Learning Navigator.
+   Chrome is copied value-for-value from /credentials/ (the audit's chosen
+   pattern): the site's own room from style.css, the dayglow hero, the
+   blurred sticky bar, terminal headings and mono chips. This is a separate
+   page asset on purpose — the homepage bundles are near their budgets, and
+   nothing here belongs in them.
+
+   Variables only, so dark, warm cream and every scheme arrive free. Colour
+   stays inside the content (edge kinds, cost chips, node kinds), never on
+   the logo, the language switch or focus rings, and meaning never depends
+   on colour alone: every edge kind also has its own line pattern, and every
+   chip carries its word in text. Every font-size carries --font-scale, with
+   a 16px floor on inputs so iOS doesn't zoom on focus. */
+
+.crs-page{background:var(--bg);color:var(--text-body);overflow-x:clip}
+.crs-page .si{display:none}
+html[data-courses-lang="si"] .crs-page .si{display:inline}
+html[data-courses-lang="si"] .crs-page .en{display:none}
+html[data-courses-lang="si"] .crs-page{line-height:1.75}
+.crs-page [lang="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+html[data-courses-lang="si"] .crs-page :is(.crs-lede,.crs-prose,.crs-card p,.crs-panel p){line-height:1.85}
+.crs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.crs-skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:12px 18px;font-family:var(--font-mono);z-index:30}
+.crs-skip:focus{left:12px;top:12px}
+.crs-page :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.crs-page section[id]{scroll-margin-top:84px}
+
+/* ---------- chrome, same as credentials ---------- */
+.crs-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.crs-brand{font-family:var(--font-mono);font-weight:700;color:var(--accent);font-size:calc(15px * var(--font-scale,1));min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.crs-brand span{color:var(--text-dim);font-weight:400}
+.crs-top__actions{display:flex;align-items:center;gap:8px}
+.crs-home{white-space:nowrap;font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim);min-height:44px;display:inline-flex;align-items:center;padding:0 6px;text-decoration:none}
+.crs-home:hover{color:var(--accent)}
+.crs-lang{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
+.crs-lang button{min-height:40px;padding:6px 13px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);background:none;border:0;cursor:pointer}
+.crs-lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.crs-theme{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:50%;color:var(--text-dim);font-size:15px;background:none;cursor:pointer}
+.crs-theme:hover{color:var(--accent);border-color:var(--accent)}
+
+.crs-main{position:relative;max-width:var(--container);margin:0 auto;padding:0 24px 72px;z-index:1}
+.crs-main::before{content:"";position:absolute;inset:0 0 auto;height:420px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 75% 55% at 50% 0%,var(--dayglow,transparent),transparent 70%)}
+.crs-hero{padding:44px 0 18px}
+.crs-hero .eyebrow{margin-bottom:14px}
+.crs-hero h1{font-family:var(--font-display);font-size:calc(clamp(32px,4.6vw,52px) * var(--font-scale,1));font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--text);margin-bottom:14px;text-wrap:balance;overflow-wrap:anywhere}
+html[data-courses-lang="si"] .crs-hero h1{letter-spacing:0;line-height:1.3}
+.crs-hero h1 .h1-accent{color:var(--accent)}
+.crs-hero--small h1{font-size:calc(clamp(28px,3.8vw,42px) * var(--font-scale,1))}
+.crs-lede{font-size:calc(16.5px * var(--font-scale,1));line-height:1.7;color:var(--text-dim);max-width:46rem}
+.crs-scope{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));line-height:1.85;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin:22px 0 6px;overflow-wrap:anywhere}
+.crs-scope>span:first-child{display:block;color:var(--accent);font-weight:700;margin-bottom:4px}
+html[data-courses-lang="si"] .crs-scope{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body);line-height:1.9}
+.crs-noscript{border:1px solid var(--term-flag);border-radius:var(--radius);padding:16px 18px;margin:18px 0;line-height:1.7;background:var(--surface)}
+.crs-crumbs{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:26px}
+.crs-crumbs a{color:var(--text-dim);min-height:32px;display:inline-flex;align-items:center}
+.crs-crumbs a:hover{color:var(--accent)}
+.crs-stats{display:flex;flex-wrap:wrap;gap:0;margin:20px 0 4px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
+.crs-stats>div{flex:1 1 150px;padding:14px 18px;border-left:1px solid var(--border);min-width:0}
+.crs-stats>div:first-child{border-left:0}
+.crs-stats dt{font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+html[data-courses-lang="si"] .crs-stats dt{letter-spacing:0;text-transform:none}
+.crs-stats dd{font-family:var(--font-display);font-size:calc(26px * var(--font-scale,1));font-weight:700;color:var(--text);line-height:1.1}
+.crs-stats dd small{display:block;font-size:calc(12px * var(--font-scale,1));font-weight:400;color:var(--text-dim);margin-top:4px;line-height:1.5;font-family:var(--font-body)}
+.crs-h2{font-family:var(--font-display);font-size:calc(clamp(24px,3vw,34px) * var(--font-scale,1));font-weight:700;letter-spacing:-.015em;color:var(--text);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+html[data-courses-lang="si"] .crs-h2{letter-spacing:0;line-height:1.4}
+.crs-section{margin-top:52px}
+.crs-section>p,.crs-prose{color:var(--text-dim);line-height:1.75;max-width:46rem;font-size:calc(15.5px * var(--font-scale,1))}
+.crs-prose p{margin-bottom:12px}
+.crs-prose a,.crs-section>p a,.crs-panel a{color:var(--accent)}
+.crs-term{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);margin-bottom:8px;overflow-wrap:anywhere}
+.crs-term b{color:var(--accent);font-weight:700}
+.crs-term .flag{color:var(--term-flag)}
+
+/* ---------- controls ---------- */
+.crs-btn{min-height:44px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text-body);font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.crs-btn:hover{border-color:var(--accent);color:var(--accent)}
+.crs-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.crs-btn--solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.crs-btn--solid:hover{color:var(--on-accent)}
+.crs-btn:disabled{opacity:.45;cursor:not-allowed}
+.crs-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.crs-field{display:grid;gap:7px;min-width:0;font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
+.crs-field>span{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1))}
+html[data-courses-lang="si"] .crs-field>span{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-field :is(input,select){width:100%;min-width:0;min-height:48px;padding:10px 13px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:max(16px,calc(15px * var(--font-scale,1)))}
+.crs-check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text-body);font-size:calc(14px * var(--font-scale,1));cursor:pointer}
+.crs-check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.crs-chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none}
+.crs-chip{font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));font-weight:700;letter-spacing:.05em;border:1px solid var(--border-strong);border-radius:999px;padding:4px 10px;color:var(--text-dim);display:inline-flex;gap:6px;align-items:center;line-height:1.5}
+html[data-courses-lang="si"] .crs-chip{letter-spacing:0}
+.crs-chip--free{color:var(--accent);border-color:var(--accent)}
+.crs-chip--money{color:var(--term-flag);border-color:var(--term-flag)}
+.crs-chip--beta{color:var(--danger);border-color:var(--danger);border-style:dashed}
+.crs-chip button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-width:24px;min-height:24px}
+.crs-note{border:1px solid var(--border);border-left:3px solid var(--term-flag);border-radius:var(--radius);background:var(--surface);padding:14px 18px;line-height:1.75;color:var(--text-dim);font-size:calc(14.5px * var(--font-scale,1));margin:14px 0}
+.crs-note--mint{border-left-color:var(--accent)}
+.crs-note b{color:var(--text)}
+.crs-empty{border:1px dashed var(--border-strong);border-radius:var(--radius-lg);padding:26px;color:var(--text-dim);line-height:1.75;background:var(--surface)}
+
+/* ---------- pathway picker ---------- */
+.crs-pathways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px;list-style:none}
+.crs-pathways button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;cursor:pointer;color:var(--text-body);min-height:78px;display:grid;gap:5px;align-content:start}
+.crs-pathways button:hover{border-color:var(--accent-dim)}
+.crs-pathways button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-glow)}
+.crs-pathways b{font-size:calc(14.5px * var(--font-scale,1));color:var(--text);line-height:1.4}
+.crs-pathways small{font-family:var(--font-mono);font-size:calc(11.5px * var(--font-scale,1));color:var(--text-dim);line-height:1.6}
+html[data-courses-lang="si"] .crs-pathways small{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-pathways .is-thin{border-style:dashed}
+
+/* ---------- topology ---------- */
+.crs-graph{border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-soft);overflow:hidden;margin-top:16px}
+.crs-graph:fullscreen{background:var(--bg);border-radius:0;display:flex;flex-direction:column}
+.crs-graph:fullscreen .crs-graph__stage{flex:1;height:auto}
+.crs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.crs-bar .cd-dots,.crs-dots{display:inline-flex;gap:7px;margin-right:4px}
+.crs-dots i{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
+.crs-dots i:first-child{background:#E06C5B}.crs-dots i:nth-child(2){background:#E8B86B}.crs-dots i:nth-child(3){background:var(--accent)}
+.crs-bar .crs-btn{min-height:44px;padding:6px 12px;font-size:calc(12px * var(--font-scale,1))}
+.crs-bar__sp{flex:1}
+.crs-seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
+.crs-seg button{border:0;border-radius:0;background:var(--surface)}
+.crs-seg button+button{border-left:1px solid var(--border-strong)}
+.crs-graph__stage{position:relative;height:min(640px,78vh);min-height:440px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(circle,color-mix(in srgb,var(--text-dim) 16%,transparent) 1px,transparent 1px);background-size:26px 26px}
+.crs-graph__stage:active{cursor:grabbing}
+.crs-graph__stage svg{width:100%;height:100%;display:block}
+.crs-graph__hint{font-family:var(--font-mono);font-size:calc(11.5px * var(--font-scale,1));color:var(--text-dim);padding:9px 14px;border-top:1px solid var(--border);line-height:1.7}
+html[data-courses-lang="si"] .crs-graph__hint{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-stage-label{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--text-dim)}
+.crs-node{cursor:pointer}
+.crs-node rect{fill:var(--surface-2);stroke:var(--border-strong);stroke-width:1.2}
+.crs-node text{fill:var(--text);font-family:var(--font-body);font-size:13.5px;font-weight:620;pointer-events:none}
+.crs-node .crs-node__meta{fill:var(--text-dim);font-family:var(--font-mono);font-size:10.5px;font-weight:400}
+.crs-node .crs-node__dot{fill:var(--accent)}
+.crs-node:hover rect,.crs-node:focus-visible rect{stroke:var(--accent);stroke-width:2}
+.crs-node:focus-visible{outline:none}
+.crs-node[data-kind="certification"] rect{stroke:var(--term-flag);stroke-dasharray:6 4;fill:color-mix(in srgb,var(--term-flag) 7%,var(--surface-2))}
+.crs-node[data-kind="certification"] .crs-node__dot{fill:var(--term-flag)}
+.crs-node[data-kind="career"] rect{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 12%,var(--surface-2))}
+.crs-node[data-kind="choice"] rect{stroke-dasharray:3 4;fill:var(--bg)}
+.crs-node[data-kind="choice"] .crs-node__dot{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.crs-node.is-beta rect{stroke:var(--danger);stroke-dasharray:7 5}
+.crs-node.is-selected rect{stroke:var(--accent);stroke-width:2.6}
+.crs-node.is-linked rect{stroke:var(--accent-dim);stroke-width:2}
+.crs-graph.has-selection .crs-node:not(.is-selected):not(.is-linked){opacity:.38}
+.crs-graph.free-mode .crs-node.is-money{opacity:.34}
+.crs-graph.free-mode.has-selection .crs-node.is-selected{opacity:1}
+.crs-graph.free-mode .crs-node.is-free rect{stroke:var(--accent);stroke-width:2}
+.crs-edge{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.crs-edge[data-type="official-prerequisite"]{stroke:var(--accent);stroke-width:2.8}
+.crs-edge[data-type="recommended-prerequisite"]{stroke:var(--text-dim);stroke-width:1.7}
+.crs-edge[data-type="recommended-next"]{stroke:var(--accent);stroke-dasharray:7 5}
+.crs-edge[data-type="optional-supporting"]{stroke:var(--text-dim);stroke-dasharray:2 6;stroke-linecap:round}
+.crs-edge[data-type="cross-pathway"]{stroke:var(--term-flag);stroke-dasharray:12 4 2 4}
+.crs-edge[data-type="certification-alignment"]{stroke:var(--term-flag);stroke-dasharray:16 5;stroke-width:1.8}
+.crs-edge[data-type="career-alignment"]{stroke:var(--accent-dim);stroke-dasharray:1 0;stroke-width:1.2;opacity:.75}
+.crs-graph.has-selection .crs-edge:not(.is-linked){opacity:.1}
+.crs-graph.has-selection .crs-edge.is-linked{stroke-width:2.6;opacity:1}
+.crs-graph.free-mode .crs-edge{opacity:.55}
+.crs-packet{fill:var(--accent);stroke:var(--bg);stroke-width:1.5;pointer-events:none}
+.crs-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px;list-style:none;padding:14px 18px;border-top:1px solid var(--border)}
+.crs-legend li{display:flex;gap:11px;align-items:center;font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);line-height:1.5;min-height:28px}
+.crs-legend svg{flex:none;width:52px;height:14px;overflow:visible}
+.crs-money{margin:14px 0 0}
+
+/* ---------- selected panel + vertical roadmap ---------- */
+.crs-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:22px;margin-top:16px}
+.crs-panel h3{font-size:calc(21px * var(--font-scale,1));color:var(--text);line-height:1.35;margin:8px 0;overflow-wrap:anywhere}
+.crs-panel p{color:var(--text-dim);line-height:1.75;font-size:calc(15px * var(--font-scale,1))}
+.crs-panel__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 36px}
+.crs-conn{list-style:none;display:grid;gap:8px;margin-top:8px}
+.crs-conn button,.crs-conn a,.crs-conn li>span{width:100%;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px;color:var(--text-body);cursor:pointer;font-size:calc(13.5px * var(--font-scale,1));line-height:1.55;display:grid;gap:3px;text-decoration:none;min-height:44px}
+.crs-conn small{font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));color:var(--accent)}
+html[data-courses-lang="si"] .crs-conn small{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-conn button:hover{border-color:var(--accent)}
+.crs-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;margin:18px 0}
+.crs-kv>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;min-width:0}
+.crs-kv dt{font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
+html[data-courses-lang="si"] .crs-kv dt{letter-spacing:0;text-transform:none;font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-kv dd{color:var(--text);font-size:calc(14.5px * var(--font-scale,1));line-height:1.6;overflow-wrap:anywhere}
+.crs-road{list-style:none;margin-top:14px}
+.crs-road__stage{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px}
+html[data-courses-lang="si"] .crs-road__stage{letter-spacing:0;text-transform:none;font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-road>li{position:relative;padding:0 0 12px 30px}
+.crs-road>li::before{content:"";position:absolute;left:8px;top:22px;bottom:-2px;width:2px;background:var(--border-strong)}
+.crs-road>li:last-child::before{display:none}
+.crs-road>li::after{content:"";position:absolute;left:2px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.crs-road>li[data-kind="certification"]::after{border-color:var(--term-flag);border-radius:3px;transform:rotate(45deg)}
+.crs-road>li[data-kind="career"]::after{background:var(--accent)}
+.crs-road>li.is-money-free-mode{opacity:.5}
+.crs-road details,.crs-road .crs-road__card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:0}
+.crs-road summary{cursor:pointer;padding:15px 18px;list-style:none;display:grid;gap:7px;min-height:44px}
+.crs-road summary::-webkit-details-marker{display:none}
+.crs-road summary b{color:var(--text);font-size:calc(16px * var(--font-scale,1));line-height:1.45;overflow-wrap:anywhere}
+.crs-road__body{padding:0 18px 18px;color:var(--text-dim);line-height:1.75;font-size:calc(14.5px * var(--font-scale,1));display:grid;gap:12px}
+.crs-road__body a{color:var(--accent)}
+
+/* ---------- catalogue ---------- */
+.crs-filters{border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden;margin-top:16px}
+.crs-filters__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:13px;padding:18px;align-items:end}
+.crs-filters__foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 18px 18px}
+.crs-status{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--accent)}
+.crs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0;list-style:none}
+.crs-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.crs-card:hover{border-color:var(--accent-dim)}
+.crs-card h3{font-size:calc(17px * var(--font-scale,1));line-height:1.42;color:var(--text);overflow-wrap:anywhere}
+.crs-card h3 a{color:inherit;text-decoration:none}
+.crs-card h3 a:hover{color:var(--accent)}
+.crs-card p{color:var(--text-dim);font-size:calc(14px * var(--font-scale,1));line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.crs-card__meta{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--text-dim);line-height:1.7}
+html[data-courses-lang="si"] .crs-card__meta{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-card__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.crs-card__actions .crs-btn{min-height:40px;padding:6px 11px;font-size:calc(12px * var(--font-scale,1))}
+.crs-tray{position:sticky;bottom:12px;z-index:15;border:1px solid var(--accent);background:var(--surface-2);border-radius:var(--radius-lg);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--shadow-soft)}
+.crs-tray b{color:var(--text);font-size:calc(13.5px * var(--font-scale,1))}
+
+/* ---------- find / compare / roadmap ---------- */
+.crs-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);padding:22px;margin-top:18px}
+.crs-form fieldset{border:0;display:grid;gap:8px;min-width:0}
+.crs-form legend{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--text-dim);margin-bottom:8px}
+html[data-courses-lang="si"] .crs-form legend{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-form__wide{grid-column:1/-1}
+.crs-route{list-style:none;counter-reset:route;margin:16px 0;display:grid;gap:10px}
+.crs-route>li{counter-increment:route;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:16px}
+.crs-route>li::before{content:counter(route,decimal-leading-zero);font-family:var(--font-mono);color:var(--accent);font-weight:700;border:1px solid var(--border-strong);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:13px}
+.crs-route h3{color:var(--text);font-size:calc(16.5px * var(--font-scale,1));line-height:1.45;overflow-wrap:anywhere}
+.crs-route h3 a{color:inherit}
+.crs-route p{color:var(--text-dim);font-size:calc(13.5px * var(--font-scale,1));line-height:1.7;margin-top:6px}
+.crs-reasons{margin:10px 0 0 20px;color:var(--text-dim);line-height:1.8;font-size:calc(14.5px * var(--font-scale,1))}
+.crs-tablewrap{overflow-x:auto;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);margin-top:18px}
+.crs-table{border-collapse:collapse;width:100%;min-width:680px}
+.crs-table th,.crs-table td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--border);font-size:calc(14px * var(--font-scale,1));line-height:1.65;color:var(--text-dim);overflow-wrap:anywhere}
+.crs-table thead th{color:var(--text);font-size:calc(16px * var(--font-scale,1));border-top:0;background:var(--surface-2)}
+.crs-table tbody th{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));color:var(--accent);width:170px;font-weight:700}
+html[data-courses-lang="si"] .crs-table tbody th{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-table a{color:var(--accent)}
+.crs-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.crs-statuspick{display:flex;flex-wrap:wrap;gap:8px}
+.crs-foot{margin-top:64px;border-top:1px solid var(--border);padding-top:28px;color:var(--text-dim);line-height:1.8;font-size:calc(14px * var(--font-scale,1))}
+.crs-foot a{color:var(--accent)}
+.crs-foot__meta{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0}
+.crs-disclaimer{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:18px 20px;margin-top:28px}
+.crs-disclaimer b{color:var(--text)}
+.crs-linklist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.crs-linklist a{display:grid;gap:4px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:14px 16px;color:var(--text);text-decoration:none;min-height:64px;line-height:1.5}
+.crs-linklist a:hover{border-color:var(--accent)}
+.crs-linklist small{color:var(--text-dim);font-size:calc(12.5px * var(--font-scale,1));line-height:1.6}
+.crs-hidden{display:none!important}
+
+@media(max-width:980px){
+  .crs-pathways{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .crs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crs-filters__grid{grid-template-columns:1fr 1fr}
+  .crs-form,.crs-picker{grid-template-columns:1fr 1fr}
+  .crs-panel__grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .crs-main{padding:0 16px 56px}
+  .crs-top{padding:8px 12px;gap:6px}
+  .crs-brand span,.crs-top__lab{display:none}
+  .crs-hero{padding:30px 0 12px}
+  .crs-pathways{grid-template-columns:1fr 1fr}
+  .crs-pathways button{min-height:70px;padding:11px 12px}
+  .crs-grid,.crs-filters__grid,.crs-form,.crs-picker{grid-template-columns:1fr}
+  .crs-stats>div{flex-basis:44%;border-top:1px solid var(--border)}
+  .crs-graph__stage{height:520px;min-height:420px}
+  .crs-bar{gap:6px;padding:10px}
+  .crs-dots{display:none}
+  .crs-panel,.crs-form{padding:17px}
+  .crs-route>li{grid-template-columns:36px minmax(0,1fr);padding:13px}
+  .crs-road>li{padding-left:24px}
+}
+@media(max-width:380px){.crs-pathways{grid-template-columns:1fr}.crs-home{padding:0 3px}}
+html[data-motion="reduce"] .crs-page *{transition:none!important;animation:none!important}
+@media print{
+  .crs-top,.crs-bar,.crs-filters,.crs-tray,.crs-card__actions,.site-map,.crs-graph__hint{display:none!important}
+  .crs-main{max-width:none;padding:0}
+  .crs-graph,.crs-card,.crs-panel{box-shadow:none;break-inside:avoid}
+  .crs-graph__stage{height:auto;min-height:0}
+}
+
+.crs-legend .crs-edge{stroke-width:2.6}
