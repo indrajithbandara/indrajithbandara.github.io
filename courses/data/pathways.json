@@ -1,0 +1,3599 @@
+{
+  "schemaVersion": 1,
+  "dataAsOf": "2026-12-19",
+  "disclaimer": {
+    "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+  },
+  "notes": {
+    "edges": "An edge runs from the earlier node to the later one. official-prerequisite means Cisco states the requirement; recommended-prerequisite and recommended-next are advice, never a gate. optional-supporting helps without belonging to the spine, cross-pathway borrows a course whose home is elsewhere, and certification-alignment and career-alignment point at milestones and jobs rather than courses.",
+    "honesty": "A pathway exists here only where verified courses do. Data centre and cloud has no generally available course and says so instead of padding itself with adjacent topics; sustainability has one three-hour course and is labelled too thin to be a pathway."
+  },
+  "relationshipLabels": {
+    "official-prerequisite": {
+      "en": "Official prerequisite",
+      "si": "නිල පූර්ව අවශ්‍යතාව"
+    },
+    "recommended-prerequisite": {
+      "en": "Recommended first (not mandatory)",
+      "si": "පළමුව කිරීම නිර්දේශිතයි (අනිවාර්ය නැත)"
+    },
+    "recommended-next": {
+      "en": "Recommended next",
+      "si": "ඊළඟට නිර්දේශිතයි"
+    },
+    "optional-supporting": {
+      "en": "Optional supporting",
+      "si": "විකල්ප සහායක"
+    },
+    "cross-pathway": {
+      "en": "From another pathway",
+      "si": "වෙනත් pathway එකකින්"
+    },
+    "certification-alignment": {
+      "en": "Prepares for",
+      "si": "සූදානම් කරන්නේ"
+    },
+    "career-alignment": {
+      "en": "Relevant to",
+      "si": "අදාළ වන්නේ"
+    }
+  },
+  "pathways": [
+    {
+      "id": "networking",
+      "slug": "networking",
+      "status": "available",
+      "name": {
+        "en": "Networking",
+        "si": "ජාලකරණය"
+      },
+      "intro": {
+        "en": "The deepest pathway Cisco Networking Academy offers, and the one this site knows best. You can start free and self-paced, reach technician-level skill without paying anyone, and only meet an academy fee when you choose instructor-led CCNA or CCNP study. The main decision comes early: one fuller Essentials course, or the four shorter Network Technician courses. They cover much of the same ground, so pick one route and spend the saved months on labs.",
+        "si": "Cisco Networking Academy ලබා දෙන ගැඹුරුතම pathway එක මෙයයි. මෙම වෙබ් අඩවිය හොඳින්ම දන්නේ ද මෙයයි. ඔබට නොමිලේ, self-paced ලෙස ආරම්භ කර, කිසිවෙකුට ගෙවීමකින් තොරව තාක්ෂණ ශිල්පී මට්ටමේ කුසලතාවට ළඟා විය හැක. Academy ගාස්තුවක් හමුවන්නේ ගුරුවරයෙකු මෙහෙයවන CCNA හෝ CCNP අධ්‍යයනය ඔබ තෝරා ගත් විට පමණි. ප්‍රධාන තීරණය මුලදීම එයි: එක් සම්පූර්ණ Essentials පාඨමාලාවක්ද, නැතහොත් කෙටි Network Technician පාඨමාලා හතරද යන්නයි. ඒවා එකම අන්තර්ගතයෙන් වැඩි කොටසක් ආවරණය කරන බැවින් එක මාර්ගයක් තෝරා, ඉතිරි වන මාස labs සඳහා යොදවන්න."
+      },
+      "stages": [
+        {
+          "id": "start",
+          "name": {
+            "en": "Start free",
+            "si": "නොමිලේ ආරම්භ කරන්න"
+          }
+        },
+        {
+          "id": "technician",
+          "name": {
+            "en": "Technician level",
+            "si": "තාක්ෂණ ශිල්පී මට්ටම"
+          }
+        },
+        {
+          "id": "ccna",
+          "name": {
+            "en": "CCNA",
+            "si": "CCNA"
+          }
+        },
+        {
+          "id": "professional",
+          "name": {
+            "en": "Professional level",
+            "si": "වෘත්තීය මට්ටම"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "network-technician-routes",
+          "overlapGroupId": "network-technician-routes",
+          "required": true
+        }
+      ],
+      "warnings": [
+        {
+          "en": "CCNP Enterprise: Core Networking is changing version. The v8 page said it was retiring in 14 days when read around 18 December 2026, and the updated Cisco U.-sourced courses run exclusively through accredited academies. Ask an academy which version it runs before you pay for anything.",
+          "si": "CCNP Enterprise: Core Networking හි version එක වෙනස් වෙමින් පවතී. 2026 දෙසැම්බර් 18 වැනිදා පමණ කියවන විට v8 පිටුවේ එය දින 14කින් විශ්‍රාම යන බව සඳහන් වූ අතර, යාවත්කාලීන කළ Cisco U. වෙතින් ගත් පාඨමාලා පැවැත්වෙන්නේ පිළිගත් academy හරහා පමණි. කිසිවකට ගෙවීමට පෙර, academy එක පවත්වන්නේ කුමන version එකදැයි අසන්න."
+        },
+        {
+          "en": "Three beta networking listings (Subnetting Mastery, a virtual internship, and a US College Board course) are deliberately not steps in this pathway. Only their titles could be verified.",
+          "si": "Beta ජාලකරණ ලැයිස්තුගත කිරීම් තුනක් (Subnetting Mastery, virtual internship එකක් සහ ඇමෙරිකානු College Board පාඨමාලාවක්) හිතාමතාම මෙම pathway එකේ පියවර කර නැත. තහවුරු කළ හැකි වූයේ ඒවායේ නාම පමණි."
+        },
+        {
+          "en": "Free technician courses do not include a free CCST exam, and a CCNA course badge is not the CCNA certification.",
+          "si": "නොමිලේ තාක්ෂණ ශිල්පී පාඨමාලා වලට නොමිලේ CCST විභාගයක් ඇතුළත් නොවන අතර, CCNA පාඨමාලා badge එක CCNA certification එක නොවේ."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "getting-started-cisco-packet-tracer",
+          "kind": "course",
+          "refId": "getting-started-cisco-packet-tracer",
+          "stage": "start",
+          "route": "supporting",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "exploring-networking-cisco-packet-tracer",
+          "kind": "course",
+          "refId": "exploring-networking-cisco-packet-tracer",
+          "stage": "start",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "choose-technician-route",
+          "kind": "choice",
+          "refId": null,
+          "stage": "technician",
+          "route": "core",
+          "order": 3,
+          "label": {
+            "en": "Choose one technician route",
+            "si": "එක තාක්ෂණ ශිල්පී මාර්ගයක් තෝරන්න"
+          },
+          "note": {
+            "en": "Not both. The single course and the four split courses cover much of the same material.",
+            "si": "දෙකම නොවේ. තනි පාඨමාලාව සහ බෙදූ පාඨමාලා හතර එකම අන්තර්ගතයෙන් වැඩි කොටසක් ආවරණය කරයි."
+          }
+        },
+        {
+          "id": "networking-essentials",
+          "kind": "course",
+          "refId": "networking-essentials",
+          "stage": "technician",
+          "route": "single-course",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "networking-basics",
+          "kind": "course",
+          "refId": "networking-basics",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "networking-devices-initial-configuration",
+          "kind": "course",
+          "refId": "networking-devices-initial-configuration",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-addressing-basic-troubleshooting",
+          "kind": "course",
+          "refId": "network-addressing-basic-troubleshooting",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-support-security",
+          "kind": "course",
+          "refId": "network-support-security",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccst-networking",
+          "kind": "certification",
+          "refId": "ccst-networking",
+          "stage": "technician",
+          "route": "milestone",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-introduction-networks",
+          "kind": "course",
+          "refId": "ccna-introduction-networks",
+          "stage": "ccna",
+          "route": "core",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-switching-routing-wireless",
+          "kind": "course",
+          "refId": "ccna-switching-routing-wireless",
+          "stage": "ccna",
+          "route": "core",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-enterprise-networking-security-automation",
+          "kind": "course",
+          "refId": "ccna-enterprise-networking-security-automation",
+          "stage": "ccna",
+          "route": "core",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna",
+          "kind": "certification",
+          "refId": "ccna",
+          "stage": "ccna",
+          "route": "milestone",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-security",
+          "kind": "course",
+          "refId": "network-security",
+          "stage": "ccna",
+          "route": "branch",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "devnet-associate",
+          "kind": "course",
+          "refId": "devnet-associate",
+          "stage": "ccna",
+          "route": "branch",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccnp-enterprise-core-networking",
+          "kind": "course",
+          "refId": "ccnp-enterprise-core-networking",
+          "stage": "professional",
+          "route": "core",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "encor-350-401",
+          "kind": "certification",
+          "refId": "encor-350-401",
+          "stage": "professional",
+          "route": "milestone",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccnp-enterprise-advanced-routing",
+          "kind": "course",
+          "refId": "ccnp-enterprise-advanced-routing",
+          "stage": "professional",
+          "route": "core",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "enarsi-300-410",
+          "kind": "certification",
+          "refId": "enarsi-300-410",
+          "stage": "professional",
+          "route": "milestone",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccnp-enterprise",
+          "kind": "certification",
+          "refId": "ccnp-enterprise",
+          "stage": "professional",
+          "route": "milestone",
+          "order": 20,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-support-technician",
+          "kind": "career",
+          "refId": "network-support-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 21,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "noc-technician",
+          "kind": "career",
+          "refId": "noc-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 22,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-administrator",
+          "kind": "career",
+          "refId": "network-administrator",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 23,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-engineer",
+          "kind": "career",
+          "refId": "network-engineer",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 24,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "getting-started-cisco-packet-tracer",
+          "to": "exploring-networking-cisco-packet-tracer",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "getting-started-cisco-packet-tracer",
+          "to": "choose-technician-route",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "exploring-networking-cisco-packet-tracer",
+          "to": "ccna-introduction-networks",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "choose-technician-route",
+          "to": "networking-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-technician-route",
+          "to": "networking-basics",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "networking-basics",
+          "to": "networking-devices-initial-configuration",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "networking-devices-initial-configuration",
+          "to": "network-addressing-basic-troubleshooting",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "network-addressing-basic-troubleshooting",
+          "to": "network-support-security",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "networking-essentials",
+          "to": "ccst-networking",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "network-support-security",
+          "to": "ccst-networking",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "networking-essentials",
+          "to": "ccna-introduction-networks",
+          "type": "recommended-next",
+          "note": {
+            "en": "CCNA does not require the technician route first. Learners with experience often start at CCNA directly.",
+            "si": "CCNA සඳහා තාක්ෂණ ශිල්පී මාර්ගය පළමුව කිරීම අනිවාර්ය නැත. අත්දැකීම් ඇති අය බොහෝ විට කෙළින්ම CCNA වලින් ආරම්භ කරයි."
+          }
+        },
+        {
+          "from": "network-support-security",
+          "to": "ccna-introduction-networks",
+          "type": "recommended-next",
+          "note": {
+            "en": "CCNA does not require the technician route first. Learners with experience often start at CCNA directly.",
+            "si": "CCNA සඳහා තාක්ෂණ ශිල්පී මාර්ගය පළමුව කිරීම අනිවාර්ය නැත. අත්දැකීම් ඇති අය බොහෝ විට කෙළින්ම CCNA වලින් ආරම්භ කරයි."
+          }
+        },
+        {
+          "from": "ccna-introduction-networks",
+          "to": "ccna-switching-routing-wireless",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "ccna-switching-routing-wireless",
+          "to": "ccna-enterprise-networking-security-automation",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "ccna-enterprise-networking-security-automation",
+          "to": "ccna",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "ccna-switching-routing-wireless",
+          "to": "network-security",
+          "type": "cross-pathway",
+          "note": null
+        },
+        {
+          "from": "ccna-introduction-networks",
+          "to": "devnet-associate",
+          "type": "cross-pathway",
+          "note": null
+        },
+        {
+          "from": "ccna-enterprise-networking-security-automation",
+          "to": "ccnp-enterprise-core-networking",
+          "type": "recommended-next",
+          "note": {
+            "en": "Recommended, not a gate: what the core course assumes is CCNA-level knowledge, however you got it.",
+            "si": "නිර්දේශිතයි, එහෙත් මෙය දොරටුවක් නොවේ: core පාඨමාලාව බලාපොරොත්තු වන්නේ CCNA මට්ටමේ දැනුමයි, ඔබ එය ලැබුවේ කෙසේ වුවත් කමක් නැත."
+          }
+        },
+        {
+          "from": "ccnp-enterprise-core-networking",
+          "to": "encor-350-401",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "ccnp-enterprise-core-networking",
+          "to": "ccnp-enterprise-advanced-routing",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "ccnp-enterprise-advanced-routing",
+          "to": "enarsi-300-410",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "encor-350-401",
+          "to": "ccnp-enterprise",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "enarsi-300-410",
+          "to": "ccnp-enterprise",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "devnet-associate",
+          "to": "ccnp-enterprise-core-networking",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "ccst-networking",
+          "to": "network-support-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "network-support-security",
+          "to": "network-support-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccna",
+          "to": "noc-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccna",
+          "to": "network-administrator",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccnp-enterprise",
+          "to": "network-engineer",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "network-support-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "noc-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "network-administrator",
+          "readiness": "experienced-role",
+          "note": null
+        },
+        {
+          "careerId": "network-engineer",
+          "readiness": "experienced-role",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "slug": "cybersecurity",
+      "status": "available",
+      "name": {
+        "en": "Cybersecurity",
+        "si": "සයිබර් ආරක්ෂාව"
+      },
+      "intro": {
+        "en": "A real pathway with a fork in it. Everyone starts with the same short introduction and some networking, chooses one route to technician level, and then specialises: defending a security operations centre, testing systems with permission, securing the network itself, or learning Splunk properly over eight courses. Security without networking underneath it is mostly vocabulary, so this pathway borrows Networking Basics early and says so.",
+        "si": "මෙය දෙබලක් ඇති සැබෑ pathway එකකි. සියලු දෙනාම එකම කෙටි හැඳින්වීමකින් සහ ජාලකරණය ස්වල්පයකින් ආරම්භ කර, තාක්ෂණ ශිල්පී මට්ටමට එක් මාර්ගයක් තෝරා, ඉන්පසු විශේෂීකරණය වේ: security operations centre එකක් ආරක්ෂා කිරීම, අවසරය ඇතිව පද්ධති පරීක්ෂා කිරීම, ජාලයම සුරක්ෂිත කිරීම, නැතහොත් පාඨමාලා අටක් පුරා Splunk හරියට ඉගෙන ගැනීම. යටින් ජාලකරණය නැති ආරක්ෂාව බොහෝ දුරට වචන මාලාවක් පමණක් බැවින්, මෙම pathway එක මුලදීම Networking Basics ණයට ගන්නා අතර එය එසේම කියයි."
+      },
+      "stages": [
+        {
+          "id": "start",
+          "name": {
+            "en": "Start",
+            "si": "ආරම්භය"
+          }
+        },
+        {
+          "id": "technician",
+          "name": {
+            "en": "Technician level",
+            "si": "තාක්ෂණ ශිල්පී මට්ටම"
+          }
+        },
+        {
+          "id": "specialise",
+          "name": {
+            "en": "Specialise",
+            "si": "විශේෂීකරණය වන්න"
+          }
+        },
+        {
+          "id": "splunk",
+          "name": {
+            "en": "Splunk analyst path",
+            "si": "Splunk analyst මාර්ගය"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "junior-cybersecurity-routes",
+          "overlapGroupId": "junior-cybersecurity-routes",
+          "required": true
+        }
+      ],
+      "warnings": [
+        {
+          "en": "The eight Splunk courses carry a fee status of \"not confirmed\". Partners describe them as free, but Cisco's own extracted pages did not say so, and this guide will not upgrade a partner's claim into a fact.",
+          "si": "Splunk පාඨමාලා අටේම ගාස්තු තත්ත්වය \"තහවුරු වී නැත\" යන්නයි. හවුල්කරුවන් ඒවා නොමිලේ යැයි විස්තර කළත්, Cisco හිම පිටු වල එසේ සඳහන් නොවීය. හවුල්කරුවෙකුගේ ප්‍රකාශයක් කරුණක් බවට මෙම මාර්ගෝපදේශය උසස් නොකරයි."
+        },
+        {
+          "en": "Network Security still carries Cisco ASA outcomes, and the ASA is a legacy platform. The labs are worth doing; pair them with current firewall study.",
+          "si": "Network Security හි තවමත් Cisco ASA ප්‍රතිඵල අඩංගු වන අතර, ASA යනු පැරණි වේදිකාවකි. Labs කිරීම වටී; ඒවා වර්තමාන firewall අධ්‍යයනය සමඟ එක් කරන්න."
+        },
+        {
+          "en": "The free Ethical Hacker course does not include the Cisco Certificate in Ethical Hacking.",
+          "si": "නොමිලේ Ethical Hacker පාඨමාලාවට Cisco Certificate in Ethical Hacking ඇතුළත් නොවේ."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "introduction-cybersecurity",
+          "kind": "course",
+          "refId": "introduction-cybersecurity",
+          "stage": "start",
+          "route": "core",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "networking-basics",
+          "kind": "course",
+          "refId": "networking-basics",
+          "stage": "start",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "choose-security-route",
+          "kind": "choice",
+          "refId": null,
+          "stage": "technician",
+          "route": "core",
+          "order": 3,
+          "label": {
+            "en": "Choose one technician route",
+            "si": "එක තාක්ෂණ ශිල්පී මාර්ගයක් තෝරන්න"
+          },
+          "note": {
+            "en": "Cybersecurity Essentials, or the three split courses. Not both.",
+            "si": "Cybersecurity Essentials, නැතහොත් බෙදූ පාඨමාලා තුන. දෙකම නොවේ."
+          }
+        },
+        {
+          "id": "cybersecurity-essentials",
+          "kind": "course",
+          "refId": "cybersecurity-essentials",
+          "stage": "technician",
+          "route": "single-course",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "endpoint-security",
+          "kind": "course",
+          "refId": "endpoint-security",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-defense",
+          "kind": "course",
+          "refId": "network-defense",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cyber-threat-management",
+          "kind": "course",
+          "refId": "cyber-threat-management",
+          "stage": "technician",
+          "route": "split-path",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccst-cybersecurity",
+          "kind": "certification",
+          "refId": "ccst-cybersecurity",
+          "stage": "technician",
+          "route": "milestone",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cyberops-associate",
+          "kind": "course",
+          "refId": "cyberops-associate",
+          "stage": "specialise",
+          "route": "defence",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cybersecurity-associate",
+          "kind": "certification",
+          "refId": "cybersecurity-associate",
+          "stage": "specialise",
+          "route": "milestone",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ethical-hacker",
+          "kind": "course",
+          "refId": "ethical-hacker",
+          "stage": "specialise",
+          "route": "offence",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ethical-hacking-certificate",
+          "kind": "certification",
+          "refId": "ethical-hacking-certificate",
+          "stage": "specialise",
+          "route": "milestone",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-security",
+          "kind": "course",
+          "refId": "network-security",
+          "stage": "specialise",
+          "route": "network",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "industrial-cybersecurity-essentials",
+          "kind": "course",
+          "refId": "industrial-cybersecurity-essentials",
+          "stage": "specialise",
+          "route": "industrial",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cybersecurity-landscape",
+          "kind": "course",
+          "refId": "cybersecurity-landscape",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "understanding-threats-attacks",
+          "kind": "course",
+          "refId": "understanding-threats-attacks",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "security-operations-defense-analyst",
+          "kind": "course",
+          "refId": "security-operations-defense-analyst",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "introduction-splunk",
+          "kind": "course",
+          "refId": "introduction-splunk",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-tools-defense-analysts",
+          "kind": "course",
+          "refId": "data-tools-defense-analysts",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "art-of-investigation",
+          "kind": "course",
+          "refId": "art-of-investigation",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 20,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "soc-essentials-investigating-splunk",
+          "kind": "course",
+          "refId": "soc-essentials-investigating-splunk",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 21,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "soc-essentials-threat-hunting",
+          "kind": "course",
+          "refId": "soc-essentials-threat-hunting",
+          "stage": "splunk",
+          "route": "splunk",
+          "order": 22,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "splunk-defense-analyst",
+          "kind": "certification",
+          "refId": "splunk-defense-analyst",
+          "stage": "splunk",
+          "route": "milestone",
+          "order": 23,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cybersecurity-technician",
+          "kind": "career",
+          "refId": "cybersecurity-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 24,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "junior-cybersecurity-analyst",
+          "kind": "career",
+          "refId": "junior-cybersecurity-analyst",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 25,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "soc-analyst",
+          "kind": "career",
+          "refId": "soc-analyst",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 26,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "penetration-tester",
+          "kind": "career",
+          "refId": "penetration-tester",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 27,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-security-engineer",
+          "kind": "career",
+          "refId": "network-security-engineer",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 28,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "introduction-cybersecurity",
+          "to": "choose-security-route",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "networking-basics",
+          "to": "choose-security-route",
+          "type": "cross-pathway",
+          "note": null
+        },
+        {
+          "from": "choose-security-route",
+          "to": "cybersecurity-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-security-route",
+          "to": "endpoint-security",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "endpoint-security",
+          "to": "network-defense",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "network-defense",
+          "to": "cyber-threat-management",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "cybersecurity-essentials",
+          "to": "ccst-cybersecurity",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "cyber-threat-management",
+          "to": "ccst-cybersecurity",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "cybersecurity-essentials",
+          "to": "cyberops-associate",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "cyber-threat-management",
+          "to": "cyberops-associate",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "cyber-threat-management",
+          "to": "ethical-hacker",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "Cisco states the Junior Cybersecurity Analyst path, or equivalent entry-level knowledge, plus basic programming. The Essentials route can supply the equivalent.",
+            "si": "Junior Cybersecurity Analyst මාර්ගය, හෝ ඊට සමාන ආරම්භක දැනුම, මූලික programming සමඟ අවශ්‍ය බව Cisco සඳහන් කරයි. Essentials මාර්ගයෙන් එම සමාන දැනුම ලැබිය හැක."
+          }
+        },
+        {
+          "from": "cyberops-associate",
+          "to": "cybersecurity-associate",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "ethical-hacker",
+          "to": "ethical-hacking-certificate",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "networking-basics",
+          "to": "network-security",
+          "type": "cross-pathway",
+          "note": {
+            "en": "Network Security really assumes CCNA-level switching and routing. Take the networking pathway that far first.",
+            "si": "Network Security ඇත්තටම බලාපොරොත්තු වන්නේ CCNA මට්ටමේ switching සහ routing ය. පළමුව ජාලකරණ pathway එක එතැනට ගෙන යන්න."
+          }
+        },
+        {
+          "from": "ccst-cybersecurity",
+          "to": "cybersecurity-landscape",
+          "type": "recommended-next",
+          "note": {
+            "en": "The path page recommends CCST Cybersecurity or similar knowledge. It is a recommendation, not a gate.",
+            "si": "මාර්ගයේ පිටුව CCST Cybersecurity හෝ ඊට සමාන දැනුම නිර්දේශ කරයි. එය නිර්දේශයක් මිස දොරටුවක් නොවේ."
+          }
+        },
+        {
+          "from": "cyberops-associate",
+          "to": "cybersecurity-landscape",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "cybersecurity-landscape",
+          "to": "understanding-threats-attacks",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "understanding-threats-attacks",
+          "to": "security-operations-defense-analyst",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "security-operations-defense-analyst",
+          "to": "introduction-splunk",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "introduction-splunk",
+          "to": "data-tools-defense-analysts",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "data-tools-defense-analysts",
+          "to": "art-of-investigation",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "art-of-investigation",
+          "to": "soc-essentials-investigating-splunk",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "soc-essentials-investigating-splunk",
+          "to": "soc-essentials-threat-hunting",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "soc-essentials-threat-hunting",
+          "to": "splunk-defense-analyst",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "ccst-cybersecurity",
+          "to": "cybersecurity-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccst-cybersecurity",
+          "to": "junior-cybersecurity-analyst",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "cybersecurity-associate",
+          "to": "soc-analyst",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "splunk-defense-analyst",
+          "to": "soc-analyst",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ethical-hacking-certificate",
+          "to": "penetration-tester",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "network-security",
+          "to": "network-security-engineer",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccst-cybersecurity",
+          "to": "industrial-cybersecurity-essentials",
+          "type": "cross-pathway",
+          "note": {
+            "en": "Its real foundation is the industrial pathway, not this one. Cisco names it as the follow-on from the industrial IoT courses.",
+            "si": "එහි සැබෑ පදනම මෙය නොව කාර්මික pathway එකයි. Industrial IoT පාඨමාලා වලින් පසු එන පියවර ලෙස Cisco මෙය නම් කරයි."
+          }
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "cybersecurity-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "junior-cybersecurity-analyst",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "soc-analyst",
+          "readiness": "experienced-role",
+          "note": null
+        },
+        {
+          "careerId": "penetration-tester",
+          "readiness": "experienced-role",
+          "note": null
+        },
+        {
+          "careerId": "network-security-engineer",
+          "readiness": "experienced-role",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "slug": "programming",
+      "status": "available",
+      "name": {
+        "en": "Programming",
+        "si": "Programming"
+      },
+      "intro": {
+        "en": "Four separate language routes sharing one page, because nobody needs all four. Python is the friendliest start and the one that feeds automation and data work; HTML, CSS and JavaScript build the web; C and C++ go closer to the machine. Each route has OpenEDG certifications beside it, and each of those is a separate exam that a course badge does not award.",
+        "si": "මෙය එක් පිටුවක් බෙදා ගන්නා වෙන වෙනම භාෂා මාර්ග හතරකි. ඒ, කිසිවෙකුට හතරම අවශ්‍ය නොවන බැවිනි. Python මිත්‍රශීලීතම ආරම්භය වන අතර automation සහ දත්ත වැඩ වලට පෝෂණය සපයන්නේ ද එයයි. HTML, CSS සහ JavaScript වලින් වෙබ් අඩවි සෑදේ. C සහ C++ යන්ත්‍රයට වඩා සමීප වේ. සෑම මාර්ගයක් අසලම OpenEDG certifications ඇති අතර, ඒ සෑම එකක්ම පාඨමාලා badge එකකින් නොලැබෙන වෙනම විභාගයකි."
+      },
+      "stages": [
+        {
+          "id": "choose",
+          "name": {
+            "en": "Choose a language",
+            "si": "භාෂාවක් තෝරන්න"
+          }
+        },
+        {
+          "id": "python",
+          "name": {
+            "en": "Python",
+            "si": "Python"
+          }
+        },
+        {
+          "id": "web",
+          "name": {
+            "en": "Web",
+            "si": "Web"
+          }
+        },
+        {
+          "id": "c",
+          "name": {
+            "en": "C",
+            "si": "C"
+          }
+        },
+        {
+          "id": "cpp",
+          "name": {
+            "en": "C++",
+            "si": "C++"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "choose-a-language",
+          "overlapGroupId": null,
+          "required": true,
+          "name": {
+            "en": "One language first",
+            "si": "පළමුව එක් භාෂාවක්"
+          },
+          "explanation": {
+            "en": "These routes teach the same core ideas — variables, control flow, functions, data structures — in different languages. Learning a second language later is much easier than learning two at once.",
+            "si": "මෙම මාර්ග එකම මූලික අදහස් — variables, control flow, functions, data structures — වෙනස් භාෂා වලින් උගන්වයි. පසුව දෙවැනි භාෂාවක් ඉගෙන ගැනීම, දෙකක් එකවර ඉගෙන ගැනීමට වඩා බෙහෙවින් පහසුය."
+          }
+        }
+      ],
+      "warnings": [
+        {
+          "en": "C Essentials 1, C Essentials 2 and C Advanced are instructor-led with no universally confirmed free option, so their fee is not confirmed. The Python, JavaScript and C++ routes have free options.",
+          "si": "C Essentials 1, C Essentials 2 සහ C Advanced ගුරුවරයෙකු මෙහෙයවන අතර පොදුවේ තහවුරු කළ නොමිලේ විකල්පයක් නැති බැවින් ඒවායේ ගාස්තුව තහවුරු වී නැත. Python, JavaScript සහ C++ මාර්ග වල නොමිලේ විකල්ප තිබේ."
+        },
+        {
+          "en": "A language course is not a portfolio. Version control, testing habits and projects you can show an employer come from practice beyond this catalogue.",
+          "si": "භාෂා පාඨමාලාවක් යනු portfolio එකක් නොවේ. Version control, testing පුරුදු සහ සේවායෝජකයෙකුට පෙන්විය හැකි projects මෙම catalog එකෙන් ඔබ්බට යන පුහුණුවෙන් ලැබේ."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "choose-language",
+          "kind": "choice",
+          "refId": null,
+          "stage": "choose",
+          "route": "core",
+          "order": 1,
+          "label": {
+            "en": "Choose one language to start",
+            "si": "ආරම්භ කිරීමට එක් භාෂාවක් තෝරන්න"
+          },
+          "note": null
+        },
+        {
+          "id": "python-essentials-1",
+          "kind": "course",
+          "refId": "python-essentials-1",
+          "stage": "python",
+          "route": "python",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "pcep",
+          "kind": "certification",
+          "refId": "pcep",
+          "stage": "python",
+          "route": "milestone",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "python-essentials-2",
+          "kind": "course",
+          "refId": "python-essentials-2",
+          "stage": "python",
+          "route": "python",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "pcap",
+          "kind": "certification",
+          "refId": "pcap",
+          "stage": "python",
+          "route": "milestone",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "html-essentials",
+          "kind": "course",
+          "refId": "html-essentials",
+          "stage": "web",
+          "route": "web",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "wde",
+          "kind": "certification",
+          "refId": "wde",
+          "stage": "web",
+          "route": "milestone",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "css-essentials",
+          "kind": "course",
+          "refId": "css-essentials",
+          "stage": "web",
+          "route": "web",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "wda",
+          "kind": "certification",
+          "refId": "wda",
+          "stage": "web",
+          "route": "milestone",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "javascript-essentials-1",
+          "kind": "course",
+          "refId": "javascript-essentials-1",
+          "stage": "web",
+          "route": "web",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "jse",
+          "kind": "certification",
+          "refId": "jse",
+          "stage": "web",
+          "route": "milestone",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "javascript-essentials-2",
+          "kind": "course",
+          "refId": "javascript-essentials-2",
+          "stage": "web",
+          "route": "web",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "jsa",
+          "kind": "certification",
+          "refId": "jsa",
+          "stage": "web",
+          "route": "milestone",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-essentials-1",
+          "kind": "course",
+          "refId": "c-essentials-1",
+          "stage": "c",
+          "route": "c",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cle",
+          "kind": "certification",
+          "refId": "cle",
+          "stage": "c",
+          "route": "milestone",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-essentials-2",
+          "kind": "course",
+          "refId": "c-essentials-2",
+          "stage": "c",
+          "route": "c",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cla",
+          "kind": "certification",
+          "refId": "cla",
+          "stage": "c",
+          "route": "milestone",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-advanced",
+          "kind": "course",
+          "refId": "c-advanced",
+          "stage": "c",
+          "route": "c",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "clp",
+          "kind": "certification",
+          "refId": "clp",
+          "stage": "c",
+          "route": "milestone",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-plus-plus-essentials-1",
+          "kind": "course",
+          "refId": "c-plus-plus-essentials-1",
+          "stage": "cpp",
+          "route": "cpp",
+          "order": 20,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cpe",
+          "kind": "certification",
+          "refId": "cpe",
+          "stage": "cpp",
+          "route": "milestone",
+          "order": 21,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-plus-plus-essentials-2",
+          "kind": "course",
+          "refId": "c-plus-plus-essentials-2",
+          "stage": "cpp",
+          "route": "cpp",
+          "order": 22,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cpa",
+          "kind": "certification",
+          "refId": "cpa",
+          "stage": "cpp",
+          "route": "milestone",
+          "order": 23,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "c-plus-plus-advanced",
+          "kind": "course",
+          "refId": "c-plus-plus-advanced",
+          "stage": "cpp",
+          "route": "cpp",
+          "order": 24,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "cpp",
+          "kind": "certification",
+          "refId": "cpp",
+          "stage": "cpp",
+          "route": "milestone",
+          "order": 25,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "junior-developer",
+          "kind": "career",
+          "refId": "junior-developer",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 26,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "web-developer",
+          "kind": "career",
+          "refId": "web-developer",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 27,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "choose-language",
+          "to": "python-essentials-1",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-language",
+          "to": "html-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-language",
+          "to": "c-essentials-1",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-language",
+          "to": "c-plus-plus-essentials-1",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "python-essentials-1",
+          "to": "python-essentials-2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "html-essentials",
+          "to": "css-essentials",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "css-essentials",
+          "to": "javascript-essentials-1",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "javascript-essentials-1",
+          "to": "javascript-essentials-2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "c-essentials-1",
+          "to": "c-essentials-2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "c-essentials-2",
+          "to": "c-advanced",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "Cisco's scope document states C Essentials 2, the CLA certification, or equivalent intermediate C knowledge.",
+            "si": "C Essentials 2, CLA certification එක, හෝ ඊට සමාන මධ්‍යම C දැනුම අවශ්‍ය බව Cisco හි scope ලේඛනය සඳහන් කරයි."
+          }
+        },
+        {
+          "from": "c-plus-plus-essentials-1",
+          "to": "c-plus-plus-essentials-2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "c-plus-plus-essentials-2",
+          "to": "c-plus-plus-advanced",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "The C++ Essentials series, the CPA certification, or equivalent intermediate C++ knowledge.",
+            "si": "C++ Essentials මාලාව, CPA certification එක, හෝ ඊට සමාන මධ්‍යම C++ දැනුම."
+          }
+        },
+        {
+          "from": "python-essentials-1",
+          "to": "pcep",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "python-essentials-2",
+          "to": "pcap",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "html-essentials",
+          "to": "wde",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "css-essentials",
+          "to": "wda",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "javascript-essentials-1",
+          "to": "jse",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "javascript-essentials-2",
+          "to": "jsa",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-essentials-1",
+          "to": "cle",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-essentials-2",
+          "to": "cla",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-advanced",
+          "to": "clp",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-plus-plus-essentials-1",
+          "to": "cpe",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-plus-plus-essentials-2",
+          "to": "cpa",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "c-plus-plus-advanced",
+          "to": "cpp",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "python-essentials-2",
+          "to": "junior-developer",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "javascript-essentials-2",
+          "to": "junior-developer",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "c-advanced",
+          "to": "junior-developer",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "c-plus-plus-advanced",
+          "to": "junior-developer",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "javascript-essentials-2",
+          "to": "web-developer",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "junior-developer",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "web-developer",
+          "readiness": "entry-direction",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "it-infrastructure-linux",
+      "slug": "it-infrastructure-linux",
+      "status": "available",
+      "name": {
+        "en": "IT Infrastructure & Linux",
+        "si": "IT infrastructure සහ Linux"
+      },
+      "intro": {
+        "en": "The most employable starting point in the catalogue, because every organisation has computers that break. You choose between a guided academy course and four shorter self-paced ones for CCST IT Support, or take the broader IT Essentials toward CompTIA A+. Linux sits beside it rather than after it: free and gentle through Linux Essentials, or paid and faster toward LPIC-1. The two Linux starts repeat their foundations, so know which certificate you are aiming at.",
+        "si": "Catalog එකේ රැකියාවක් ලැබීමට වඩාත්ම හිතකර ආරම්භය මෙයයි. ඒ, සෑම ආයතනයකම කැඩෙන පරිගණක ඇති බැවිනි. CCST IT Support සඳහා ඔබ මග පෙන්වන academy පාඨමාලාවක් සහ කෙටි self-paced පාඨමාලා හතරක් අතරින් තෝරයි, නැතහොත් CompTIA A+ වෙත යන පුළුල් IT Essentials ගනී. Linux මෙයට පසුව නොව මෙය අසලින් පිහිටයි: Linux Essentials හරහා නොමිලේ සහ මෘදුව, නැතහොත් LPIC-1 වෙත ගෙවීමකින් සහ වේගවත්ව. Linux ආරම්භ දෙකම ඒවායේ පදනම් නැවත නැවත ගෙන එන බැවින්, ඔබ ඉලක්ක කරන්නේ කුමන සහතිකයදැයි දැන සිටින්න."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "name": {
+            "en": "Foundations",
+            "si": "පදනම්"
+          }
+        },
+        {
+          "id": "support",
+          "name": {
+            "en": "IT support",
+            "si": "IT support"
+          }
+        },
+        {
+          "id": "linux",
+          "name": {
+            "en": "Linux",
+            "si": "Linux"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "it-support-routes",
+          "overlapGroupId": "it-support-routes",
+          "required": true
+        },
+        {
+          "id": "linux-foundations",
+          "overlapGroupId": "linux-foundations",
+          "required": false
+        }
+      ],
+      "warnings": [
+        {
+          "en": "Linux 1 and Linux 2 are the only courses in this whole catalogue that Cisco itself labels paid, at USD $29.95 or an access code for self-paced access. The LPI exam is still separate.",
+          "si": "මෙම මුළු catalog එකේම ගෙවීමක් අවශ්‍ය යැයි Cisco විසින්ම සලකුණු කර ඇති එකම පාඨමාලා Linux 1 සහ Linux 2 ය. Self-paced ප්‍රවේශය සඳහා එය USD $29.95 ක් හෝ access code එකකි. LPI විභාගය තවමත් වෙනම එකකි."
+        },
+        {
+          "en": "IT Essentials 8 is current; version 7 reached end of life on 25 July 2026. If an academy offers version 7 material, ask why.",
+          "si": "වර්තමානයේ ඇත්තේ IT Essentials 8 ය; 7 වැනි version එක 2026 ජූලි 25 වැනිදා ජීවිත කාලය අවසන් කළේය. Academy එකක් 7 වැනි version එකේ අන්තර්ගතය ලබා දෙයි නම්, ඇයිදැයි අසන්න."
+        },
+        {
+          "en": "Linux Essentials is labelled intermediate even though it requires no prior knowledge. Do not let the label put you off starting there.",
+          "si": "Linux Essentials සඳහා පූර්ව දැනුමක් අවශ්‍ය නොවුවත් එය මධ්‍යම මට්ටම ලෙස සලකුණු කර තිබේ. එම ලේබලය නිසා එතැනින් ආරම්භ කිරීම අත් නොහරින්න."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "computer-hardware-basics",
+          "kind": "course",
+          "refId": "computer-hardware-basics",
+          "stage": "foundations",
+          "route": "core",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "operating-systems-basics",
+          "kind": "course",
+          "refId": "operating-systems-basics",
+          "stage": "foundations",
+          "route": "core",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "choose-support-route",
+          "kind": "choice",
+          "refId": null,
+          "stage": "support",
+          "route": "core",
+          "order": 3,
+          "label": {
+            "en": "Choose one support route",
+            "si": "එක support මාර්ගයක් තෝරන්න"
+          },
+          "note": {
+            "en": "Guided or split for CCST, or the broader IT Essentials for CompTIA A+.",
+            "si": "CCST සඳහා මග පෙන්වන හෝ බෙදූ මාර්ගය, නැතහොත් CompTIA A+ සඳහා පුළුල් IT Essentials."
+          }
+        },
+        {
+          "id": "it-support-essentials",
+          "kind": "course",
+          "refId": "it-support-essentials",
+          "stage": "support",
+          "route": "single-course",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "it-customer-support-basics",
+          "kind": "course",
+          "refId": "it-customer-support-basics",
+          "stage": "support",
+          "route": "split-path",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "operating-systems-support",
+          "kind": "course",
+          "refId": "operating-systems-support",
+          "stage": "support",
+          "route": "split-path",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "security-connectivity-support",
+          "kind": "course",
+          "refId": "security-connectivity-support",
+          "stage": "support",
+          "route": "split-path",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "hardware-upgrade-support",
+          "kind": "course",
+          "refId": "hardware-upgrade-support",
+          "stage": "support",
+          "route": "split-path",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "it-essentials",
+          "kind": "course",
+          "refId": "it-essentials",
+          "stage": "support",
+          "route": "related-different-goal",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccst-it-support",
+          "kind": "certification",
+          "refId": "ccst-it-support",
+          "stage": "support",
+          "route": "milestone",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "comptia-a-plus",
+          "kind": "certification",
+          "refId": "comptia-a-plus",
+          "stage": "support",
+          "route": "milestone",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-unhatched",
+          "kind": "course",
+          "refId": "linux-unhatched",
+          "stage": "linux",
+          "route": "gentler-free",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-essentials",
+          "kind": "course",
+          "refId": "linux-essentials",
+          "stage": "linux",
+          "route": "gentler-free",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "lpi-linux-essentials",
+          "kind": "certification",
+          "refId": "lpi-linux-essentials",
+          "stage": "linux",
+          "route": "milestone",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-1",
+          "kind": "course",
+          "refId": "linux-1",
+          "stage": "linux",
+          "route": "faster-paid",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-2",
+          "kind": "course",
+          "refId": "linux-2",
+          "stage": "linux",
+          "route": "faster-paid",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "lpi-lpic-1",
+          "kind": "certification",
+          "refId": "lpi-lpic-1",
+          "stage": "linux",
+          "route": "milestone",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "help-desk-technician",
+          "kind": "career",
+          "refId": "help-desk-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "it-support-technician",
+          "kind": "career",
+          "refId": "it-support-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-systems-administrator",
+          "kind": "career",
+          "refId": "linux-systems-administrator",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 20,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "computer-hardware-basics",
+          "to": "choose-support-route",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "operating-systems-basics",
+          "to": "choose-support-route",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "operating-systems-basics",
+          "to": "linux-unhatched",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-support-route",
+          "to": "it-support-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-support-route",
+          "to": "it-customer-support-basics",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "choose-support-route",
+          "to": "it-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "it-customer-support-basics",
+          "to": "operating-systems-support",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "Cisco's course overview states IT Customer Support Basics first. The rest of this sequence is recommended order, not a gate.",
+            "si": "පළමුව IT Customer Support Basics කළ යුතු බව Cisco හි පාඨමාලා දළ විශ්ලේෂණය සඳහන් කරයි. මෙම අනුපිළිවෙලේ ඉතිරි කොටස නිර්දේශිත පිළිවෙලක් මිස දොරටුවක් නොවේ."
+          }
+        },
+        {
+          "from": "operating-systems-support",
+          "to": "security-connectivity-support",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "security-connectivity-support",
+          "to": "hardware-upgrade-support",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "it-support-essentials",
+          "to": "ccst-it-support",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "hardware-upgrade-support",
+          "to": "ccst-it-support",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "it-essentials",
+          "to": "comptia-a-plus",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "linux-unhatched",
+          "to": "linux-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "linux-unhatched",
+          "to": "linux-1",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "linux-essentials",
+          "to": "lpi-linux-essentials",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "linux-essentials",
+          "to": "linux-1",
+          "type": "optional-supporting",
+          "note": {
+            "en": "Possible, but the foundations repeat. Go this way only if you want the gentler start before LPIC-1.",
+            "si": "හැකිය, එහෙත් පදනම් නැවත නැවත එයි. LPIC-1 ට පෙර වඩා මෘදු ආරම්භයක් අවශ්‍ය නම් පමණක් මෙම මාර්ගයෙන් යන්න."
+          }
+        },
+        {
+          "from": "linux-1",
+          "to": "linux-2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "linux-2",
+          "to": "lpi-lpic-1",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "ccst-it-support",
+          "to": "help-desk-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "ccst-it-support",
+          "to": "it-support-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "comptia-a-plus",
+          "to": "it-support-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "lpi-lpic-1",
+          "to": "linux-systems-administrator",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "help-desk-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "it-support-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "linux-systems-administrator",
+          "readiness": "entry-direction",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ai-data",
+      "slug": "ai-data",
+      "status": "available",
+      "name": {
+        "en": "AI & Data",
+        "si": "AI සහ දත්ත"
+      },
+      "intro": {
+        "en": "Three different things share this page, and mixing them up is how learners get misled. AI literacy teaches you to use AI tools well in work you already do. The data courses teach real analyst skills with Excel, SQL, Tableau and Python. AITECH is the only series aimed at technical professionals with a certification at the end, and it runs through academies. Literacy is worth having, but it is not job readiness, and this pathway will not pretend otherwise.",
+        "si": "වෙනස් දේවල් තුනක් මෙම පිටුව බෙදා ගන්නා අතර, ඒවා පටලවා ගැනීමෙන් තමයි ඉගෙනුම්කරුවන් නොමග යන්නේ. AI සාක්ෂරතාව ඔබ දැනටමත් කරන වැඩ වලදී AI මෙවලම් හොඳින් භාවිතා කිරීමට උගන්වයි. දත්ත පාඨමාලා Excel, SQL, Tableau සහ Python වලින් සැබෑ analyst කුසලතා උගන්වයි. අවසානයේ certification එකක් ඇතිව තාක්ෂණික වෘත්තිකයින් ඉලක්ක කරන එකම මාලාව AITECH වන අතර එය පැවැත්වෙන්නේ academy හරහාය. සාක්ෂරතාව තිබීම වටී, එහෙත් එය රැකියාවට සූදානම් වීම නොවන අතර, මෙම pathway එක එසේ නොවන බව මවා නොපෙන්වයි."
+      },
+      "stages": [
+        {
+          "id": "literacy",
+          "name": {
+            "en": "AI literacy — use the tools well",
+            "si": "AI සාක්ෂරතාව — මෙවලම් හොඳින් භාවිතා කරන්න"
+          }
+        },
+        {
+          "id": "data",
+          "name": {
+            "en": "Data skills",
+            "si": "දත්ත කුසලතා"
+          }
+        },
+        {
+          "id": "aitech",
+          "name": {
+            "en": "AITECH, for technical professionals",
+            "si": "AITECH, තාක්ෂණික වෘත්තිකයින් සඳහා"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "ai-literacy-sets",
+          "overlapGroupId": "ai-literacy-sets",
+          "required": false
+        }
+      ],
+      "warnings": [
+        {
+          "en": "AI literacy is not job readiness. Introduction to Modern AI, the Apply AI courses, AIBIZ and the IBM pair will not make anyone a data scientist, a machine-learning engineer or a job-ready AI specialist. Anyone selling them that way is selling something.",
+          "si": "AI සාක්ෂරතාව යනු රැකියාවට සූදානම් වීම නොවේ. Introduction to Modern AI, Apply AI පාඨමාලා, AIBIZ සහ IBM යුගලය කිසිවෙකු data scientist කෙනෙකු, machine-learning ඉංජිනේරුවෙකු හෝ රැකියාවට සූදානම් AI විශේෂඥයෙකු බවට පත් නොකරයි. ඒවා එසේ විකුණන කෙනෙකු යමක් විකුණමින් සිටී."
+        },
+        {
+          "en": "Data Analytics Essentials and Data Science Essentials with Python are more substantial, and employers will still expect project experience beyond them. There is no machine-learning engineering route in this catalogue.",
+          "si": "Data Analytics Essentials සහ Data Science Essentials with Python වඩා සැලකිය යුතු පාඨමාලා වුවත්, සේවායෝජකයින් ඒවායින් ඔබ්බට project අත්දැකීම් ද බලාපොරොත්තු වේ. මෙම catalog එකේ machine-learning engineering මාර්ගයක් නැත."
+        },
+        {
+          "en": "The AI catalogue is moving fast — three of its series did not exist in Cisco's July 2026 portfolio. Expect names and courses here to change sooner than anywhere else in the guide.",
+          "si": "AI catalog එක වේගයෙන් වෙනස් වෙමින් පවතී — එහි මාලා තුනක් Cisco හි 2026 ජූලි portfolio එකේ තිබුණේ නැත. මාර්ගෝපදේශයේ වෙනත් ඕනෑම තැනකට වඩා ඉක්මනින් මෙහි නම් සහ පාඨමාලා වෙනස් වනු ඇතැයි බලාපොරොත්තු වන්න."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "introduction-to-modern-ai",
+          "kind": "course",
+          "refId": "introduction-to-modern-ai",
+          "stage": "literacy",
+          "route": "cisco-apply-ai",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "apply-ai-prompt-like-engineer",
+          "kind": "course",
+          "refId": "apply-ai-prompt-like-engineer",
+          "stage": "literacy",
+          "route": "cisco-apply-ai",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "apply-ai-learn-with-ai",
+          "kind": "course",
+          "refId": "apply-ai-learn-with-ai",
+          "stage": "literacy",
+          "route": "cisco-apply-ai",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "apply-ai-find-insights-ai",
+          "kind": "course",
+          "refId": "apply-ai-find-insights-ai",
+          "stage": "literacy",
+          "route": "cisco-apply-ai",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "apply-ai-build-your-resume-ai",
+          "kind": "course",
+          "refId": "apply-ai-build-your-resume-ai",
+          "stage": "literacy",
+          "route": "cisco-apply-ai",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ibm-foundations-understanding-ai",
+          "kind": "course",
+          "refId": "ibm-foundations-understanding-ai",
+          "stage": "literacy",
+          "route": "ibm",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ibm-language-vision-ai",
+          "kind": "course",
+          "refId": "ibm-language-vision-ai",
+          "stage": "literacy",
+          "route": "ibm",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aibiz-core-generative-ai-skills",
+          "kind": "course",
+          "refId": "aibiz-core-generative-ai-skills",
+          "stage": "literacy",
+          "route": "aibiz",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aibiz-optimizing-generative-ai",
+          "kind": "course",
+          "refId": "aibiz-optimizing-generative-ai",
+          "stage": "literacy",
+          "route": "aibiz",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aibiz-ai-power-user-launchpad",
+          "kind": "course",
+          "refId": "aibiz-ai-power-user-launchpad",
+          "stage": "literacy",
+          "route": "aibiz",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "introduction-data-science",
+          "kind": "course",
+          "refId": "introduction-data-science",
+          "stage": "data",
+          "route": "core",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-analytics-essentials",
+          "kind": "course",
+          "refId": "data-analytics-essentials",
+          "stage": "data",
+          "route": "core",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "python-essentials-1",
+          "kind": "course",
+          "refId": "python-essentials-1",
+          "stage": "data",
+          "route": "supporting",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-science-essentials-with-python",
+          "kind": "course",
+          "refId": "data-science-essentials-with-python",
+          "stage": "data",
+          "route": "core",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aitech-ai-technical-practitioner-foundations",
+          "kind": "course",
+          "refId": "aitech-ai-technical-practitioner-foundations",
+          "stage": "aitech",
+          "route": "aitech",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aitech-optimizing-generative-ai-technical-work",
+          "kind": "course",
+          "refId": "aitech-optimizing-generative-ai-technical-work",
+          "stage": "aitech",
+          "route": "aitech",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aitech-advanced-generative-ai-skills",
+          "kind": "course",
+          "refId": "aitech-advanced-generative-ai-skills",
+          "stage": "aitech",
+          "route": "aitech",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "aitech",
+          "kind": "certification",
+          "refId": "aitech",
+          "stage": "aitech",
+          "route": "milestone",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-analyst-entry",
+          "kind": "career",
+          "refId": "data-analyst-entry",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ai-enabled-technical-professional",
+          "kind": "career",
+          "refId": "ai-enabled-technical-professional",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 20,
+          "label": null,
+          "note": {
+            "en": "A skill added to a profession you already have, not a profession on its own.",
+            "si": "ඔබ දැනටමත් ඇති වෘත්තියකට එක් කරන කුසලතාවකි; එය තනිවම වෘත්තියක් නොවේ."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "introduction-to-modern-ai",
+          "to": "apply-ai-prompt-like-engineer",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "introduction-to-modern-ai",
+          "to": "apply-ai-learn-with-ai",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "introduction-to-modern-ai",
+          "to": "apply-ai-build-your-resume-ai",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "apply-ai-prompt-like-engineer",
+          "to": "apply-ai-find-insights-ai",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "ibm-foundations-understanding-ai",
+          "to": "ibm-language-vision-ai",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "aibiz-core-generative-ai-skills",
+          "to": "aibiz-optimizing-generative-ai",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "aibiz-optimizing-generative-ai",
+          "to": "aibiz-ai-power-user-launchpad",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "apply-ai-find-insights-ai",
+          "to": "data-analytics-essentials",
+          "type": "recommended-next",
+          "note": {
+            "en": "A reasonable bridge from using AI tools to analysing data yourself. Nothing requires it.",
+            "si": "AI මෙවලම් භාවිතයේ සිට ඔබ විසින්ම දත්ත විශ්ලේෂණය කිරීම දක්වා සාධාරණ පාලමකි. කිසිවක් එය අනිවාර්ය නොකරයි."
+          }
+        },
+        {
+          "from": "introduction-data-science",
+          "to": "data-analytics-essentials",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "data-analytics-essentials",
+          "to": "data-science-essentials-with-python",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "python-essentials-1",
+          "to": "data-science-essentials-with-python",
+          "type": "cross-pathway",
+          "note": null
+        },
+        {
+          "from": "aitech-ai-technical-practitioner-foundations",
+          "to": "aitech-optimizing-generative-ai-technical-work",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "aitech-optimizing-generative-ai-technical-work",
+          "to": "aitech-advanced-generative-ai-skills",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "aitech-advanced-generative-ai-skills",
+          "to": "aitech",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "data-science-essentials-with-python",
+          "to": "data-analyst-entry",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "aitech",
+          "to": "ai-enabled-technical-professional",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "data-analyst-entry",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "ai-enabled-technical-professional",
+          "readiness": "supporting-skill",
+          "note": {
+            "en": "A skill added to a profession you already have, not a profession on its own.",
+            "si": "ඔබ දැනටමත් ඇති වෘත්තියකට එක් කරන කුසලතාවකි; එය තනිවම වෘත්තියක් නොවේ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "automation-programmability",
+      "slug": "automation-programmability",
+      "status": "thin",
+      "name": {
+        "en": "Automation & Programmability",
+        "si": "Automation සහ programmability"
+      },
+      "intro": {
+        "en": "Thin, because the catalogue is genuinely thin here. DevNet Associate is the only dedicated automation course Cisco Networking Academy currently offers; everything else on this page is networking or programming you borrow to make DevNet make sense, plus automation topics inside the third CCNA course and CCNP Core. The old Emerging Technologies workshops would have padded this page nicely, and they are not here because nobody could verify that Cisco still offers them.",
+        "si": "මෙය සිහින් pathway එකකි. ඒ, catalog එක මෙතැනදී ඇත්තටම සිහින් බැවිනි. Cisco Networking Academy දැනට ලබා දෙන එකම කැපවූ automation පාඨමාලාව DevNet Associate ය. මෙම පිටුවේ ඇති අන් සියල්ල DevNet අර්ථවත් කිරීමට ඔබ ණයට ගන්නා ජාලකරණය හෝ programming වන අතර, තුන්වැනි CCNA පාඨමාලාවේ සහ CCNP Core හි ඇති automation මාතෘකා ද ඊට එක් වේ. පැරණි Emerging Technologies වැඩමුළු වලින් මෙම පිටුව ලස්සනට පුරවා ගත හැකිව තිබුණත්, Cisco ඒවා තවමත් ලබා දෙන බව කිසිවෙකුට තහවුරු කළ නොහැකි වූ බැවින් ඒවා මෙහි නැත."
+      },
+      "stages": [
+        {
+          "id": "borrowed",
+          "name": {
+            "en": "Borrowed foundations",
+            "si": "ණයට ගත් පදනම්"
+          }
+        },
+        {
+          "id": "devnet",
+          "name": {
+            "en": "The one dedicated course",
+            "si": "එකම කැපවූ පාඨමාලාව"
+          }
+        },
+        {
+          "id": "deeper",
+          "name": {
+            "en": "Automation inside networking",
+            "si": "ජාලකරණය ඇතුළත automation"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [],
+      "warnings": [
+        {
+          "en": "Workshop: Model-Driven Programmability and Workshop: Experimenting with REST APIs appear in older catalogs and in neither 2026 portfolio. Their status is unverified rather than confirmed retired, so they are excluded from the guide entirely. If your academy still runs one from an old shell, that is worth asking about directly.",
+          "si": "Workshop: Model-Driven Programmability සහ Workshop: Experimenting with REST APIs පැරණි catalog වල පෙනෙන අතර 2026 portfolio දෙකේම නැත. ඒවායේ තත්ත්වය විශ්‍රාම ගිය බවට තහවුරු වූවක් නොව තහවුරු නොවූවක් බැවින්, ඒවා මාර්ගෝපදේශයෙන් සම්පූර්ණයෙන්ම ඉවත් කර තිබේ. ඔබේ academy එක තවමත් පැරණි shell එකකින් එකක් පවත්වයි නම්, ඒ ගැන කෙළින්ම ඇසීම වටී."
+        },
+        {
+          "en": "Real depth here — infrastructure as code, CI pipelines, testing network changes — has to come from study and practice beyond NetAcad.",
+          "si": "මෙහි සැබෑ ගැඹුර — infrastructure as code, CI pipelines, ජාල වෙනස්කම් පරීක්ෂා කිරීම — NetAcad වලින් ඔබ්බට යන අධ්‍යයනයෙන් සහ පුහුණුවෙන් ලැබිය යුතුය."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "python-essentials-1",
+          "kind": "course",
+          "refId": "python-essentials-1",
+          "stage": "borrowed",
+          "route": "supporting",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-introduction-networks",
+          "kind": "course",
+          "refId": "ccna-introduction-networks",
+          "stage": "borrowed",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-unhatched",
+          "kind": "course",
+          "refId": "linux-unhatched",
+          "stage": "borrowed",
+          "route": "supporting",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "devnet-associate",
+          "kind": "course",
+          "refId": "devnet-associate",
+          "stage": "devnet",
+          "route": "core",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "devnet-associate-cert",
+          "kind": "certification",
+          "refId": "devnet-associate-cert",
+          "stage": "devnet",
+          "route": "milestone",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-enterprise-networking-security-automation",
+          "kind": "course",
+          "refId": "ccna-enterprise-networking-security-automation",
+          "stage": "deeper",
+          "route": "supporting",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccnp-enterprise-core-networking",
+          "kind": "course",
+          "refId": "ccnp-enterprise-core-networking",
+          "stage": "deeper",
+          "route": "supporting",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "network-automation-engineer",
+          "kind": "career",
+          "refId": "network-automation-engineer",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 8,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "python-essentials-1",
+          "to": "devnet-associate",
+          "type": "cross-pathway",
+          "note": {
+            "en": "Recommended in older partner material, not an official prerequisite on the current page. DevNet assumes you can already code a little.",
+            "si": "පැරණි හවුල්කරු ලේඛන වල නිර්දේශිත වුවත්, වර්තමාන පිටුවේ මෙය නිල පූර්ව අවශ්‍යතාවක් නොවේ. ඔබට දැනටමත් ස්වල්පයක් code කළ හැකි බව DevNet උපකල්පනය කරයි."
+          }
+        },
+        {
+          "from": "ccna-introduction-networks",
+          "to": "devnet-associate",
+          "type": "cross-pathway",
+          "note": null
+        },
+        {
+          "from": "linux-unhatched",
+          "to": "devnet-associate",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "devnet-associate",
+          "to": "devnet-associate-cert",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "devnet-associate",
+          "to": "ccnp-enterprise-core-networking",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "ccna-enterprise-networking-security-automation",
+          "to": "ccnp-enterprise-core-networking",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "devnet-associate-cert",
+          "to": "network-automation-engineer",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "network-automation-engineer",
+          "readiness": "experienced-role",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "data-center-cloud",
+      "slug": "data-center-cloud",
+      "status": "no-generally-available-course",
+      "name": {
+        "en": "Data Center & Cloud",
+        "si": "Data centre සහ cloud"
+      },
+      "intro": {
+        "en": "There is no generally available NetAcad data centre or cloud course right now, and this page exists mainly to say that clearly. Data Center Foundations is real, but the live catalog still tagged it [BETA] in December 2026 and its hours, cost and enrolment rules are unverified. Cloud appears only as topics inside other courses — virtualisation in IT Essentials and CCNP Core, cloud security in Network Defense. Anyone promising you a NetAcad cloud track today is inventing it. What follows is honest preparation, not a route Cisco currently sells.",
+        "si": "දැනට NetAcad හි පොදුවේ ලබා ගත හැකි data centre හෝ cloud පාඨමාලාවක් නැත. මෙම පිටුව පවතින්නේ ප්‍රධාන වශයෙන් එය පැහැදිලිව කීමටය. Data Center Foundations සැබෑ පාඨමාලාවක් වුවත්, 2026 දෙසැම්බර් මාසයේදීත් සජීවී catalog එක එය [BETA] ලෙස සලකුණු කර තිබූ අතර එහි පැය ගණන, වියදම සහ ලියාපදිංචි නීති තහවුරු වී නැත. Cloud පෙනෙන්නේ වෙනත් පාඨමාලා ඇතුළත මාතෘකා ලෙස පමණි — IT Essentials සහ CCNP Core හි virtualisation, Network Defense හි cloud ආරක්ෂාව. අද ඔබට NetAcad cloud මාර්ගයක් පොරොන්දු වන කෙනෙකු එය හදමින් සිටී. පහත ඇත්තේ Cisco දැනට විකුණන මාර්ගයක් නොව, අවංක සූදානමකි."
+      },
+      "stages": [
+        {
+          "id": "preparation",
+          "name": {
+            "en": "Preparation you can do now",
+            "si": "ඔබට දැන් කළ හැකි සූදානම"
+          }
+        },
+        {
+          "id": "beta",
+          "name": {
+            "en": "Beta — not generally open",
+            "si": "Beta — පොදුවේ විවෘත නැත"
+          }
+        },
+        {
+          "id": "gap",
+          "name": {
+            "en": "The gap",
+            "si": "හිඩැස"
+          }
+        }
+      ],
+      "routeChoices": [],
+      "warnings": [
+        {
+          "en": "CCNA Cloud, CCNP Cloud and CCNA Data Center were retired on 23 February 2020. Old material using those names is not a current route, however confidently it is marketed.",
+          "si": "CCNA Cloud, CCNP Cloud සහ CCNA Data Center 2020 පෙබරවාරි 23 වැනිදා විශ්‍රාම ගැන්විණි. එම නම් භාවිතා කරන පැරණි අන්තර්ගතය, එය කෙතරම් විශ්වාසයෙන් අලෙවි කළත්, වර්තමාන මාර්ගයක් නොවේ."
+        },
+        {
+          "en": "For cloud itself you will need a provider's own training — AWS, Azure or Google Cloud — alongside the networking and Linux here. This guide does not cover those catalogues and will not fake a comparison.",
+          "si": "Cloud සඳහාම ඔබට මෙහි ඇති ජාලකරණය සහ Linux සමඟ සැපයුම්කරුවෙකුගේම පුහුණුවක් — AWS, Azure හෝ Google Cloud — අවශ්‍ය වනු ඇත. මෙම මාර්ගෝපදේශය එම catalog ආවරණය නොකරන අතර සංසන්දනයක් මවා නොපෙන්වයි."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ccna-introduction-networks",
+          "kind": "course",
+          "refId": "ccna-introduction-networks",
+          "stage": "preparation",
+          "route": "supporting",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ccna-switching-routing-wireless",
+          "kind": "course",
+          "refId": "ccna-switching-routing-wireless",
+          "stage": "preparation",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "linux-essentials",
+          "kind": "course",
+          "refId": "linux-essentials",
+          "stage": "preparation",
+          "route": "supporting",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "it-essentials",
+          "kind": "course",
+          "refId": "it-essentials",
+          "stage": "preparation",
+          "route": "supporting",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "devnet-associate",
+          "kind": "course",
+          "refId": "devnet-associate",
+          "stage": "preparation",
+          "route": "supporting",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-center-foundations",
+          "kind": "course",
+          "refId": "data-center-foundations",
+          "stage": "beta",
+          "route": "beta",
+          "order": 6,
+          "label": null,
+          "note": {
+            "en": "Beta and restricted. Shown so you know it exists, not so you can plan around it.",
+            "si": "Beta අවධියේ සහ සීමිතය. පෙන්වා ඇත්තේ එය ඇති බව ඔබ දැන ගැනීමට මිස, ඒ වටා සැලසුම් කිරීමට නොවේ."
+          }
+        },
+        {
+          "id": "data-center-technician",
+          "kind": "career",
+          "refId": "data-center-technician",
+          "stage": "gap",
+          "route": "destination",
+          "order": 7,
+          "label": null,
+          "note": {
+            "en": "Nothing generally available in this catalogue prepares you for this job on its own.",
+            "si": "මෙම catalog එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "ccna-introduction-networks",
+          "to": "ccna-switching-routing-wireless",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "ccna-introduction-networks",
+          "to": "data-center-foundations",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "linux-essentials",
+          "to": "data-center-foundations",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "it-essentials",
+          "to": "data-center-foundations",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "devnet-associate",
+          "to": "data-center-foundations",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "data-center-foundations",
+          "to": "data-center-technician",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "data-center-technician",
+          "readiness": "not-prepared-here",
+          "note": {
+            "en": "Nothing generally available in this catalogue prepares you for this job on its own.",
+            "si": "මෙම catalog එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+          }
+        }
+      ]
+    },
+    {
+      "id": "iot-digital-transformation",
+      "slug": "iot-digital-transformation",
+      "status": "available",
+      "name": {
+        "en": "IoT & Digital Transformation",
+        "si": "IoT සහ ඩිජිටල් පරිවර්තනය"
+      },
+      "intro": {
+        "en": "A short, unusually specific pathway that ends in factories and power systems rather than offices. After a free introduction and some Packet Tracer simulation, Industrial Networking Essentials is the real foundation, and Cisco states it as a prerequisite for both sector courses. You then choose energy or manufacturing — or do both, since unlike the Essentials routes these genuinely differ — and finish with industrial security.",
+        "si": "කාර්යාල වලින් නොව කර්මාන්තශාලා සහ විදුලි පද්ධති වලින් අවසන් වන, කෙටි, අසාමාන්‍ය ලෙස විශේෂිත pathway එකකි. නොමිලේ හැඳින්වීමකින් සහ Packet Tracer අනුකරණය ස්වල්පයකින් පසු, සැබෑ පදනම Industrial Networking Essentials වන අතර, අංශ පාඨමාලා දෙකටම පූර්ව අවශ්‍යතාවක් ලෙස Cisco එය සඳහන් කරයි. ඉන්පසු ඔබ බලශක්තිය හෝ නිෂ්පාදනය තෝරයි — නැතහොත් දෙකම කරයි, මන්ද Essentials මාර්ග මෙන් නොව මේවා ඇත්තටම වෙනස් බැවිනි — කාර්මික ආරක්ෂාවෙන් අවසන් කරයි."
+      },
+      "stages": [
+        {
+          "id": "start",
+          "name": {
+            "en": "Start free",
+            "si": "නොමිලේ ආරම්භ කරන්න"
+          }
+        },
+        {
+          "id": "industrial",
+          "name": {
+            "en": "Industrial networking",
+            "si": "කාර්මික ජාලකරණය"
+          }
+        },
+        {
+          "id": "sector",
+          "name": {
+            "en": "Choose a sector",
+            "si": "අංශයක් තෝරන්න"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [
+        {
+          "id": "industrial-sector",
+          "overlapGroupId": null,
+          "required": false,
+          "name": {
+            "en": "Energy, manufacturing, or both",
+            "si": "බලශක්තිය, නිෂ්පාදනය, හෝ දෙකම"
+          },
+          "explanation": {
+            "en": "These two share a foundation but not their content: SCADA and smart grids on one side, PLCs and ladder logic on the other. Doing both is reasonable if you do not yet know which sector will hire you.",
+            "si": "මේ දෙක පදනමක් බෙදා ගත්තත් අන්තර්ගතය බෙදා නොගනී: එක් පැත්තක SCADA සහ smart grids, අනෙක් පැත්තේ PLC සහ ladder logic. කුමන අංශය ඔබව බඳවා ගනීදැයි තවම නොදන්නේ නම් දෙකම කිරීම සාධාරණය."
+          }
+        }
+      ],
+      "warnings": [
+        {
+          "en": "The industrial courses run through participating academies, and Industrial Cybersecurity Essentials has no confirmed fee or current hours. Whether a Sri Lankan academy offers them is a question this research could not answer from public pages.",
+          "si": "කාර්මික පාඨමාලා පැවැත්වෙන්නේ සහභාගී වන academy හරහා වන අතර, Industrial Cybersecurity Essentials සඳහා තහවුරු කළ ගාස්තුවක් හෝ වර්තමාන පැය ගණනක් නැත. ශ්‍රී ලාංකික academy එකක් ඒවා ලබා දෙයිද යන්න මෙම පර්යේෂණයට ප්‍රසිද්ධ පිටු වලින් පිළිතුරු දිය නොහැකි වූ ප්‍රශ්නයකි."
+        },
+        {
+          "en": "IoT Fundamentals: Connecting Things and its siblings are gone from the 2026 portfolio. The industrial courses are the current successors.",
+          "si": "IoT Fundamentals: Connecting Things සහ එහි සහෝදර පාඨමාලා 2026 portfolio එකෙන් ඉවත් වී ඇත. වර්තමාන අනුප්‍රාප්තිකයින් කාර්මික පාඨමාලාය."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "introduction-iot",
+          "kind": "course",
+          "refId": "introduction-iot",
+          "stage": "start",
+          "route": "core",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "getting-started-cisco-packet-tracer",
+          "kind": "course",
+          "refId": "getting-started-cisco-packet-tracer",
+          "stage": "start",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "exploring-iot-cisco-packet-tracer",
+          "kind": "course",
+          "refId": "exploring-iot-cisco-packet-tracer",
+          "stage": "start",
+          "route": "supporting",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "industrial-networking-essentials",
+          "kind": "course",
+          "refId": "industrial-networking-essentials",
+          "stage": "industrial",
+          "route": "core",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "industrial-iot-and-control-systems-in-energy",
+          "kind": "course",
+          "refId": "industrial-iot-and-control-systems-in-energy",
+          "stage": "sector",
+          "route": "energy",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "industrial-iot-and-control-systems-in-manufacturing",
+          "kind": "course",
+          "refId": "industrial-iot-and-control-systems-in-manufacturing",
+          "stage": "sector",
+          "route": "manufacturing",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "industrial-cybersecurity-essentials",
+          "kind": "course",
+          "refId": "industrial-cybersecurity-essentials",
+          "stage": "sector",
+          "route": "core",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ot-technician",
+          "kind": "career",
+          "refId": "ot-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "ot-security-technician",
+          "kind": "career",
+          "refId": "ot-security-technician",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 9,
+          "label": null,
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "getting-started-cisco-packet-tracer",
+          "to": "exploring-iot-cisco-packet-tracer",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "introduction-iot",
+          "to": "exploring-iot-cisco-packet-tracer",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "introduction-iot",
+          "to": "industrial-networking-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "industrial-networking-essentials",
+          "to": "industrial-iot-and-control-systems-in-energy",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "Cisco states Industrial Networking Essentials or equivalent knowledge. Equivalent experience counts.",
+            "si": "Industrial Networking Essentials හෝ ඊට සමාන දැනුම අවශ්‍ය බව Cisco සඳහන් කරයි. සමාන අත්දැකීම් ද පිළිගැනේ."
+          }
+        },
+        {
+          "from": "industrial-networking-essentials",
+          "to": "industrial-iot-and-control-systems-in-manufacturing",
+          "type": "official-prerequisite",
+          "note": {
+            "en": "Cisco states Industrial Networking Essentials or equivalent knowledge. Equivalent experience counts.",
+            "si": "Industrial Networking Essentials හෝ ඊට සමාන දැනුම අවශ්‍ය බව Cisco සඳහන් කරයි. සමාන අත්දැකීම් ද පිළිගැනේ."
+          }
+        },
+        {
+          "from": "industrial-iot-and-control-systems-in-energy",
+          "to": "industrial-cybersecurity-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "industrial-iot-and-control-systems-in-manufacturing",
+          "to": "industrial-cybersecurity-essentials",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "industrial-iot-and-control-systems-in-energy",
+          "to": "ot-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "industrial-iot-and-control-systems-in-manufacturing",
+          "to": "ot-technician",
+          "type": "career-alignment",
+          "note": null
+        },
+        {
+          "from": "industrial-cybersecurity-essentials",
+          "to": "ot-security-technician",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "ot-technician",
+          "readiness": "entry-direction",
+          "note": null
+        },
+        {
+          "careerId": "ot-security-technician",
+          "readiness": "specialisation",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "professional-skills",
+      "slug": "professional-skills",
+      "status": "available",
+      "name": {
+        "en": "Professional Skills",
+        "si": "වෘත්තීය කුසලතා"
+      },
+      "intro": {
+        "en": "The courses that make the technical ones pay off. Digital literacy comes first for genuine beginners, English for IT is the longest and probably the most valuable series here for a Sri Lankan learner, and the short stakeholder and reporting courses teach the part of IT work that happens in meetings. Entrepreneurship sits at the end for people who want to sell the skill themselves. None of this is a substitute for technical study, and the English benchmarks measure English, not IT.",
+        "si": "තාක්ෂණික පාඨමාලා වලින් ප්‍රතිඵල ලැබෙන්නට සලස්වන පාඨමාලා මේවාය. සැබෑ ආරම්භකයින් සඳහා ඩිජිටල් සාක්ෂරතාව පළමුව එයි. ශ්‍රී ලාංකික ඉගෙනුම්කරුවෙකුට මෙහි ඇති දීර්ඝතම සහ බොහෝ විට වටිනාතම මාලාව English for IT ය. කෙටි stakeholder සහ වාර්තා කිරීමේ පාඨමාලා රැස්වීම් වලදී සිදු වන IT වැඩ වල කොටස උගන්වයි. කුසලතාව තමන්ම විකිණීමට කැමති අය සඳහා ව්‍යවසායකත්වය අවසානයේ පිහිටයි. මේ කිසිවක් තාක්ෂණික අධ්‍යයනයට ආදේශකයක් නොවන අතර, ඉංග්‍රීසි මට්ටම් වලින් මනින්නේ ඉංග්‍රීසි මිස IT නොවේ."
+      },
+      "stages": [
+        {
+          "id": "digital",
+          "name": {
+            "en": "Digital literacy",
+            "si": "ඩිජිටල් සාක්ෂරතාව"
+          }
+        },
+        {
+          "id": "english",
+          "name": {
+            "en": "English for IT",
+            "si": "English for IT"
+          }
+        },
+        {
+          "id": "workplace",
+          "name": {
+            "en": "Workplace skills",
+            "si": "සේවා ස්ථාන කුසලතා"
+          }
+        },
+        {
+          "id": "venture",
+          "name": {
+            "en": "Your own venture",
+            "si": "ඔබේම ව්‍යාපාරය"
+          }
+        },
+        {
+          "id": "jobs",
+          "name": {
+            "en": "Where it leads",
+            "si": "එය යොමු කරන තැන"
+          }
+        }
+      ],
+      "routeChoices": [],
+      "warnings": [
+        {
+          "en": "The four English for IT Basics courses can be taken in any order; Cisco recommends the collection sequence shown here. It is a recommendation, and the edges say so.",
+          "si": "English for IT Basics පාඨමාලා හතර ඕනෑම පිළිවෙලකින් කළ හැක; Cisco නිර්දේශ කරන්නේ මෙහි පෙන්වා ඇති collection අනුපිළිවෙලයි. එය නිර්දේශයක් වන අතර, සම්බන්ධතා වලින් ද එසේම කියවේ."
+        },
+        {
+          "en": "Learners who already have B1+ English can start at English for IT 2 directly. Sitting through Basics to collect badges would waste months.",
+          "si": "දැනටමත් B1+ ඉංග්‍රීසි ඇති අයට කෙළින්ම English for IT 2 වලින් ආරම්භ කළ හැක. Badges එකතු කිරීමට Basics පුරා වාඩි වී සිටීමෙන් මාස ගණනාවක් අපතේ යනු ඇත."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "digital-awareness",
+          "kind": "course",
+          "refId": "digital-awareness",
+          "stage": "digital",
+          "route": "core",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "computer-mobile-devices",
+          "kind": "course",
+          "refId": "computer-mobile-devices",
+          "stage": "digital",
+          "route": "core",
+          "order": 2,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "create-communicate-collaborate",
+          "kind": "course",
+          "refId": "create-communicate-collaborate",
+          "stage": "digital",
+          "route": "core",
+          "order": 3,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "digital-safety-security",
+          "kind": "course",
+          "refId": "digital-safety-security",
+          "stage": "digital",
+          "route": "core",
+          "order": 4,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "openedg-digital-literacy",
+          "kind": "certification",
+          "refId": "openedg-digital-literacy",
+          "stage": "digital",
+          "route": "milestone",
+          "order": 5,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-for-it-describing-and-comparing",
+          "kind": "course",
+          "refId": "english-for-it-describing-and-comparing",
+          "stage": "english",
+          "route": "core",
+          "order": 6,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-advice-and-time",
+          "kind": "course",
+          "refId": "english-advice-and-time",
+          "stage": "english",
+          "route": "core",
+          "order": 7,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-for-it-needs-and-responsibilities",
+          "kind": "course",
+          "refId": "english-for-it-needs-and-responsibilities",
+          "stage": "english",
+          "route": "core",
+          "order": 8,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-people-and-quantities",
+          "kind": "course",
+          "refId": "english-people-and-quantities",
+          "stage": "english",
+          "route": "core",
+          "order": 9,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-b1",
+          "kind": "certification",
+          "refId": "english-b1",
+          "stage": "english",
+          "route": "milestone",
+          "order": 10,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-for-it1",
+          "kind": "course",
+          "refId": "english-for-it1",
+          "stage": "english",
+          "route": "core",
+          "order": 11,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-b1-plus",
+          "kind": "certification",
+          "refId": "english-b1-plus",
+          "stage": "english",
+          "route": "milestone",
+          "order": 12,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-for-it2",
+          "kind": "course",
+          "refId": "english-for-it2",
+          "stage": "english",
+          "route": "core",
+          "order": 13,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "english-b2",
+          "kind": "certification",
+          "refId": "english-b2",
+          "stage": "english",
+          "route": "milestone",
+          "order": 14,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "engaging-stakeholders",
+          "kind": "course",
+          "refId": "engaging-stakeholders",
+          "stage": "workplace",
+          "route": "core",
+          "order": 15,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "compelling-reports",
+          "kind": "course",
+          "refId": "compelling-reports",
+          "stage": "workplace",
+          "route": "core",
+          "order": 16,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "apply-ai-build-your-resume-ai",
+          "kind": "course",
+          "refId": "apply-ai-build-your-resume-ai",
+          "stage": "workplace",
+          "route": "supporting",
+          "order": 17,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "discovering-entrepreneurship",
+          "kind": "course",
+          "refId": "discovering-entrepreneurship",
+          "stage": "venture",
+          "route": "core",
+          "order": 18,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "business-venture",
+          "kind": "course",
+          "refId": "business-venture",
+          "stage": "venture",
+          "route": "core",
+          "order": 19,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "managing-business-venture",
+          "kind": "course",
+          "refId": "managing-business-venture",
+          "stage": "venture",
+          "route": "core",
+          "order": 20,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "entrepreneur",
+          "kind": "career",
+          "refId": "entrepreneur",
+          "stage": "jobs",
+          "route": "destination",
+          "order": 21,
+          "label": null,
+          "note": {
+            "en": "The rest of this pathway supports whatever job you aim at, rather than leading to one of its own.",
+            "si": "මෙම pathway එකේ ඉතිරි කොටස තමන්ගේම රැකියාවකට යොමු කරනවාට වඩා, ඔබ ඉලක්ක කරන ඕනෑම රැකියාවකට සහාය වේ."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "digital-awareness",
+          "to": "computer-mobile-devices",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "computer-mobile-devices",
+          "to": "create-communicate-collaborate",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "create-communicate-collaborate",
+          "to": "digital-safety-security",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "digital-safety-security",
+          "to": "openedg-digital-literacy",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "english-for-it-describing-and-comparing",
+          "to": "english-advice-and-time",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "english-advice-and-time",
+          "to": "english-for-it-needs-and-responsibilities",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "english-for-it-needs-and-responsibilities",
+          "to": "english-people-and-quantities",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "english-people-and-quantities",
+          "to": "english-b1",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "english-people-and-quantities",
+          "to": "english-for-it1",
+          "type": "recommended-next",
+          "note": null
+        },
+        {
+          "from": "english-for-it1",
+          "to": "english-b1-plus",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "english-for-it1",
+          "to": "english-for-it2",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "english-for-it2",
+          "to": "english-b2",
+          "type": "certification-alignment",
+          "note": null
+        },
+        {
+          "from": "english-for-it2",
+          "to": "compelling-reports",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "engaging-stakeholders",
+          "to": "compelling-reports",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "english-for-it2",
+          "to": "apply-ai-build-your-resume-ai",
+          "type": "optional-supporting",
+          "note": null
+        },
+        {
+          "from": "discovering-entrepreneurship",
+          "to": "business-venture",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "business-venture",
+          "to": "managing-business-venture",
+          "type": "recommended-prerequisite",
+          "note": null
+        },
+        {
+          "from": "managing-business-venture",
+          "to": "entrepreneur",
+          "type": "career-alignment",
+          "note": null
+        }
+      ],
+      "careerDestinations": [
+        {
+          "careerId": "entrepreneur",
+          "readiness": "entry-direction",
+          "note": {
+            "en": "The rest of this pathway supports whatever job you aim at, rather than leading to one of its own.",
+            "si": "මෙම pathway එකේ ඉතිරි කොටස තමන්ගේම රැකියාවකට යොමු කරනවාට වඩා, ඔබ ඉලක්ක කරන ඕනෑම රැකියාවකට සහාය වේ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sustainability",
+      "slug": "sustainability",
+      "status": "too-thin-for-a-pathway",
+      "name": {
+        "en": "Sustainability",
+        "si": "තිරසාරත්වය"
+      },
+      "intro": {
+        "en": "One three-hour course does not make a pathway, so this page does not claim to be one. Introduction to Greenhouse Gas Accounting for IT is genuinely useful if your job asks you to answer sustainability questions with numbers, and it is currently all there is: the two other sustainability items in the catalogue are modules, not courses, and Cisco's own brochure even calls this one a module while its URL sits under /courses/.",
+        "si": "පැය තුනක එක් පාඨමාලාවකින් pathway එකක් නොසෑදෙන බැවින්, මෙම පිටුව pathway එකක් යැයි ප්‍රකාශ නොකරයි. ඔබේ රැකියාව තිරසාරත්ව ප්‍රශ්න වලට සංඛ්‍යා මගින් පිළිතුරු දීමට ඉල්ලයි නම් Introduction to Greenhouse Gas Accounting for IT ඇත්තටම ප්‍රයෝජනවත්ය. දැනට ඇත්තේ එය පමණි: catalog එකේ ඇති අනෙක් තිරසාරත්ව අයිතම දෙක පාඨමාලා නොව modules වන අතර, මෙහි URL එක /courses/ යටතේ තිබියදීත් Cisco හිම අත් පත්‍රිකාව මෙය module එකක් ලෙස හඳුන්වයි."
+      },
+      "stages": [
+        {
+          "id": "only-course",
+          "name": {
+            "en": "The one course",
+            "si": "එකම පාඨමාලාව"
+          }
+        },
+        {
+          "id": "supporting",
+          "name": {
+            "en": "Useful beside it",
+            "si": "එය අසලින් ප්‍රයෝජනවත්"
+          }
+        }
+      ],
+      "routeChoices": [],
+      "warnings": [
+        {
+          "en": "Exploring Sustainability and A Framework for Sustainability in IT live under official /modules/ URLs. They may be worth an evening, but counting them as courses would inflate the catalogue, so they are not in this guide.",
+          "si": "Exploring Sustainability සහ A Framework for Sustainability in IT නිල /modules/ URL යටතේ පිහිටයි. ඒවා සන්ධ්‍යාවකට වටින්නට පුළුවන් වුවත්, ඒවා පාඨමාලා ලෙස ගණන් කිරීමෙන් catalog එක පිම්බෙන බැවින් ඒවා මෙම මාර්ගෝපදේශයේ නැත."
+        },
+        {
+          "en": "No career destination is claimed here. Three hours of greenhouse-gas accounting supports an IT job you already have; it does not qualify you for a sustainability post.",
+          "si": "මෙහි කිසිදු රැකියා ගමනාන්තයක් ප්‍රකාශ නොවේ. හරිතාගාර වායු ගිණුම්කරණයේ පැය තුනක් ඔබ දැනටමත් ඇති IT රැකියාවකට සහාය වේ; එය ඔබව තිරසාරත්ව තනතුරකට සුදුසු නොකරයි."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "introduction-to-greenhouse-gas-accounting-for-it",
+          "kind": "course",
+          "refId": "introduction-to-greenhouse-gas-accounting-for-it",
+          "stage": "only-course",
+          "route": "core",
+          "order": 1,
+          "label": null,
+          "note": null
+        },
+        {
+          "id": "data-analytics-essentials",
+          "kind": "course",
+          "refId": "data-analytics-essentials",
+          "stage": "supporting",
+          "route": "supporting",
+          "order": 2,
+          "label": null,
+          "note": {
+            "en": "Not a sustainability course. It is here because emissions reporting is spreadsheet, SQL and chart work.",
+            "si": "මෙය තිරසාරත්ව පාඨමාලාවක් නොවේ. විමෝචන වාර්තාකරණය spreadsheet, SQL සහ ප්‍රස්ථාර වැඩ වන බැවින් එය මෙහි තිබේ."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "data-analytics-essentials",
+          "to": "introduction-to-greenhouse-gas-accounting-for-it",
+          "type": "optional-supporting",
+          "note": null
+        }
+      ],
+      "careerDestinations": []
+    }
+  ]
+}

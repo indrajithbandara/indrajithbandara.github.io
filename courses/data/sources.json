@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "dataAsOf": "2026-12-19",
+  "disclaimer": {
+    "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+  },
+  "notes": {
+    "scope": "Every URL the research actually recorded, deduplicated by URL. Evidence notes also mention Cisco blogs, course-overview PDFs and academy catalogues that the research read without recording a URL; those are described in the notes rather than given an invented link here.",
+    "catalogUrls": "The NetAcad catalog is JavaScript-heavy and text extraction returned titles and filters rather than full cards, which is why the beta records point at the catalog instead of a course page nobody could verify."
+  },
+  "sources": [
+    {
+      "id": "cisco-portfolio-summary-2026-07",
+      "title": "Cisco Networking Academy Portfolio Summary (last updated 26 July 2026), hosted by NetAcad Netherlands",
+      "url": "https://netacad.nl/wp-content/uploads/2026/09/English-Portfolio-Summary-July-2026.pdf",
+      "kind": "official-portfolio-document",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-career-paths-splunk-cybersecurity-defense-analyst",
+      "title": "The Cybersecurity Landscape - Cisco Networking Academy",
+      "url": "https://www.netacad.com/career-paths/splunk-cybersecurity-defense-analyst?courseLang=en-US",
+      "kind": "official-career-path-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-catalog-networking",
+      "title": "Cisco Networking Academy learning catalog — networking courses",
+      "url": "https://www.netacad.com/catalogs/learn/networking?category=course",
+      "kind": "official-catalog",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aibiz-ai-power-user-launchpad",
+      "title": "AI Power User Launchpad — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aibiz-ai-power-user-launchpad",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aibiz-core-generative-ai-skills",
+      "title": "Core Generative AI Skills — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aibiz-core-generative-ai-skills",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aibiz-optimizing-generative-ai",
+      "title": "Optimizing Generative AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aibiz-optimizing-generative-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aitech-advanced-generative-ai-skills",
+      "title": "Advanced Generative AI Skills — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aitech-advanced-generative-ai-skills",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aitech-ai-technical-practitioner-foundations",
+      "title": "AI Technical Practitioner Foundations — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aitech-ai-technical-practitioner-foundations",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-aitech-optimizing-generative-ai-technical-work",
+      "title": "Optimizing Generative AI for Technical Work — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/aitech-optimizing-generative-ai-technical-work",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-apply-ai-build-your-resume-ai",
+      "title": "Build your Resume with AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/apply-ai-build-your-resume-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-apply-ai-find-insights-ai",
+      "title": "Find Insights with AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/apply-ai-find-insights-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-apply-ai-learn-with-ai",
+      "title": "Learn with AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/apply-ai-learn-with-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-apply-ai-prompt-like-engineer",
+      "title": "Prompt Like an Engineer — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/apply-ai-prompt-like-engineer",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-business-venture",
+      "title": "Launching a Business Venture — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/business-venture",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-c-essentials-1",
+      "title": "C Essentials 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/c-essentials-1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-c-essentials-2",
+      "title": "C Essentials 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/c-essentials-2",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-c-plus-plus-advanced",
+      "title": "C++ Advanced — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/c-plus-plus-advanced",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-c-plus-plus-essentials-1",
+      "title": "C++ Essentials 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/c-plus-plus-essentials-1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-c-plus-plus-essentials-2",
+      "title": "C++ Essentials 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/c-plus-plus-essentials-2",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ccna-enterprise-networking-security-automation",
+      "title": "CCNA: Enterprise Networking, Security, and Automation - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ccna-enterprise-networking-security-automation",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ccna-introduction-networks",
+      "title": "CCNA: Introduction to Networks - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ccna-introduction-networks",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ccna-switching-routing-wireless-essentials",
+      "title": "CCNA: Switching, Routing, and Wireless Essentials - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ccna-switching-routing-wireless-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ccnp-enterprise-core-networking",
+      "title": "CCNP Enterprise: Core Networking - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ccnp-enterprise-core-networking",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-compelling-reports",
+      "title": "Creating Compelling Reports — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/compelling-reports",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-computer-hardware-basics",
+      "title": "Computer Hardware Basics — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/computer-hardware-basics",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-computer-mobile-devices",
+      "title": "Using Computer and Mobile Devices — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/computer-mobile-devices",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-css-essentials",
+      "title": "CSS Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/css-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-cyber-threat-management",
+      "title": "Cyber Threat Management - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/cyber-threat-management",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-cyberops-associate",
+      "title": "CyberOps Associate - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/cyberops-associate",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-cybersecurity-essentials",
+      "title": "Cybersecurity Essentials - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/cybersecurity-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-data-analytics-essentials",
+      "title": "Data Analytics Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/data-analytics-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-data-science-essentials-with-python",
+      "title": "Data Science Essentials with Python — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/data-science-essentials-with-python",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-devnet-associate",
+      "title": "DevNet Associate - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/devnet-associate",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-digital-safety-security",
+      "title": "Digital Safety and Security Awareness — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/digital-safety-security",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-discovering-entrepreneurship",
+      "title": "Discovering Entrepreneurship — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/discovering-entrepreneurship",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-endpoint-security",
+      "title": "Endpoint Security - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/endpoint-security",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-engaging-stakeholders",
+      "title": "Engaging Stakeholders for Success — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/engaging-stakeholders",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-advice-and-time",
+      "title": "English for IT – Basics: Advice and Time — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-advice-and-time",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-for-it-describing-and-comparing",
+      "title": "English for IT – Basics: Describing and Comparing — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-for-it-describing-and-comparing",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-for-it-needs-and-responsibilites",
+      "title": "English for IT – Basics: Needs and Responsibilities — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-for-it-needs-and-responsibilites",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-for-it1",
+      "title": "English for IT 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-for-it1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-for-it2",
+      "title": "English for IT 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-for-it2",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-english-people-and-quantities",
+      "title": "English for IT – Basics: People and Quantities — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/english-people-and-quantities",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ethical-hacker",
+      "title": "Ethical Hacker - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ethical-hacker",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-exploring-iot-cisco-packet-tracer",
+      "title": "Exploring Internet of Things with Cisco Packet Tracer — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/exploring-iot-cisco-packet-tracer",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-exploring-networking-cisco-packet-tracer",
+      "title": "Exploring Networking with Cisco Packet Tracer - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/exploring-networking-cisco-packet-tracer",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-getting-started-cisco-packet-tracer",
+      "title": "Getting Started with Cisco Packet Tracer - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-hardware-upgrade-support",
+      "title": "Hardware and Upgrade Support — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/hardware-upgrade-support",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-html-essentials",
+      "title": "HTML Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/html-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ibm-foundations-understanding-ai",
+      "title": "AI Fundamentals: Foundations for Understanding AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ibm-foundations-understanding-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-ibm-language-vision-ai",
+      "title": "AI Fundamentals: Language and Vision in AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/ibm-language-vision-ai",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-industrial-iot-and-control-systems-in-energy",
+      "title": "Industrial IoT and Control Systems in Energy - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/industrial-iot-and-control-systems-in-energy",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-industrial-iot-and-control-systems-in-manufacturing",
+      "title": "Industrial IoT and Control Systems in Manufacturing - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/industrial-iot-and-control-systems-in-manufacturing",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-industrial-networking-essentials",
+      "title": "Industrial Networking Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/industrial-networking-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-introduction-data-science",
+      "title": "Introduction to Data Science — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-data-science",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-introduction-iot",
+      "title": "Introduction to IoT and Digital Transformation — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-iot",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-introduction-to-cybersecurity",
+      "title": "Introduction to Cybersecurity - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-introduction-to-greenhouse-gas-accounting-for-it",
+      "title": "Introduction to Greenhouse Gas Accounting for IT — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-to-greenhouse-gas-accounting-for-it",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-it-customer-support-basics",
+      "title": "IT Customer Support Basics — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/it-customer-support-basics",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-it-essentials",
+      "title": "IT Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/it-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-it-support-essentials",
+      "title": "IT Support Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/it-support-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-javascript-essentials-1",
+      "title": "JavaScript Essentials 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/javascript-essentials-1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-linux-1",
+      "title": "Linux 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/linux-1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-linux-2",
+      "title": "Linux 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/linux-2",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-linux-essentials",
+      "title": "Linux Essentials — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/linux-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-linux-unhatched",
+      "title": "Linux Unhatched — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/linux-unhatched",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-managing-business-venture",
+      "title": "Managing a Business Venture — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/managing-business-venture",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-network-addressing-and-basic-troubleshooting",
+      "title": "Network Addressing and Basic Troubleshooting - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/network-addressing-and-basic-troubleshooting",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-network-defense",
+      "title": "Network Defense - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/network-defense",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-network-security",
+      "title": "Network Security - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/network-security",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-network-support-security",
+      "title": "Network Support and Security - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/network-support-security",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-networking-basics",
+      "title": "Networking Basics - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/networking-basics",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-networking-devices-and-initial-configuration",
+      "title": "Networking Devices and Initial Configuration - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/networking-devices-and-initial-configuration",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-networking-essentials",
+      "title": "Networking Essentials - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/networking-essentials",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-operating-systems-basics",
+      "title": "Operating Systems Basics — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/operating-systems-basics",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-operating-systems-support",
+      "title": "Operating Systems Support — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/operating-systems-support",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-programming-advanced-programming-c",
+      "title": "C Advanced — Cisco Networking Academy",
+      "url": "https://netacad.com/courses/programming/advanced-programming-c",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-python-essentials-1",
+      "title": "Python Essentials 1 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/python-essentials-1",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-python-essentials-2",
+      "title": "Python Essentials 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/python-essentials-2",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-security-connectivity-support",
+      "title": "Security and Connectivity Support — Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/security-connectivity-support",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-soc-essentials-investigating-with-splunk",
+      "title": "SOC Essentials: Investigating with Splunk - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/soc-essentials-investigating-with-splunk",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-splunk-data-and-tools-for-defense-analysts",
+      "title": "Data and Tools for Defense Analysts - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/splunk-data-and-tools-for-defense-analysts",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-splunk-introduction-to-splunk",
+      "title": "Introduction to Splunk - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/splunk-introduction-to-splunk",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-courses-splunk-security-operations-and-the-defense-analyst",
+      "title": "Security Operations and the Defense Analyst - Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/splunk-security-operations-and-the-defense-analyst",
+      "kind": "official-course-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-ccnp-enterprise-advanced-routing-cu-v26h1",
+      "title": "CCNP Enterprise: Advanced Routing - Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/ccnp-enterprise-advanced-routing-cu-v26h1?courseLang=en-US",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-create-communicate-collaborate",
+      "title": "Create Digital Content, Communicate and Collaborate Online — Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/create-communicate-collaborate",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-digital-awareness",
+      "title": "Digital Awareness — Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/digital-awareness",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-industrial-cybersecurity",
+      "title": "Industrial Cybersecurity Essentials - Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/industrial-cybersecurity?courseLang=en-US",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-introduction-to-modern-ai",
+      "title": "Introduction to Modern AI — Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/introduction-to-modern-ai",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "netacad-trainings-javascript-essentials-2",
+      "title": "JavaScript Essentials 2 — Cisco Networking Academy",
+      "url": "https://www.netacad.com/trainings/javascript-essentials-2",
+      "kind": "official-training-page",
+      "publisher": "Cisco Networking Academy",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

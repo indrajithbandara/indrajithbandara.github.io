@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "dataAsOf": "2026-12-19",
+  "disclaimer": {
+    "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+  },
+  "notes": {
+    "alignment": "\"Relevant to\", never \"qualifies you for\". Short orientation and AI literacy courses carry no career at all, on purpose."
+  },
+  "careers": [
+    {
+      "id": "help-desk-technician",
+      "name": {
+        "en": "Help desk technician",
+        "si": "Help desk තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "The first person a user calls when something stops working: tickets, accounts, printers, basic network faults and knowing when to escalate.",
+        "si": "යමක් වැඩ කිරීම නතර වූ විට පරිශීලකයෙකු මුලින්ම අමතන තැනැත්තාය: tickets, ගිණුම්, printers, මූලික ජාල දෝෂ සහ කවදා ඉහළට යොමු කළ යුතු දැයි දැන සිටීම."
+      },
+      "readinessNote": {
+        "en": "One of the more realistic first jobs after the IT support or network technician courses, especially with a CCST or A+ and some customer-service experience.",
+        "si": "IT support හෝ network technician පාඨමාලා වලින් පසු ලැබිය හැකි වඩාත් යථාර්ථවාදී පළමු රැකියා වලින් එකකි. විශේෂයෙන් CCST හෝ A+ එකක් සහ පාරිභෝගික සේවා අත්දැකීම් ස්වල්පයක් තිබේ නම් එය පහසු වේ."
+      },
+      "courseIds": [
+        "it-customer-support-basics",
+        "it-essentials",
+        "it-support-essentials",
+        "network-support-security",
+        "networking-basics"
+      ]
+    },
+    {
+      "id": "it-support-technician",
+      "name": {
+        "en": "IT support technician / specialist",
+        "si": "IT support තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Keeping an organisation's computers, operating systems, mobile devices and users working, and documenting what you did so the next person can follow it.",
+        "si": "ආයතනයක පරිගණක, operating systems, ජංගම උපාංග සහ පරිශීලකයින් වැඩ කරන තත්ත්වයේ තබා ගැනීමත්, ඊළඟ තැනැත්තාට තේරුම් ගත හැකි පරිදි ඔබ කළ දේ ලේඛනගත කිරීමත්."
+      },
+      "readinessNote": {
+        "en": "A realistic entry direction from IT Essentials or the IT support path. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "IT Essentials හෝ IT support මාර්ගයෙන් යා හැකි යථාර්ථවාදී ආරම්භක දිශාවකි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "computer-hardware-basics",
+        "hardware-upgrade-support",
+        "it-essentials",
+        "it-support-essentials",
+        "networking-essentials",
+        "operating-systems-basics",
+        "operating-systems-support",
+        "security-connectivity-support"
+      ]
+    },
+    {
+      "id": "network-support-technician",
+      "name": {
+        "en": "Network support technician",
+        "si": "ජාල support තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Installing, checking and repairing small networks: cabling, switches, addressing, wireless and the first round of troubleshooting.",
+        "si": "කුඩා ජාල සවි කිරීම, පරීක්ෂා කිරීම සහ අලුත්වැඩියා කිරීම: cabling, switches, addressing, wireless සහ troubleshooting හි පළමු වටය."
+      },
+      "readinessNote": {
+        "en": "The network technician courses or Networking Essentials point here, and CCNA study makes the application much stronger. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "Network technician පාඨමාලා හෝ Networking Essentials මෙතැනට යොමු කරයි. CCNA අධ්‍යයනයෙන් ඔබේ අයදුම්පත බෙහෙවින් ශක්තිමත් වේ. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "ccna-introduction-networks",
+        "network-addressing-basic-troubleshooting",
+        "network-support-security",
+        "networking-basics",
+        "networking-devices-initial-configuration",
+        "networking-essentials"
+      ]
+    },
+    {
+      "id": "noc-technician",
+      "name": {
+        "en": "NOC technician",
+        "si": "NOC තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Watching a network operations centre's screens, answering alerts, and escalating faults with enough evidence for an engineer to act.",
+        "si": "Network operations centre එකක තිර නිරීක්ෂණය කිරීම, alerts වලට ප්‍රතිචාර දැක්වීම සහ ඉංජිනේරුවෙකුට ක්‍රියා කළ හැකි තරම් සාක්ෂි සමඟ දෝෂ ඉහළට යොමු කිරීම."
+      },
+      "readinessNote": {
+        "en": "CCNA-level knowledge is usually the floor for these posts, and shift work is normal. A short course alone will not get you there.",
+        "si": "මෙම තනතුරු සඳහා සාමාන්‍යයෙන් CCNA මට්ටමේ දැනුම අවම සුදුසුකම වන අතර, මාරු වැඩ (shift work) සාමාන්‍ය දෙයකි. කෙටි පාඨමාලාවකින් පමණක් එතැනට යා නොහැක."
+      },
+      "courseIds": [
+        "ccna-introduction-networks",
+        "ccna-switching-routing-wireless",
+        "data-center-foundations"
+      ]
+    },
+    {
+      "id": "network-administrator",
+      "name": {
+        "en": "Network administrator",
+        "si": "ජාල පරිපාලක"
+      },
+      "description": {
+        "en": "Running an organisation's network day to day: switching, routing, wireless, security settings, backups and changes that do not break Monday morning.",
+        "si": "ආයතනයක ජාලය දිනපතා පවත්වාගෙන යාම: switching, routing, wireless, ආරක්ෂක සැකසුම්, backups සහ සඳුදා උදෑසන කඩා නොදමන වෙනස්කම්."
+      },
+      "readinessNote": {
+        "en": "CCNA is the usual knowledge base, but this is rarely a first job. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "සාමාන්‍ය දැනුම් පදනම CCNA වුවත්, මෙය පළමු රැකියාවක් වන්නේ කලාතුරකිනි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "ccna-enterprise-networking-security-automation",
+        "ccna-switching-routing-wireless",
+        "network-security"
+      ]
+    },
+    {
+      "id": "network-engineer",
+      "name": {
+        "en": "Network engineer",
+        "si": "ජාල ඉංජිනේරු"
+      },
+      "description": {
+        "en": "Designing, building and troubleshooting larger enterprise networks, including advanced routing, redundancy and automation.",
+        "si": "උසස් routing, redundancy සහ automation ඇතුළුව විශාල enterprise ජාල සැලසුම් කිරීම, ගොඩනැගීම සහ troubleshooting කිරීම."
+      },
+      "readinessNote": {
+        "en": "An experienced role. CCNP-level study belongs in the picture, but years of real network work matter more than any course list.",
+        "si": "අත්දැකීම් අවශ්‍ය තනතුරකි. CCNP මට්ටමේ අධ්‍යයනය එහි කොටසක් වුවත්, ඕනෑම පාඨමාලා ලැයිස්තුවකට වඩා සැබෑ ජාල වැඩ වල වසර ගණනාවක අත්දැකීම් වැදගත් වේ."
+      },
+      "courseIds": [
+        "ccna-enterprise-networking-security-automation",
+        "ccnp-enterprise-advanced-routing",
+        "ccnp-enterprise-core-networking"
+      ]
+    },
+    {
+      "id": "systems-engineer",
+      "name": {
+        "en": "Systems engineer",
+        "si": "Systems ඉංජිනේරු"
+      },
+      "description": {
+        "en": "Looking after the servers, virtualisation and services that sit on top of the network, and the seams between them.",
+        "si": "ජාලය මත පිහිටි servers, virtualisation සහ සේවාත්, ඒවා අතර සම්බන්ධතාත් බලාගැනීම."
+      },
+      "readinessNote": {
+        "en": "NetAcad covers the networking half of this job well and the server half only lightly, so plan study beyond this catalogue.",
+        "si": "මෙම රැකියාවේ ජාලකරණ අර්ධය NetAcad හොඳින් ආවරණය කළත් server අර්ධය ආවරණය කරන්නේ සැහැල්ලුවෙනි. එබැවින් මෙම catalog එකෙන් ඔබ්බටත් අධ්‍යයනය සැලසුම් කරන්න."
+      },
+      "courseIds": [
+        "ccnp-enterprise-core-networking"
+      ]
+    },
+    {
+      "id": "network-automation-engineer",
+      "name": {
+        "en": "Network automation engineer",
+        "si": "Network automation ඉංජිනේරු"
+      },
+      "description": {
+        "en": "Replacing repetitive network work with Python, APIs and tools such as Ansible, and keeping the automation itself safe and reviewable.",
+        "si": "Python, APIs සහ Ansible වැනි මෙවලම් වලින් නැවත නැවත සිදු කරන ජාල වැඩ ප්‍රතිස්ථාපනය කිරීමත්, එම automation එකම ආරක්ෂිතව සහ පරීක්ෂා කළ හැකිව තබා ගැනීමත්."
+      },
+      "readinessNote": {
+        "en": "DevNet Associate is a genuine start, not a finish. Employers expect networking experience and code you can actually show them.",
+        "si": "DevNet Associate යනු සැබෑ ආරම්භයක් මිස අවසානයක් නොවේ. සේවායෝජකයින් ජාලකරණ අත්දැකීම් සහ ඔබට ඇත්තටම පෙන්විය හැකි code බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "devnet-associate"
+      ]
+    },
+    {
+      "id": "data-center-technician",
+      "name": {
+        "en": "Data centre technician",
+        "si": "Data centre තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Installing and maintaining the servers, switches, cabling, power and cooling inside a data centre.",
+        "si": "Data centre එකක් ඇතුළත servers, switches, cabling, විදුලිය සහ සිසිලනය සවි කිරීම සහ නඩත්තු කිරීම."
+      },
+      "readinessNote": {
+        "en": "Be careful here: NetAcad has no generally available data centre course right now, so nothing in this catalogue prepares you for this job on its own.",
+        "si": "මෙතැනදී ප්‍රවේශම් වන්න: NetAcad හි දැනට පොදුවේ ලබා ගත හැකි data centre පාඨමාලාවක් නැත. එබැවින් මෙම catalog එකේ කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+      },
+      "courseIds": [
+        "data-center-foundations"
+      ]
+    },
+    {
+      "id": "cybersecurity-technician",
+      "name": {
+        "en": "Cybersecurity technician",
+        "si": "සයිබර් ආරක්ෂක තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Applying basic security controls, checking endpoints and accounts, and helping users not become the incident.",
+        "si": "මූලික ආරක්ෂක පාලන යෙදීම, endpoints සහ ගිණුම් පරීක්ෂා කිරීම සහ පරිශීලකයින්ම සිද්ධිය බවට පත් නොවීමට උදව් කිරීම."
+      },
+      "readinessNote": {
+        "en": "A plausible entry direction after the CCST-level security courses plus some networking. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "CCST මට්ටමේ ආරක්ෂක පාඨමාලා සහ ජාලකරණය ස්වල්පයක් හැදෑරීමෙන් පසු යා හැකි ආරම්භක දිශාවකි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "cybersecurity-essentials",
+        "endpoint-security"
+      ]
+    },
+    {
+      "id": "junior-cybersecurity-analyst",
+      "name": {
+        "en": "Junior cybersecurity analyst",
+        "si": "කනිෂ්ඨ සයිබර් ආරක්ෂක විශ්ලේෂක"
+      },
+      "description": {
+        "en": "Reading alerts and logs, deciding what matters, and writing up what you found clearly enough for someone else to act on.",
+        "si": "Alerts සහ logs කියවීම, වැදගත් දේ තීරණය කිරීම සහ වෙනත් කෙනෙකුට ක්‍රියා කළ හැකි තරම් පැහැදිලිව ඔබ සොයාගත් දේ ලිවීම."
+      },
+      "readinessNote": {
+        "en": "The Junior Cybersecurity Analyst courses are built for this, but competition for junior security posts is real. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "Junior Cybersecurity Analyst පාඨමාලා සෑදී ඇත්තේ මේ සඳහා වුවත්, කනිෂ්ඨ ආරක්ෂක තනතුරු සඳහා තරගය සැබෑ එකකි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "cyber-threat-management",
+        "cybersecurity-essentials",
+        "endpoint-security",
+        "network-defense"
+      ]
+    },
+    {
+      "id": "soc-analyst",
+      "name": {
+        "en": "SOC analyst",
+        "si": "SOC විශ්ලේෂක"
+      },
+      "description": {
+        "en": "Monitoring a security operations centre, investigating alerts in tools such as Splunk, and following incident procedures under time pressure.",
+        "si": "Security operations centre එකක් නිරීක්ෂණය කිරීම, Splunk වැනි මෙවලම් වලින් alerts විමර්ශනය කිරීම සහ කාල පීඩනය යටතේ incident ක්‍රියා පටිපාටි අනුගමනය කිරීම."
+      },
+      "readinessNote": {
+        "en": "CyberOps and the Splunk path are the closest preparation here. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "CyberOps සහ Splunk මාර්ගය මෙහි ඇති සමීපතම සූදානමයි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "cyberops-associate",
+        "data-tools-defense-analysts",
+        "introduction-splunk",
+        "security-operations-defense-analyst",
+        "soc-essentials-threat-hunting",
+        "soc-essentials-investigating-splunk",
+        "art-of-investigation",
+        "cybersecurity-landscape",
+        "understanding-threats-attacks"
+      ]
+    },
+    {
+      "id": "threat-detection-analyst",
+      "name": {
+        "en": "Threat detection analyst",
+        "si": "තර්ජන හඳුනාගැනීමේ විශ්ලේෂක"
+      },
+      "description": {
+        "en": "Hunting for behaviour that alerts have not caught yet, and turning what you learn into better detections.",
+        "si": "Alerts වලින් තවම හසු නොවූ හැසිරීම් සොයා යාම සහ ඔබ ඉගෙන ගන්නා දේ වඩා හොඳ detections බවට පත් කිරීම."
+      },
+      "readinessNote": {
+        "en": "Usually a step beyond a first SOC job rather than an entry post, whatever a course title suggests.",
+        "si": "පාඨමාලා නාමයක් කුමක් හැඟවුවත්, මෙය සාමාන්‍යයෙන් ආරම්භක තනතුරකට වඩා පළමු SOC රැකියාවකින් එහා පියවරකි."
+      },
+      "courseIds": [
+        "soc-essentials-threat-hunting"
+      ]
+    },
+    {
+      "id": "penetration-tester",
+      "name": {
+        "en": "Penetration tester / ethical hacker",
+        "si": "Penetration tester / ethical hacker"
+      },
+      "description": {
+        "en": "Testing systems for weaknesses with permission, in scope, and reporting the findings so they actually get fixed.",
+        "si": "අවසරය ඇතිව, නියමිත සීමාව තුළ පද්ධති වල දුර්වලතා පරීක්ෂා කිරීම සහ ඒවා ඇත්තටම නිවැරදි වන පරිදි සොයාගැනීම් වාර්තා කිරීම."
+      },
+      "readinessNote": {
+        "en": "The Ethical Hacker course is a solid start. Real posts also want capture-the-flag practice, reporting skill and a record of working legally and carefully.",
+        "si": "Ethical Hacker පාඨමාලාව හොඳ ආරම්භයකි. සැබෑ තනතුරු සඳහා capture-the-flag පුහුණුව, වාර්තා කිරීමේ කුසලතාව සහ නීත්‍යානුකූලව, ප්‍රවේශමෙන් වැඩ කළ වාර්තාවක් ද අවශ්‍ය වේ."
+      },
+      "courseIds": [
+        "ethical-hacker"
+      ]
+    },
+    {
+      "id": "network-security-engineer",
+      "name": {
+        "en": "Network security engineer",
+        "si": "ජාල ආරක්ෂක ඉංජිනේරු"
+      },
+      "description": {
+        "en": "Hardening routers, switches and firewalls, designing VPNs and access control, and keeping the network defensible as it changes.",
+        "si": "Routers, switches සහ firewalls ශක්තිමත් කිරීම, VPN සහ access control සැලසුම් කිරීම සහ ජාලය වෙනස් වන විටත් එය ආරක්ෂා කළ හැකිව තබා ගැනීම."
+      },
+      "readinessNote": {
+        "en": "An experienced role built on real networking first. Security courses without routing and switching underneath them do not reach it.",
+        "si": "පළමුව සැබෑ ජාලකරණය මත ගොඩනැගෙන, අත්දැකීම් අවශ්‍ය තනතුරකි. යටින් routing සහ switching නැති ආරක්ෂක පාඨමාලා වලින් එතැනට ළඟා විය නොහැක."
+      },
+      "courseIds": [
+        "network-security"
+      ]
+    },
+    {
+      "id": "ot-technician",
+      "name": {
+        "en": "OT / industrial network technician",
+        "si": "OT / කාර්මික ජාල තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Working where IT meets factories and power systems: industrial devices, control systems, PLCs and networks where downtime has physical consequences.",
+        "si": "IT කර්මාන්තශාලා සහ විදුලි පද්ධති හමුවන තැන වැඩ කිරීම: කාර්මික උපාංග, control systems, PLC සහ අක්‍රිය කාලයට භෞතික ප්‍රතිවිපාක ඇති ජාල."
+      },
+      "readinessNote": {
+        "en": "The industrial courses are unusually specific preparation, and sector experience still decides most hiring. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "කාර්මික පාඨමාලා අසාමාන්‍ය ලෙස විශේෂිත සූදානමක් වුවත්, බඳවා ගැනීම් බොහොමයක් තීරණය කරන්නේ තවමත් අංශ අත්දැකීමයි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "industrial-iot-and-control-systems-in-energy",
+        "industrial-iot-and-control-systems-in-manufacturing",
+        "industrial-networking-essentials"
+      ]
+    },
+    {
+      "id": "ot-security-technician",
+      "name": {
+        "en": "OT security technician",
+        "si": "OT ආරක්ෂක තාක්ෂණ ශිල්පී"
+      },
+      "description": {
+        "en": "Securing industrial environments where safety and uptime matter as much as data: segmentation, risk assessment and hardening.",
+        "si": "දත්ත තරමටම ආරක්ෂාව සහ අඛණ්ඩ ක්‍රියාකාරිත්වය වැදගත් වන කාර්මික පරිසරයන් සුරක්ෂිත කිරීම: segmentation, risk assessment සහ hardening."
+      },
+      "readinessNote": {
+        "en": "A specialisation on top of industrial experience, not a first job after one course.",
+        "si": "එක පාඨමාලාවකින් පසු ලැබෙන පළමු රැකියාවක් නොව, කාර්මික අත්දැකීම් මත ගොඩනැගෙන විශේෂීකරණයකි."
+      },
+      "courseIds": [
+        "industrial-cybersecurity-essentials"
+      ]
+    },
+    {
+      "id": "junior-developer",
+      "name": {
+        "en": "Junior developer",
+        "si": "කනිෂ්ඨ developer"
+      },
+      "description": {
+        "en": "Writing, debugging and maintaining software in a team, with version control and code review as part of the ordinary day.",
+        "si": "Version control සහ code review සාමාන්‍ය දවසේ කොටසක් වන පරිදි, කණ්ඩායමක් තුළ මෘදුකාංග ලිවීම, debugging කිරීම සහ නඩත්තු කිරීම."
+      },
+      "readinessNote": {
+        "en": "The programming courses teach a language properly; they do not by themselves make a portfolio. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "Programming පාඨමාලා භාෂාවක් හරියට උගන්වයි. එහෙත් ඒවායින් පමණක් portfolio එකක් නොසෑදේ. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "c-advanced",
+        "c-essentials-1",
+        "c-essentials-2",
+        "c-plus-plus-advanced",
+        "c-plus-plus-essentials-1",
+        "c-plus-plus-essentials-2",
+        "javascript-essentials-1",
+        "javascript-essentials-2",
+        "python-essentials-1",
+        "python-essentials-2"
+      ]
+    },
+    {
+      "id": "web-developer",
+      "name": {
+        "en": "Web developer (entry preparation)",
+        "si": "Web developer (ආරම්භක සූදානම)"
+      },
+      "description": {
+        "en": "Building the pages people actually use, with HTML, CSS and JavaScript, and caring whether they work on a phone and with a screen reader.",
+        "si": "HTML, CSS සහ JavaScript වලින් මිනිසුන් ඇත්තටම භාවිතා කරන පිටු සෑදීමත්, ඒවා දුරකථනයක සහ screen reader එකක වැඩ කරයිදැයි සැලකීමත්."
+      },
+      "readinessNote": {
+        "en": "HTML, CSS and JavaScript Essentials are a fair foundation. Frameworks, hosting and real projects come from study beyond this catalogue.",
+        "si": "HTML, CSS සහ JavaScript Essentials සාධාරණ පදනමකි. Frameworks, hosting සහ සැබෑ projects මෙම catalog එකෙන් ඔබ්බට යන අධ්‍යයනයෙන් ලැබේ."
+      },
+      "courseIds": [
+        "css-essentials",
+        "html-essentials",
+        "javascript-essentials-1",
+        "javascript-essentials-2"
+      ]
+    },
+    {
+      "id": "linux-systems-administrator",
+      "name": {
+        "en": "Linux systems administrator (entry preparation)",
+        "si": "Linux systems administrator (ආරම්භක සූදානම)"
+      },
+      "description": {
+        "en": "Running Linux machines and services: users, permissions, packages, networking, scripting and finding out why a service stopped at 3 a.m.",
+        "si": "Linux යන්ත්‍ර සහ සේවා පවත්වාගෙන යාම: පරිශීලකයින්, permissions, packages, ජාලකරණය, scripting සහ අලුයම 3ට සේවාවක් නැවතුණේ ඇයිදැයි සොයා ගැනීම."
+      },
+      "readinessNote": {
+        "en": "Linux Essentials plus Linux 1 and 2 is real preparation toward junior work. Courses build the knowledge; employers will still look for hands-on practice, projects or experience beside them.",
+        "si": "Linux Essentials සමඟ Linux 1 සහ 2 යනු කනිෂ්ඨ වැඩ සඳහා සැබෑ සූදානමකි. පාඨමාලා වලින් දැනුම ගොඩනැගේ. එහෙත් සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects හෝ අත්දැකීම් ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "linux-1",
+        "linux-2",
+        "linux-essentials"
+      ]
+    },
+    {
+      "id": "data-analyst-entry",
+      "name": {
+        "en": "Data analyst (entry preparation)",
+        "si": "දත්ත විශ්ලේෂක (ආරම්භක සූදානම)"
+      },
+      "description": {
+        "en": "Cleaning data, asking it questions with SQL and Python, and presenting answers a decision-maker can trust.",
+        "si": "දත්ත පිරිසිදු කිරීම, SQL සහ Python වලින් ඒවායින් ප්‍රශ්න ඇසීම සහ තීරණ ගන්නෙකුට විශ්වාස කළ හැකි පිළිතුරු ඉදිරිපත් කිරීම."
+      },
+      "readinessNote": {
+        "en": "Data Analytics Essentials and Data Science Essentials with Python are substantial, but employers will still expect project work beyond them.",
+        "si": "Data Analytics Essentials සහ Data Science Essentials with Python සැලකිය යුතු පාඨමාලා වුවත්, සේවායෝජකයින් ඒවායින් ඔබ්බට project වැඩ ද බලාපොරොත්තු වේ."
+      },
+      "courseIds": [
+        "data-analytics-essentials",
+        "data-science-essentials-with-python"
+      ]
+    },
+    {
+      "id": "ai-enabled-technical-professional",
+      "name": {
+        "en": "AI-enabled technical professional",
+        "si": "AI භාවිතා කරන තාක්ෂණික වෘත්තිකයා"
+      },
+      "description": {
+        "en": "An existing technical professional who uses generative AI tools well in their own work, with an eye on security and privacy.",
+        "si": "ආරක්ෂාව සහ පෞද්ගලිකත්වය ගැනත් සලකමින්, තමන්ගේම වැඩ වලදී generative AI මෙවලම් හොඳින් භාවිතා කරන, දැනටමත් සිටින තාක්ෂණික වෘත්තිකයෙකි."
+      },
+      "readinessNote": {
+        "en": "This is a skill added to a profession you already have. AI literacy courses do not make anyone a data scientist, a machine-learning engineer or a job-ready AI specialist.",
+        "si": "මෙය ඔබ දැනටමත් ඇති වෘත්තියකට එක් කරන කුසලතාවකි. AI සාක්ෂරතා පාඨමාලා කිසිවෙකු data scientist කෙනෙකු, machine-learning ඉංජිනේරුවෙකු හෝ රැකියාවට සූදානම් AI විශේෂඥයෙකු බවට පත් නොකරයි."
+      },
+      "courseIds": [
+        "aitech-advanced-generative-ai-skills",
+        "aitech-ai-technical-practitioner-foundations",
+        "aitech-optimizing-generative-ai-technical-work"
+      ]
+    },
+    {
+      "id": "entrepreneur",
+      "name": {
+        "en": "Business owner / entrepreneur",
+        "si": "ව්‍යාපාර හිමිකරු / ව්‍යවසායකයා"
+      },
+      "description": {
+        "en": "Starting and running a small venture: finding customers, pricing, cash flow and the unglamorous paperwork.",
+        "si": "කුඩා ව්‍යාපාරයක් ආරම්භ කර පවත්වාගෙන යාම: පාරිභෝගිකයින් සොයා ගැනීම, මිල නියම කිරීම, මුදල් ප්‍රවාහය සහ එතරම් ආකර්ෂණීය නොවන ලියකියවිලි."
+      },
+      "readinessNote": {
+        "en": "The entrepreneurship courses give you a vocabulary and a plan. They cannot give you customers, capital or a guarantee.",
+        "si": "ව්‍යවසායකත්ව පාඨමාලා ඔබට වචන මාලාවක් සහ සැලැස්මක් දෙයි. පාරිභෝගිකයින්, ප්‍රාග්ධනය හෝ සහතිකයක් ඒවායින් දිය නොහැක."
+      },
+      "courseIds": [
+        "discovering-entrepreneurship",
+        "business-venture",
+        "managing-business-venture"
+      ]
+    }
+  ]
+}

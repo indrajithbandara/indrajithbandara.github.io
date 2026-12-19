@@ -1,0 +1,616 @@
+{
+  "generatedBy": "scripts/generate-courses.mjs",
+  "dataAsOf": "2026-12-19",
+  "derivedCounts": {
+    "availableCourses": 91,
+    "betaCourses": 4,
+    "pathways": 10,
+    "categories": 14,
+    "pages": 123
+  },
+  "instructorOfferings": {
+    "published": false,
+    "offerings": 0
+  },
+  "sitemapEntries": [
+    {
+      "path": "/courses/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aitech-advanced-generative-ai-skills/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ibm-foundations-understanding-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ibm-language-vision-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aibiz-ai-power-user-launchpad/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aitech-ai-technical-practitioner-foundations/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/apply-ai-build-your-resume-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-advanced/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-essentials-1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-essentials-2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-plus-plus-advanced/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-plus-plus-essentials-1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/c-plus-plus-essentials-2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ccna-enterprise-networking-security-automation/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ccna-introduction-networks/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ccna-switching-routing-wireless/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ccnp-enterprise-advanced-routing/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ccnp-enterprise-core-networking/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/computer-hardware-basics/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aibiz-core-generative-ai-skills/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/create-communicate-collaborate/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/compelling-reports/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/css-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/cyber-threat-management/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/cyberops-associate/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/cybersecurity-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/data-analytics-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/data-tools-defense-analysts/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/data-science-essentials-with-python/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/devnet-associate/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/digital-awareness/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/digital-safety-security/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/discovering-entrepreneurship/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/endpoint-security/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/engaging-stakeholders/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-advice-and-time/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-for-it-describing-and-comparing/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-for-it-needs-and-responsibilities/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-people-and-quantities/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-for-it1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/english-for-it2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/ethical-hacker/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/exploring-iot-cisco-packet-tracer/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/exploring-networking-cisco-packet-tracer/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/apply-ai-find-insights-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/getting-started-cisco-packet-tracer/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/hardware-upgrade-support/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/html-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/industrial-cybersecurity-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/industrial-iot-and-control-systems-in-energy/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/industrial-iot-and-control-systems-in-manufacturing/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/industrial-networking-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-cybersecurity/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-data-science/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-to-greenhouse-gas-accounting-for-it/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-iot/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-to-modern-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/introduction-splunk/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/it-customer-support-basics/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/it-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/it-support-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/javascript-essentials-1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/javascript-essentials-2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/business-venture/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/apply-ai-learn-with-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/linux-1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/linux-2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/linux-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/linux-unhatched/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/managing-business-venture/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/network-addressing-basic-troubleshooting/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/network-defense/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/network-security/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/network-support-security/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/networking-basics/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/networking-devices-initial-configuration/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/networking-essentials/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/operating-systems-basics/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/operating-systems-support/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aibiz-optimizing-generative-ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/aitech-optimizing-generative-ai-technical-work/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/apply-ai-prompt-like-engineer/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/python-essentials-1/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/python-essentials-2/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/security-connectivity-support/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/security-operations-defense-analyst/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/soc-essentials-threat-hunting/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/soc-essentials-investigating-splunk/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/art-of-investigation/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/cybersecurity-landscape/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/understanding-threats-attacks/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/course/computer-mobile-devices/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/networking/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/cybersecurity/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/network-automation/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/data-center-cloud/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/programming/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/it-infrastructure/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/linux/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/digital-literacy/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/ai/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/data-science/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/iot/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/packet-tracer/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/professional-skills/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/category/sustainability/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/networking/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/cybersecurity/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/programming/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/it-infrastructure-linux/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/ai-data/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/automation-programmability/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/data-center-cloud/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/iot-digital-transformation/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/professional-skills/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/pathway/sustainability/",
+      "lastmod": "2026-12-19",
+      "index": true
+    },
+    {
+      "path": "/courses/find/",
+      "lastmod": "2026-12-19",
+      "index": true
+    }
+  ],
+  "noindex": [
+    "/courses/course/college-board-ap-networking/",
+    "/courses/course/subnetting-mastery/",
+    "/courses/course/virtual-internship-networking/",
+    "/courses/course/data-center-foundations/",
+    "/courses/compare/",
+    "/courses/roadmap/"
+  ],
+  "integrationStillNeeded": [
+    "sitemap.xml: add sitemapEntries above (lastmod comes from the data, not from the run date)",
+    "sw.js: bump VERSION with index.html siteUpdated, precache /courses/, /courses/find/, /courses/compare/, /courses/roadmap/, courses.css, the courses scripts and courses/data/*.json, and add one narrow runtime rule for /courses/ pathnames ending in / or .html",
+    "navigation and the 15 footer site-map copies: courses pages already carry the links, the other copies do not",
+    "tools/validate.mjs, tools/validate-structured.mjs, scripts/perf-budget.mjs, platform-data.js, 404.js, terminal commands, docs/ci workflows"
+  ]
+}

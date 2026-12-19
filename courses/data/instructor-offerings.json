@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "dataAsOf": "2026-12-19",
+  "disclaimer": {
+    "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+  },
+  "status": "unpublished-empty",
+  "published": false,
+  "publicMessage": {
+    "en": "No classes, fees or dates are listed here, because none have been confirmed for publication. The courses named on the contact page are enquiry topics, not a timetable. Ask what is actually running and you will get a straight answer.",
+    "si": "මෙහි පන්ති, ගාස්තු හෝ දින කිසිවක් ලැයිස්තුගත කර නැත. ඒ, ප්‍රකාශය සඳහා ඒවායින් කිසිවක් තහවුරු කර නොමැති බැවිනි. සම්බන්ධතා පිටුවේ නම් කර ඇති පාඨමාලා විමසීම් මාතෘකා මිස කාලසටහනක් නොවේ. ඇත්තටම පැවැත්වෙන්නේ මොනවාදැයි අසන්න; ඔබට කෙළින් පිළිතුරක් ලැබෙනු ඇත."
+  },
+  "confirmationPolicy": {
+    "rule": "An offering may be published only after Indrajith confirms it himself, with the date of that confirmation recorded. Fees, dates, seats, delivery mode and enrolment links each need that confirmation; none of them may be inherited from the contact page, from Cisco, from an academy listing or from a previous cohort.",
+    "requiredBeforePublishing": [
+      "courseId",
+      "confirmedBy",
+      "confirmedAt",
+      "status"
+    ],
+    "staleAfterDays": 90,
+    "staleRule": "The validator fails a published offering whose confirmedAt is older than staleAfterDays, or whose start date has already passed. Re-confirm it or unpublish it; do not quietly roll the dates forward.",
+    "essentialCourseNote": "The contact page groups IT Essentials, IT Support Essentials, Networking Essentials and Cybersecurity Essentials under one \"Essential Course\" radio. An offering must name the one course it actually is, by courseId."
+  },
+  "offeringSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "courseId",
+      "status",
+      "confirmedBy",
+      "confirmedAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "courseId": {
+        "type": "string",
+        "description": "Must resolve to a generally-available course in courses.json."
+      },
+      "status": {
+        "enum": [
+          "draft",
+          "confirmed",
+          "published",
+          "closed"
+        ]
+      },
+      "confirmedBy": {
+        "type": "string",
+        "description": "Who confirmed these facts. For publication this has to be Indrajith."
+      },
+      "confirmedAt": {
+        "type": "string",
+        "format": "date",
+        "description": "The date he confirmed them, not the date somebody typed them in."
+      },
+      "startDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "endDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "schedule": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "si": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "si"
+        ]
+      },
+      "deliveryMode": {
+        "enum": [
+          "in-person",
+          "online-live",
+          "hybrid",
+          "self-paced-supported",
+          null
+        ]
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "A place a student can find, or null for online. Never a private home address."
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "si",
+            "en"
+          ]
+        }
+      },
+      "academy": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Only where the academy agrees to be named."
+      },
+      "fee": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "required": [
+          "amount",
+          "currency",
+          "includesExamFee"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "includesExamFee": {
+            "type": "boolean",
+            "description": "Stated explicitly, because learners assume the exam is included."
+          },
+          "instalments": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "si": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "seats": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1
+      },
+      "enrolmentUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "uri",
+        "description": "https only."
+      },
+      "contactMethod": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "For example the site contact terminal. No personal phone numbers in public data."
+      },
+      "notes": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "si": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "si"
+        ]
+      }
+    }
+  },
+  "offerings": []
+}

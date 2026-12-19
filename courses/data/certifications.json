@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "dataAsOf": "2026-12-19",
+  "disclaimer": {
+    "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+  },
+  "notes": {
+    "notCourses": "Certifications, exams, certificates, language benchmarks and pathway exams. None of them is a course, none is counted in any course total, and preparation for one is not the same as holding it.",
+    "fees": "No exam fee is recorded anywhere in this file, because the research verified none of them from an official page. examFeeSeparate says only that the exam costs something beyond the course.",
+    "urls": "officialUrl is null throughout: the research verified course pages, not certification pages, and inventing a plausible URL would be worse than admitting the gap."
+  },
+  "certifications": [
+    {
+      "id": "ccst-networking",
+      "name": "Cisco Certified Support Technician (CCST) Networking",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "Cisco's entry-level networking certification for support work. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Support වැඩ සඳහා වන Cisco හි ආරම්භක මට්ටමේ ජාලකරණ certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "network-addressing-basic-troubleshooting",
+        "network-support-security",
+        "networking-basics",
+        "networking-devices-initial-configuration",
+        "networking-essentials"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "ccst-cybersecurity",
+      "name": "Cisco Certified Support Technician (CCST) Cybersecurity",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "Cisco's entry-level cybersecurity certification. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Cisco හි ආරම්භක මට්ටමේ සයිබර් ආරක්ෂක certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "cyber-threat-management",
+        "cybersecurity-essentials",
+        "endpoint-security",
+        "network-defense"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "ccst-it-support",
+      "name": "Cisco Certified Support Technician (CCST) IT Support",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "Cisco's entry-level IT support certification. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Cisco හි ආරම්භක මට්ටමේ IT support certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "hardware-upgrade-support",
+        "it-customer-support-basics",
+        "it-support-essentials",
+        "operating-systems-support",
+        "security-connectivity-support"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "ccna",
+      "name": "Cisco Certified Network Associate (CCNA)",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": "200-301",
+      "summary": {
+        "en": "The associate networking certification the three CCNA courses build toward together. No single course covers the whole exam. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "CCNA පාඨමාලා තුනම එක්ව ගොඩනගන associate ජාලකරණ certification එකයි. එක පාඨමාලාවකින් මුළු විභාගයම ආවරණය නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "ccna-enterprise-networking-security-automation",
+        "ccna-introduction-networks",
+        "ccna-switching-routing-wireless"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "devnet-associate-cert",
+      "name": "Cisco Certified DevNet Associate",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "Cisco's associate certification for network automation and programmability. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Network automation සහ programmability සඳහා වන Cisco හි associate certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "devnet-associate"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cybersecurity-associate",
+      "name": "Cisco Certified Cybersecurity Associate",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": "200-201 CBROPS",
+      "summary": {
+        "en": "The associate security-operations certification behind the CBROPS exam. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "CBROPS විභාගය පිටුපස ඇති associate security-operations certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "cyberops-associate"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "encor-350-401",
+      "name": "350-401 ENCOR",
+      "kind": "exam",
+      "issuer": "Cisco",
+      "examCode": "350-401",
+      "summary": {
+        "en": "The CCNP Enterprise core exam. Passing it alone is not the CCNP. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "CCNP Enterprise හි core විභාගයයි. එය පමණක් සමත් වීම CCNP එක නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "ccnp-enterprise-core-networking"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "enarsi-300-410",
+      "name": "300-410 ENARSI",
+      "kind": "exam",
+      "issuer": "Cisco",
+      "examCode": "300-410",
+      "summary": {
+        "en": "An advanced routing and troubleshooting concentration exam for CCNP Enterprise. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "CCNP Enterprise සඳහා වන උසස් routing සහ troubleshooting concentration විභාගයකි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "ccnp-enterprise-advanced-routing"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "ccnp-enterprise",
+      "name": "CCNP Enterprise",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "The professional enterprise networking certification. It needs the ENCOR core exam plus a concentration exam such as ENARSI; academy courses prepare you, they do not award it.",
+        "si": "වෘත්තීය enterprise ජාලකරණ certification එකයි. ඒ සඳහා ENCOR core විභාගය සහ ENARSI වැනි concentration විභාගයක් අවශ්‍ය වේ. Academy පාඨමාලා ඔබව සූදානම් කරයි මිස එය පිරිනමන්නේ නැත."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "ccnp-enterprise-advanced-routing",
+        "ccnp-enterprise-core-networking"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "ethical-hacking-certificate",
+      "name": "Cisco Certificate in Ethical Hacking",
+      "kind": "certificate",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "A certificate the free Ethical Hacker course prepares you for. The course being free does not make this free. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "නොමිලේ Ethical Hacker පාඨමාලාව ඔබව සූදානම් කරන සහතිකයකි. පාඨමාලාව නොමිලේ වීමෙන් මෙය නොමිලේ නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "ethical-hacker"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "splunk-defense-analyst",
+      "name": "Splunk Certified Cybersecurity Defense Analyst",
+      "kind": "certification",
+      "issuer": "Splunk",
+      "examCode": null,
+      "summary": {
+        "en": "The analyst certification at the end of the eight-course Splunk path. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "පාඨමාලා අටකින් යුත් Splunk මාර්ගයේ අවසානයේ ඇති analyst certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "data-tools-defense-analysts",
+        "introduction-splunk",
+        "security-operations-defense-analyst",
+        "soc-essentials-threat-hunting",
+        "soc-essentials-investigating-splunk",
+        "art-of-investigation",
+        "cybersecurity-landscape",
+        "understanding-threats-attacks"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "aitech",
+      "name": "Cisco AI Technical Practitioner (AITECH)",
+      "kind": "certification",
+      "issuer": "Cisco",
+      "examCode": null,
+      "summary": {
+        "en": "The certification the three academy-based AITECH courses lead to together. We could not verify the exam code or fee from Cisco, so neither is stated here. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Academy හරහා ලබා දෙන AITECH පාඨමාලා තුනම එක්ව යොමු කරන certification එකයි. විභාග කේතය හෝ ගාස්තුව Cisco වෙතින් තහවුරු කරගත නොහැකි වූ බැවින් ඒ දෙකම මෙහි සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "aitech-advanced-generative-ai-skills",
+        "aitech-ai-technical-practitioner-foundations",
+        "aitech-optimizing-generative-ai-technical-work"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "comptia-a-plus",
+      "name": "CompTIA A+",
+      "kind": "certification",
+      "issuer": "CompTIA",
+      "examCode": null,
+      "summary": {
+        "en": "CompTIA's broad IT support certification, which IT Essentials prepares learners for. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "IT Essentials ඉගෙනුම්කරුවන් සූදානම් කරන CompTIA හි පුළුල් IT support certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "it-essentials"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "lpi-linux-essentials",
+      "name": "LPI Linux Essentials Certificate",
+      "kind": "certificate",
+      "issuer": "Linux Professional Institute",
+      "examCode": null,
+      "summary": {
+        "en": "The Linux Professional Institute's entry certificate. Cisco's own material disagrees about the current exam code, so no code is stated here. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Linux Professional Institute හි ආරම්භක සහතිකයයි. වර්තමාන විභාග කේතය ගැන Cisco හිම ලේඛන එකිනෙකට වෙනස් බැවින් මෙහි කේතයක් සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "linux-essentials"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "lpi-lpic-1",
+      "name": "LPI LPIC-1",
+      "kind": "certification",
+      "issuer": "Linux Professional Institute",
+      "examCode": "101 / 102",
+      "summary": {
+        "en": "The Linux administrator certification behind Exams 101 and 102, which Linux 1 and Linux 2 cover between them. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Exam 101 සහ 102 පිටුපස ඇති Linux administrator certification එකයි. Linux 1 සහ Linux 2 එක්ව එය ආවරණය කරයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "linux-1",
+        "linux-2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "openedg-digital-literacy",
+      "name": "OpenEDG Digital Literacy Certification",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "The digital literacy certification all four collection courses prepare you for together. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "Collection එකේ පාඨමාලා හතරම එක්ව ඔබව සූදානම් කරන ඩිජිටල් සාක්ෂරතා certification එකයි. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "create-communicate-collaborate",
+        "digital-awareness",
+        "digital-safety-security",
+        "computer-mobile-devices"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "pcep",
+      "name": "PCEP – Certified Entry-Level Python Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": "PCEP-30-0x",
+      "summary": {
+        "en": "OpenEDG's entry-level Python certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි ආරම්භක මට්ටමේ Python certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "python-essentials-1"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "pcap",
+      "name": "PCAP – Certified Associate in Python Programming",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": "PCAP-31-0x",
+      "summary": {
+        "en": "OpenEDG's associate-level Python certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි Associate මට්ටමේ Python certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "python-essentials-2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "jse",
+      "name": "JSE – Certified Entry-Level JavaScript Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's entry-level JavaScript certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි ආරම්භක මට්ටමේ JavaScript certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "javascript-essentials-1"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "jsa",
+      "name": "JSA – Certified Associate JavaScript Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's associate-level JavaScript certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි Associate මට්ටමේ JavaScript certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "javascript-essentials-2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cle",
+      "name": "CLE – C Certified Entry-Level Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's entry-level C certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි ආරම්භක මට්ටමේ C certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-essentials-1"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cla",
+      "name": "CLA – C Programming Language Certified Associate",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's associate-level C certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි Associate මට්ටමේ C certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-essentials-2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "clp",
+      "name": "CLP – C Certified Professional Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's professional-level C certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි වෘත්තීය මට්ටමේ C certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-advanced"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cpe",
+      "name": "CPE – C++ Certified Entry-Level Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's entry-level C++ certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි ආරම්භක මට්ටමේ C++ certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-plus-plus-essentials-1"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cpa",
+      "name": "CPA – C++ Certified Associate Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's associate-level C++ certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි Associate මට්ටමේ C++ certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-plus-plus-essentials-2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cpp",
+      "name": "CPP – C++ Certified Professional Programmer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's professional-level C++ certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි වෘත්තීය මට්ටමේ C++ certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "c-plus-plus-advanced"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "wde",
+      "name": "WDE – Certified Entry-Level Web Developer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's entry-level web development certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි ආරම්භක මට්ටමේ web development certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "html-essentials"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "wda",
+      "name": "WDA – Certified Associate Web Developer",
+      "kind": "certification",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "OpenEDG's associate-level web development certification. Course discounts for the exam are often mentioned, but no percentage was verified from an official page, so none is stated. It is a separate exam from any course that prepares for it, and finishing a course or earning its badge does not award it.",
+        "si": "OpenEDG හි Associate මට්ටමේ web development certification එකයි. විභාගය සඳහා පාඨමාලා වට්ටම් බොහෝ විට සඳහන් වුවත්, නිල පිටුවකින් කිසිදු ප්‍රතිශතයක් තහවුරු නොවූ බැවින් එය සඳහන් නොවේ. එය සඳහා සූදානම් කරන ඕනෑම පාඨමාලාවකින් වෙනස්, වෙනම විභාගයකි. පාඨමාලාවක් අවසන් කිරීමෙන් හෝ එහි badge එක ලැබීමෙන් මෙය හිමි නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "css-essentials",
+        "html-essentials"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "english-b1",
+      "name": "English for IT B1 / GSE 36–49",
+      "kind": "language-benchmark",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "The B1 English benchmark the four English for IT Basics courses prepare you for together. It measures English, not IT skill.",
+        "si": "English for IT Basics පාඨමාලා හතරම එක්ව ඔබව සූදානම් කරන B1 ඉංග්‍රීසි මට්ටමයි. එයින් මනින්නේ ඉංග්‍රීසි මිස IT කුසලතාව නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "english-advice-and-time",
+        "english-for-it-describing-and-comparing",
+        "english-for-it-needs-and-responsibilities",
+        "english-people-and-quantities"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "english-b1-plus",
+      "name": "English for IT B1+ / GSE 43–48",
+      "kind": "language-benchmark",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "The B1+ benchmark after English for IT 1, per one official course instance. Other official instances point onward to B2 after course 2 instead, so check your own class.",
+        "si": "එක් නිල පාඨමාලා පිටපතකට අනුව English for IT 1 න් පසු ලැබෙන B1+ මට්ටමයි. වෙනත් නිල පිටපත් ඒ වෙනුවට දෙවැනි පාඨමාලාවෙන් පසු B2 වෙත යොමු කරන බැවින්, ඔබේම පන්තිය ගැන පරීක්ෂා කරන්න."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "english-for-it1"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "english-b2",
+      "name": "English for IT B2 / GSE 59–75",
+      "kind": "language-benchmark",
+      "issuer": "OpenEDG",
+      "examCode": null,
+      "summary": {
+        "en": "The B2 English benchmark English for IT 2 prepares you for. It measures English, not IT skill.",
+        "si": "English for IT 2 ඔබව සූදානම් කරන B2 ඉංග්‍රීසි මට්ටමයි. එයින් මනින්නේ ඉංග්‍රීසි මිස IT කුසලතාව නොවේ."
+      },
+      "detailsUnverified": false,
+      "examFeeSeparate": true,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "english-for-it2"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "network-technician-pathway-exam",
+      "name": "Network Technician pathway exam",
+      "kind": "pathway-exam",
+      "issuer": "Cisco Networking Academy",
+      "examCode": null,
+      "summary": {
+        "en": "A pathway exam that sits after a set of courses. It is a milestone, not a course, and its fee, format and current availability were not verified in this research.",
+        "si": "පාඨමාලා කට්ටලයකින් පසු එන pathway විභාගයකි. එය සන්ධිස්ථානයක් මිස පාඨමාලාවක් නොවන අතර, එහි ගාස්තුව, ආකෘතිය හෝ වර්තමාන ලබා ගත හැකි බව මෙම පර්යේෂණයේදී තහවුරු නොවීය."
+      },
+      "detailsUnverified": true,
+      "examFeeSeparate": null,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "networking-basics",
+        "networking-devices-initial-configuration",
+        "network-addressing-basic-troubleshooting",
+        "network-support-security"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "junior-cybersecurity-analyst-pathway-exam",
+      "name": "Junior Cybersecurity Analyst pathway exam",
+      "kind": "pathway-exam",
+      "issuer": "Cisco Networking Academy",
+      "examCode": null,
+      "summary": {
+        "en": "A pathway exam that sits after a set of courses. It is a milestone, not a course, and its fee, format and current availability were not verified in this research.",
+        "si": "පාඨමාලා කට්ටලයකින් පසු එන pathway විභාගයකි. එය සන්ධිස්ථානයක් මිස පාඨමාලාවක් නොවන අතර, එහි ගාස්තුව, ආකෘතිය හෝ වර්තමාන ලබා ගත හැකි බව මෙම පර්යේෂණයේදී තහවුරු නොවීය."
+      },
+      "detailsUnverified": true,
+      "examFeeSeparate": null,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "endpoint-security",
+        "network-defense",
+        "cyber-threat-management"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "cybersecurity-defense-analyst-pathway-exam",
+      "name": "Cybersecurity Defense Analyst pathway exam",
+      "kind": "pathway-exam",
+      "issuer": "Cisco Networking Academy",
+      "examCode": null,
+      "summary": {
+        "en": "A pathway exam that sits after a set of courses. It is a milestone, not a course, and its fee, format and current availability were not verified in this research.",
+        "si": "පාඨමාලා කට්ටලයකින් පසු එන pathway විභාගයකි. එය සන්ධිස්ථානයක් මිස පාඨමාලාවක් නොවන අතර, එහි ගාස්තුව, ආකෘතිය හෝ වර්තමාන ලබා ගත හැකි බව මෙම පර්යේෂණයේදී තහවුරු නොවීය."
+      },
+      "detailsUnverified": true,
+      "examFeeSeparate": null,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "cybersecurity-landscape",
+        "understanding-threats-attacks",
+        "security-operations-defense-analyst",
+        "introduction-splunk",
+        "data-tools-defense-analysts",
+        "art-of-investigation",
+        "soc-essentials-investigating-splunk",
+        "soc-essentials-threat-hunting"
+      ],
+      "lastVerified": "2026-12-19"
+    },
+    {
+      "id": "it-support-specialist-pathway-exam",
+      "name": "IT Support Specialist pathway exam",
+      "kind": "pathway-exam",
+      "issuer": "Cisco Networking Academy",
+      "examCode": null,
+      "summary": {
+        "en": "A pathway exam that sits after a set of courses. It is a milestone, not a course, and its fee, format and current availability were not verified in this research.",
+        "si": "පාඨමාලා කට්ටලයකින් පසු එන pathway විභාගයකි. එය සන්ධිස්ථානයක් මිස පාඨමාලාවක් නොවන අතර, එහි ගාස්තුව, ආකෘතිය හෝ වර්තමාන ලබා ගත හැකි බව මෙම පර්යේෂණයේදී තහවුරු නොවීය."
+      },
+      "detailsUnverified": true,
+      "examFeeSeparate": null,
+      "fee": null,
+      "officialUrl": null,
+      "preparingCourseIds": [
+        "it-customer-support-basics",
+        "operating-systems-support",
+        "security-connectivity-support",
+        "hardware-upgrade-support"
+      ],
+      "lastVerified": "2026-12-19"
+    }
+  ]
+}
