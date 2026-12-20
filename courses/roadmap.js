@@ -46,7 +46,7 @@
       const rows = sum.rows.filter(r => r.status === status);
       if (!rows.length) continue;
       const sec = el('section', null, 'crs-section');
-      sec.append(el('h2', `${t().statuses[status]} · ${rows.length}`, 'crs-h2'));
+      sec.append(el('h2', `${t().statuses[status]} · ${rows.length}`, 'section__title'));
       const ol = el('ol', null, 'crs-route');
       for (const { course: c } of rows) {
         const li = document.createElement('li'); const d = document.createElement('div');
@@ -66,7 +66,7 @@
     }
 
     const sec = el('section', null, 'crs-section');
-    sec.append(el('h2', si() ? 'එය ඔබ සමඟ ගෙන යන්න' : 'Take it with you', 'crs-h2'));
+    sec.append(el('h2', si() ? 'එය ඔබ සමඟ ගෙන යන්න' : 'Take it with you', 'section__title'));
     const live = () => document.querySelector('[data-courses-live]');
     const row = el('p', null, 'crs-row');
     const dl = el('button', si() ? 'JSON බාගන්න' : 'Download JSON', 'crs-btn'); dl.type = 'button';
