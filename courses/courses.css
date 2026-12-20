@@ -1,16 +1,23 @@
 /* courses.css — /courses/, the Learning Navigator.
-   Chrome is copied value-for-value from /credentials/ (the audit's chosen
-   pattern): the site's own room from style.css, the dayglow hero, the
-   blurred sticky bar, terminal headings and mono chips. This is a separate
-   page asset on purpose — the homepage bundles are near their budgets, and
-   nothing here belongs in them.
+   v2 (2026-12-20). v1 copied the credentials mini-bar and invented its
+   own headings, boxed stats and footnote of a footer, so the tokens
+   matched the mother page and nothing else did. Indrajith said it
+   wasn't designed like his main site, and he was right. These pages
+   now load home.css and carry the real header and signature footer,
+   exactly as /about/ and /work/ do, which leaves this file only the
+   things the Navigator itself needs: the courses row under the
+   header, the topology, cards, chips, filters and roadmap. Where a
+   value appears here it is the mother page's value — section rhythm,
+   card shape and lift, ghost and solid buttons, terminal windows —
+   not a near miss of it.
 
-   Variables only, so dark, warm cream and every scheme arrive free. Colour
-   stays inside the content (edge kinds, cost chips, node kinds), never on
-   the logo, the language switch or focus rings, and meaning never depends
-   on colour alone: every edge kind also has its own line pattern, and every
-   chip carries its word in text. Every font-size carries --font-scale, with
-   a 16px floor on inputs so iOS doesn't zoom on focus. */
+   Colour stays where the Lab redesign put it. Mint is the accent
+   everywhere; pathway, cost and node colour lives inside the
+   topology, nodes, chips and data, never on the logo, the language
+   switch or a focus ring. Meaning never depends on colour alone:
+   every edge kind also has its own line pattern, and every chip
+   carries its word in text. Every font-size carries --font-scale,
+   with a 16px floor on inputs so iOS doesn't zoom on focus. */
 
 .crs-page{background:var(--bg);color:var(--text-body);overflow-x:clip}
 .crs-page .si{display:none}
@@ -20,69 +27,103 @@ html[data-courses-lang="si"] .crs-page{line-height:1.75}
 .crs-page [lang="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
 html[data-courses-lang="si"] .crs-page :is(.crs-lede,.crs-prose,.crs-card p,.crs-panel p){line-height:1.85}
 .crs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.crs-skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:12px 18px;font-family:var(--font-mono);z-index:30}
-.crs-skip:focus{left:12px;top:12px}
 .crs-page :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.crs-page section[id]{scroll-margin-top:84px}
 
-/* ---------- chrome, same as credentials ---------- */
-.crs-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.crs-brand{font-family:var(--font-mono);font-weight:700;color:var(--accent);font-size:calc(15px * var(--font-scale,1));min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.crs-brand span{color:var(--text-dim);font-weight:400}
-.crs-top__actions{display:flex;align-items:center;gap:8px}
-.crs-home{white-space:nowrap;font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim);min-height:44px;display:inline-flex;align-items:center;padding:0 6px;text-decoration:none}
-.crs-home:hover{color:var(--accent)}
+/* ---------- the courses row, and the page's rhythm ----------
+   The header is fixed at 72px on every page of the site, so main
+   starts under it. --crs-gutter is .container expressed as padding,
+   which is what lets a section run full-bleed in --bg-alt while its
+   content keeps the site's 1180px measure, without a wrapper div
+   around every generated block. */
+.crs-main{position:relative;z-index:1;padding-top:72px;--crs-gutter:max(24px,calc((100% - var(--container))/2 + 24px))}
+.crs-subnav{border-bottom:1px solid var(--border);background:var(--bg)}
+.crs-subnav__inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.crs-subnav__links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
+.crs-subnav__link{font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));color:var(--text-dim);position:relative;min-height:44px;display:inline-flex;align-items:center;transition:color var(--transition)}
+.crs-subnav__link::after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1px;background:var(--accent);transition:width var(--transition)}
+.crs-subnav__link:hover{color:var(--text)}
+.crs-subnav__link:hover::after,.crs-subnav__link[aria-current="page"]::after{width:100%}
+.crs-subnav__link[aria-current="page"]{color:var(--accent)}
 .crs-lang{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
-.crs-lang button{min-height:40px;padding:6px 13px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);background:none;border:0;cursor:pointer}
+.crs-lang button{min-height:40px;padding:6px 14px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);background:none;border:0;cursor:pointer}
 .crs-lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
-.crs-theme{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:50%;color:var(--text-dim);font-size:15px;background:none;cursor:pointer}
-.crs-theme:hover{color:var(--accent);border-color:var(--accent)}
+html[data-courses-lang="si"] .crs-subnav__link{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
 
-.crs-main{position:relative;max-width:var(--container);margin:0 auto;padding:0 24px 72px;z-index:1}
-.crs-main::before{content:"";position:absolute;inset:0 0 auto;height:420px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 75% 55% at 50% 0%,var(--dayglow,transparent),transparent 70%)}
-.crs-hero{padding:44px 0 18px}
-.crs-hero .eyebrow{margin-bottom:14px}
-.crs-hero h1{font-family:var(--font-display);font-size:calc(clamp(32px,4.6vw,52px) * var(--font-scale,1));font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--text);margin-bottom:14px;text-wrap:balance;overflow-wrap:anywhere}
-html[data-courses-lang="si"] .crs-hero h1{letter-spacing:0;line-height:1.3}
-.crs-hero h1 .h1-accent{color:var(--accent)}
-.crs-hero--small h1{font-size:calc(clamp(28px,3.8vw,42px) * var(--font-scale,1))}
-.crs-lede{font-size:calc(16.5px * var(--font-scale,1));line-height:1.7;color:var(--text-dim);max-width:46rem}
-.crs-scope{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));line-height:1.85;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin:22px 0 6px;overflow-wrap:anywhere}
-.crs-scope>span:first-child{display:block;color:var(--accent);font-weight:700;margin-bottom:4px}
-html[data-courses-lang="si"] .crs-scope{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body);line-height:1.9}
+/* The page-hero of /about/: command, title with its hairline, lede,
+   then the jump chips. The only glow is the homepage hero's dayglow. */
+.crs-hero{position:relative;padding:clamp(36px,6vw,72px) var(--crs-gutter) 84px}
+.crs-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 75% 55% at 50% 0%,var(--dayglow,transparent),transparent 70%)}
+.crs-hero--small{padding-top:20px;padding-bottom:36px}
+/* The mother page's titles fit one line, so home.css never sets a
+   line-height; a course name doesn't, and body leading would strand it. */
+.crs-page .section__title{line-height:1.15}
+.crs-hero .page-hero__title{max-width:15em;text-wrap:balance;overflow-wrap:anywhere}
+.crs-hero--small .page-hero__title{font-size:calc(clamp(30px,4.4vw,48px) * var(--font-scale,1));max-width:17em}
+html[data-courses-lang="si"] .crs-hero .page-hero__title{letter-spacing:0;line-height:1.3}
+.crs-lede{color:var(--text-dim);max-width:44rem;line-height:1.7;font-size:calc(16.5px * var(--font-scale,1));margin-bottom:22px}
+.crs-jumps{margin-bottom:36px}
+html[data-courses-lang="si"] .crs-jumps a.chip{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+/* The scope statement is a terminal window, and it stays a dark one in
+   light mode, like the contact terminal and the Lab's screen. */
+.crs-scope{margin:0 0 40px;max-width:880px}
+.crs-scope__body{padding:18px 20px 22px;font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));line-height:1.85;color:var(--text-dim);overflow-wrap:anywhere}
+.crs-scope__body>span:first-child{display:block;color:var(--accent);font-weight:700;margin-bottom:6px}
+html[data-courses-lang="si"] .crs-scope__body{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body);line-height:1.9}
+:root[data-theme="light"] .crs-scope{background:#0D1110;border-color:#2A3330;color:#DADADA;box-shadow:0 18px 40px -24px rgba(38,34,26,.55)}
+:root[data-theme="light"] .crs-scope .terminal__bar{background:#161616;border-bottom-color:#2A3330}
+:root[data-theme="light"] .crs-scope .terminal__title{color:#A5A5A5}
+:root[data-theme="light"] .crs-scope__body{color:#C9D2CC}
+:root[data-theme="light"] .crs-scope__body>span:first-child{color:#79CDA5}
 .crs-noscript{border:1px solid var(--term-flag);border-radius:var(--radius);padding:16px 18px;margin:18px 0;line-height:1.7;background:var(--surface)}
-.crs-crumbs{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:26px}
+.crs-crumbs{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:26px var(--crs-gutter) 0}
 .crs-crumbs a{color:var(--text-dim);min-height:32px;display:inline-flex;align-items:center}
 .crs-crumbs a:hover{color:var(--accent)}
-.crs-stats{display:flex;flex-wrap:wrap;gap:0;margin:20px 0 4px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
-.crs-stats>div{flex:1 1 150px;padding:14px 18px;border-left:1px solid var(--border);min-width:0}
-.crs-stats>div:first-child{border-left:0}
-.crs-stats dt{font-family:var(--font-mono);font-size:calc(11px * var(--font-scale,1));letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
-html[data-courses-lang="si"] .crs-stats dt{letter-spacing:0;text-transform:none}
-.crs-stats dd{font-family:var(--font-display);font-size:calc(26px * var(--font-scale,1));font-weight:700;color:var(--text);line-height:1.1}
-.crs-stats dd small{display:block;font-size:calc(12px * var(--font-scale,1));font-weight:400;color:var(--text-dim);margin-top:4px;line-height:1.5;font-family:var(--font-body)}
-.crs-h2{font-family:var(--font-display);font-size:calc(clamp(24px,3vw,34px) * var(--font-scale,1));font-weight:700;letter-spacing:-.015em;color:var(--text);line-height:1.2;margin:0 0 10px;text-wrap:balance}
-html[data-courses-lang="si"] .crs-h2{letter-spacing:0;line-height:1.4}
-.crs-section{margin-top:52px}
-.crs-section>p,.crs-prose{color:var(--text-dim);line-height:1.75;max-width:46rem;font-size:calc(15.5px * var(--font-scale,1))}
+/* Numbers the way the homepage sets them: mint, unboxed, mono label. */
+.crs-stats{gap:28px 48px;margin:0 0 38px}
+.crs-stats .stat{flex:1 1 170px;min-width:0}
+.crs-stats .stat__label{letter-spacing:.04em}
+html[data-courses-lang="si"] .crs-stats .stat__label{letter-spacing:0;font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+.crs-stats small{color:var(--text-dim);font-size:calc(13px * var(--font-scale,1));line-height:1.6;margin-top:6px;max-width:24ch}
+.crs-cta{margin-bottom:0}
+/* Hub sections are the site's .section, alternating --bg-alt; detail
+   pages keep a quieter rhythm, because eight 84px sections around
+   one course would be mostly air. */
+.crs-section{padding-inline:var(--crs-gutter)}
+.crs-page--small .crs-section{padding-top:52px}
+.crs-section>p,.crs-prose{color:var(--text-dim);line-height:1.75;max-width:44rem;font-size:calc(15.5px * var(--font-scale,1))}
+.crs-section>.section__title{max-width:19em;text-wrap:balance}
+html[data-courses-lang="si"] .crs-section>.section__title{letter-spacing:0;line-height:1.4}
 .crs-prose p{margin-bottom:12px}
 .crs-prose a,.crs-section>p a,.crs-panel a{color:var(--accent)}
-.crs-term{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);margin-bottom:8px;overflow-wrap:anywhere}
-.crs-term b{color:var(--accent);font-weight:700}
-.crs-term .flag{color:var(--term-flag)}
+/* Blocks the generator and the tools drop straight into main. */
+.crs-main>:is(.crs-kv,.crs-note,.crs-form,.crs-picker,.crs-noscript,.crs-row),#compareResult>:not(section),#roadmapResult>:not(section){margin-inline:var(--crs-gutter)}
+.crs-closing{padding:72px var(--crs-gutter) 84px}
+.crs-closing>p{color:var(--text-dim);line-height:1.8;max-width:46rem;font-size:calc(14.5px * var(--font-scale,1));margin-top:22px}
+.crs-closing__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.crs-closing__links a.chip{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+.crs-closing__links a.chip:hover{border-color:var(--accent);color:var(--accent)}
+html[data-courses-lang="si"] .crs-closing__links a.chip{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+/* Sub-headings inside a rendered result, and quiet mono hints. */
+.crs-h2{font-family:var(--font-display);font-size:calc(20px * var(--font-scale,1));font-weight:600;color:var(--text);line-height:1.35;margin:36px 0 10px}
+.crs-term{font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);margin-bottom:8px;overflow-wrap:anywhere;line-height:1.7}
+html[data-courses-lang="si"] .crs-term{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
 
 /* ---------- controls ---------- */
-.crs-btn{min-height:44px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text-body);font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
-.crs-btn:hover{border-color:var(--accent);color:var(--accent)}
+.crs-btn{min-height:44px;padding:11px 20px;border:1px solid var(--border-strong);border-radius:var(--radius);background:transparent;color:var(--text);font-family:var(--font-mono);font-size:calc(13.5px * var(--font-scale,1));font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center;transition:transform var(--transition),box-shadow var(--transition),background var(--transition),border-color var(--transition),color var(--transition)}
+.crs-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.crs-btn:active{transform:translateY(0) scale(.98)}
 .crs-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
-.crs-btn--solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
-.crs-btn--solid:hover{color:var(--on-accent)}
+.crs-btn--solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);padding:13px 24px;font-size:calc(14px * var(--font-scale,1))}
+.crs-btn--solid:hover{color:var(--on-accent);box-shadow:0 8px 24px var(--accent-glow)}
+@media(hover:none){.crs-btn:hover{transform:none;box-shadow:none}}
+.crs-page a.btn,.crs-page a.chip{text-decoration:none}
 .crs-btn:disabled{opacity:.45;cursor:not-allowed}
 .crs-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .crs-field{display:grid;gap:7px;min-width:0;font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
 .crs-field>span{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1))}
 html[data-courses-lang="si"] .crs-field>span{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
-.crs-field :is(input,select){width:100%;min-width:0;min-height:48px;padding:10px 13px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:max(16px,calc(15px * var(--font-scale,1)))}
+.crs-field :is(input,select){width:100%;min-width:0;min-height:48px;padding:10px 13px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text);font-family:var(--font-body);font-size:max(16px,calc(15px * var(--font-scale,1)));transition:border-color var(--transition)}
+.crs-field :is(input,select):focus{border-color:var(--accent)}
 .crs-check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text-body);font-size:calc(14px * var(--font-scale,1));cursor:pointer}
 .crs-check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 .crs-chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none}
@@ -91,16 +132,25 @@ html[data-courses-lang="si"] .crs-chip{letter-spacing:0}
 .crs-chip--free{color:var(--accent);border-color:var(--accent)}
 .crs-chip--money{color:var(--term-flag);border-color:var(--term-flag)}
 .crs-chip--beta{color:var(--danger);border-color:var(--danger);border-style:dashed}
+/* --danger is tuned for the black room; on warm cream it fails AA, so
+   the beta chip and node borrow the Lab's light-mode red. */
+:root[data-theme="light"] .crs-page{--danger:#B3242A}
 .crs-chip button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-width:24px;min-height:24px}
 .crs-note{border:1px solid var(--border);border-left:3px solid var(--term-flag);border-radius:var(--radius);background:var(--surface);padding:14px 18px;line-height:1.75;color:var(--text-dim);font-size:calc(14.5px * var(--font-scale,1));margin:14px 0}
 .crs-note--mint{border-left-color:var(--accent)}
 .crs-note b{color:var(--text)}
 .crs-empty{border:1px dashed var(--border-strong);border-radius:var(--radius-lg);padding:26px;color:var(--text-dim);line-height:1.75;background:var(--surface)}
 
+/* Warm cream light mode gives the mother page's cards a soft brown
+   shadow; these are the same cards, so they get the same shadow. */
+:root[data-theme="light"] :is(.crs-card,.crs-panel,.crs-kv>div,.crs-linklist a,.crs-pathways button,.crs-graph,.crs-filters,.crs-form,.crs-tablewrap,.crs-route>li,.crs-disclaimer){box-shadow:0 12px 30px -16px rgba(74,62,38,.38),0 2px 8px -3px rgba(74,62,38,.24)}
+
 /* ---------- pathway picker ---------- */
 .crs-pathways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px;list-style:none}
 .crs-pathways button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;cursor:pointer;color:var(--text-body);min-height:78px;display:grid;gap:5px;align-content:start}
-.crs-pathways button:hover{border-color:var(--accent-dim)}
+.crs-pathways button{transition:transform var(--transition),border-color var(--transition),background var(--transition)}
+.crs-pathways button:hover{border-color:var(--accent-dim);transform:translateY(-4px)}
+@media(hover:none){.crs-pathways button:hover{transform:none}}
 .crs-pathways button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-glow)}
 .crs-pathways b{font-size:calc(14.5px * var(--font-scale,1));color:var(--text);line-height:1.4}
 .crs-pathways small{font-family:var(--font-mono);font-size:calc(11.5px * var(--font-scale,1));color:var(--text-dim);line-height:1.6}
@@ -199,10 +249,11 @@ html[data-courses-lang="si"] .crs-road__stage{letter-spacing:0;text-transform:no
 .crs-filters__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:13px;padding:18px;align-items:end}
 .crs-filters__foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 18px 18px}
 .crs-status{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--accent)}
-.crs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0;list-style:none}
-.crs-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.crs-card:hover{border-color:var(--accent-dim)}
-.crs-card h3{font-size:calc(17px * var(--font-scale,1));line-height:1.42;color:var(--text);overflow-wrap:anywhere}
+.crs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0;list-style:none}
+.crs-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.crs-card:hover{transform:translateY(-6px);border-color:var(--accent-dim);box-shadow:0 20px 40px -20px rgba(0,224,143,0.12)}
+@media(hover:none){.crs-card:hover{transform:none;box-shadow:none}}
+.crs-card h3{font-family:var(--font-display);font-size:calc(18px * var(--font-scale,1));line-height:1.42;color:var(--text);overflow-wrap:anywhere}
 .crs-card h3 a{color:inherit;text-decoration:none}
 .crs-card h3 a:hover{color:var(--accent)}
 .crs-card p{color:var(--text-dim);font-size:calc(14px * var(--font-scale,1));line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -235,14 +286,12 @@ html[data-courses-lang="si"] .crs-table tbody th{font-family:"Noto Sans Sinhala"
 .crs-table a{color:var(--accent)}
 .crs-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .crs-statuspick{display:flex;flex-wrap:wrap;gap:8px}
-.crs-foot{margin-top:64px;border-top:1px solid var(--border);padding-top:28px;color:var(--text-dim);line-height:1.8;font-size:calc(14px * var(--font-scale,1))}
-.crs-foot a{color:var(--accent)}
-.crs-foot__meta{font-family:var(--font-mono);font-size:calc(12px * var(--font-scale,1));display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0}
-.crs-disclaimer{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:18px 20px;margin-top:28px}
+.crs-disclaimer{border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);padding:28px;box-shadow:var(--shadow-soft);color:var(--text-dim);line-height:1.75;font-size:calc(15px * var(--font-scale,1));max-width:880px}
 .crs-disclaimer b{color:var(--text)}
 .crs-linklist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
-.crs-linklist a{display:grid;gap:4px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:14px 16px;color:var(--text);text-decoration:none;min-height:64px;line-height:1.5}
-.crs-linklist a:hover{border-color:var(--accent)}
+.crs-linklist a{display:grid;gap:4px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:18px 20px;color:var(--text);text-decoration:none;min-height:64px;line-height:1.5;transition:transform var(--transition),border-color var(--transition)}
+.crs-linklist a:hover{border-color:var(--accent);transform:translateY(-4px)}
+@media(hover:none){.crs-linklist a:hover{transform:none}}
 .crs-linklist small{color:var(--text-dim);font-size:calc(12.5px * var(--font-scale,1));line-height:1.6}
 .crs-hidden{display:none!important}
 
@@ -254,14 +303,15 @@ html[data-courses-lang="si"] .crs-table tbody th{font-family:"Noto Sans Sinhala"
   .crs-panel__grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  .crs-main{padding:0 16px 56px}
-  .crs-top{padding:8px 12px;gap:6px}
-  .crs-brand span,.crs-top__lab{display:none}
-  .crs-hero{padding:30px 0 12px}
+  .crs-hero{padding-bottom:52px}
+  .crs-hero--small{padding-bottom:28px}
+  .crs-subnav__links{gap:2px 16px}
+  .crs-closing{padding:52px var(--crs-gutter) 60px}
+  .crs-card{padding:20px}
   .crs-pathways{grid-template-columns:1fr 1fr}
   .crs-pathways button{min-height:70px;padding:11px 12px}
   .crs-grid,.crs-filters__grid,.crs-form,.crs-picker{grid-template-columns:1fr}
-  .crs-stats>div{flex-basis:44%;border-top:1px solid var(--border)}
+  .crs-stats .stat{flex-basis:42%}
   .crs-graph__stage{height:520px;min-height:420px}
   .crs-bar{gap:6px;padding:10px}
   .crs-dots{display:none}
@@ -269,11 +319,13 @@ html[data-courses-lang="si"] .crs-table tbody th{font-family:"Noto Sans Sinhala"
   .crs-route>li{grid-template-columns:36px minmax(0,1fr);padding:13px}
   .crs-road>li{padding-left:24px}
 }
-@media(max-width:380px){.crs-pathways{grid-template-columns:1fr}.crs-home{padding:0 3px}}
+@media(max-width:480px){.crs-main{--crs-gutter:16px}}
+@media(max-width:380px){.crs-pathways{grid-template-columns:1fr}}
 html[data-motion="reduce"] .crs-page *{transition:none!important;animation:none!important}
 @media print{
-  .crs-top,.crs-bar,.crs-filters,.crs-tray,.crs-card__actions,.site-map,.crs-graph__hint{display:none!important}
-  .crs-main{max-width:none;padding:0}
+  .crs-subnav,.crs-bar,.crs-filters,.crs-tray,.crs-card__actions,.site-map,.crs-graph__hint{display:none!important}
+  .crs-main{max-width:none;padding:0;--crs-gutter:0px}
+  .crs-hero,.crs-closing{padding:14pt 0!important}
   .crs-graph,.crs-card,.crs-panel{box-shadow:none;break-inside:avoid}
   .crs-graph__stage{height:auto;min-height:0}
 }

@@ -1,4 +1,4 @@
-/* courses.js — shared chrome for /courses/: language, theme, safe local
+/* courses.js — shared chrome for /courses/: language, safe local
    storage, data loading and the small DOM helpers every navigator page uses.
    No tracking, no external scripts, no innerHTML. Anything saved here
    (compare tray, personal roadmap) stays in this browser and is validated
@@ -232,14 +232,25 @@
       b.setAttribute('aria-pressed', String((road[b.dataset.statusCourse] || '') === (b.dataset.status || ''))));
   }
 
-  /* Theme button: preferences.js owns the state, this only asks it. */
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      const p = window.PortfolioPreferences; if (!p) return;
-      p.setTheme(p.effectiveTheme === 'light' ? 'dark' : 'light');
+  /* The theme, menu, palette and packet trace belong to the site's own
+     scripts now, which these pages load like /about/ does. The one thing
+     they can't know is that our headings carry both languages, so a
+     trace node would announce the English and the Sinhala run together.
+     Relabel the hops in whichever language is showing. */
+  function labelTrace() {
+    const nodes = [...document.querySelectorAll('.packet-trace__node')];
+    nodes.forEach((n, i) => {
+      const sec = document.getElementById(n.dataset.id);
+      const h = sec?.querySelector('h1,h2');
+      if (!h) return;
+      const shown = h.querySelector(lang === 'si' ? '.si' : '.en');
+      const title = (shown || h).textContent.replace(/\s+/g, ' ').trim();
+      n.setAttribute('aria-label', `Hop ${i + 1} of ${nodes.length}: ${title}`);
     });
-    syncButtons();
-  });
+  }
+  /* motion.js builds the trace in its own DOMContentLoaded handler, after this one. */
+  document.addEventListener('DOMContentLoaded', () => { syncButtons(); setTimeout(labelTrace, 0); });
+  window.addEventListener('courses:lang', labelTrace);
 
   window.Crs = { T, COST_CODE, STATUS, get lang() { return lang; }, t: () => T[lang], bi, el, link, extLink, base, loadData, store, syncButtons, costChip, courseChips, courseCard, modes, slugOk };
 })();

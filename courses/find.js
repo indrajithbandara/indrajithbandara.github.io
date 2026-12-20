@@ -65,8 +65,8 @@
     if (!result) return;
     const r = result;
     const sec = el('section', null, 'crs-section');
-    sec.append(el('p', `$ route --${r.pathway.id}${r.focus ? ` --${r.focus}` : ''}`, 'crs-term'));
-    sec.append(el('h2', si() ? `${bi(r.pathway.name)}: මෙතැනින් ආරම්භ කරන්න` : `${bi(r.pathway.name)}: start here`, 'crs-h2'));
+    sec.append(el('p', `$ route --${r.pathway.id}${r.focus ? ` --${r.focus}` : ''}`, 'eyebrow'));
+    sec.append(el('h2', si() ? `${bi(r.pathway.name)}: මෙතැනින් ආරම්භ කරන්න` : `${bi(r.pathway.name)}: start here`, 'section__title'));
     if (r.startingCourse) {
       const note = el('div', null, 'crs-note crs-note--mint');
       const p = el('p');
