@@ -70,6 +70,148 @@ ${g('Read, play, follow', [['writing/', 'Writing — The Indrajith Post'], ['gam
 </div></nav>`;
 }
 
+/* ---------- the mother page's chrome (2026-12-20) ----------
+   The first build copied the credentials mini-bar: a blurred strip with
+   three links and a half-moon, headings at dashboard weight, boxed
+   stats and a footer that was really a footnote. Indrajith looked at it
+   and said it wasn't designed like his main site, and he was right —
+   the tokens matched and nothing else did. So these pages now do what
+   /about/ and /work/ do, for the reason home.css states there: they
+   load the same bundle and carry the same header, footer and scripts,
+   so they can't drift into a second design language. The markup below
+   is /about/'s, with the courses link marked current and every href
+   made relative to this page's depth.
+
+   The one addition is the quiet courses row under the header. Ten nav
+   links, the scheme picker, Search and the theme button already fill
+   the header to 1400px, so the EN/සිංහල switch can't live there without
+   pushing a real destination out; it sits with the section's own four
+   destinations instead, in the header's mono voice. Colour stays where
+   the Lab redesign put it: mint is the accent everywhere, and pathway
+   or cost colour appears only inside the topology, nodes, chips and
+   data. */
+const term = cmd => `<p class="eyebrow"><span class="eyebrow__dot"></span>$ ${cmd}</p>`;
+const dots = `<span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span>`;
+function siteHeader(r) {
+  return `<header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="${r}" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="${r}about/" class="nav__link">about</a>
+        <a href="${r}#teaching" class="nav__link">teaching</a>
+        <a href="${r}courses/" class="nav__link" aria-current="page">courses</a>
+        <a href="${r}#badges" class="nav__link">credentials</a>
+        <a href="${r}research/" class="nav__link">research</a>
+        <a href="${r}work/" class="nav__link">work</a>
+        <a href="${r}lab/" class="nav__link">lab</a>
+        <a href="${r}writing/" class="nav__link">writing</a>
+        <a href="${r}games/" class="nav__link">games</a>
+        <a href="${r}#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>`;
+}
+function coursesNav(base, path) {
+  const here = path === 'courses/' ? '' : ['find/', 'compare/', 'roadmap/'].find(x => path === `courses/${x}`);
+  const link = (href, label) => `<a class="crs-subnav__link" href="${base}${href}"${here === href ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<div class="crs-subnav"><div class="container crs-subnav__inner">
+    <nav class="crs-subnav__links" aria-label="Learning Navigator">
+      ${link('', 'navigator')}${link('find/', B('finder', 'finder'))}${link('compare/', B('compare', 'සසඳන්න'))}${link('roadmap/', B('my roadmap', 'මගේ roadmap එක'))}
+    </nav>
+    <div class="crs-lang" role="group" aria-label="Explanation language / පැහැදිලි කිරීමේ භාෂාව">
+      <button type="button" data-courses-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-courses-lang-btn="si" aria-pressed="false" lang="si">සිංහල</button>
+    </div>
+  </div></div>`;
+}
+/* The signature footer, as /about/ carries it. The Updated fallback is
+   the date this chrome landed; extras.js rewrites it from the service
+   worker version on every visit, so it can't quietly go stale the way
+   a typed date would. */
+function siteFooter(r) {
+  return `<footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="${r}business-card.vcf" download>
+          <img src="${r}assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="${r}rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="${r}atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="${r}feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="${r}#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    ${siteMap(r)}
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-20">20 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#top" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#top" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="${r}platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>`;
+}
+
 /* depth: segments below the site root. base: back to /courses/. */
 function page({ path, title: t, desc, robots = 'index, follow', scripts = [], ld = [], body, small = false }) {
   const depth = path.split('/').filter(Boolean).length;
@@ -82,7 +224,7 @@ function page({ path, title: t, desc, robots = 'index, follow', scripts = [], ld
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)} — Indrajith Bandara</title>
 <meta name="description" content="${esc(desc)}">
@@ -101,43 +243,41 @@ function page({ path, title: t, desc, robots = 'index, follow', scripts = [], ld
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/assets/images/og-cover.png">
 <meta name="robots" content="${robots}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="manifest" href="${r}manifest.webmanifest">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 <script src="${r}assets/js/preferences.js"></script>
-<link rel="stylesheet" href="${r}assets/css/style.css">
-<link rel="stylesheet" href="${r}assets/css/text-size.css">
+<link rel="stylesheet" href="${r}assets/css/home.css">
 <link rel="stylesheet" href="${base}courses.css">
-<script src="${r}assets/js/text-size.js" defer></script>
+<meta name="referrer" content="strict-origin-when-cross-origin"><noscript><link rel="stylesheet" href="${r}assets/css/noscript.css"><style>@media(max-width:1180px){.crs-main{padding-top:0}}</style></noscript>
 <script src="${base}courses.js" defer></script>
 ${scripts.map(s => `<script src="${base}${s}" defer></script>`).join('\n')}
 </head>
 <body class="crs-page${small ? ' crs-page--small' : ''}" data-courses-base="${base}">
-<a class="crs-skip" href="#crsMain">${B('Skip to the courses', 'පාඨමාලා වෙත යන්න')}</a>
-<header class="crs-top">
-  <a class="crs-brand" href="${r}">&lt;IB/&gt; <span>indrajithbandara</span></a>
-  <div class="crs-top__actions">
-    <div class="crs-lang" role="group" aria-label="Explanation language / පැහැදිලි කිරීමේ භාෂාව">
-      <button type="button" data-courses-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-courses-lang-btn="si" aria-pressed="false" lang="si">සිංහල</button>
-    </div>
-    <a class="crs-home" href="${base}find/">${B('find', 'සොයන්න')}</a>
-    <a class="crs-home crs-top__lab" href="${r}lab/">lab</a>
-    <a class="crs-home" href="${r}">← ${B('home', 'මුල් පිටුව')}</a>
-    <button type="button" class="crs-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
-  </div>
-</header>
-<main id="crsMain" class="crs-main">
+<a class="skip-link" href="#main-content">${B('Skip to the courses', 'පාඨමාලා වෙත යන්න')}</a>
+${siteHeader(r)}
+<main id="main-content" class="crs-main">
+${coursesNav(base, path)}
 ${body}
+<section class="crs-closing" aria-label="About this guide">
 ${disclaimer()}
-<footer class="crs-foot">
   <p>${B(
     `Built by <a href="${r}">Indrajith Bandara</a> in Diyathalawa, Sri Lanka, from Cisco Networking Academy\u2019s public pages checked on ${ASOF}. Search, the finder and your roadmap all run in your browser — no account, no tracking, and nothing you mark here is sent anywhere. If a course looks wrong to you, <a href="${r}#contact">tell me</a>; I\u2019d rather fix it than defend it.`,
     `ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="${r}">ඉන්ද්‍රජිත් බණ්ඩාර</a> මෙය හැදුවේ ${ASOF} දින පරීක්ෂා කළ Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙනි. සෙවීම, finder එක සහ ඔබේ roadmap එක සියල්ල දුවන්නේ ඔබේ browser එක ඇතුළේය. ගිණුමක් නැත, ලුහුබැඳීමක් නැත, ඔබ මෙහි සලකුණු කරන කිසිවක් කොහෙවත් යවන්නේ නැත. පාඨමාලාවක් වැරදියි කියලා හිතෙනවා නම් <a href="${r}#contact">මට කියන්න</a>.`)}</p>
-  <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelCrs">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelCrs"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="crs-sr" data-text-size-status role="status"></span></div>
-  <p class="crs-foot__meta"><span>packet delivered ✓</span><a href="${base}">${B('Learning Navigator', 'Learning Navigator')}</a><a href="${base}find/">${B('Course Finder', 'Course Finder')}</a><a href="${base}compare/">${B('Compare', 'සසඳන්න')}</a><a href="${base}roadmap/">${B('My roadmap', 'මගේ roadmap එක')}</a><a href="${r}#contact">${B('Ask me', 'මගෙන් අසන්න')}</a></p>
-  ${siteMap(r)}
-</footer>
+  <p class="crs-closing__links"><a class="chip" href="${base}">${B('Learning Navigator', 'Learning Navigator')}</a><a class="chip" href="${base}find/">${B('Course Finder', 'Course Finder')}</a><a class="chip" href="${base}compare/">${B('Compare', 'සසඳන්න')}</a><a class="chip" href="${base}roadmap/">${B('My roadmap', 'මගේ roadmap එක')}</a><a class="chip" href="${r}#contact">${B('Ask me', 'මගෙන් අසන්න')}</a></p>
+</section>
 </main>
-<script src="${r}assets/js/site-map.js" defer></script>
+${siteFooter(r)}
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="${r}assets/js/main.js" defer></script>
+  <script src="${r}assets/js/motion.js" defer></script>
+  <script src="${r}assets/js/platform-data.js" defer></script>
+  <script src="${r}assets/js/platform-shell.js" defer></script>
+  <script src="${r}assets/js/features.js" defer></script>
+  <script src="${r}assets/js/extras.js" defer></script>
+  <script src="${r}assets/js/text-size.js" defer></script>
+  <script src="${r}assets/js/site-map.js" defer></script>
 </body>
 </html>
 `;
@@ -202,27 +342,30 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
     : `<select id="f-${id}"></select>`}</label>`).join('\n');
 
   const body = `
-<section class="crs-hero">
-  <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">traceroute</span> <span class="term-path">./courses</span> <span class="term-flag">--verified ${ASOF}</span> <span class="term-caret">▋</span></p>
-  <h1>${B('The whole catalogue is a network. <span class="h1-accent">Choose your route.</span>', 'මුළු catalog එකම ජාලයකි. <span class="h1-accent">ඔබේ මාර්ගය තෝරන්න.</span>')}</h1>
+<section class="crs-hero" id="top">
+  ${term(`traceroute ./courses --verified ${ASOF}`)}
+  <h1 class="section__title page-hero__title">${B('The whole catalogue is a network. <span class="text-accent">Choose your route.</span>', 'මුළු catalog එකම ජාලයකි. <span class="text-accent">ඔබේ මාර්ගය තෝරන්න.</span>')}</h1>
   <p class="crs-lede">${B(
     `${available.length} courses you can actually join, including a few that cover the same ground two ways — this guide tells you which to pick, where the free route ends, and where a catalogue promises more than it has. Courses are nodes, prerequisites are links, and every link says what kind it is.`,
     `ඔබට ඇත්තටම සම්බන්ධ විය හැකි පාඨමාලා ${available.length}කි. ඒ අතර එකම අන්තර්ගතය ආකාර දෙකකින් ආවරණය කරන කිහිපයක් ද ඇත. කුමක් තෝරාගත යුතුද, නොමිලේ මාර්ගය නතර වන්නේ කොතැනද, catalog එකක් තමන් සතුව ඇති දෙයට වඩා පොරොන්දු වන්නේ කොතැනද යන්න මෙම මාර්ගෝපදේශය කියයි. පාඨමාලා nodes වන අතර, පූර්ව අවශ්‍යතා ඒවා සම්බන්ධ කරන රේඛාය. සෑම රේඛාවක්ම එය කුමන වර්ගයේදැයි කියයි.`)}</p>
-  <div class="crs-scope"><span>$ scope --honest</span>${B(
+  <nav class="page-hero__jumps crs-jumps" aria-label="On this page">
+    <a class="chip" href="#topology">${B('topology', 'සිතියම')}</a><a class="chip" href="#catalogue">${B('catalogue', 'catalog එක')}</a><a class="chip" href="#pathways">pathways</a><a class="chip" href="#categories">${B('categories', 'කාණ්ඩ')}</a><a class="chip" href="#not-open">${B('not open yet', 'තවම විවෘත නැත')}</a><a class="chip" href="#classes">${B('classes with me', 'මගේ පන්ති')}</a>
+  </nav>
+  <div class="terminal crs-scope"><div class="terminal__bar" aria-hidden="true">${dots}<span class="terminal__title">guest@indrajith: ~/courses</span></div><div class="crs-scope__body"><span>$ scope --honest</span>${B(
     `Checked against Cisco Networking Academy\u2019s public pages on ${ASOF}. A course badge is not a certification. Free enrolment does not include a free exam. ${beta.length} beta listings are flagged as not generally open, legacy courses are absent rather than dressed up as current, and anything Cisco does not publish reads \u201cnot confirmed\u201d instead of a guess.`,
-    `${ASOF} දින Cisco Networking Academy හි ප්‍රසිද්ධ පිටු සමඟ පරීක්ෂා කර ඇත. පාඨමාලා badge එකක් යනු certification එකක් නොවේ. නොමිලේ ලියාපදිංචියට නොමිලේ විභාගයක් ඇතුළත් නොවේ. Beta ලැයිස්තුගත කිරීම් ${beta.length}ක් පොදුවේ විවෘත නැති බවට සලකුණු කර ඇත. පැරණි පාඨමාලා වත්මන් ඒවා ලෙස පෙන්වනවාට වඩා ඉවත් කර ඇත. Cisco ප්‍රකාශ නොකරන ඕනෑම දෙයක් අනුමානයක් වෙනුවට \u201cතහවුරු වී නැත\u201d ලෙස දැක්වේ.`)}</div>
-  <dl class="crs-stats">
-    <div><dt>${B('You can join', 'සම්බන්ධ විය හැක')}</dt><dd>${available.length}<small>${B('generally available courses, counted from the records', 'පොදුවේ ලබා ගත හැකි පාඨමාලා, වාර්තා වලින්ම ගණන් කර ඇත')}</small></dd></div>
-    <div><dt>${B('Free', 'නොමිලේ')}</dt><dd>${freeCount}<small>${B('plus free options and academy routes, labelled course by course', 'ඊට අමතරව නොමිලේ විකල්ප සහ academy මාර්ග, පාඨමාලාවෙන් පාඨමාලාවට සලකුණු කර ඇත')}</small></dd></div>
-    <div><dt>${B('Pathways', 'Pathways')}</dt><dd>${pathways.length}<small>${B(`${thin.length} of them exist mostly to tell the truth about a gap`, `ඒවායින් ${thin.length}ක් ඇත්තේ හිඩැසක් ගැන ඇත්ත කීමටය`)}</small></dd></div>
-    <div><dt>${B('Not open yet', 'තවම විවෘත නැත')}</dt><dd>${beta.length}<small>${B('beta or restricted, kept out of every available count', 'beta හෝ සීමිතය, සෑම ලබා ගත හැකි ගණනකින්ම ඉවත් කර ඇත')}</small></dd></div>
-  </dl>
-  <p class="crs-row" style="margin-top:18px"><a class="crs-btn crs-btn--solid" href="find/">${B('Find my starting course →', 'මගේ ආරම්භක පාඨමාලාව සොයන්න →')}</a><a class="crs-btn" href="#catalogue">${B('Search all courses', 'සියලු පාඨමාලා සොයන්න')}</a><a class="crs-btn" href="roadmap/">${B('My roadmap', 'මගේ roadmap එක')}</a></p>
+    `${ASOF} දින Cisco Networking Academy හි ප්‍රසිද්ධ පිටු සමඟ පරීක්ෂා කර ඇත. පාඨමාලා badge එකක් යනු certification එකක් නොවේ. නොමිලේ ලියාපදිංචියට නොමිලේ විභාගයක් ඇතුළත් නොවේ. Beta ලැයිස්තුගත කිරීම් ${beta.length}ක් පොදුවේ විවෘත නැති බවට සලකුණු කර ඇත. පැරණි පාඨමාලා වත්මන් ඒවා ලෙස පෙන්වනවාට වඩා ඉවත් කර ඇත. Cisco ප්‍රකාශ නොකරන ඕනෑම දෙයක් අනුමානයක් වෙනුවට \u201cතහවුරු වී නැත\u201d ලෙස දැක්වේ.`)}</div></div>
+  <div class="crs-stats about__stats">
+    <div class="stat"><span class="stat__num">${available.length}</span><span class="stat__label">${B('You can join', 'සම්බන්ධ විය හැක')}</span><small>${B('generally available courses, counted from the records', 'පොදුවේ ලබා ගත හැකි පාඨමාලා, වාර්තා වලින්ම ගණන් කර ඇත')}</small></div>
+    <div class="stat"><span class="stat__num">${freeCount}</span><span class="stat__label">${B('Free', 'නොමිලේ')}</span><small>${B('plus free options and academy routes, labelled course by course', 'ඊට අමතරව නොමිලේ විකල්ප සහ academy මාර්ග, පාඨමාලාවෙන් පාඨමාලාවට සලකුණු කර ඇත')}</small></div>
+    <div class="stat"><span class="stat__num">${pathways.length}</span><span class="stat__label">${B('Pathways', 'Pathways')}</span><small>${B(`${thin.length} of them exist mostly to tell the truth about a gap`, `ඒවායින් ${thin.length}ක් ඇත්තේ හිඩැසක් ගැන ඇත්ත කීමටය`)}</small></div>
+    <div class="stat"><span class="stat__num">${beta.length}</span><span class="stat__label">${B('Not open yet', 'තවම විවෘත නැත')}</span><small>${B('beta or restricted, kept out of every available count', 'beta හෝ සීමිතය, සෑම ලබා ගත හැකි ගණනකින්ම ඉවත් කර ඇත')}</small></div>
+  </div>
+  <div class="hero__cta crs-cta"><a class="btn btn--solid" href="find/">${B('Find my starting course →', 'මගේ ආරම්භක පාඨමාලාව සොයන්න →')}</a><a class="btn btn--outline" href="#catalogue">${B('Search all courses', 'සියලු පාඨමාලා සොයන්න')}</a><a class="btn btn--ghost" href="roadmap/">${B('My roadmap', 'මගේ roadmap එක')}</a></div>
 </section>
 
-<section id="topology" class="crs-section" style="margin-top:34px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> show topology <span class="flag">--pathway</span></p>
-  <h2 class="crs-h2">${B('Pick a pathway, then read it like a map', 'Pathway එකක් තෝරා, එය සිතියමක් සේ කියවන්න')}</h2>
+<section id="topology" class="section section--alt crs-section">
+  ${term('show topology --pathway')}
+  <h2 class="section__title">${B('Pick a pathway, then read it like a map', 'Pathway එකක් තෝරා, එය සිතියමක් සේ කියවන්න')}</h2>
   <p>${B('Stages run left to right. A thick solid line is a prerequisite Cisco actually states; a dashed one is our sequencing advice, and the legend under the map names every kind in words. On a phone this becomes a vertical roadmap instead of a diagram too small to read.',
          'අදියර වමේ සිට දකුණට යයි. ඝන තද රේඛාවක් යනු Cisco ඇත්තටම සඳහන් කරන පූර්ව අවශ්‍යතාවකි. ඉරි සහිත රේඛාවක් අපේ අනුපිළිවෙල උපදෙසකි. සිතියම යට ඇති විස්තරය සෑම වර්ගයක්ම වචන වලින් නම් කරයි. දුරකථනයක මෙය කියවීමට නොහැකි තරම් කුඩා රූප සටහනක් වෙනුවට සිරස් roadmap එකක් වේ.')}</p>
   <ul class="crs-pathways" id="pathwayPicker"></ul>
@@ -230,7 +373,7 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   <div id="pathwayInfo"></div>
   <div class="crs-graph" id="graphBox">
     <div class="crs-bar">
-      <span class="crs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="crs-dots" aria-hidden="true">${dots}</span>
       <span class="crs-seg" role="group" aria-label="View / දසුන">
         <button type="button" class="crs-btn" id="viewGraph" aria-pressed="true">${B('Map', 'සිතියම')}</button><button type="button" class="crs-btn" id="viewList" aria-pressed="false">${B('List', 'ලැයිස්තුව')}</button>
       </span>
@@ -254,13 +397,13 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   <p class="crs-sr" role="status" data-courses-live></p>
 </section>
 
-<section id="catalogue" class="crs-section">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ls ./courses <span class="flag">--all ${available.length}</span></p>
-  <h2 class="crs-h2">${B('Search the catalogue', 'Catalog එක සොයන්න')}</h2>
+<section id="catalogue" class="section crs-section">
+  ${term(`ls ./courses --all ${available.length}`)}
+  <h2 class="section__title">${B('Search the catalogue', 'Catalog එක සොයන්න')}</h2>
   <p>${B('Names, skills, careers, certifications and the Sinhala and English descriptions all answer here. Filters never reload the page, and a course whose hours Cisco does not publish sorts last rather than pretending to be short.',
          'නාම, කුසලතා, වෘත්තීන්, certifications සහ සිංහල හා ඉංග්‍රීසි විස්තර සියල්ල මෙහි පිළිතුරු දෙයි. පෙරහන් නිසා පිටුව නැවත පූරණය නොවේ. Cisco පැය ගණන ප්‍රකාශ නොකරන පාඨමාලාවක් කෙටි එකක් ලෙස පෙන්වනවාට වඩා අගට යයි.')}</p>
   <form class="crs-filters" id="filterForm">
-    <div class="crs-bar"><span class="crs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="crs-term" style="margin:0">courses — catalogue</span></div>
+    <div class="crs-bar"><span class="crs-dots" aria-hidden="true">${dots}</span><span class="terminal__title" style="margin:0">guest@indrajith: ~/courses/catalogue</span></div>
     <div class="crs-filters__grid">${filters}</div>
     <div class="crs-filters__foot">
       <label class="crs-check"><input type="checkbox" id="f-beta"> ${B(`Also show the ${beta.length} beta listings, flagged`, `Beta ලැයිස්තුගත කිරීම් ${beta.length} ද සලකුණු සහිතව පෙන්වන්න`)}</label>
@@ -275,31 +418,31 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   <noscript><div class="crs-noscript"><p>${B('Search needs JavaScript, but the categories below list every course as plain pages.', 'සෙවීමට JavaScript අවශ්‍යය. එහෙත් පහත කාණ්ඩ සෑම පාඨමාලාවක්ම සරල පිටු ලෙස ලැයිස්තුගත කරයි.')}</p></div></noscript>
 </section>
 
-<section id="pathways" class="crs-section">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ls ./pathways</p>
-  <h2 class="crs-h2">${B('Ten pathways, three of them honest about a gap', 'Pathways දහයක්, ඉන් තුනක් හිඩැසක් ගැන අවංකය')}</h2>
+<section id="pathways" class="section section--alt crs-section">
+  ${term('ls ./pathways')}
+  <h2 class="section__title">${B('Ten pathways, three of them honest about a gap', 'Pathways දහයක්, ඉන් තුනක් හිඩැසක් ගැන අවංකය')}</h2>
   <ul class="crs-linklist">${pathwayLinks}</ul>
 </section>
 
-<section id="categories" class="crs-section">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ls ./categories</p>
-  <h2 class="crs-h2">${B('Categories', 'කාණ්ඩ')}</h2>
+<section id="categories" class="section crs-section">
+  ${term('ls ./categories')}
+  <h2 class="section__title">${B('Categories', 'කාණ්ඩ')}</h2>
   <p>${B('A course can carry more than one tag, so each category says both numbers: how many courses carry the tag, and how many belong primarily there. Adding the tagged counts together would count some courses twice.',
          'පාඨමාලාවකට ලේබල එකකට වඩා තිබිය හැකි බැවින් සෑම කාණ්ඩයක්ම සංඛ්‍යා දෙකම කියයි: ලේබලය ඇති පාඨමාලා ගණන සහ ප්‍රධාන වශයෙන් එහි ඇති ගණන. ලේබල ගණන් එකතු කළහොත් සමහර පාඨමාලා දෙවරක් ගණන් වේ.')}</p>
   <ul class="crs-linklist">${catLinks}</ul>
 </section>
 
-<section id="not-open" class="crs-section">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ls ./beta <span class="flag">--not-open</span></p>
-  <h2 class="crs-h2">${B('Not open yet', 'තවම විවෘත නැත')}</h2>
+<section id="not-open" class="section section--alt crs-section">
+  ${term('ls ./beta --not-open')}
+  <h2 class="section__title">${B('Not open yet', 'තවම විවෘත නැත')}</h2>
   <p>${B(`These ${beta.length} listings exist, and pretending otherwise would leave a silence where a student needs an explanation. They are not in the available count, not steps in any pathway, and not courses you can join today.`,
          `මෙම ලැයිස්තුගත කිරීම් ${beta.length} ඇත්තටම තිබේ. නැති බව පෙන්වුවහොත් ශිෂ්‍යයෙකුට පැහැදිලි කිරීමක් අවශ්‍ය තැන නිහඬතාවක් ඉතිරි වේ. ඒවා ලබා ගත හැකි ගණනේ නැත, කිසිම pathway එකක පියවර නොවේ, අද ඔබට සම්බන්ධ විය හැකි පාඨමාලා ද නොවේ.`)}</p>
   <ul class="crs-grid">${beta.map(c => courseCard(c, './')).join('\n')}</ul>
 </section>
 
-<section id="classes" class="crs-section">
-  <p class="crs-term" aria-hidden="true"><b>$</b> cat ./my-classes</p>
-  <h2 class="crs-h2">${B('Classes with me', 'මගේ පන්ති')}</h2>
+<section id="classes" class="section crs-section">
+  ${term('cat ./my-classes')}
+  <h2 class="section__title">${B('Classes with me', 'මගේ පන්ති')}</h2>
   <div class="crs-note crs-note--mint"><p>${bt(IO.publicMessage)}</p>
   <p style="margin-top:12px" class="crs-row"><a class="crs-btn crs-btn--solid" href="../#contact">${B('Ask what is actually running', 'ඇත්තටම පැවැත්වෙන්නේ මොනවාදැයි අසන්න')}</a>
   <a class="crs-btn" href="mailto:indrajithbandarasl@gmail.com?subject=${encodeURIComponent('[Student] Course question')}">${B('Email me instead', 'මට ඊමේල් කරන්න')}</a></p>
@@ -348,10 +491,10 @@ for (const c of courses) {
 
   const body = `
 ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, `<span lang="en">${esc(c.officialTitle)}</span>`]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> show course <span class="flag">--${esc(c.slug)}</span></p>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term(`show course --${esc(c.slug)}`)}
   ${chips(c)}
-  <h1 lang="en" style="margin-top:14px">${esc(c.officialTitle)}</h1>
+  <h1 class="section__title page-hero__title" lang="en" style="margin-top:14px">${esc(c.officialTitle)}</h1>
   <p class="crs-lede">${bt(c.description)}</p>
   ${c.availability.note ? `<div class="crs-note"><p>${bt(c.availability.note)}</p></div>` : ''}
   <p class="crs-row" style="margin-top:16px">
@@ -362,30 +505,30 @@ ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, 
 <dl class="crs-kv">${kv}</dl>
 <div class="crs-note crs-note--mint"><p>${bt(C.costLabels[c.costStatus].explanation)}</p>
 <p style="margin-top:8px"><b>${B('A badge is not a certification.', 'Badge එකක් යනු certification එකක් නොවේ.')}</b> ${B('Finishing this course, badge included, does not award any certification listed below and does not pass its exam.', 'Badge එක ද ඇතුළුව මෙම පාඨමාලාව අවසන් කිරීමෙන් පහත ඇති කිසිම certification එකක් නොලැබෙන අතර, එහි විභාගය සමත් වීමක් ද නොවේ.')}</p></div>
-${overlap ? `<section class="crs-section"><h2 class="crs-h2">${B('Before you study the same thing twice', 'එකම දෙය දෙවරක් හැදෑරීමට පෙර')}</h2>
+${overlap ? `<section class="crs-section" id="overlap"><h2 class="section__title">${B('Before you study the same thing twice', 'එකම දෙය දෙවරක් හැදෑරීමට පෙර')}</h2>
 <div class="crs-note"><p><b>${bt(overlap.name)}</b></p><p style="margin-top:8px">${bt(overlap.explanation)}</p>
 ${overlap.routes.map(rt => `<p style="margin-top:12px"><b>${bt(rt.label)}${rt.id === c.contentOverlap.routeId ? B(' — this course is here', ' — මෙම පාඨමාලාව ඇත්තේ මෙහිය') : ''}:</b> ${rt.courseIds.map(id => id === c.id ? title(c) : `<a href="${base}course/${byId.get(id).slug}/">${title(byId.get(id))}</a>`).join(' → ')}</p>`).join('')}
 </div></section>` : ''}
-${c.skills.length ? `<section class="crs-section"><h2 class="crs-h2">${B('What it covers', 'එය ආවරණය කරන්නේ')}</h2><ul class="crs-chips">${c.skills.map(s => `<li><span class="crs-chip" lang="en">${esc(s)}</span></li>`).join('')}</ul></section>` : ''}
-${rels ? `<section class="crs-section"><h2 class="crs-h2">${B('Before it, after it', 'ඊට පෙර, ඊට පසු')}</h2><p>${B('Only a line Cisco states is called official here. Everything else is sequencing advice, and the labels refuse to shorten themselves into a gate.', 'මෙහි නිල යැයි කියන්නේ Cisco සඳහන් කරන සම්බන්ධතාවකට පමණි. අනෙක් සියල්ල අනුපිළිවෙල උපදෙස් වන අතර, එම ලේබල තමන්ව අනිවාර්ය කොන්දේසියක් බවට කෙටි නොකරයි.')}</p>${rels}</section>` : ''}
-${c.certificationAlignments.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Certifications it prepares for', 'එය සූදානම් කරන certifications')}</h2>
+${c.skills.length ? `<section class="crs-section" id="covers"><h2 class="section__title">${B('What it covers', 'එය ආවරණය කරන්නේ')}</h2><ul class="crs-chips">${c.skills.map(s => `<li><span class="crs-chip" lang="en">${esc(s)}</span></li>`).join('')}</ul></section>` : ''}
+${rels ? `<section class="crs-section" id="connections"><h2 class="section__title">${B('Before it, after it', 'ඊට පෙර, ඊට පසු')}</h2><p>${B('Only a line Cisco states is called official here. Everything else is sequencing advice, and the labels refuse to shorten themselves into a gate.', 'මෙහි නිල යැයි කියන්නේ Cisco සඳහන් කරන සම්බන්ධතාවකට පමණි. අනෙක් සියල්ල අනුපිළිවෙල උපදෙස් වන අතර, එම ලේබල තමන්ව අනිවාර්ය කොන්දේසියක් බවට කෙටි නොකරයි.')}</p>${rels}</section>` : ''}
+${c.certificationAlignments.length ? `<section class="crs-section" id="certifications"><h2 class="section__title">${B('Certifications it prepares for', 'එය සූදානම් කරන certifications')}</h2>
 ${c.certificationAlignments.map(a => { const x = certById.get(a.certificationId); if (!x) return '';
   return `<div class="crs-panel"><ul class="crs-chips"><li><span class="crs-chip crs-chip--money">${B('EXAM FEE SEPARATE', 'විභාග ගාස්තුව වෙනමයි')}</span></li>${x.detailsUnverified ? `<li><span class="crs-chip">${B('Details not verified', 'විස්තර තහවුරු වී නැත')}</span></li>` : ''}</ul>
 <h3 lang="en">${esc(x.name)}${x.examCode ? ` <small>(${esc(x.examCode)})</small>` : ''}</h3><p>${bt(x.summary)}</p>
 ${a.scopeNote ? `<p style="margin-top:8px"><b>${B('Scope:', 'විෂය පථය:')}</b> ${bt(a.scopeNote)}</p>` : ''}
 <p style="margin-top:8px">${B(`Issued by ${esc(x.issuer)}. This guide records no exam fee, because none was verified.`, `නිකුත් කරන්නේ ${esc(x.issuer)} ය. විභාග ගාස්තුවක් තහවුරු නොවූ බැවින් මෙම මාර්ගෝපදේශය එවැන්නක් සටහන් නොකරයි.`)}</p></div>`; }).join('')}</section>` : ''}
-${c.careerIds.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Work it is relevant to', 'එය අදාළ වන වැඩ')}</h2>
+${c.careerIds.length ? `<section class="crs-section" id="work"><h2 class="section__title">${B('Work it is relevant to', 'එය අදාළ වන වැඩ')}</h2>
 <p>${B('Relevant is the honest word. A course builds knowledge; employers also look for hands-on practice, projects and experience beside it.', 'අදාළ යන්න අවංක වචනයයි. පාඨමාලාවකින් දැනුම ගොඩනැගේ. සේවායෝජකයින් ඒ සමඟ ප්‍රායෝගික පුහුණුව, projects සහ අත්දැකීම් ද බලාපොරොත්තු වේ.')}</p>
 <ul class="crs-linklist">${c.careerIds.map(id => { const x = careerById.get(id); return x ? `<li><a href="${base}?career=${id}#topology"><b>${bt(x.name)}</b><small>${bt(x.readinessNote)}</small></a></li>` : ''; }).join('')}</ul></section>` : ''}
-${inPathways.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Where it sits', 'එය ඇත්තේ කොතැනද')}</h2><ul class="crs-linklist">${inPathways.map(p => `<li><a href="${base}?pathway=${p.id}&amp;node=${c.id}#topology"><b>${bt(p.name)}</b><small>${B('See it on the map, with its connections lit', 'එහි සම්බන්ධතා සමඟ සිතියමේ බලන්න')}</small></a></li>`).join('')}</ul></section>` : ''}
-${open ? `<section class="crs-section"><h2 class="crs-h2">${B('Your roadmap', 'ඔබේ roadmap එක')}</h2>
+${inPathways.length ? `<section class="crs-section" id="pathways"><h2 class="section__title">${B('Where it sits', 'එය ඇත්තේ කොතැනද')}</h2><ul class="crs-linklist">${inPathways.map(p => `<li><a href="${base}?pathway=${p.id}&amp;node=${c.id}#topology"><b>${bt(p.name)}</b><small>${B('See it on the map, with its connections lit', 'එහි සම්බන්ධතා සමඟ සිතියමේ බලන්න')}</small></a></li>`).join('')}</ul></section>` : ''}
+${open ? `<section class="crs-section" id="your-roadmap"><h2 class="section__title">${B('Your roadmap', 'ඔබේ roadmap එක')}</h2>
 <p>${B('Self-reported, stored only in this browser, and not synced with Cisco. Marking a course complete here does not award a badge or a certification, and it needs no registration.', 'ඔබම සටහන් කරන එකකි. එය ගබඩා වන්නේ මෙම browser එකේ පමණක් වන අතර Cisco සමඟ සමමුහුර්ත නොවේ. මෙහි අවසන් කළ බවට සලකුණු කිරීමෙන් badge එකක් හෝ certification එකක් නොලැබේ. ලියාපදිංචියක් ද අවශ්‍ය නැත.')}</p>
 <p class="crs-statuspick" style="margin-top:14px">${[['bookmarked', 'Bookmarked', 'සලකුණු කර ඇත'], ['planned', 'Planned', 'සැලසුම් කර ඇත'], ['in-progress', 'In progress', 'කරමින් සිටී'], ['completed', 'Completed', 'අවසන් කර ඇත'], ['', 'Remove', 'ඉවත් කරන්න']].map(([s, en, si]) => `<button type="button" class="crs-btn" data-status-course="${c.id}" data-status="${s}" aria-pressed="false">${B(en, si)}</button>`).join('')}
 <a class="crs-btn" href="${base}roadmap/">${B('Open my roadmap', 'මගේ roadmap එක විවෘත කරන්න')}</a></p></section>` : ''}
-<section class="crs-section"><h2 class="crs-h2">${B('Asking me about this course', 'මෙම පාඨමාලාව ගැන මගෙන් ඇසීම')}</h2>
+<section class="crs-section" id="ask"><h2 class="section__title">${B('Asking me about this course', 'මෙම පාඨමාලාව ගැන මගෙන් ඇසීම')}</h2>
 <div class="crs-note crs-note--mint"><p>${bt(IO.publicMessage)}</p>
 <p class="crs-row" style="margin-top:12px"><a class="crs-btn" href="mailto:indrajithbandarasl@gmail.com?subject=${subject}">${B('Email me about this course', 'මෙම පාඨමාලාව ගැන මට ඊමේල් කරන්න')}</a><a class="crs-btn" href="${r}#contact">${B('Contact terminal', 'සම්බන්ධතා පිටුව')}</a></p></div></section>
-<section class="crs-section"><h2 class="crs-h2">${B('Sources', 'මූලාශ්‍ර')}</h2>
+<section class="crs-section" id="sources"><h2 class="section__title">${B('Sources', 'මූලාශ්‍ර')}</h2>
 <ul class="crs-reasons">${c.sourceIds.map(id => { const s = sourceById.get(id); return s ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" lang="en">${esc(s.title)} ↗</a> — ${esc(s.publisher)}, ${B('accessed', 'පරීක්ෂා කළේ')} ${s.accessed}</li>` : ''; }).join('')}</ul></section>`;
 
   const ld = [breadcrumbLd([['Home', ''], ['Courses', 'courses/'], [c.officialTitle, `courses/course/${c.slug}/`]])];
@@ -421,9 +564,9 @@ for (const cat of C.categories) {
   const related = pathways.filter(p => p.nodes.some(n => byId.get(n.refId)?.categories.includes(cat.id)));
   const body = `
 ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, bt(cat.name)]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ls ./categories/<span class="flag">${cat.id}</span></p>
-  <h1>${bt(cat.name)}</h1>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term(`ls ./categories/${cat.id}`)}
+  <h1 class="section__title page-hero__title">${bt(cat.name)}</h1>
   <p class="crs-lede">${tagged.length
     ? B(`${tagged.length} generally available courses carry this tag, and ${primary.length} of them belong primarily here. Both numbers are on the page because they answer different questions, and adding tagged counts across categories would count some courses twice.`,
         `පොදුවේ ලබා ගත හැකි පාඨමාලා ${tagged.length}කට මෙම ලේබලය ඇති අතර, ඉන් ${primary.length}ක් ප්‍රධාන වශයෙන් අයත් වන්නේ මෙහිය. සංඛ්‍යා දෙකම පිටුවේ ඇත්තේ ඒවා වෙනස් ප්‍රශ්න දෙකකට පිළිතුරු දෙන බැවිනි. කාණ්ඩ අතර ලේබල ගණන් එකතු කළහොත් සමහර පාඨමාලා දෙවරක් ගණන් වේ.`)
@@ -432,11 +575,11 @@ ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, 
 </section>
 ${gap ? `<div class="crs-note"><p>${bt(gap.intro)}</p>${gap.warnings.map(w => `<p style="margin-top:10px">${bt(w)}</p>`).join('')}
 <p style="margin-top:12px"><a class="crs-btn" href="${base}pathway/${gap.slug}/">${B('Read the full pathway page', 'සම්පූර්ණ pathway පිටුව කියවන්න')}</a></p></div>` : ''}
-${tagged.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Courses you can join', 'ඔබට සම්බන්ධ විය හැකි පාඨමාලා')}</h2><ul class="crs-grid">${tagged.map(c => courseCard(c, base)).join('\n')}</ul></section>`
-  : `<section class="crs-section"><h2 class="crs-h2">${B('Preparation you can do now', 'ඔබට දැන් කළ හැකි සූදානම')}</h2><p>${B('Borrowed from other pathways, and labelled as borrowed. None of this is a data centre or cloud qualification.', 'වෙනත් pathways වලින් ණයට ගත් ඒවාය. ඒ බව සලකුණු කර ඇත. මෙයින් කිසිවක් data centre හෝ cloud සුදුසුකමක් නොවේ.')}</p>
+${tagged.length ? `<section class="crs-section" id="courses"><h2 class="section__title">${B('Courses you can join', 'ඔබට සම්බන්ධ විය හැකි පාඨමාලා')}</h2><ul class="crs-grid">${tagged.map(c => courseCard(c, base)).join('\n')}</ul></section>`
+  : `<section class="crs-section" id="preparation"><h2 class="section__title">${B('Preparation you can do now', 'ඔබට දැන් කළ හැකි සූදානම')}</h2><p>${B('Borrowed from other pathways, and labelled as borrowed. None of this is a data centre or cloud qualification.', 'වෙනත් pathways වලින් ණයට ගත් ඒවාය. ඒ බව සලකුණු කර ඇත. මෙයින් කිසිවක් data centre හෝ cloud සුදුසුකමක් නොවේ.')}</p>
 <ul class="crs-grid">${(gap?.nodes.filter(n => n.kind === 'course').map(n => byId.get(n.refId)).filter(c => c?.availability.generallyAvailable) || []).map(c => courseCard(c, base)).join('\n')}</ul></section>`}
-${catBeta.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Not open yet', 'තවම විවෘත නැත')}</h2><ul class="crs-grid">${catBeta.map(c => courseCard(c, base)).join('\n')}</ul></section>` : ''}
-${related.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Pathways that use these courses', 'මෙම පාඨමාලා භාවිතා කරන pathways')}</h2><ul class="crs-linklist">${related.map(p => `<li><a href="${base}pathway/${p.slug}/"><b>${bt(p.name)}</b><small>${B(`${p.stages.length} stages`, `අදියර ${p.stages.length}`)}</small></a></li>`).join('')}</ul></section>` : ''}`;
+${catBeta.length ? `<section class="crs-section" id="not-open"><h2 class="section__title">${B('Not open yet', 'තවම විවෘත නැත')}</h2><ul class="crs-grid">${catBeta.map(c => courseCard(c, base)).join('\n')}</ul></section>` : ''}
+${related.length ? `<section class="crs-section" id="pathways"><h2 class="section__title">${B('Pathways that use these courses', 'මෙම පාඨමාලා භාවිතා කරන pathways')}</h2><ul class="crs-linklist">${related.map(p => `<li><a href="${base}pathway/${p.slug}/"><b>${bt(p.name)}</b><small>${B(`${p.stages.length} stages`, `අදියර ${p.stages.length}`)}</small></a></li>`).join('')}</ul></section>` : ''}`;
   add(`courses/category/${cat.id}/index.html`, page({
     path: `courses/category/${cat.id}/`, title: `${cat.name.en} courses`,
     desc: tagged.length ? `${tagged.length} generally available Cisco Networking Academy courses tagged ${cat.name.en.toLowerCase()}, ${primary.length} of them primarily here, with cost labels, prerequisites and unconfirmed facts marked. Verified ${ASOF}.`
@@ -482,31 +625,31 @@ ${c ? `<p class="crs-row"><a class="crs-btn" href="${base}course/${c.slug}/">${B
   }).join('');
   const body = `
 ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, bt(p.name)]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> traceroute <span class="flag">--${p.id}</span></p>
-  <h1>${bt(p.name)}</h1>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term(`traceroute --${p.id}`)}
+  <h1 class="section__title page-hero__title">${bt(p.name)}</h1>
   <p class="crs-lede">${bt(p.intro)}</p>
   <p class="crs-row" style="margin-top:16px"><a class="crs-btn crs-btn--solid" href="${base}?pathway=${p.id}#topology">${B('Open this pathway on the map', 'මෙම pathway එක සිතියමේ විවෘත කරන්න')}</a><a class="crs-btn" href="${base}find/?pathway=${p.id}">${B('Find my starting course', 'මගේ ආරම්භක පාඨමාලාව සොයන්න')}</a></p>
 </section>
 ${p.warnings.map(w => `<div class="crs-note"><p>${bt(w)}</p></div>`).join('')}
-${p.routeChoices.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Choices in this pathway', 'මෙම pathway එකේ තීරණ')}</h2>${p.routeChoices.map(ch => {
+${p.routeChoices.length ? `<section class="crs-section" id="choices"><h2 class="section__title">${B('Choices in this pathway', 'මෙම pathway එකේ තීරණ')}</h2>${p.routeChoices.map(ch => {
     const g = ch.overlapGroupId ? overlapById.get(ch.overlapGroupId) : null;
     return `<div class="crs-note crs-note--mint"><p><b>${g ? bt(g.name) : bt(ch.name)}</b></p><p style="margin-top:8px">${g ? bt(g.explanation) : bt(ch.explanation)}</p>
 ${g ? g.routes.map(rt => `<p style="margin-top:10px"><b>${bt(rt.label)}:</b> ${rt.courseIds.map(id => `<a href="${base}course/${byId.get(id).slug}/">${title(byId.get(id))}</a>`).join(' → ')}</p>`).join('') : ''}</div>`;
   }).join('')}</section>` : ''}
-<section class="crs-section"><h2 class="crs-h2">${B('Where money appears', 'මුදල් වැය වන්නේ කොතැනද')}</h2>
+<section class="crs-section" id="money"><h2 class="section__title">${B('Where money appears', 'මුදල් වැය වන්නේ කොතැනද')}</h2>
 ${money.length ? `<p>${B('Free courses stay free, and these are the steps where a fee, an academy or an unconfirmed price enters. Certification exams are separate throughout, including after free courses.',
     'නොමිලේ පාඨමාලා නොමිලේම තිබේ. ගාස්තුවක්, academy එකක් හෝ තහවුරු නොවූ මිලක් එන්නේ මෙම පියවර වලය. නොමිලේ පාඨමාලා වලින් පසුව වුවත් certification විභාග සැමවිටම වෙනමය.')}</p>
 <ul class="crs-reasons">${money.map(c => `<li><a href="${base}course/${c.slug}/">${title(c)}</a> — ${B(COST_CODE[c.costStatus], esc(C.costLabels[c.costStatus].label.si))}${c.verifiedPrice ? ` (${c.verifiedPrice.currency} ${c.verifiedPrice.amount})` : ''}</li>`).join('')}</ul>`
   : `<p>${B('No course here has a confirmed fee. A related certification exam, where one exists, is still a separate cost.', 'මෙහි කිසිම පාඨමාලාවකට තහවුරු කළ ගාස්තුවක් නැත. අදාළ certification විභාගයක් තිබේ නම් එය තවමත් වෙනම වියදමකි.')}</p>`}</section>
-<section class="crs-section"><h2 class="crs-h2">${B('The roadmap, in words', 'Roadmap එක, වචන වලින්')}</h2>
+<section class="crs-section" id="roadmap"><h2 class="section__title">${B('The roadmap, in words', 'Roadmap එක, වචන වලින්')}</h2>
 <p>${B('The same stages and the same connections as the map, for a phone, a screen reader, a printer, or anyone who would rather read than pan.', 'සිතියමේ ඇති එම අදියර සහ එම සම්බන්ධතා, දුරකථනයකට, screen reader එකකට, මුද්‍රණයකට, හෝ ඇදගෙන යනවාට වඩා කියවීමට කැමති ඕනෑම අයෙකුට.')}</p>
 ${stages}</section>
-${p.careerDestinations.length ? `<section class="crs-section"><h2 class="crs-h2">${B('Where it leads, honestly', 'එය යොමු කරන තැන, අවංකව')}</h2>
+${p.careerDestinations.length ? `<section class="crs-section" id="where-it-leads"><h2 class="section__title">${B('Where it leads, honestly', 'එය යොමු කරන තැන, අවංකව')}</h2>
 ${p.careerDestinations.map(d => { const x = careerById.get(d.careerId); if (!x) return '';
   const readiness = { 'entry-direction': B('A realistic entry direction', 'යථාර්ථවාදී ආරම්භක දිශාවකි'), 'experienced-role': B('An experienced role — courses alone will not get you hired into it', 'අත්දැකීම් අවශ්‍ය තනතුරකි — පාඨමාලා පමණකින් එය නොලැබේ'), 'supporting-skill': B('A supporting skill, not a job on its own', 'සහායක කුසලතාවකි, තනිවම රැකියාවක් නොවේ'), 'not-prepared-here': B('Not prepared by this catalogue', 'මෙම catalog එකෙන් සූදානම් නොවේ') }[d.readiness];
   return `<div class="crs-panel"><ul class="crs-chips"><li><span class="crs-chip">${readiness}</span></li></ul><h3>${bt(x.name)}</h3><p>${bt(x.description)}</p><p style="margin-top:8px">${bt(x.readinessNote)}</p>${d.note ? `<p style="margin-top:8px"><b>${bt(d.note)}</b></p>` : ''}</div>`; }).join('')}</section>`
-  : `<section class="crs-section"><h2 class="crs-h2">${B('Where it leads', 'එය යොමු කරන තැන')}</h2><p>${B('This pathway claims no career destination, on purpose. Inventing one would be the easiest thing on the page and the least true.', 'මෙම pathway එක හිතාමතාම වෘත්තීය ගමනාන්තයක් ප්‍රකාශ නොකරයි. එවැන්නක් හදාගැනීම පිටුවේ ඇති පහසුම දේ වුවත්, එය ඇත්තටම දුරස්ථම දේය.')}</p></section>`}`;
+  : `<section class="crs-section" id="where-it-leads"><h2 class="section__title">${B('Where it leads', 'එය යොමු කරන තැන')}</h2><p>${B('This pathway claims no career destination, on purpose. Inventing one would be the easiest thing on the page and the least true.', 'මෙම pathway එක හිතාමතාම වෘත්තීය ගමනාන්තයක් ප්‍රකාශ නොකරයි. එවැන්නක් හදාගැනීම පිටුවේ ඇති පහසුම දේ වුවත්, එය ඇත්තටම දුරස්ථම දේය.')}</p></section>`}`;
   add(`courses/pathway/${p.slug}/index.html`, page({
     path: `courses/pathway/${p.slug}/`, title: `${p.name.en} pathway`,
     desc: `${p.intro.en.slice(0, 220)} Verified ${ASOF}.`,
@@ -525,9 +668,9 @@ const noscriptCats = (base) => `<noscript><div class="crs-noscript"><p>${B('This
   const field = (id, en, si, wide = false) => `<label class="crs-field${wide ? ' crs-form__wide' : ''}"><span>${B(en, si)}</span><select id="${id}"></select></label>`;
   const body = `
 ${crumbs('../../', [['../../', 'home'], ['../', B('courses', 'පාඨමාලා')], [null, B('Course Finder', 'Course Finder')]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> ./find <span class="flag">--explain</span></p>
-  <h1>${B('Where should I <span class="h1-accent">start?</span>', 'මම ආරම්භ කළ යුත්තේ <span class="h1-accent">කොතැනින්ද?</span>')}</h1>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term('./find --explain')}
+  <h1 class="section__title page-hero__title">${B('Where should I <span class="text-accent">start?</span>', 'මම ආරම්භ කළ යුත්තේ <span class="text-accent">කොතැනින්ද?</span>')}</h1>
   <p class="crs-lede">${B('Eight questions, then a route with its reasons attached. The rules are ordinary code you could read — no AI service, nothing sent anywhere, and no promise of a job or a passed exam. If a fact is unconfirmed, the route says so instead of smoothing it over.',
     'ප්‍රශ්න අටක්, ඉන්පසු හේතු සහිත මාර්ගයක්. එම නීති ඔබට කියවිය හැකි සාමාන්‍ය කේතයකි. AI සේවාවක් නැත, කිසිවක් කොහෙවත් යවන්නේ නැත, රැකියාවක් හෝ සමත් වූ විභාගයක් පොරොන්දු ද නොවේ. කරුණක් තහවුරු වී නැති නම්, මාර්ගය එය සඟවනවාට වඩා ඒ බව කියයි.')}</p>
 </section>
@@ -556,9 +699,9 @@ ${field('q-mode', 'How you like to learn', 'ඔබ ඉගෙන ගැනීම�
 {
   const body = `
 ${crumbs('../../', [['../../', 'home'], ['../', B('courses', 'පාඨමාලා')], [null, B('Compare', 'සසඳන්න')]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> diff <span class="flag">--courses 3</span></p>
-  <h1>${B('Three courses, <span class="h1-accent">side by side.</span>', 'පාඨමාලා තුනක්, <span class="h1-accent">එක ළඟින්.</span>')}</h1>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term('diff --courses 3')}
+  <h1 class="section__title page-hero__title">${B('Three courses, <span class="text-accent">side by side.</span>', 'පාඨමාලා තුනක්, <span class="text-accent">එක ළඟින්.</span>')}</h1>
   <p class="crs-lede">${B('The unconfirmed cells stay unconfirmed here too. A comparison that quietly turns a missing duration into a short one is how a student picks the wrong course with complete confidence.',
     'තහවුරු නොවූ කොටු මෙහි ද තහවුරු නොවූ ලෙසම තිබේ. නැති කාලයක් නිහඬව කෙටි කාලයක් බවට පත් කරන සැසඳීමක් නිසා ශිෂ්‍යයෙකු සම්පූර්ණ විශ්වාසයෙන් වැරදි පාඨමාලාව තෝරාගනී.')}</p>
 </section>
@@ -575,9 +718,9 @@ ${noscriptCats('../')}
 {
   const body = `
 ${crumbs('../../', [['../../', 'home'], ['../', B('courses', 'පාඨමාලා')], [null, B('My roadmap', 'මගේ roadmap එක')]])}
-<section class="crs-hero crs-hero--small" style="padding-top:22px">
-  <p class="crs-term" aria-hidden="true"><b>$</b> cat <span class="flag">~/.roadmap</span></p>
-  <h1>${B('Your roadmap, <span class="h1-accent">on your device.</span>', 'ඔබේ roadmap එක, <span class="h1-accent">ඔබේ උපාංගයේ.</span>')}</h1>
+<section class="crs-hero crs-hero--small" id="top">
+  ${term('cat ~/.roadmap')}
+  <h1 class="section__title page-hero__title">${B('Your roadmap, <span class="text-accent">on your device.</span>', 'ඔබේ roadmap එක, <span class="text-accent">ඔබේ උපාංගයේ.</span>')}</h1>
   <p class="crs-lede">${B('Bookmarked, planned, in progress, completed — self-reported, stored only in this browser, and never synced with Cisco. No registration, because a list of courses you mean to take is nobody else\u2019s business.',
     'සලකුණු කර ඇත, සැලසුම් කර ඇත, කරමින් සිටී, අවසන් කර ඇත — ඔබම සටහන් කරන ඒවාය. ඒවා ගබඩා වන්නේ මෙම browser එකේ පමණක් වන අතර Cisco සමඟ කිසිවිටෙක සමමුහුර්ත නොවේ. ලියාපදිංචියක් නැත. ඔබ කිරීමට බලාපොරොත්තු වන පාඨමාලා ලැයිස්තුවක් වෙනත් කාගේවත් වැඩක් නොවේ.')}</p>
 </section>
