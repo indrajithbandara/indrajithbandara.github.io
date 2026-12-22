@@ -17,9 +17,18 @@ const targets = [
 ];
 
 async function fetchText(url) {
-  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(12000) });
-  const text = await res.text();
-  return { ok: res.ok, status: res.status, finalUrl: res.url, text };
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(30000) });
+      const text = await res.text();
+      return { ok: res.ok, status: res.status, finalUrl: res.url, text };
+    } catch (err) {
+      lastError = err;
+      await new Promise(r => setTimeout(r, 1000 * (attempt + 1)));
+    }
+  }
+  throw lastError;
 }
 
 async function checkHost(t) {
