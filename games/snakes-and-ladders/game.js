@@ -2567,8 +2567,8 @@
   function renderTokenPickers() {
     var names = playerNames();
     $("token-pickers").innerHTML = [0, 1].map(function (player) {
-      return '<div class="token-picker"><p class="field-label">' + t("tokenFor", { name: names[player] }) + "</p>" +
-        '<div class="token-row" role="group" aria-label="' + t("tokenFor", { name: names[player] }) + '">' +
+      return '<div class="token-picker"><p class="field-label">' + t("tokenFor", { name: escapeHtml(names[player]) }) + "</p>" +
+        '<div class="token-row" role="group" aria-label="' + t("tokenFor", { name: escapeHtml(names[player]) }) + '">' +
         ANIMAL_IDS.map(function (animal) {
           return '<button type="button" class="token-choice" data-player="' + player + '" data-animal="' + animal +
             '" aria-pressed="' + String(prefs.tokens[player] === animal) + '" title="' + ANIMALS[animal][prefs.lang] +
