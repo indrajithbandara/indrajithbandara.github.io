@@ -212,6 +212,18 @@
       <description>Preliminary Research Release v1.1-rc2, published 9 December 2026. A bounded, claim-graded registry of documented telecommunications discontinuation events, with evidence limitations disclosed in the publication. This is a preliminary research release and has not been peer reviewed.</description>
     </item>
     <item>
+      <title>Decentralized Public Sector Transparency Framework (DPSTF): A Privacy-Preserving and Cryptographically Verifiable Architecture for Public Accountability</title>
+      <link>https://indrajithbandara.is-a.dev/research/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/research-dpstf-v0-4-0</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:identifier>doi:10.5281/zenodo.24885404</dc:identifier>
+      <dc:type>preprint</dc:type>
+      <category>research</category>
+      <category>technology</category>
+      <description>Research release v0.4.0, published 6 December 2026. A privacy-preserving, cryptographically verifiable architecture for public sector transparency, using Sri Lanka as the primary institutional and legal context. This is a research prototype and has not been peer reviewed.</description>
+    </item>
+    <item>
       <title>Site update: Phase 2 Quality &amp; Accessibility Remediation</title>
       <link>https://indrajithbandara.is-a.dev/</link>
       <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-29-phase-2-quality-accessibility-remediation</guid>

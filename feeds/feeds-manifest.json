@@ -8,28 +8,28 @@
       "path": "/rss.xml",
       "format": "rss",
       "title": "Indrajith Bandara",
-      "entries": 26,
+      "entries": 27,
       "latest": "2026-12-19"
     },
     {
       "path": "/atom.xml",
       "format": "atom",
       "title": "Indrajith Bandara",
-      "entries": 26,
+      "entries": 27,
       "latest": "2026-12-19"
     },
     {
       "path": "/feed.json",
       "format": "json",
       "title": "Indrajith Bandara",
-      "entries": 26,
+      "entries": 27,
       "latest": "2026-12-19"
     },
     {
       "path": "/feeds/research.xml",
       "format": "rss",
       "title": "Indrajith Bandara — Research",
-      "entries": 1,
+      "entries": 2,
       "latest": "2026-12-09"
     },
     {
@@ -43,7 +43,7 @@
       "path": "/feeds/technology.xml",
       "format": "rss",
       "title": "Indrajith Bandara — Technology",
-      "entries": 6,
+      "entries": 7,
       "latest": "2026-12-19"
     },
     {
@@ -57,7 +57,7 @@
       "path": "/feeds/en.xml",
       "format": "rss",
       "title": "Indrajith Bandara — EN",
-      "entries": 26,
+      "entries": 27,
       "latest": "2026-12-19"
     }
   ],

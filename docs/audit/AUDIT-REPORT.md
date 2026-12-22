@@ -28,6 +28,6 @@ Baseline: main 147a5e0, 143 HTML pages, sitemap 135 URLs, all pages have title+d
 - Game share-link player names escaped in renderTokenPickers (HTML injection, CSP-mitigated).
 - Research JSON-LD sameAs now version DOI only; concept DOI 10.5281/zenodo.25003718 as isVersionOf; dataset/monograph/verification as isRelatedTo.
 - Header CSP style-src aligned with meta (inline styles site-wide; externalising is future work).
-- DPSTF verified: Zenodo 2026-12-06, DOI 10.5281/zenodo.24885404, v0.4.0, not peer reviewed — NOT added to site pending owner approval to list.
+- DPSTF verified: Zenodo 2026-12-06, DOI 10.5281/zenodo.24885404, v0.4.0, not peer reviewed — added to /research/ and feeds on owner approval 2026-12-22.
 - Anatomy of the Internet / Hashing Algorithms: NOT FOUND, correctly absent.
 - Courses: counts reconcile (91 GA + 4 beta), no cycles/orphans; beta course referenced by 2 careers and cert asymmetry noted for owner decision.

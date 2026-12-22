@@ -24,6 +24,20 @@
       "visibility": "public"
     },
     {
+      "id": "research-dpstf-v0-4-0",
+      "title": "Decentralized Public Sector Transparency Framework (DPSTF): A Privacy-Preserving and Cryptographically Verifiable Architecture for Public Accountability",
+      "summary": "Research release v0.4.0, published 6 December 2026. A privacy-preserving, cryptographically verifiable architecture for public sector transparency, using Sri Lanka as the primary institutional and legal context. This is a research prototype and has not been peer reviewed.",
+      "url": "https://indrajithbandara.is-a.dev/research/",
+      "datePublished": "2026-12-06",
+      "categories": ["research", "technology"],
+      "language": "en",
+      "type": "preprint",
+      "doi": "10.5281/zenodo.24885404",
+      "authors": ["Indrajith Bandara"],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
       "id": "project-learning-navigator",
       "title": "The Learning Navigator — courses, pathways and free routes",
       "summary": "An independent bilingual guide to Cisco Networking Academy's current catalogue: 91 generally available courses, 57 of them free, across 10 pathways, with a Course Finder that explains every step of the route it builds. Not an official Cisco website; unverified fees and durations stay unverified, and no classes, prices or dates are offered.",

@@ -304,6 +304,23 @@
       "external_url": "https://doi.org/10.5281/zenodo.25003720"
     },
     {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/research-dpstf-v0-4-0",
+      "url": "https://indrajithbandara.is-a.dev/research/",
+      "title": "Decentralized Public Sector Transparency Framework (DPSTF): A Privacy-Preserving and Cryptographically Verifiable Architecture for Public Accountability",
+      "summary": "Research release v0.4.0, published 6 December 2026. A privacy-preserving, cryptographically verifiable architecture for public sector transparency, using Sri Lanka as the primary institutional and legal context. This is a research prototype and has not been peer reviewed.",
+      "date_published": "2026-12-06T00:00:00Z",
+      "tags": [
+        "research",
+        "technology"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ],
+      "external_url": "https://doi.org/10.5281/zenodo.24885404"
+    },
+    {
       "id": "https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-29-phase-2-quality-accessibility-remediation",
       "url": "https://indrajithbandara.is-a.dev/",
       "title": "Site update: Phase 2 Quality & Accessibility Remediation",

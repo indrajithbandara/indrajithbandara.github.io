@@ -230,6 +230,19 @@
     <category term="technology"/>
   </entry>
   <entry>
+    <id>https://indrajithbandara.is-a.dev/feeds/entries/research-dpstf-v0-4-0</id>
+    <title>Decentralized Public Sector Transparency Framework (DPSTF): A Privacy-Preserving and Cryptographically Verifiable Architecture for Public Accountability</title>
+    <link href="https://indrajithbandara.is-a.dev/research/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <author><name>Indrajith Bandara</name></author>
+    <summary>Research release v0.4.0, published 6 December 2026. A privacy-preserving, cryptographically verifiable architecture for public sector transparency, using Sri Lanka as the primary institutional and legal context. This is a research prototype and has not been peer reviewed.</summary>
+      <dc:identifier>doi:10.5281/zenodo.24885404</dc:identifier>
+      <dc:type>preprint</dc:type>
+    <category term="research"/>
+    <category term="technology"/>
+  </entry>
+  <entry>
     <id>https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-11-29-phase-2-quality-accessibility-remediation</id>
     <title>Site update: Phase 2 Quality &amp; Accessibility Remediation</title>
     <link href="https://indrajithbandara.is-a.dev/"/>
