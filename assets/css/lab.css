@@ -509,3 +509,8 @@ html[data-motion="reduce"] .lab-page *::after{animation:none!important;transitio
 @media (max-width:560px){.lab-top{gap:8px}.lab-top__actions{gap:6px}}
 @media (max-width:420px){html[data-text-size="120"] .lab-top__games,html[data-text-size="110"] .lab-top__games{display:none}}
 @media (max-width:380px){.lab-top__games{display:none}}
+
+/* Mother-page shell offset and bilingual bar (mirrors /courses/ subnav) */
+.subpage-bar{padding-top:72px;border-bottom:1px solid var(--border);background:var(--bg);position:relative;z-index:2}
+.subpage-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.subpage-bar__label{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
