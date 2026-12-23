@@ -564,5 +564,8 @@ html[lang="si"] :is(h1, h2, h3) { letter-spacing: 0; }
 .subpage-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .subpage-bar__label{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
 
-.w-command{min-height:1.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;max-width:100%}
+.writing .eyebrow.w-command{display:block;min-height:1.6em;max-height:1.7em;line-height:1.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .term-heading .term-caret{display:none}
+.writing #folio-date{display:inline-block;min-height:1.3em}
+.writing .folio--bottom{min-height:2.4em}
+.writing .section-index{min-height:44px}
