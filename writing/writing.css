@@ -568,4 +568,7 @@ html[lang="si"] :is(h1, h2, h3) { letter-spacing: 0; }
 .term-heading .term-caret{display:none}
 .writing .folio--bottom{min-height:2.4em}
 .writing .section-index{min-height:64px}
+.writing .lead{min-height:900px}
+.writing .dispatches{min-height:640px}
+@media (max-width:980px){.writing .dispatches{min-height:460px}}
 @media (max-width:560px){.writing .folio--bottom{min-height:66px}}

@@ -6,3 +6,4 @@
 .pkt [data-pkt-view="chooser"],.pkt [data-pkt-view="sent"],.pkt-back,.pkt-details,.pkt .contact-copy__btn{display:none!important}
 .pkt .pkt-panel{display:block!important}
 .pkt [data-pkt-view]+[data-pkt-view]{margin-top:28px}
+.writing .lead,.writing .dispatches{min-height:0}

@@ -458,7 +458,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let i = 0;
     blocks.forEach(b => { for (let k = 0; k < b.n; k++, i++) {
       const top = b.s / b.n + i * gap;
-      traceNodes[i].style.top = top + 'px';
+      traceNodes[i].style.top = '0px';
+      traceNodes[i].style.transform = 'translate(-50%, calc(-50% + ' + top + 'px))';
       traceNodes[i].style.setProperty('--dot', dots[i] - top + 'px');
     }});
   }
@@ -905,7 +906,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const normalizedIndex=new WeakMap();
 function search(items,query,limit=50){const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const popular=['Go to','Command'];if(!terms.length)return [...items].sort((a,b)=>(popular.indexOf(a.kind)<0?9:popular.indexOf(a.kind))-(popular.indexOf(b.kind)<0?9:popular.indexOf(b.kind))).slice(0,limit);const fuzzy=(term,text)=>{if(text.includes(term))return 3;let i=0;for(const ch of text){if(ch===term[i])i++;if(i===term.length)return 1;}return 0;};return items.map(item=>{let cached=normalizedIndex.get(item);if(!cached){cached={title:normalize(item.title),hay:normalize([item.title,item.description,item.kind,item.keywords].join(' '))};normalizedIndex.set(item,cached);}const {title,hay}=cached;let score=0;for(const t of terms){const inTitle=fuzzy(t,title),inHay=fuzzy(t,hay);if(!inHay)return{item,score:0};score+=inTitle*4+inHay;if(title.startsWith(t))score+=3;}if(item.kind==='Go to'||item.kind==='Command')score+=1;return{item,score};}).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).slice(0,limit).map(x=>x.item);}
   async function index(){const d=await credentials().catch(()=>null);return [...sections,...(d?.records||[]).map(r=>({kind:'Credential',title:r.title,description:r.issuer+' · '+r.issueDate,keywords:[r.description,r.authorizingOrganization,...r.domains,...r.skills].join(' '),url:idLink(r.id)})),...projectInfo.map(r=>({kind:'Project',title:r.name,description:r.description,url:ROOT+'platform.html#project/'+encodeURIComponent(r.slug)})),...milestones.map(r=>({kind:'Milestone',title:r.title,description:r.description,url:r.url}))];}
-  async function remoteIndex(){const [r,a]=await Promise.all([repos(),articles()]);return [...(r.data||[]).map(x=>({kind:'Public repository',title:x.name,description:x.description,keywords:x.language,url:ROOT+'platform.html#project/'+encodeURIComponent(x.name)})),...(a.data||[]).map(x=>({kind:'Article',title:x.title,description:x.description,keywords:x.tags.join(' '),url:x.url}))];}
+  function allowsConnect(host){const m=document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content||'';const d=m.match(/connect-src\s+([^;]+)/i)?.[1]||'';return d.includes('https://'+host);}
+  async function remoteIndex(){const [r,a]=await Promise.all([allowsConnect('api.github.com')?repos():{data:[]},allowsConnect('dev.to')?articles():{data:[]}]);return [...(r.data||[]).map(x=>({kind:'Public repository',title:x.name,description:x.description,keywords:x.language,url:ROOT+'platform.html#project/'+encodeURIComponent(x.name)})),...(a.data||[]).map(x=>({kind:'Article',title:x.title,description:x.description,keywords:x.tags.join(' '),url:x.url}))];}
   window.PortfolioData={owner,site,root:ROOT,sections,milestones,projectInfo,safeExternal,idLink,credentials,repos,articles,search,index,remoteIndex};
 })();
 

@@ -381,7 +381,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let i = 0;
     blocks.forEach(b => { for (let k = 0; k < b.n; k++, i++) {
       const top = b.s / b.n + i * gap;
-      traceNodes[i].style.top = top + 'px';
+      traceNodes[i].style.top = '0px';
+      traceNodes[i].style.transform = 'translate(-50%, calc(-50% + ' + top + 'px))';
       traceNodes[i].style.setProperty('--dot', dots[i] - top + 'px');
     }});
   }
