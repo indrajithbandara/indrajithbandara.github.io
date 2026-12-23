@@ -558,3 +558,8 @@ html[lang="si"] :is(h1, h2, h3) { letter-spacing: 0; }
 }
 
 .headline mark { background: var(--accent); color: var(--on-accent); padding: 0 3px; border-radius: 4px; }
+
+/* Mother-page shell offset and bilingual bar (mirrors /courses/ subnav) */
+.subpage-bar{padding-top:72px;border-bottom:1px solid var(--border);background:var(--bg);position:relative;z-index:2}
+.subpage-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.subpage-bar__label{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}

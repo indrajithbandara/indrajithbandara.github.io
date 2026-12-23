@@ -579,3 +579,8 @@ html[data-motion="reduce"] .board-card:hover .preview-inner svg { transform: non
 .more-ways h3 { font-family: var(--font-display); font-weight: 700; color: var(--text); margin: 0; font-size: calc(20px * var(--font-scale, 1)); letter-spacing: -.01em; }
 .more-ways p { margin-top: 9px; color: var(--text-dim); font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.72; max-width: 52rem; }
 @media (max-width: 600px) { .boards-grid--compact .board-score { font-size: calc(10.5px * var(--font-scale, 1)); padding: 4px 8px; } }
+
+/* Mother-page shell offset and bilingual bar (mirrors /courses/ subnav) */
+.subpage-bar{padding-top:72px;border-bottom:1px solid var(--border);background:var(--bg);position:relative;z-index:2}
+.subpage-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.subpage-bar__label{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
