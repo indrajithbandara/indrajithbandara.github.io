@@ -103,19 +103,7 @@ input, textarea { font-family: inherit; }
   padding: 0 24px;
 }
 
-/* faint grid texture across whole page */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(128,140,132,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(128,140,132,0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
-}
+/* faint grid texture is controlled by the architectural layer below */
 
 /* ---------- typography helpers ---------- */
 .text-accent { color: var(--accent); }
@@ -783,8 +771,8 @@ body::before {
     animation: qp-heading-focus var(--qp-heading) var(--qp-ease) both;
   }
   @keyframes qp-heading-focus {
-    from { clip-path: inset(0 0 100% 0); opacity: 0.45; transform: translate3d(0, 8px, 0); filter: blur(2px); }
-    to { clip-path: inset(0 0 0% 0); opacity: 1; transform: none; filter: blur(0); }
+    from { clip-path: inset(0 0 100% 0); opacity: 0.45; transform: translate3d(0, 8px, 0); }
+    to { clip-path: inset(0 0 0% 0); opacity: 1; transform: none; }
   }
 }
 

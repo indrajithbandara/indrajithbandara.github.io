@@ -49,7 +49,7 @@ html[lang="si"] :is(h1, h2, h3) { letter-spacing: 0; }
 
 /* ------------------------------- chrome ------------------------------- */
 
-.w-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 10px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.w-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 10px 20px; background: var(--bg); border-bottom: 1px solid var(--border); }
 .w-brand { font-family: var(--font-mono); font-weight: 700; color: var(--accent); font-size: calc(15px * var(--font-scale, 1)); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .w-brand span { color: var(--text-dim); font-weight: 400; }
 .w-top__actions { display: flex; align-items: center; gap: 10px; }
