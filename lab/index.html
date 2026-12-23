@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Networking Lab — Indrajith Bandara</title>
 <meta name="description" content="A subnet calculator, VLSM planner, packet journey, port lookup and subnetting practice, built by a Cisco instructor in Sri Lanka. Free, offline, no tracking, explanations in English and Sinhala.">
@@ -23,29 +23,59 @@
 <meta property="og:title" content="Networking Lab — Indrajith Bandara">
 <meta property="og:description" content="Five small tools I teach subnetting with. Type a command or pick one — one tool at a time, with room to poke at it.">
 <script src="../assets/js/preferences.js"></script>
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/text-size.css">
+<link rel="stylesheet" href="../assets/css/home.css">
 <link rel="stylesheet" href="../assets/css/lab.css">
-<script src="../assets/js/text-size.js" defer></script>
 <script src="../assets/js/lab.js" defer></script>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://indrajithbandara.is-a.dev/lab/#page","url":"https://indrajithbandara.is-a.dev/lab/","name":"Networking Lab — Indrajith Bandara","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"},"author":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indrajithbandara.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Networking Lab","item":"https://indrajithbandara.is-a.dev/lab/"}]}]}</script>
 </head>
 <body class="lab-page">
-<a class="lab-skip" href="#labMain">Skip to the tools</a>
-<header class="lab-top">
-  <a class="lab-brand" href="/">&lt;IB/&gt; <span>indrajithbandara</span></a>
-  <div class="lab-top__actions">
-    <div class="lab-lang" role="group" aria-label="Explanation language">
-      <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+<a class="skip-link" href="#labMain">Skip to the tools</a>
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="../about/" class="nav__link">about</a>
+        <a href="../#teaching" class="nav__link">teaching</a>
+        <a href="../courses/" class="nav__link">courses</a>
+        <a href="../credentials/" class="nav__link">credentials</a>
+        <a href="../research/" class="nav__link">research</a>
+        <a href="../work/" class="nav__link">work</a>
+        <a href="../lab/" class="nav__link" aria-current="page">lab</a>
+        <a href="../writing/" class="nav__link">writing</a>
+        <a href="../games/" class="nav__link">games</a>
+        <a href="../#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-    <a class="lab-home lab-top__games" href="/games/">games</a>
-    <a class="lab-home" href="/">← home</a>
-    <button type="button" class="lab-theme" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
+  </header>
+<div class="subpage-bar"><div class="container subpage-bar__inner">
+  <span class="subpage-bar__label">$ cd ~/lab</span>
+  <div class="lab-lang" role="group" aria-label="Explanation language">
+    <button type="button" data-lab-lang="en" aria-pressed="true">EN</button><button type="button" data-lab-lang="si" aria-pressed="false" lang="si">සිංහල</button>
   </div>
-</header>
+</div></div>
 
 <main id="labMain" class="lab-main">
   <section class="lab-hero">
-    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/lab</span> <span class="term-flag">--five-tools</span> <span class="term-caret">▋</span></p>
+    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/lab</span> <span class="term-flag">--five-tools</span></p>
     <h1>The Networking <span class="h1-accent">Lab.</span></h1>
     <p class="lab-lede">
       <span class="en">Most portfolios ask you to read about the work. This page hands it to you instead. Five small tools I use when I teach subnetting, built so you can poke at them until the idea clicks — no sign-up, no tracking, and they keep working offline on a bus with no signal.</span>
@@ -131,14 +161,58 @@
     <span class="en">Every answer here comes from one tested file — <code>lab-core.js</code>, with tests for /0, /31, /32 and VLSM plans that don't fit. The practice questions use that same code, so a question can never disagree with the calculator.</span>
     <span class="si" lang="si">මෙතන තියෙන හැම උත්තරයක්ම එන්නේ එකම tested file එකකින් — <code>lab-core.js</code>. /0, /31, /32 වගේ අමාරු තැන් වලටයි, ඉඩ මදි VLSM plan වලටයි ඒකට tests තියෙනවා. Practice ප්‍රශ්නත් පාවිච්චි කරන්නේ ඒ code එකම නිසා, ප්‍රශ්නයකුයි calculator එකයි කවදාවත් එකිනෙකට පටහැනි වෙන්නේ නැහැ.</span>
   </p>
-  <footer class="lab-foot">
-    <p>
-      <span class="en">Built by <a href="/">Indrajith Bandara</a> in Diyathalawa, Sri Lanka. Everything runs in your browser: nothing you type here is sent anywhere, stored on a server, or tracked. If a tool gives you an answer you think is wrong, I'd genuinely like to know — <a href="/#contact">tell me</a>.</span>
-      <span class="si" lang="si">ශ්‍රී ලංකාවේ දියතලාවේ ඉන්න <a href="/">ඉන්ද්‍රජිත් බණ්ඩාර</a> හැදුවේ. ඔක්කොම දුවන්නේ ඔයාගේ browser එක ඇතුළේ: මෙතන ගහන කිසිම දෙයක් කොහෙවත් යවන්නේ නැහැ, server එකක ගබඩා වෙන්නේ නැහැ, track වෙන්නේ නැහැ. Tool එකක් වැරදි උත්තරයක් දෙනවා කියලා හිතෙනවා නම්, ඒක ඇත්තටම දැනගන්න මම කැමතියි — <a href="/#contact">මට කියන්න</a>.</span>
-    </p>
-    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelLab">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelLab"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="lab-sr" data-text-size-status role="status"></span></div>
-    <p class="lab-foot__meta"><span>packet delivered ✓</span><a href="/">Back to home</a></p>
-  <nav class="site-map" aria-label="Site map">
+</main>
+  <footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="../business-card.vcf" download>
+          <img src="../assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://www.researchgate.net/profile/Indrajith-Bandara-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="../rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="../atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="../feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="../#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="site-map" aria-label="Site map">
 <p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
 <div class="site-map__groups">
 <details class="site-map__group"><summary>The story</summary><ul>
@@ -146,12 +220,12 @@
 <li><a href="../about/">About — the longer story</a></li>
 <li><a href="../about/#now">What I'm doing now</a></li>
 <li><a href="../about/#skills">Technical skills</a></li>
-<li><a href="../about/#achievements">Achievements & honours</a></li>
+<li><a href="../about/#achievements">Achievements &amp; honours</a></li>
 <li><a href="../about/#cv">CV</a></li>
 <li><a href="../#contact">Contact</a></li>
 </ul></details>
-<details class="site-map__group"><summary>Work & record</summary><ul>
-<li><a href="../work/">Work & projects</a></li>
+<details class="site-map__group"><summary>Work &amp; record</summary><ul>
+<li><a href="../work/">Work &amp; projects</a></li>
 <li><a href="../work/#github-stats">GitHub statistics</a></li>
 <li><a href="../work/#services">Work with me</a></li>
 <li><a href="../#badges">Credentials — the story</a></li>
@@ -176,13 +250,35 @@
 <li><a href="../writing/">Writing — The Indrajith Post</a></li>
 <li><a href="../games/">Games</a></li>
 <li><a href="../games/snakes-and-ladders/">Snakes and Ladders</a></li>
-<li><a href="../feeds/">Feeds & subscriptions</a></li>
+<li><a href="../feeds/">Feeds &amp; subscriptions</a></li>
 <li><a href="../accessibility/">Accessibility</a></li>
-<li><a href="../about/#privacy">Privacy & security</a></li>
+<li><a href="../about/#privacy">Privacy &amp; security</a></li>
 </ul></details>
 </div></nav>
-  </footer>
-</main>
-<script src="../assets/js/site-map.js" defer></script>
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-23">23 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#labMain" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#labMain" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="../platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/platform-data.js" defer></script>
+  <script src="../assets/js/platform-shell.js" defer></script>
+  <script src="../assets/js/features.js" defer></script>
+  <script src="../assets/js/extras.js" defer></script>
+  <script src="../assets/js/text-size.js" defer></script>
+  <script src="../assets/js/site-map.js" defer></script>
 </body>
 </html>

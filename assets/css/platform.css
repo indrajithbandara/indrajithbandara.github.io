@@ -23,3 +23,5 @@ html:not([data-theme=light]) .premium-skill :is(summary,.skill-heading,.skill-he
 dialog#platform-palette[open]{animation:qp-reveal var(--qp-comp,240ms) var(--qp-ease,cubic-bezier(0.22,1,0.36,1)) both}
 html[data-motion=reduce] dialog#platform-palette[open],
 html[data-motion=reduce] .rec-archive--reflow .rec-card { animation: none !important; transform: none !important; opacity: 1 !important; }
+
+body.platform-page main{padding-top:88px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snakes and Ladders — Human vs Site Agent</title>
 <meta name="description" content="A warm, hand-drawn Snakes and Ladders game across Sri Lankan boards — eighteen boards, a board of the day, boards you build and share by link, replays and tournaments. The snake really does swallow you.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
@@ -18,18 +18,53 @@
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../../assets/js/preferences.js"></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/home.css">
 <link rel="stylesheet" href="game.css">
+<noscript><link rel="stylesheet" href="../../assets/css/noscript.css"></noscript>
 </head>
 <body>
 
 <!-- ======== chrome: header (replace with the site's own if integrating) ======== -->
-<div class="chrome-bar">
-    <a class="chrome-brand" href="../../">&lt;IB/&gt; <span>indrajithbandara</span></a>
-    <div class="chrome-actions"><a class="chrome-btn" href="../" data-i18n="chromeGames">← games</a><a class="chrome-btn chrome-home" href="../../" data-i18n="chromeHome">home</a>
-      <button type="button" id="lang-toggle" class="chrome-btn" aria-label="Switch language / භාෂාව මාරු කරන්න">සිංහල</button>
-      <button type="button" id="theme-toggle" class="chrome-btn" data-i18n-aria="themeAria" aria-label="Switch light or dark theme">◐</button>
+<a class="skip-link" href="#app">Skip to the game</a>
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="../../about/" class="nav__link">about</a>
+        <a href="../../#teaching" class="nav__link">teaching</a>
+        <a href="../../courses/" class="nav__link">courses</a>
+        <a href="../../credentials/" class="nav__link">credentials</a>
+        <a href="../../research/" class="nav__link">research</a>
+        <a href="../../work/" class="nav__link">work</a>
+        <a href="../../lab/" class="nav__link">lab</a>
+        <a href="../../writing/" class="nav__link">writing</a>
+        <a href="../../games/" class="nav__link" aria-current="page">games</a>
+        <a href="../../#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-</div>
+  </header>
+<div class="subpage-bar"><div class="container subpage-bar__inner">
+  <a class="subpage-bar__label" href="../" data-i18n="chromeGames">← games</a>
+  <button type="button" id="lang-toggle" class="chrome-btn" aria-label="Switch language / භාෂාව මාරු කරන්න">සිංහල</button>
+</div></div>
 <header class="chrome-header">
   <div class="chrome-inner chrome-title">
     <p class="chrome-prompt" aria-hidden="true"><span class="prompt-user">$</span> ./snakes-and-ladders <span class="prompt-path">--human-vs-site-agent</span></p>
@@ -213,11 +248,57 @@
 </main>
 
 <!-- ======== chrome: footer (replace with the site's own if integrating) ======== -->
-<footer class="chrome-footer">
-  <div class="chrome-inner">
-    <p><span aria-hidden="true">$</span> <span data-i18n="footerNote">Built by H. M. Indrajith Bandara. No tracking, no network requests — your scoreboard never leaves this browser.</span></p>
-  </div>
-<nav class="site-map" aria-label="Site map">
+  <footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="../../business-card.vcf" download>
+          <img src="../../assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://www.researchgate.net/profile/Indrajith-Bandara-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="../../rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="../../atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="../../feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="../../#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="site-map" aria-label="Site map">
 <p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
 <div class="site-map__groups">
 <details class="site-map__group"><summary>The story</summary><ul>
@@ -225,12 +306,12 @@
 <li><a href="../../about/">About — the longer story</a></li>
 <li><a href="../../about/#now">What I'm doing now</a></li>
 <li><a href="../../about/#skills">Technical skills</a></li>
-<li><a href="../../about/#achievements">Achievements & honours</a></li>
+<li><a href="../../about/#achievements">Achievements &amp; honours</a></li>
 <li><a href="../../about/#cv">CV</a></li>
 <li><a href="../../#contact">Contact</a></li>
 </ul></details>
-<details class="site-map__group"><summary>Work & record</summary><ul>
-<li><a href="../../work/">Work & projects</a></li>
+<details class="site-map__group"><summary>Work &amp; record</summary><ul>
+<li><a href="../../work/">Work &amp; projects</a></li>
 <li><a href="../../work/#github-stats">GitHub statistics</a></li>
 <li><a href="../../work/#services">Work with me</a></li>
 <li><a href="../../#badges">Credentials — the story</a></li>
@@ -255,12 +336,28 @@
 <li><a href="../../writing/">Writing — The Indrajith Post</a></li>
 <li><a href="../../games/">Games</a></li>
 <li><a href="../../games/snakes-and-ladders/">Snakes and Ladders</a></li>
-<li><a href="../../feeds/">Feeds & subscriptions</a></li>
+<li><a href="../../feeds/">Feeds &amp; subscriptions</a></li>
 <li><a href="../../accessibility/">Accessibility</a></li>
-<li><a href="../../about/#privacy">Privacy & security</a></li>
+<li><a href="../../about/#privacy">Privacy &amp; security</a></li>
 </ul></details>
 </div></nav>
-  </footer>
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-23">23 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#app" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#app" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="../../platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 <!-- ======== /chrome: footer ======== -->
 
 <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
@@ -270,6 +367,13 @@
 <script src="personality.js"></script>
 <script src="game.js"></script>
 <script src="modes.js"></script>
-<script src="../../assets/js/site-map.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/motion.js" defer></script>
+  <script src="../../assets/js/platform-data.js" defer></script>
+  <script src="../../assets/js/platform-shell.js" defer></script>
+  <script src="../../assets/js/features.js" defer></script>
+  <script src="../../assets/js/extras.js" defer></script>
+  <script src="../../assets/js/text-size.js" defer></script>
+  <script src="../../assets/js/site-map.js" defer></script>
 </body>
 </html>

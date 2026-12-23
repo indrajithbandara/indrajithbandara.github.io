@@ -765,27 +765,35 @@
     applyLanguage();
    });
   });
-  $("theme-toggle").addEventListener("click", function () {
+  var gamesThemeBtn = $("theme-toggle");
+  if (gamesThemeBtn) gamesThemeBtn.addEventListener("click", function () {
     var P = window.PortfolioPreferences;
     if (P) P.setTheme(P.effectiveTheme === "dark" ? "light" : "dark");
   });
 
-  /* Previews after the words, in idle slices if the browser offers
-     them, so eighteen painted boards never hold up the first paint. */
+  /* Paint board previews only as they approach the viewport so eighteen
+     detailed SVGs (~12k DOM nodes) never stall low-end phones at load. */
   applyLanguage();
   heroSync();
   setInterval(updateTimeOfDay, 5 * 60 * 1000);
-  var queue = cards.slice();
-  (function paintNext() {
-    var card = queue.shift();
-    if (!card) return;
+  function paintCard(card) {
     var inner = card.querySelector(".preview-inner");
-    if (!inner.querySelector("svg")) inner.appendChild(A.boardPreview(C.findBoard(card.dataset.board) || C.boardById(card.dataset.board)));
-    if (queue.length) {
-      if (window.requestIdleCallback) requestIdleCallback(paintNext, { timeout: 400 });
-      else setTimeout(paintNext, 16);
+    if (inner && !inner.querySelector("svg")) {
+      inner.appendChild(A.boardPreview(C.findBoard(card.dataset.board) || C.boardById(card.dataset.board)));
     }
-  })();
+  }
+  if ("IntersectionObserver" in window) {
+    var previewIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        previewIO.unobserve(en.target);
+        paintCard(en.target);
+      });
+    }, { rootMargin: "350px 0px" });
+    cards.forEach(function (card) { previewIO.observe(card); });
+  } else {
+    cards.forEach(paintCard);
+  }
 
   /* The homepage's quiet reveal, same curve and distance: cards rise
      6px and settle, once. The hidden state is added from here, never

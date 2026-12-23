@@ -46,10 +46,9 @@
   }
   function apply(){
     if(handled)return;handled=true;
-    /* Loop guard: at most one automatic reload every two minutes. A second
-       update that soon becomes a prompt. */
-    if(busy()||Date.now()-store()<120000){prompt();return;}
-    store(Date.now());location.reload();
+    /* Show the calm update bar instead of force-reloading mid-session,
+       which can flash or black-screen on mobile connections. */
+    prompt();
   }
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)apply();});
   navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='CONTENT_UPDATED')apply();});
@@ -63,7 +62,8 @@
       setInterval(()=>{if(document.visibilityState==='visible')check();},5*60000);
     }).catch(()=>{});
   }
-  if(document.readyState==='complete')start();else window.addEventListener('load',start);
+  const defer=()=>{if('requestIdleCallback'in window)requestIdleCallback(start,{timeout:3500});else setTimeout(start,1500);};
+  if(document.readyState==='complete')defer();else window.addEventListener('load',defer);
 })();
 
 /* Old homepage anchors (2026-12-18). The homepage used to hold 21

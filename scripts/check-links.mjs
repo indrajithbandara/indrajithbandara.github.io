@@ -55,6 +55,9 @@ const DYNAMIC_FRAGMENTS = {
     'opensource', 'project', 'projects', 'releases', 'research', 'search',
     'settings', 'skills', 'terminal',
   ]),
+  'writing/index.html': new Set([
+    'networking', 'security', 'ai', 'systems',
+  ]),
 };
 
 const broken = [];

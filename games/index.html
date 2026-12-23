@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games — Indrajith Bandara</title>
 <meta name="description" content="A small corner of the site that exists just for playing. First up: Snakes and Ladders against the Site Agent, on eighteen Sri Lankan boards — the classic ten, six different ways to play and two seasonal boards, with the scoreboard, the Agent's mood, and a snake that really swallows you.">
@@ -18,10 +18,8 @@
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/js/preferences.js"></script>
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/text-size.css">
+<link rel="stylesheet" href="../assets/css/home.css">
 <link rel="stylesheet" href="./games.css">
-<script src="../assets/js/text-size.js" defer></script>
 <noscript><style>
   /* Without JavaScript there's no painted snake, mood or die to show —
      the words and every board link below are real HTML, so the page
@@ -29,25 +27,57 @@
   .hero-stage, .rivalry, #resume-card, .board-score, .board-play { display: none !important; }
   .preview-inner { aspect-ratio: 16 / 6; }
 </style></noscript>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://indrajithbandara.is-a.dev/games/#page","url":"https://indrajithbandara.is-a.dev/games/","name":"Games — Indrajith Bandara","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"},"author":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indrajithbandara.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://indrajithbandara.is-a.dev/games/"}]}]}</script>
 </head>
 <body class="games-page">
-<a class="games-skip" href="#gamesMain" data-i18n="skip">Skip to the games</a>
-<header class="games-top">
-  <a class="games-brand" href="../">&lt;IB/&gt; <span>indrajithbandara</span></a>
-  <nav class="games-top__actions" data-i18n-aria="gamesNavAria" aria-label="Games">
-    <div class="games-lang" role="group" aria-label="Language / භාෂාව">
-      <button type="button" data-games-lang="en" aria-pressed="true">EN</button><button type="button" data-games-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+<a class="skip-link" href="#gamesMain" data-i18n="skip">Skip to the games</a>
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="../about/" class="nav__link">about</a>
+        <a href="../#teaching" class="nav__link">teaching</a>
+        <a href="../courses/" class="nav__link">courses</a>
+        <a href="../credentials/" class="nav__link">credentials</a>
+        <a href="../research/" class="nav__link">research</a>
+        <a href="../work/" class="nav__link">work</a>
+        <a href="../lab/" class="nav__link">lab</a>
+        <a href="../writing/" class="nav__link">writing</a>
+        <a href="../games/" class="nav__link" aria-current="page">games</a>
+        <a href="../#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-    <a class="games-top__link" href="../lab/" data-i18n="navLab">lab</a>
-    <a class="games-top__link" href="../" data-i18n="navHome">← home</a>
-    <button type="button" class="games-theme" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Switch light or dark theme">◐</button>
-  </nav>
-</header>
+  </header>
+<div class="subpage-bar"><div class="container subpage-bar__inner">
+  <span class="subpage-bar__label">$ cd ~/games</span>
+  <div class="games-lang" role="group" aria-label="Language / භාෂාව">
+    <button type="button" data-games-lang="en" aria-pressed="true">EN</button><button type="button" data-games-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+  </div>
+</div></div>
 
 <main class="games" id="gamesMain">
   <section class="games-hero">
     <div class="hero-text">
-    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/games</span> <span class="term-flag">--just-for-playing</span> <span class="term-caret">▋</span></p>
+    <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/games</span> <span class="term-flag">--just-for-playing</span></p>
     <h1><span data-i18n="h1a">Games,</span> <span class="h1-snake" data-i18n="h1b">just for playing.</span></h1>
     <p class="hero-lede" data-i18n="lede">The Lab teaches; this corner doesn't. Just Snakes and Ladders against the Site Agent — offline, no sign-up, no tracking.</p>
     </div>
@@ -80,7 +110,7 @@
 
   <section class="games-section" aria-labelledby="rivalry-h">
     <div class="section-head">
-      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">./site-agent</span> <span class="term-flag">--mood</span> <span class="term-caret">▋</span></p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">./site-agent</span> <span class="term-flag">--mood</span></p>
       <h2 class="section__title" id="rivalry-h" data-i18n="rivalryTitle">The rivalry</h2>
       <p class="section__lede" data-i18n="rivalryIntro">The Site Agent keeps score in your browser and nowhere else, and its mood on this page comes straight from that scoreboard. It asked me to say the dice are fair. They are — the die below is the engine's own, crypto-random with the biased bytes thrown away.</p>
     </div>
@@ -141,7 +171,7 @@
 
   <section class="games-section" id="boards" aria-labelledby="boards-h">
     <div class="section-head">
-      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">games</span> <span class="term-flag">--list</span> <span class="term-path">boards</span> <span class="term-caret">▋</span></p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">games</span> <span class="term-flag">--list</span> <span class="term-path">boards</span></p>
       <h2 class="section__title" id="boards-h" data-i18n="boardsTitle">Eighteen boards, eighteen climbs</h2>
       <p class="section__lede" data-i18n="boardsIntro">The classic ten haven't moved an inch. Six more play differently — a first board of 36 squares, sixteen ladders, sixteen snakes, routers, station camps on 121 squares, and mist — and Avurudu and the Full Moon are seasonal, but you can open them all year. Every preview is the real board, drawn by the game's own code from its rules engine; the mist keeps its secrets on purpose. The ≈ number is the simulated average rolls for a lone player to finish. Tap a board and you'll start on it.</p>
     </div>
@@ -473,7 +503,7 @@
 
   <section class="games-section" aria-labelledby="shelf-h">
     <div class="section-head">
-      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">./games</span> <span class="term-caret">▋</span></p>
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">./games</span></p>
       <h2 class="section__title" id="shelf-h" data-i18n="shelfTitle">The shelf so far</h2>
       <p class="section__lede" data-i18n="shelfIntro">One game, honestly labelled. I'd rather show you a shelf with one good game on it than a grid of coming-soon cards.</p>
     </div>
@@ -492,12 +522,62 @@
       </div>
     </div>
   </section>
+</main>
 
-  <footer class="games-foot">
-    <p class="games-foot__prose"><span data-i18n="footProse">Built by Indrajith Bandara in Diyathalawa, Sri Lanka. Everything here runs in your browser: the score, the saved game and the cat's mood never leave your device, and nothing is tracked.</span></p>
-    <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelGames" data-i18n="textSize">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelGames"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
-    <p class="games-foot__meta"><span>packet delivered ✓</span><a href="../" data-i18n="footHome">← home</a><a href="../lab/" data-i18n="footLab">the Lab</a><a href="snakes-and-ladders/">snakes-and-ladders/</a><span data-i18n="footNote">no cookies · no tracking · score lives in your browser</span></p>
-  <nav class="site-map" aria-label="Site map">
+<script src="./snakes-and-ladders/core.js"></script>
+<script src="./art.js"></script>
+<script src="./games.js"></script>
+  <footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="../business-card.vcf" download>
+          <img src="../assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://www.researchgate.net/profile/Indrajith-Bandara-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="../rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="../atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="../feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="../#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="site-map" aria-label="Site map">
 <p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
 <div class="site-map__groups">
 <details class="site-map__group"><summary>The story</summary><ul>
@@ -505,12 +585,12 @@
 <li><a href="../about/">About — the longer story</a></li>
 <li><a href="../about/#now">What I'm doing now</a></li>
 <li><a href="../about/#skills">Technical skills</a></li>
-<li><a href="../about/#achievements">Achievements & honours</a></li>
+<li><a href="../about/#achievements">Achievements &amp; honours</a></li>
 <li><a href="../about/#cv">CV</a></li>
 <li><a href="../#contact">Contact</a></li>
 </ul></details>
-<details class="site-map__group"><summary>Work & record</summary><ul>
-<li><a href="../work/">Work & projects</a></li>
+<details class="site-map__group"><summary>Work &amp; record</summary><ul>
+<li><a href="../work/">Work &amp; projects</a></li>
 <li><a href="../work/#github-stats">GitHub statistics</a></li>
 <li><a href="../work/#services">Work with me</a></li>
 <li><a href="../#badges">Credentials — the story</a></li>
@@ -535,17 +615,35 @@
 <li><a href="../writing/">Writing — The Indrajith Post</a></li>
 <li><a href="../games/">Games</a></li>
 <li><a href="../games/snakes-and-ladders/">Snakes and Ladders</a></li>
-<li><a href="../feeds/">Feeds & subscriptions</a></li>
+<li><a href="../feeds/">Feeds &amp; subscriptions</a></li>
 <li><a href="../accessibility/">Accessibility</a></li>
-<li><a href="../about/#privacy">Privacy & security</a></li>
+<li><a href="../about/#privacy">Privacy &amp; security</a></li>
 </ul></details>
 </div></nav>
-  </footer>
-</main>
-
-<script src="./snakes-and-ladders/core.js"></script>
-<script src="./art.js"></script>
-<script src="./games.js"></script>
-<script src="../assets/js/site-map.js" defer></script>
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-23">23 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#gamesMain" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#gamesMain" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="../platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/platform-data.js" defer></script>
+  <script src="../assets/js/platform-shell.js" defer></script>
+  <script src="../assets/js/features.js" defer></script>
+  <script src="../assets/js/extras.js" defer></script>
+  <script src="../assets/js/text-size.js" defer></script>
+  <script src="../assets/js/site-map.js" defer></script>
 </body>
 </html>

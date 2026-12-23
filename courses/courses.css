@@ -48,6 +48,7 @@ html[data-courses-lang="si"] .crs-page :is(.crs-lede,.crs-prose,.crs-card p,.crs
 .crs-lang button{min-height:40px;padding:6px 14px;font-family:var(--font-mono);font-size:calc(12.5px * var(--font-scale,1));color:var(--text-dim);background:none;border:0;cursor:pointer}
 .crs-lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
 html[data-courses-lang="si"] .crs-subnav__link{font-family:"Noto Sans Sinhala","Iskoola Pota",var(--font-body)}
+@media(max-width:640px){.crs-subnav__inner{flex-wrap:nowrap;gap:8px;padding-top:6px;padding-bottom:6px}.crs-subnav__links{flex-wrap:nowrap;overflow-x:auto;gap:10px;scrollbar-width:none;min-width:0;flex:1;padding-right:10px;mask-image:linear-gradient(to right,black 88%,transparent)}.crs-subnav__links::-webkit-scrollbar{display:none}.crs-subnav__link{white-space:nowrap;flex:none;font-size:calc(12px * var(--font-scale,1))}.crs-lang{flex:none}.crs-lang button{padding:5px 9px;font-size:calc(11.5px * var(--font-scale,1))}}
 
 /* The page-hero of /about/: command, title with its hairline, lede,
    then the jump chips. The only glow is the homepage hero's dayglow. */

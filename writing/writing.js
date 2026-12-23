@@ -886,7 +886,8 @@
       applyLanguage();
     });
   });
-  $("theme-toggle").addEventListener("click", function () {
+  var wThemeBtn = $("theme-toggle");
+  if (wThemeBtn) wThemeBtn.addEventListener("click", function () {
     var P = window.PortfolioPreferences;
     if (P) P.setTheme(P.effectiveTheme === "dark" ? "light" : "dark");
   });
