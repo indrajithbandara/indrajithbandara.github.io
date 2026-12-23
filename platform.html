@@ -24,24 +24,104 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script src="assets/js/preferences.js"></script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/roadmap.css">
   <link rel="stylesheet" href="assets/css/platform.css">
-  <link rel="stylesheet" href="assets/css/text-size.css">
-  <script src="assets/js/text-size.js" defer></script>
-  <script src="assets/js/platform-data.js" defer></script>
   <script src="assets/js/skills.js" defer></script>
-  <script src="assets/js/platform-shell.js" defer></script>
   <script src="assets/js/platform.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
 </head>
 <body class="platform-page">
   <a class="skip-link" href="#platform-view">Skip to workspace</a>
-  <header class="platform-header"><div class="container platform-header-inner"><a class="platform-brand" href="index.html">&lt;IB/&gt; Portfolio</a><div class="platform-header-actions"><button type="button" data-open-palette class="palette-launch" aria-label="Open command palette">Search / ⌘K</button><a class="btn btn--ghost" href="recommendations/">Voices</a><a class="btn btn--ghost" href="index.html">Home</a></div></div></header>
+    <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="./" class="nav__logo" aria-label="&lt;IB/&gt; — Indrajith Bandara home">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="about/" class="nav__link">about</a>
+        <a href="index.html#teaching" class="nav__link">teaching</a>
+        <a href="courses/" class="nav__link">courses</a>
+        <a href="credentials/" class="nav__link">credentials</a>
+        <a href="research/" class="nav__link">research</a>
+        <a href="work/" class="nav__link">work</a>
+        <a href="lab/" class="nav__link">lab</a>
+        <a href="writing/" class="nav__link">writing</a>
+        <a href="games/" class="nav__link">games</a>
+        <a href="index.html#contact" class="nav__link nav__link--cta">contact</a>
+        <span class="scheme-picker"><label class="scheme-picker__label" for="schemeSelect">Scheme</label><select id="schemeSelect" aria-label="Terminal colour scheme"><option value="default">Default</option><option value="phosphor">Phosphor</option><option value="amber">Amber</option><option value="solarized">Solarized</option></select></span>
+        <span class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelNav">Text</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelNav"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
+        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
   <p id="offline-status" class="platform-offline" role="status" hidden></p>
   <main class="container"><div class="platform-intro"><p class="eyebrow">$ ./portfolio --workspace</p><h1>Professional <span class="text-accent">Technology Platform</span></h1><p>Explore professional learning, verified public data, technical work and credential evidence in one workspace.</p></div>
     <div class="platform-shell"><nav class="platform-nav" aria-label="Platform sections"><a href="#dashboard">Dashboard</a><a href="#search">Global search</a><a href="#terminal">Interactive terminal</a><a href="#credentials">Credential explorer</a><a href="#issuers">Issuer directory</a><a href="#journey">Learning journey</a><a href="#graph">Knowledge graph</a><a href="#skills">Skills matrix</a><a href="#career">Career timeline</a><a href="#projects">Project case studies</a><a href="#opensource">Open source dashboard</a><a href="#releases">Release center</a><a href="#research">Research hub</a><a href="#activity">Activity feed</a><a href="#card">Business card</a><a href="#contact">Contact center</a><a href="#changelog">Website changelog</a><a href="#settings">Preferences</a></nav><section id="platform-view" class="platform-view" aria-labelledby="view-title" tabindex="-1"><h2 id="view-title">Welcome to the platform</h2><p>Choose a section to explore the public evidence and tools.</p><noscript><p>Interactive features require JavaScript. <a href="index.html">The original portfolio</a> and <a href="https://www.credly.com/users/indrajithbandara">public Credly profile</a> remain available.</p></noscript></section></div>
-  </main><footer class="platform-footer"><div class="container">Indrajith Bandara · Public professional information · <a href="about/#privacy">Privacy and security</a> · <a href="index.html">Original portfolio</a><div class="platform-app-actions"><button type="button" id="install-app" class="btn btn--outline" hidden>Install</button><button type="button" id="update-app" class="btn btn--outline" hidden>Update app</button><div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelPage">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelPage"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></div></div><nav class="site-map" aria-label="Site map">
+  </main>
+  <footer class="footer footer--signature" id="footer">
+  <div class="container footer__container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow footer__eyebrow">$ connect --direct</p>
+        <h2 class="footer__heading">Let's connect.</h2>
+        <p class="footer__tagline">Empowering students worldwide through Cybersecurity, Networking, Cloud Computing &amp; Open Source Education.</p>
+        <div class="footer__email-row">
+          <a href="mailto:me@indrajithbandara.is-a.dev" class="footer__email-link">me@indrajithbandara.is-a.dev</a>
+          <button type="button" class="footer__copy-btn" id="copyEmailBtn" data-copy-email="me@indrajithbandara.is-a.dev" aria-label="Copy email address me@indrajithbandara.is-a.dev">Copy email</button>
+          <span class="footer__copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="footer__qr" href="business-card.vcf" download>
+          <img src="assets/images/business-card-qr.png" alt="QR code to save Indrajith Bandara's contact card" width="72" height="72" loading="lazy" />
+          <span>Scan to save my contact</span>
+        </a>
+      </div>
+      <div class="footer__nav-groups footer__nav-groups--connect">
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Connect</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
+            <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">Writing &amp; Records</p>
+          <ul class="footer__nav-list">
+            <li><a href="https://dev.to/indrajithbandara" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
+            <li><a href="https://indrajithbandara.hashnode.dev/" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+            <li><a href="https://www.credly.com/users/indrajithbandara" target="_blank" rel="noopener noreferrer">Credly</a></li>
+            <li><a href="https://orcid.org/0009-0004-8597-576X" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://www.researchgate.net/profile/Indrajith-Bandara-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+            <li><a href="https://en.everybodywiki.com/Indrajith_Bandara" target="_blank" rel="noopener noreferrer">EverybodyWiki</a></li>
+            <li><a href="rss.xml" aria-label="RSS feed">RSS</a></li>
+            <li><a href="atom.xml" aria-label="Atom feed">Atom</a></li>
+            <li><a href="feed.json" aria-label="JSON Feed">JSON Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer__nav-col">
+          <p class="footer__nav-title">This site</p>
+          <ul class="footer__nav-list">
+            <li><button type="button" class="footer__shortcuts" data-shortcuts-help>Keyboard shortcuts</button></li><li><a href="index.html#terminal">Guided tour (homepage)</a></li>
+            <li><div class="text-size footer__text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelFooter">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelFooter"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="site-map" aria-label="Site map">
 <p class="site-map__cmd" aria-hidden="true">$ ls --site-map</p>
 <div class="site-map__groups">
 <details class="site-map__group"><summary>The story</summary><ul>
@@ -49,12 +129,12 @@
 <li><a href="about/">About — the longer story</a></li>
 <li><a href="about/#now">What I'm doing now</a></li>
 <li><a href="about/#skills">Technical skills</a></li>
-<li><a href="about/#achievements">Achievements & honours</a></li>
+<li><a href="about/#achievements">Achievements &amp; honours</a></li>
 <li><a href="about/#cv">CV</a></li>
 <li><a href="index.html#contact">Contact</a></li>
 </ul></details>
-<details class="site-map__group"><summary>Work & record</summary><ul>
-<li><a href="work/">Work & projects</a></li>
+<details class="site-map__group"><summary>Work &amp; record</summary><ul>
+<li><a href="work/">Work &amp; projects</a></li>
 <li><a href="work/#github-stats">GitHub statistics</a></li>
 <li><a href="work/#services">Work with me</a></li>
 <li><a href="index.html#badges">Credentials — the story</a></li>
@@ -79,11 +159,34 @@
 <li><a href="writing/">Writing — The Indrajith Post</a></li>
 <li><a href="games/">Games</a></li>
 <li><a href="games/snakes-and-ladders/">Snakes and Ladders</a></li>
-<li><a href="feeds/">Feeds & subscriptions</a></li>
+<li><a href="feeds/">Feeds &amp; subscriptions</a></li>
 <li><a href="accessibility/">Accessibility</a></li>
-<li><a href="about/#privacy">Privacy & security</a></li>
+<li><a href="about/#privacy">Privacy &amp; security</a></li>
 </ul></details>
 </div></nav>
-  </footer>
-<script src="assets/js/site-map.js" defer></script>
+    <div class="footer__signature" data-aos>
+      <p class="footer__signature-name">INDRAJITH BANDARA</p>
+      <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
+      <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
+    </div>
+    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="2026-12-23">23 Dec 2026</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <div class="footer__bottom">
+      <a href="#platform-view" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
+        <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+    </div>
+    <div class="platform-actions footer__chips"><a href="#platform-view" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
+  </div>
+</footer>
+  <p class="section-label" id="sectionLabel" aria-hidden="true"></p>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/platform-data.js" defer></script>
+  <script src="assets/js/platform-shell.js" defer></script>
+  <script src="assets/js/features.js" defer></script>
+  <script src="assets/js/extras.js" defer></script>
+  <script src="assets/js/text-size.js" defer></script>
+  <script src="assets/js/site-map.js" defer></script>
 </body></html>

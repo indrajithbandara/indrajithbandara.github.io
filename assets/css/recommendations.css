@@ -15,3 +15,5 @@ body.recommendations-page::before { content: none; }
 .rec-card:nth-child(5n+3) .rec-avatar{filter:hue-rotate(55deg)}
 .rec-card:nth-child(5n+4) .rec-avatar{filter:hue-rotate(110deg)}
 .rec-card:nth-child(5n+5) .rec-avatar{filter:hue-rotate(180deg) saturate(1.2)}
+
+body.recommendations-page main{padding-top:96px}
