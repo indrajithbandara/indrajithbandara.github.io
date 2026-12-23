@@ -54,10 +54,7 @@
 html { scroll-behavior: smooth; }
 
 /* Mother-page shell owns body bg/color; game tokens live on .sl-wrap */
-  font-family: var(--sans);
-  line-height: 1.55;
-  -webkit-text-size-adjust: 100%;
-}
+body { -webkit-text-size-adjust: 100%; }
 
 /* The page used to wash gold in from the top right and teal from the
    top left — a colour wash no other page on the site has, now that
@@ -970,3 +967,8 @@ main { max-width: 1220px; margin: 0 auto; padding: 26px 20px 0; }
 #app{background:var(--sl-bg);color:var(--ink);padding-bottom:40px}
 #app .btn-roll,#app .btn-primary{color:var(--accent-ink)}
 #app button{font:inherit;cursor:pointer}
+.player-strip{min-height:72px}
+@media (max-width:640px){
+  .player-strip{min-height:54px}
+  .play-dock{min-height:179px;display:flex;flex-direction:column;justify-content:flex-end}
+}

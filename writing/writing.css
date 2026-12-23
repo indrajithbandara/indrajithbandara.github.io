@@ -566,6 +566,6 @@ html[lang="si"] :is(h1, h2, h3) { letter-spacing: 0; }
 
 .writing .eyebrow.w-command{display:block;min-height:1.6em;max-height:1.7em;line-height:1.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .term-heading .term-caret{display:none}
-.writing #folio-date{display:inline-block;min-height:1.3em}
 .writing .folio--bottom{min-height:2.4em}
-.writing .section-index{min-height:44px}
+.writing .section-index{min-height:64px}
+@media (max-width:560px){.writing .folio--bottom{min-height:66px}}
