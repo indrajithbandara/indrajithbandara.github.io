@@ -67,7 +67,7 @@
       numbersTitle: "The edition in numbers",
       numPieces: "pieces", numEntries: "published copies", numYears: "years of writing", numMins: "minutes to read it all",
       numbersNote: function (n) { return n + " pieces ran on both platforms, which is why the copies outnumber the pieces. Reading times are DEV's own where DEV reports them, and counted from the text elsewhere."; },
-      folioCounts: function (p, d, h) { return p + " pieces · DEV " + d + " · Hashnode " + h; },
+      folioCounts: function (p, d, h) { return p + " unique pieces · " + (d + h) + " published copies · DEV " + d + " · Hashnode " + h; },
       pieces: function (n) { return n === 1 ? "1 piece" : n + " pieces"; },
       topics: {
         networking: { name: "Networking", cmd: "ls ~/writing/networking", lede: "The day job, written down. Subnetting without the panic, the 169.254 address that tells you a story, Wireshark, VLANs, IPv6 — most of these started as something a student asked me, and the answer turned out to be worth keeping." },

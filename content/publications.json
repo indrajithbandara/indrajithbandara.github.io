@@ -5,7 +5,11 @@
     "description": "Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.",
     "url": "https://indrajithbandara.is-a.dev",
     "language": "en",
-    "author": { "name": "Indrajith Bandara", "url": "https://indrajithbandara.is-a.dev/", "orcid": "https://orcid.org/0009-0004-8597-576X" }
+    "author": {
+      "name": "Indrajith Bandara",
+      "url": "https://indrajithbandara.is-a.dev/",
+      "orcid": "https://orcid.org/0009-0004-8597-576X"
+    }
   },
   "entries": [
     {
@@ -14,12 +18,21 @@
       "summary": "Preliminary Research Release v1.1-rc2, published 9 December 2026. A bounded, claim-graded registry of documented telecommunications discontinuation events, with evidence limitations disclosed in the publication. This is a preliminary research release and has not been peer reviewed.",
       "url": "https://indrajithbandara.is-a.dev/research/",
       "datePublished": "2026-12-09",
-      "categories": ["research", "technology"],
+      "categories": [
+        "research",
+        "technology"
+      ],
       "language": "en",
       "type": "preprint",
       "doi": "10.5281/zenodo.25003720",
-      "relatedDois": ["10.5281/zenodo.25004658", "10.5281/zenodo.25005378", "10.5281/zenodo.25005742"],
-      "authors": ["Indrajith Bandara"],
+      "relatedDois": [
+        "10.5281/zenodo.25004658",
+        "10.5281/zenodo.25005378",
+        "10.5281/zenodo.25005742"
+      ],
+      "authors": [
+        "Indrajith Bandara"
+      ],
       "status": "published",
       "visibility": "public"
     },
@@ -29,9 +42,20 @@
       "summary": "An independent bilingual guide to Cisco Networking Academy's current catalogue: 91 generally available courses, 57 of them free, across 10 pathways, with a Course Finder that explains every step of the route it builds. Not an official Cisco website; unverified fees and durations stay unverified, and no classes, prices or dates are offered.",
       "url": "https://indrajithbandara.is-a.dev/courses/",
       "datePublished": "2026-12-19",
-      "categories": ["projects", "technology"],
-      "language": "en", "type": "project", "tags": ["Cisco Networking Academy", "CCNA", "Learning", "Sinhala"],
-      "status": "published", "visibility": "public"
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Cisco Networking Academy",
+        "CCNA",
+        "Learning",
+        "Sinhala"
+      ],
+      "status": "published",
+      "visibility": "public"
     },
     {
       "id": "project-undisturbed",
@@ -39,9 +63,18 @@
       "summary": "Android app tracking protection project. In development; protection functionality has not been independently validated.",
       "url": "https://indrajithbandara.is-a.dev/#projects",
       "datePublished": "2026-12-15",
-      "categories": ["projects", "technology"],
-      "language": "en", "type": "project", "tags": ["Android", "Privacy"],
-      "status": "published", "visibility": "public"
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Android",
+        "Privacy"
+      ],
+      "status": "published",
+      "visibility": "public"
     },
     {
       "id": "project-privacy-lock",
@@ -49,9 +82,19 @@
       "summary": "Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.",
       "url": "https://github.com/indrajithbandara/Privacy-Lock-App",
       "datePublished": "2026-12-15",
-      "categories": ["projects", "technology"],
-      "language": "en", "type": "project", "tags": ["Android", "Kotlin", "Privacy"],
-      "status": "published", "visibility": "public"
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Privacy"
+      ],
+      "status": "published",
+      "visibility": "public"
     },
     {
       "id": "project-netintel-ai",
@@ -59,9 +102,18 @@
       "summary": "AI-assisted network intelligence concept for analysing and explaining network behaviour.",
       "url": "https://indrajithbandara.is-a.dev/#projects",
       "datePublished": "2026-12-15",
-      "categories": ["projects", "technology"],
-      "language": "en", "type": "project", "tags": ["AI Agents", "Networking"],
-      "status": "published", "visibility": "public"
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "AI Agents",
+        "Networking"
+      ],
+      "status": "published",
+      "visibility": "public"
     },
     {
       "id": "project-portfolio-website",
@@ -69,9 +121,115 @@
       "summary": "Framework-free professional website.",
       "url": "https://github.com/indrajithbandara/indrajithbandara.github.io",
       "datePublished": "2026-12-15",
-      "categories": ["projects", "technology"],
-      "language": "en", "type": "project", "tags": ["HTML", "CSS", "JavaScript"],
-      "status": "published", "visibility": "public"
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "films-menna-mehema-137",
+      "title": "මෙන්න මෙහෙම — 137 finished Sinhala films",
+      "summary": "Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.",
+      "url": "https://indrajithbandara.is-a.dev/films/",
+      "datePublished": "2026-12-27",
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "si",
+      "type": "project",
+      "tags": [
+        "Sinhala",
+        "Films"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "tools-seven",
+      "title": "Tools — seven free browser tools",
+      "summary": "Subnet, VLSM, packet, ports and practice beside a Sinhala Unicode/font converter and an AI metadata remover. Everything runs in the browser; files never leave the device.",
+      "url": "https://indrajithbandara.is-a.dev/tools/",
+      "datePublished": "2026-12-27",
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Tools",
+        "Sinhala",
+        "Privacy"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "tool-sinhala-converter",
+      "title": "Sinhala Unicode and font converter",
+      "summary": "FM Abhaya and DL-Manel legacy fonts to Unicode and back, font to font, and Singlish to Sinhala — offline in the browser.",
+      "url": "https://indrajithbandara.is-a.dev/lab/sinhala-converter/",
+      "datePublished": "2026-12-27",
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Sinhala",
+        "Unicode"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "tool-ai-metadata-remover",
+      "title": "AI metadata remover",
+      "summary": "Remove AI metadata only, or all metadata, from images and video in the browser. Removing metadata does not replace platform AI disclosure labels.",
+      "url": "https://indrajithbandara.is-a.dev/lab/ai-metadata-remover/",
+      "datePublished": "2026-12-27",
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Privacy",
+        "Metadata"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "book-the-dead-internet",
+      "title": "The Dead Internet — scheduled 31 December 2026",
+      "summary": "A book about the websites, pages and systems still running with nobody maintaining them. Scheduled for release on 31 December 2026; paperback ISBN 9798156620982.",
+      "url": "https://indrajithbandara.is-a.dev/research/#books",
+      "datePublished": "2026-12-27",
+      "categories": [
+        "research",
+        "technology"
+      ],
+      "language": "en",
+      "type": "book",
+      "tags": [
+        "Books",
+        "Internet"
+      ],
+      "status": "published",
+      "visibility": "public"
     }
   ]
 }
