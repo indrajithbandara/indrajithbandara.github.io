@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://media2.dev.to https://cdn.hashnode.com; connect-src 'self' https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>මෙන්න මෙහෙම — Films by Indrajith Bandara</title>
-<meta name="description" content="Everything Indrajith Bandara has published on DEV Community and Hashnode, set like a front page: a lead story on tracing a network-planning agent, then networking, security, AI and systems, back to 2022.">
+<meta name="description" content="මෙන්න මෙහෙම — ලංකාවේ ඉතිහාසය, නීතිය, බැංකු, දේශපාලනය සහ ලෝකය ගැන කෙටි Sinhala films, දවසට එකක්.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://indrajithbandara.is-a.dev/films/">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://indrajithbandara.is-a.dev/films/">
-<meta property="og:title" content="The Indrajith Post — Writing by Indrajith Bandara">
-<meta property="og:description" content="My complete DEV and Hashnode archive as a newspaper: lead story, latest dispatches, networking, security, AI, and every piece back to 2022. Titles and opening words exactly as published.">
+<meta property="og:title" content="මෙන්න මෙහෙම — Films by Indrajith Bandara">
+<meta property="og:description" content="ලංකාවේ ඉතිහාසය, නීතිය, බැංකු සහ අපි නොදන්නා කතා — කෙටි Sinhala films.">
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/js/preferences.js"></script>
@@ -67,15 +67,29 @@
 </div></div>
 
 <main class="films" id="filmsMain">
+<section class="section films-hero"><div class="container">
 <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">~/films</span> <span class="term-flag">--menna-mehema</span></p>
-<div class="logo-badge" lang="si" aria-hidden="true">මෙ</div><h1 lang="si">මෙන්න මෙහෙම</h1>
-<p class="films-lede" lang="si">ලංකාවේ ඉතිහාසය, නීතිය, බැංකු සහ අපි නොදන්නා කතා — කෙටි Sinhala films. දවසට එකක් Facebook, TikTok සහ YouTube වල.</p>
-<section class="featured" aria-labelledby="today-h"><h2 id="today-h" lang="si">අද film එක</h2><div id="featured"></div></section>
-<section aria-labelledby="queue-h"><h2 id="queue-h" lang="si">ඊළඟට එන ඒවා</h2><ol id="queue" class="queue"></ol></section>
-<section aria-labelledby="all-h"><h2 id="all-h" lang="si">Films සියල්ල</h2>
+<div class="films-title"><div class="logo-badge" lang="si" aria-hidden="true">මෙ</div><div><h1 class="section__title" lang="si">මෙන්න මෙහෙම</h1>
+<p class="section__lede films-lede" lang="si">ලංකාවේ ඉතිහාසය, නීතිය, බැංකු සහ අපි නොදන්නා කතා — කෙටි Sinhala films. දවසට එකක් Facebook, TikTok සහ YouTube වල.</p></div></div>
+<ul class="films-counter" lang="si" aria-label="Films එකතුව">
+<li><strong>136</strong><span>නිම කළ films</span></li>
+<li><strong>පැය 10ක් පමණ</strong><span>එකතුව (ආසන්න වශයෙන්)</span></li>
+<li><strong>දවසට එකක්</strong><span>Facebook · TikTok · YouTube</span></li>
+</ul>
+</div></section>
+<section class="section section--alt featured" aria-labelledby="today-h"><div class="container">
+<p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cat</span> <span class="term-path">~/films/today</span></p>
+<h2 class="section__title" id="today-h" lang="si">අද film එක</h2><div id="featured"></div></div></section>
+<section class="section" aria-labelledby="queue-h"><div class="container">
+<p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">~/films/queue</span></p>
+<h2 class="section__title" id="queue-h" lang="si">ඊළඟට එන ඒවා</h2><ol id="queue" class="queue"></ol></div></section>
+<section class="section section--alt" aria-labelledby="all-h"><div class="container">
+<p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">ls</span> <span class="term-path">~/films</span> <span class="term-flag">--newest-first</span></p>
+<h2 class="section__title" id="all-h" lang="si">Films සියල්ල</h2>
+<p class="section__lede" lang="si">අලුත්ම එක මුලින්ම. වර්ගයෙන් හෝ නමින් හොයන්න.</p>
 <label class="search"><span lang="si">හොයන්න</span><input type="search" id="q" placeholder="යාපහුව, බැංකුව, නීතිය…" lang="si"></label>
 <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-<p id="status" role="status"></p><div class="grid" id="grid"></div></section>
+<p id="status" role="status"></p><div class="grid" id="grid"></div></div></section>
 </main>
 <script src="./thumbs.js"></script><script src="./films.js"></script>
   <footer class="footer footer--signature" id="footer">
