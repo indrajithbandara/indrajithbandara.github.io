@@ -5,8 +5,61 @@
     <link>https://indrajithbandara.is-a.dev/</link>
     <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://indrajithbandara.is-a.dev/feeds/projects.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>මෙන්න මෙහෙම — 137 finished Sinhala films</title>
+      <link>https://indrajithbandara.is-a.dev/films/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/films-menna-mehema-137</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Sinhala</category>
+      <category>Films</category>
+      <description>Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.</description>
+    </item>
+    <item>
+      <title>AI metadata remover</title>
+      <link>https://indrajithbandara.is-a.dev/lab/ai-metadata-remover/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/tool-ai-metadata-remover</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Privacy</category>
+      <category>Metadata</category>
+      <description>Remove AI metadata only, or all metadata, from images and video in the browser. Removing metadata does not replace platform AI disclosure labels.</description>
+    </item>
+    <item>
+      <title>Sinhala Unicode and font converter</title>
+      <link>https://indrajithbandara.is-a.dev/lab/sinhala-converter/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/tool-sinhala-converter</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Sinhala</category>
+      <category>Unicode</category>
+      <description>FM Abhaya and DL-Manel legacy fonts to Unicode and back, font to font, and Singlish to Sinhala — offline in the browser.</description>
+    </item>
+    <item>
+      <title>Tools — seven free browser tools</title>
+      <link>https://indrajithbandara.is-a.dev/tools/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/tools-seven</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Tools</category>
+      <category>Sinhala</category>
+      <category>Privacy</category>
+      <description>Subnet, VLSM, packet, ports and practice beside a Sinhala Unicode/font converter and an AI metadata remover. Everything runs in the browser; files never leave the device.</description>
+    </item>
     <item>
       <title>The Learning Navigator — courses, pathways and free routes</title>
       <link>https://indrajithbandara.is-a.dev/courses/</link>

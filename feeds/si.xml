@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Indrajith Bandara — SI</title>
+    <link>https://indrajithbandara.is-a.dev/</link>
+    <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
+    <language>si</language>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://indrajithbandara.is-a.dev/feeds/si.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>මෙන්න මෙහෙම — 137 finished Sinhala films</title>
+      <link>https://indrajithbandara.is-a.dev/films/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/films-menna-mehema-137</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Sinhala</category>
+      <category>Films</category>
+      <description>Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.</description>
+    </item>
+  </channel>
+</rss>

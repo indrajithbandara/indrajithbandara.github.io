@@ -13,6 +13,97 @@
   ],
   "items": [
     {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/book-the-dead-internet",
+      "url": "https://indrajithbandara.is-a.dev/research/#books",
+      "title": "The Dead Internet — scheduled 31 December 2026",
+      "summary": "A book about the websites, pages and systems still running with nobody maintaining them. Scheduled for release on 31 December 2026; paperback ISBN 9798156620982.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "research",
+        "technology",
+        "Books",
+        "Internet"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ]
+    },
+    {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/films-menna-mehema-137",
+      "url": "https://indrajithbandara.is-a.dev/films/",
+      "title": "මෙන්න මෙහෙම — 137 finished Sinhala films",
+      "summary": "Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "projects",
+        "technology",
+        "Sinhala",
+        "Films"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ]
+    },
+    {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/tool-ai-metadata-remover",
+      "url": "https://indrajithbandara.is-a.dev/lab/ai-metadata-remover/",
+      "title": "AI metadata remover",
+      "summary": "Remove AI metadata only, or all metadata, from images and video in the browser. Removing metadata does not replace platform AI disclosure labels.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "projects",
+        "technology",
+        "Privacy",
+        "Metadata"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ]
+    },
+    {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/tool-sinhala-converter",
+      "url": "https://indrajithbandara.is-a.dev/lab/sinhala-converter/",
+      "title": "Sinhala Unicode and font converter",
+      "summary": "FM Abhaya and DL-Manel legacy fonts to Unicode and back, font to font, and Singlish to Sinhala — offline in the browser.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "projects",
+        "technology",
+        "Sinhala",
+        "Unicode"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ]
+    },
+    {
+      "id": "https://indrajithbandara.is-a.dev/feeds/entries/tools-seven",
+      "url": "https://indrajithbandara.is-a.dev/tools/",
+      "title": "Tools — seven free browser tools",
+      "summary": "Subnet, VLSM, packet, ports and practice beside a Sinhala Unicode/font converter and an AI metadata remover. Everything runs in the browser; files never leave the device.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "projects",
+        "technology",
+        "Tools",
+        "Sinhala",
+        "Privacy"
+      ],
+      "authors": [
+        {
+          "name": "Indrajith Bandara"
+        }
+      ]
+    },
+    {
       "id": "https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-19-the-learning-navigator",
       "url": "https://indrajithbandara.is-a.dev/",
       "title": "Site update: The Learning Navigator",

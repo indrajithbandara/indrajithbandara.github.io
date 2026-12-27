@@ -332,3 +332,5 @@ html[data-motion="reduce"] .crs-page *{transition:none!important;animation:none!
 }
 
 .crs-legend .crs-edge{stroke-width:2.6}
+
+@media(max-width:680px){.crs-card{padding:14px}.crs-stats{gap:8px}.crs-lede{line-height:1.55}}

@@ -335,7 +335,7 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   const catLinks = C.categories.map(cat => {
     const tagged = available.filter(c => c.categories.includes(cat.id));
     const primary = tagged.filter(c => c.categories[0] === cat.id);
-    const note = tagged.length ? B(`${tagged.length} courses tagged · ${primary.length} primarily here`, `ලේබලය ඇති පාඨමාලා ${tagged.length} · ප්‍රධාන වශයෙන් මෙහි ${primary.length}`)
+    const note = tagged.length ? B(`${tagged.length} course${tagged.length===1?'':'s'} tagged · ${primary.length} primarily here`, `ලේබලය ඇති පාඨමාලා ${tagged.length} · ප්‍රධාන වශයෙන් මෙහි ${primary.length}`)
       : B('No generally available course — the gap, stated plainly', 'පොදුවේ ලබා ගත හැකි පාඨමාලාවක් නැත — හිඩැස කෙළින්ම කියා ඇත');
     return `<li><a href="category/${cat.id}/"><b>${bt(cat.name)}</b><small>${note}</small></a></li>`;
   }).join('\n');
