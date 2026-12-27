@@ -2504,3 +2504,16 @@ html[data-text-size="120"] .nav__inner{max-width:1620px}
 .cc-details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
 .section{padding:84px 0}
 @media(max-width:760px){.section{padding:52px 0}}
+
+/* Item 10 (2026-12-27): shorter main page, same content.
+   Issuers and timeline milestones fold away; section rhythm tightens.
+   Packet rail measures headings live, so alignment is preserved. */
+.section{padding:64px 0}
+@media (max-width:640px){.section{padding:44px 0}}
+.fold{margin-top:1.25rem}
+.fold>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:baseline;padding:.9rem 1rem;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--text-dim)}
+.fold[open]>summary::after{content:"–"}
+.fold>summary:focus-visible{outline:2px solid var(--accent,var(--text));outline-offset:2px}
+.fold__body{padding-top:1rem}
