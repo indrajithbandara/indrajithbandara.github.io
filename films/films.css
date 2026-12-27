@@ -10,7 +10,7 @@ body.films-page{background-image:linear-gradient(rgba(127,127,127,.14) 1px,trans
 .card:hover{transform:translateY(-3px)} .card{transition:transform .2s}
 
 /* Mother-page structure: .section/.container/.section__title/.eyebrow from home.css */
-.films{padding:0}.films .section{padding:64px 0}.films-hero{padding-top:48px}
+.films{padding:0}.films .section{padding:72px 0}.films-hero{padding-top:48px}
 .films-title{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
 .films-title .logo-badge{margin:0;flex:0 0 auto}
 .films-counter{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;padding:0;margin:2rem 0 0}
