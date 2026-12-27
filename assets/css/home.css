@@ -2517,3 +2517,5 @@ html[data-text-size="120"] .nav__inner{max-width:1620px}
 .fold[open]>summary::after{content:"–"}
 .fold>summary:focus-visible{outline:2px solid var(--accent,var(--text));outline-offset:2px}
 .fold__body{padding-top:1rem}
+
+/* rerun validate */
