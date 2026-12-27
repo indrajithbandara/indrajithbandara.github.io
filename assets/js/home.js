@@ -353,6 +353,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Packet Trace: one packet routes down a rail at the left edge,
      lighting a node at each section — a traceroute of the page. */
   const trackedSections = [...document.querySelectorAll('main section[id], .hero[id]')];
+  /* The footer is the destination hop: without it the packet travelled
+     past the last section node down an empty stretch of rail. */
+  const traceFooter = document.querySelector('footer#footer');
+  if (traceFooter) trackedSections.push(traceFooter);
   /* A node for every real section, in DOM order. Major stops keep the
      larger ring; the rest get a quiet dot, so the rail reads as a
      traceroute of the whole page instead of skipping most of it.
@@ -362,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
      loads, and a rail laid out once at DOMContentLoaded ends up
      pointing at sections that have long since moved. */
   const traceStops = trackedSections;
-  const traceMajor = new Set(['home','top','about','teaching','skills','badges','credential-timeline','research','explore','projects','recommendations','contact']);
+  const traceMajor = new Set(['home','top','about','teaching','skills','badges','credential-timeline','research','explore','projects','recommendations','contact','footer']);
   let traceFill = null, tracePacket = null, traceHop = null, traceNodes = [], hopTimer = 0;
   let traceTops = [], traceMax = 1, traceRail = null, traceCurrent = -1, traceDelivered = false;
   if (traceStops.length >= 4 && !document.querySelector('.platform-shell')) {
@@ -437,7 +441,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!traceNodes.length) return;
     traceMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     if (traceRail) traceRail.style.setProperty('--rail-h', traceRail.clientHeight + 'px');
-    traceTops = traceStops.map(sec => traceDocTop(sec));
+    /* Anchor each hop to the heading the visitor reads, not the section
+       box: section padding (84px desktop / 52px mobile since the spacing
+       rhythm landed) otherwise puts the packet on the node well before
+       the heading arrives. The hero anchors to the page top and the
+       footer to its 'packet delivered' line, so the packet starts and
+       ends exactly on a node. */
+    traceTops = traceStops.map((sec, i) => {
+      if (i === 0) return 0;
+      const anchor = sec.id === 'footer'
+        ? sec.querySelector('.footer__destination') || sec
+        : sec.querySelector('h1,h2') || sec;
+      return traceDocTop(anchor);
+    });
     const railH = traceRail.clientHeight, dots = traceStops.map((sec, i) => {
       const y = Math.min(Math.max(0, traceTops[i] - innerHeight * 0.35), traceMax);
       traceNodes[i].dataset.y = y;
