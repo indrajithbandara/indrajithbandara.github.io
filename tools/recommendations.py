@@ -46,12 +46,8 @@ def card(r, featured=False):
     name = (r['firstName']+' '+r['lastName']).strip()
     initials = ''.join(v[0] for v in (r['firstName'].strip(),r['lastName'].strip()) if v)[:2].upper()
     meta = ' · '.join(v for v in (r['jobTitle'],r['company']) if v.strip())
-    text = r['text']; long = len(text)>240
-    excerpt = text[:240]+'…' if long else text
+    text = r['text']
     quote = f'<blockquote class="rec-quote">{esc(text)}</blockquote>'
-    if long:
-        quote = f'<details class="rec-details"><summary>Read full recommendation</summary>{quote}</details>'
-        quote = f'<blockquote class="rec-excerpt">{esc(excerpt)} <span class="rec-label">(excerpt)</span></blockquote>'+quote
     return f'<article class="rec-card" data-date="{esc(r["date"])}" data-rec-id="{esc(r["id"])}"><header class="rec-person"><span class="rec-avatar" aria-hidden="true">{esc(initials)}</span><div><h3>{esc(name)}</h3>{f"<p>{esc(meta)}</p>" if meta else ""}</div></header>{quote}<footer class="rec-meta"><time datetime="{esc(r["date"])}">{esc(r["date"])}</time><span>LinkedIn export · recorded at time of recommendation</span></footer></article>'
 
 def blocks(records):
