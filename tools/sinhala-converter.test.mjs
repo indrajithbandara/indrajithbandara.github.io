@@ -1,0 +1,15 @@
+import assert from 'node:assert';
+import {createRequire} from 'node:module';
+const c=createRequire(import.meta.url)('../lab/sinhala-converter/converter.js');
+assert.equal(c.fmToUnicode('Y%S ,xld'),'ශ්‍රී ලංකා');
+assert.equal(c.fmToUnicode('fld<U'),'කොළඹ');
+assert.equal(c.fmToUnicode('m%Yakh'),'ප්‍රශ්නය');
+assert.equal(c.fmToUnicode('lH'),'ක්‍ය');
+assert.equal(c.fmToUnicode('CI'),'ක්‍ෂ');
+assert.equal(c.dlToUnicode('Y%S ,xld'),'ශ්‍රී ලංකා');
+assert.equal(c.unicodeToDlManel('ශ්‍රී ලංකා'),'Y%S ,xld');
+assert.equal(c.singlish('aayuboowan'),'ආයුබෝවන්');
+assert.equal(c.singlish('kohomada'),'කොහොමද');
+assert.equal(c.singlish('mama'),'මම');
+assert.ok(c.fmToUnicode('Y%S').includes('\u0dca\u200d'));
+console.log('SINHALA CONVERTER PASS');
