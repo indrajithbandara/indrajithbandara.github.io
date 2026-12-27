@@ -35,7 +35,7 @@ try{
   for(const width of [320,360,375,390,414,430,768,1024,1440,1920]){await page.setViewportSize({width,height:900});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));const result=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).slice(0,12).map(e=>[e.tagName,String(e.className),e.clientWidth,e.scrollWidth])}));assert.ok(result.scrollWidth<=width+1,`Horizontal overflow at ${width}px: ${JSON.stringify(result)}`);}
   /* GitHub statistics and the writing moved off the homepage on 2026-12-18; the failure states get checked where the content lives now, and the homepage gets checked for not regrowing them. */
   assert.equal(await page.locator('#github-stats,#blog,#skills,#cv').count(),0,'Moved sections crept back onto the homepage');
-  assert.equal(await page.locator('main section[id]').count(),10,'Homepage keeps ten sections');
+  assert.equal(await page.locator('main section[id]').count(),9,'Homepage keeps nine sections (terminal merged into hero)');assert.equal(await page.locator('#itermOut').count(),1,'Exactly one interactive terminal');
   await page.goto(new URL('work/',homeUrl).href);
   await page.locator('#github-stats').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.getElementById('github-live-languages').textContent.includes('unavailable'));
   assert.equal(await page.locator('#projects .project-card').count(),7,'Featured projects live on /work/');

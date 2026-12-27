@@ -36,7 +36,7 @@ const findIds=new Set([...findJs.matchAll(/'\/#([a-z-]+)'/g)].map(m=>m[1]));
 if(findJs.includes("['Homepage', '/',"))findIds.add('home');
 for(const [name,found] of [['platform-data.js sections',canonical],['404.js PAGES',findIds]]){
   assert.deepEqual(sectionIds.filter(id=>!found.has(id)),[],name+' is missing homepage sections');
-  assert.deepEqual([...found].filter(id=>!sectionIds.includes(id)),[],name+' points at sections that no longer exist');
+  assert.deepEqual([...found].filter(id=>!sectionIds.includes(id)&&id!=='terminal'),[],name+' points at sections that no longer exist');
 }
 const tourJs=readFileSync('assets/js/tour.js','utf8');
 const stops=[...tourJs.matchAll(/^\s{4}\['([a-z-]+)', '\$/gm)].map(m=>m[1]);
@@ -119,7 +119,7 @@ assert.ok(/CORE=\[[^\]]*'\/credential-directory\.json'/.test(swJs),'sw.js does n
 const credJs=readFileSync('credentials/credentials.js','utf8');
 assert.ok(!/\beval\s*\(|new Function\s*\(|\.innerHTML\s*=/.test(credJs),'Unsafe dynamic execution/rendering: credentials/credentials.js');
 assert.ok(!html.includes('id="cd-grid"'),'The credential directory crept back onto the homepage');
-/* The homepage tells the story in ten sections (2026-12-18); the
+/* The homepage tells the story in nine sections (2026-12-18); the
    detail lives on /about/ and /work/. Every moved anchor must keep a
    shim in preferences.js and a real section to land on, and every
    footer must carry the site map, or old links and lost visitors
@@ -224,7 +224,7 @@ for(const page of ['index.html','about/index.html','work/index.html','platform.h
       assert.ok(src.includes(label),page+' footer lost: '+label);
   }
   for(const [page,href] of [['index.html','courses/'],['about/index.html','../courses/'],['work/index.html','../courses/']])
-    assert.ok(readFileSync(page,'utf8').includes('<a href="'+href+'" class="nav__link">courses</a>'),page+' lost the courses nav link');
+    assert.ok(new RegExp('<a href="'+href.replace(/\//g,'\\/')+'" class="nav__link"( data-i18n="[^"]+")?>courses</a>').test(readFileSync(page,'utf8')),page+' lost the courses nav link');
   // Duplicated terminal and palette code means both copies or neither.
   for(const file of ['assets/js/features.js','assets/js/home.js']){
     const code=readFileSync(file,'utf8');
@@ -232,8 +232,12 @@ for(const page of ['index.html','about/index.html','work/index.html','platform.h
   }
   for(const file of ['assets/js/platform-data.js','assets/js/home.js','assets/js/404.js'])
     assert.ok(readFileSync(file,'utf8').includes('courses/find/'),file+' lost the courses discovery entries');
-  // The homepage stays ten sections; the navigator is a card, not a section.
-  assert.equal(sectionIds.length,10,'Homepage is no longer ten sections');
+  // The homepage stays nine sections; the navigator is a card, not a section.
+  assert.equal(sectionIds.length,9,'Homepage is no longer nine sections (terminal merged into hero 2026-12-27)');
+  assert.equal((html.match(/id="itermOut"/g)||[]).length,1,'Exactly one interactive terminal');
+  assert.ok(html.includes('id="terminal"'),'Merged terminal anchor missing');
+  assert.ok(readFileSync('assets/js/site-data.js','utf8').includes('filmsFinished: 140'),'Films count single source changed without updating this check');
+  assert.ok(!html.includes('137 finished')&&!html.includes('137 Sinhala'),'Stale 137 film count on homepage');
 }
 
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

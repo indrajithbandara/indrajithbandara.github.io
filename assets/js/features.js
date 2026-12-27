@@ -185,7 +185,7 @@
       '    #  #####  ####   #      #',
       '',
       '  <IB/>  Indrajith Bandara',
-      '  networking · cybersecurity · teaching — packets delivered ✓'
+      '  networking · cybersecurity · teaching'
     ].join('\n');
     /* A screen reader shouldn't have to sit through a wall of hashes, so
        the art is hidden from it and a plain label takes its place. */
@@ -232,7 +232,7 @@
       if (key === 'history') { showHistory(cmd.split(/\s+/).slice(1).join(' ')); return; }
       history.unshift(raw.trim()); histAt = -1;
       if (cmd === 'clear') { termOut.textContent = ''; return; }
-      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — ten hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
+      if (key === 'tour') { (window.loadTour ? window.loadTour() : Promise.reject()).then(t => { if (t?.start()) print('Starting the guided tour — nine hops, about a minute. Esc leaves at any stop.'); else print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.'); }).catch(() => print('tour: the guided tour didn’t load, so nothing’s starting. Ctrl+K still jumps anywhere.')); return; }
       if (key === 'logo' || key === 'banner') { printLogo(); return; }
       /* 13. easter eggs (2026-12-17): playful, harmless, nothing here
          touches a real system — this is a static page pretending. */
