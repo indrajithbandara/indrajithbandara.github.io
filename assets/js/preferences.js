@@ -2,6 +2,7 @@
 (()=>{
   const root=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme: light)'),systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const read=(key,allowed,fallback)=>{try{const v=localStorage.getItem(key);return allowed.includes(v)?v:fallback;}catch{return fallback;}};
+  let lang=read('ib-lang',['en','si'],'en');if(lang==='si')root.lang='si';
   let theme=read('ib-theme',['dark','light','system'],'dark'),motion=read('ib-motion',['system','full','reduce'],'system'),scheme=read('ib-scheme',['default','phosphor','amber','solarized'],'default'),textSize=read('ib-text-size',['90','100','110','120'],'100');
   const effectiveTheme=()=>theme==='system'?(systemTheme.matches?'light':'dark'):theme;
   const reduced=()=>motion==='reduce'||(motion==='system'&&systemMotion.matches);

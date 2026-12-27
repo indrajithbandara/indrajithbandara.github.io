@@ -1,4 +1,4 @@
-/* tour.js — "$ tour --guided": a ten-stop packet trace through the
+/* tour.js — "$ tour --guided": a nine-stop packet trace through the
    portfolio, in real page order. A non-modal caption card scrolls to
    each section and says, in one or two lines, why it's worth a look.
 
@@ -37,8 +37,6 @@
       'The Networking Lab’s five tools, the writing set like a front page, Snakes and Ladders, and the work and projects page with live GitHub statistics.'],
     ['recommendations', '$ ls ~/professional-recommendations', 'Voices of his professional network',
       'Two recommendations here, quoted with dates; the archive page holds all of them verbatim.'],
-    ['terminal', '$ ./terminal --interactive', 'A terminal that answers back',
-      'Type help, whoami or logo, complete commands with Tab, and recall earlier ones with the arrow keys. Ctrl+K opens the command palette from anywhere on the page.'],
     ['contact', '$ ./connect --with-me', 'Destination reached',
       'The form opens your own email application — this static site has no backend and collects nothing. The footer below is a full site map if you want to keep going.']
   ];
