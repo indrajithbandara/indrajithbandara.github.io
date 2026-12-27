@@ -85,7 +85,7 @@ try{
   await motion.locator('#badges').scrollIntoViewIfNeeded();
   await motion.waitForFunction(()=>document.getElementById('badges').classList.contains('sec-motion-in'));
   assert.equal(await motion.locator('#badges .cc').count(),8);
-  await motion.waitForFunction(()=>document.querySelectorAll('.packet-trace__node').length===document.querySelectorAll('main section[id], .hero[id]').length);
+  await motion.waitForFunction(()=>document.querySelectorAll('.packet-trace__node').length===document.querySelectorAll('main section[id], .hero[id]').length+1 /* + footer destination hop */);
   for(const width of [320,360,375,390,414,430,768,1024,1440,1920]){await motion.setViewportSize({width,height:900});assert.ok(await motion.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Motion overflow at ${width}px`);}
   await motion.setViewportSize({width:390,height:900});await motion.locator('#navToggle').click();assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'true');await motion.keyboard.press('Escape');assert.equal(await motion.locator('#navToggle').getAttribute('aria-expanded'),'false');
   await motion.emulateMedia({reducedMotion:'reduce'});await motion.waitForFunction(()=>document.documentElement.dataset.motion==='reduce'&&getComputedStyle(document.getElementById('cmdCursor')).animationName==='none'&&!document.querySelector('.terminal-typed'));assert.equal(await motion.locator('#cmdCursor').evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await motion.locator('.terminal-typed').count(),0);assert.deepEqual(errors,[]);
