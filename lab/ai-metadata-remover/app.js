@@ -1,4 +1,5 @@
 "use strict";
+// Client-side only: files never leave the device.
 const $=id=>document.getElementById(id);
 $("files").addEventListener("change",async e=>{
  const mode=document.querySelector('input[name="mode"]:checked').value;
