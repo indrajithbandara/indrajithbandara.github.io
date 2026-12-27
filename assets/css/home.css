@@ -2497,6 +2497,6 @@ html[data-text-size="120"] .nav__inner{max-width:1620px}
 
 /* Main-page fixes 2026-12-27: one portrait, short credential cards, spacing rhythm */
 .about__grid{grid-template-columns:minmax(0,1fr);max-width:52rem}
-.cc-details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.cc-details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
 .section{padding:84px 0}
 @media(max-width:760px){.section{padding:52px 0}}
