@@ -775,7 +775,7 @@ body::before {
 }
 .packet-trace__hop.is-visible { opacity: 1; }
 @media (max-width: 640px) {
-  .packet-trace { left: 6px; }
+  .packet-trace { left: 8px; }
   
 }
 
@@ -784,7 +784,8 @@ body::before {
 /* Packet trace, aligned to every section: the rail is inset from both
    ends of the viewport, nodes are real links with a touch target far
    bigger than the dot you see, and the active hop lights up. */
-.packet-trace { top: 18px; bottom: 18px; }
+/* Rail starts below the 73px fixed header, not through it. */
+.packet-trace { top: 91px; bottom: 18px; }
 .packet-trace__node {
   width: 30px; height: 24px; border: 0; background: transparent;
   pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -832,11 +833,10 @@ body::before {
   box-shadow: 0 0 0 2px var(--accent-glow), 0 0 10px 2px var(--accent-glow);
 }
 @media (max-width: 640px) {
-  .packet-trace__hop {
-    display: block; left: 16px; font-size: calc((10px) * var(--font-scale,1)); padding: 2px 7px;
-    max-width: 62vw; overflow: hidden; text-overflow: ellipsis;
-  }
-  .packet-trace__node { width: 26px; }
+  /* No hop label on phones: it sat on top of card text. The rail and
+     its lit nodes carry the motion on their own. */
+  .packet-trace__hop { display: none; }
+  .packet-trace__node { width: 16px; }
 }
 /* Reduced motion keeps the aligned rail and its lit hops — scrolling
    is the visitor's own movement — but nothing drifts or pulses. */
