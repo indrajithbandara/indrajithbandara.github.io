@@ -79,6 +79,8 @@
 <option value="toDl">Unicode → DL-Manel (legacy)</option>
 <option value="singlish">Singlish → Unicode</option>
 <option value="phonetic">Singlish phonetic → Unicode</option>
+<option value="fmToDl">Font: FM Abhaya → DL-Manel</option>
+<option value="dlToFm">Font: DL-Manel → FM Abhaya (via Unicode/DL table)</option>
 </select></label>
 <label class="btn btn--outline">File එකක් open කරන්න <input type="file" id="file" accept=".txt,text/plain" hidden></label>
 <button type="button" class="btn btn--outline" id="sample">Sample</button>
@@ -90,7 +92,7 @@
 </div>
 <div class="links links--hero"><button type="button" class="btn btn--primary" id="copy">Copy output</button><button type="button" class="btn btn--outline" id="download">Download .txt</button><span id="status" role="status"></span></div>
 <section aria-labelledby="notes-h"><h2 class="section__title" id="notes-h">Coverage &amp; limits</h2>
-<p>Kombuva reordering, rakaransaya (්‍ර), yansaya (්‍ය), repaya, bandi akuru conjuncts and ZWJ forms are handled by the conversion tables. FM-family fonts other than FM Abhaya and DL fonts other than DL-Manel are <strong>not tested</strong> — convert a sentence first and read it. Unicode → legacy produces DL-Manel; there is no tested Unicode → FM Abhaya table in the source library, so it is not claimed.</p>
+<p>Kombuva reordering, rakaransaya (්‍ර), yansaya (්‍ය), repaya, bandi akuru conjuncts and ZWJ forms are handled by the conversion tables. FM-family fonts other than FM Abhaya and DL fonts other than DL-Manel are <strong>not tested</strong> — convert a sentence first and read it. Unicode → legacy produces DL-Manel. Font-to-font FM Abhaya ↔ DL-Manel goes through Unicode using the DL-Manel table; other FM/DL family fonts are not claimed.</p>
 <p>Tables adapted from <em>sinhala-unicode-coverter</em> 1.0.2 (MIT licence), original code by the Language Technology Research Laboratory, University of Colombo School of Computing (2011), via Open-SL.</p>
 </section>
 </div></section>

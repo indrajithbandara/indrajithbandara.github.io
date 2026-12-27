@@ -1,8 +1,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const samples={fm:"Y%S ,xld m%Yakh fld<U",dl:"Y%S ,xld",toDl:"ශ්‍රී ලංකා ප්‍රශ්නය කොළඹ",singlish:"aayuboowan, mama sinhala kathaa karanawaa",phonetic:"aayuboowan"};
+const samples={fm:"Y%S ,xld m%Yakh fld<U",dl:"Y%S ,xld",toDl:"ශ්‍රී ලංකා ප්‍රශ්නය කොළඹ",singlish:"aayuboowan, mama sinhala kathaa karanawaa",phonetic:"aayuboowan",fmToDl:"Y%S ,xld",dlToFm:"Y%S ,xld"};
 function convert(){const m=$("mode").value,t=$("input").value;let o="";
-try{o=m==="fm"?SinhalaConverter.fmToUnicode(t):m==="dl"?SinhalaConverter.dlToUnicode(t):m==="toDl"?SinhalaConverter.unicodeToDlManel(t):m==="phonetic"?SinhalaConverter.singlish(t):SinhalaConverter.singlish(t);}catch(e){o="";}
+try{o=m==="fm"?SinhalaConverter.fmToUnicode(t):m==="dl"?SinhalaConverter.dlToUnicode(t):m==="toDl"?SinhalaConverter.unicodeToDlManel(t):m==="fmToDl"?SinhalaConverter.unicodeToDlManel(SinhalaConverter.fmToUnicode(t)):m==="dlToFm"?SinhalaConverter.unicodeToDlManel(SinhalaConverter.dlToUnicode(t)):SinhalaConverter.singlish(t);}catch(e){o="";}
 $("output").value=o;$("status").textContent=o?o.length+" characters":"";}
 $("input").addEventListener("input",convert);$("mode").addEventListener("change",convert);
 $("sample").addEventListener("click",()=>{$("input").value=samples[$("mode").value];convert();});

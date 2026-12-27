@@ -13,3 +13,4 @@ assert.equal(c.singlish('kohomada'),'කොහොමද');
 assert.equal(c.singlish('mama'),'මම');
 assert.ok(c.fmToUnicode('Y%S').includes('\u0dca\u200d'));
 console.log('SINHALA CONVERTER PASS');
+assert.equal(c.unicodeToDlManel(c.fmToUnicode('Y%S ,xld')),'Y%S ,xld');
