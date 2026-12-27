@@ -463,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
       traceDelivered = delivered;
       traceRail?.classList.toggle('is-delivered', delivered);
       if (delivered) {
-        traceHop.textContent = 'packet delivered ✓';
+        traceHop.textContent = 'end of the route ✓';
         traceHop.classList.add('is-visible');
         clearTimeout(hopTimer);
         hopTimer = setTimeout(() => traceHop.classList.remove('is-visible'), 2200);

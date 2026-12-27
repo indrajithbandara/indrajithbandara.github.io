@@ -70,7 +70,7 @@ function siteMap(r) {
 <div class="site-map__groups">
 ${g('The story', [['', 'Home'], ['about/', 'About — the longer story'], ['about/#now', "What I'm doing now"], ['about/#skills', 'Technical skills'], ['about/#achievements', 'Achievements &amp; honours'], ['about/#cv', 'CV'], ['#contact', 'Contact']])}
 ${g('Work &amp; record', [['work/', 'Work &amp; projects'], ['work/#github-stats', 'GitHub statistics'], ['work/#services', 'Work with me'], ['#badges', 'Credentials — the story'], ['credentials/', 'All 280 credential records'], ['research/', 'Research'], ['recommendations/', 'Recommendations'], ['platform.html', 'Technology platform']])}
-${g('Networking Lab', [['courses/', 'Courses — the Learning Navigator'], ['courses/find/', 'Course Finder'], ['courses/compare/', 'Compare courses'], ['courses/roadmap/', 'My roadmap'], ['lab/', 'Lab — all five tools'], ['lab/subnet/', 'Subnet calculator'], ['lab/vlsm/', 'VLSM planner'], ['lab/packet/', 'A packet\u2019s journey'], ['lab/ports/', 'Ports worth knowing'], ['lab/practice/', 'Practice']])}
+${g('Networking Lab', [['courses/', 'Courses — the Learning Navigator'], ['courses/find/', 'Course Finder'], ['courses/compare/', 'Compare courses'], ['courses/roadmap/', 'My roadmap'], ['lab/', 'Lab — seven tools'], ['lab/subnet/', 'Subnet calculator'], ['lab/vlsm/', 'VLSM planner'], ['lab/packet/', 'A packet\u2019s journey'], ['lab/ports/', 'Ports worth knowing'], ['lab/practice/', 'Practice'], ['films/', 'Films — මෙන්න මෙහෙම'], ['tools/', 'Tools — all seven'], ['lab/sinhala-converter/', 'Sinhala Unicode &amp; font converter'], ['lab/ai-metadata-remover/', 'AI metadata remover']])}
 ${g('Read, play, follow', [['writing/', 'Writing — The Indrajith Post'], ['games/', 'Games'], ['games/snakes-and-ladders/', 'Snakes and Ladders'], ['feeds/', 'Feeds &amp; subscriptions'], ['accessibility/', 'Accessibility'], ['about/#privacy', 'Privacy &amp; security']])}
 </div></nav>`;
 }
@@ -112,6 +112,7 @@ function siteHeader(r) {
         <a href="${r}research/" class="nav__link">research</a>
         <a href="${r}work/" class="nav__link">work</a>
         <a href="${r}lab/" class="nav__link">lab</a>
+        <a href="${r}tools/" class="nav__link">tools</a>
         <a href="${r}writing/" class="nav__link">writing</a>
         <a href="${r}games/" class="nav__link">games</a>
         <a href="${r}#contact" class="nav__link nav__link--cta">contact</a>
@@ -173,6 +174,10 @@ function siteFooter(r) {
           <ul class="footer__nav-list">
             <li><a href="https://github.com/indrajithbandara" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/indrajithbandara/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.facebook.com/mennamehema" target="_blank" rel="noopener noreferrer">Facebook · @mennamehema</a></li>
+            <li><a href="https://www.tiktok.com/@mennamehema" target="_blank" rel="noopener noreferrer">TikTok · @mennamehema</a></li>
+            <li><a href="https://www.youtube.com/@mennamehema" target="_blank" rel="noopener noreferrer">YouTube · @mennamehema</a></li>
+            <li><a href="https://indrajithbandara.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></li>
             <li><a href="mailto:me@indrajithbandara.is-a.dev">Email (Primary)</a></li>
             <li><a href="mailto:indrajithbandarasl@gmail.com">Email (Gmail)</a></li>
           </ul>
@@ -206,12 +211,12 @@ function siteFooter(r) {
       <p class="footer__signature-tagline">CONNECTING THE DIGITAL WORLD</p>
       <p class="footer__sinhala" lang="si">ශ්‍රී ලංකාවේ සිට, දැනුම බෙදාගනිමින්.</p>
     </div>
-    <p class="footer__meta"><span class="footer__destination">packet delivered ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="${SITE_UPDATED_ISO}">${SITE_UPDATED_LABEL}</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
+    <p class="footer__meta"><span class="footer__destination">end of the route ✓</span><span>Diyathalawa <span id="localTime">--:--</span></span><span>No cookies, no tracking</span><span>Updated <time id="siteUpdated" datetime="${SITE_UPDATED_ISO}">${SITE_UPDATED_LABEL}</time></span><span data-uptime-since="2026-07-01T07:49:49Z" data-uptime-label="1 Jul 2026">this site's first commit: 1 Jul 2026</span></p>
     <div class="footer__bottom">
       <a href="#top" class="nav__logo" aria-label="&lt;IB/&gt; – Back to top">
         <span class="nav__logo-bracket">&lt;</span>IB<span class="nav__logo-bracket">/&gt;</span>
       </a>
-      <p class="footer__copy">&copy; <span id="year"></span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
+      <p class="footer__copy">&copy; <span id="year">2026</span> Indrajith Bandara. Built with HTML, CSS &amp; JavaScript. Built without frameworks. External services may receive connection data.</p>
     </div>
     <div class="platform-actions footer__chips"><a href="#top" class="footer__top-link">Back to top &uarr;</a><span id="offline-status" role="status" hidden></span><button type="button" id="install-app" class="btn btn--outline" hidden>Install this site</button><span id="install-help" class="install-help" role="status" hidden></span><button type="button" id="update-app" class="btn btn--outline" hidden>Update this site</button><a href="${r}platform.html#settings" class="btn btn--ghost">Display preferences</a></div>
   </div>

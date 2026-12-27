@@ -17,6 +17,8 @@
   <script src="/assets/js/text-size.js" defer></script>
 </head>
 <body>
+<header class="top"><a class="logo" href="/" aria-label="Indrajith Bandara home">&lt;IB/&gt;</a><nav aria-label="Main"><a href="/courses/">courses</a><a href="/tools/">tools</a><a href="/films/">films</a><a href="/#contact">contact</a></nav></header>
+<div class="rail" aria-hidden="true"><span class="rail__line"></span><span class="rail__packet"></span><span class="rail__node rail__node--a"></span><span class="rail__node rail__node--b"></span><span class="rail__node rail__node--c"></span></div>
 <main class="wrap">
   <div class="terminal" role="img" aria-label="Terminal error: the requested page was not found, error 404.">
     <div class="term-bar" aria-hidden="true">
@@ -32,6 +34,7 @@
   </div>
   <h1 class="code">404</h1>
   <p class="msg">No such file or directory. The page you're looking for doesn't exist — it may have moved, or the link may be mistyped.</p>
+  <p class="msg msg--si" lang="si">ඔබ හොයන පිටුව මෙතැන නැහැ. එය වෙන තැනකට ගිහින් වෙන්න පුළුවන්, නැත්නම් link එක වැරදිලා වෙන්න පුළුවන්. පහළින් හරි තැනට යන්න.</p>
   <!-- site-17 A, item 17: search the site from here. The list is static
        and ships inside 404.js, so this works offline and sends nothing
        anywhere. Without JavaScript the form just goes to the homepage,
@@ -48,13 +51,16 @@
     <ul class="find__results" id="find-results"></ul>
   </form>
   <nav class="links" aria-label="Helpful links">
-    <a class="home primary" href="/">cd ~ <span>homepage</span></a>
-    <a class="home" href="/work/#projects">ls ./projects</a>
-    <a class="home" href="/#terminal">./terminal</a>
-    <a class="home" href="/#contact">./connect --with-me</a>
+    <a class="home primary" href="/">cd ~ <span>home · මුල් පිටුව</span></a>
+    <a class="home" href="/films/">films <span lang="si">මෙන්න මෙහෙම</span></a>
+    <a class="home" href="/tools/">tools <span>seven, free</span></a>
+    <a class="home" href="/courses/">courses <span>91, 57 free</span></a>
+    <a class="home" href="/lab/">lab</a>
+    <a class="home" href="/#contact">contact</a>
   </nav>
   <p class="hint">Tip: press <kbd>Ctrl</kbd>+<kbd>K</kbd> on the homepage to search the site.</p>
 <div class="text-size" data-text-size-control hidden><span class="text-size__label" id="textSizeLabelPage">Text size</span><span class="text-size__group" role="group" aria-labelledby="textSizeLabelPage"><button type="button" data-text-size-step="-1">A−</button><button type="button" data-text-size-reset>100%</button><button type="button" data-text-size-step="1">A+</button></span><span class="sr-only" data-text-size-status role="status"></span></div>
 </main>
+<footer class="foot"><span>end of the route ✓</span><span>© 2026 Indrajith Bandara</span><a href="/">indrajithbandara.is-a.dev</a></footer>
 </body>
 </html>
