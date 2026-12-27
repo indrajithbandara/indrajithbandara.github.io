@@ -14,6 +14,7 @@ try{
   await page.locator('#badges').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#badges .cc').count(),8,'Homepage keeps eight curated cards');
   assert.equal(await page.locator('#cd-grid').count(),0,'Directory must not live on the homepage');
+  await page.locator('.cred-issuers > summary').click();
   await page.locator('[data-issuer="Fortinet"] summary').click();
   await page.waitForFunction(()=>document.querySelectorAll('[data-issuer="Fortinet"] .iss-list li').length===6);
   assert.match(await page.locator('[data-issuer="Fortinet"]').innerText(),/expired/);
