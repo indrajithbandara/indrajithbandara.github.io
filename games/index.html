@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games — Indrajith Bandara</title>
-<meta name="description" content="A small corner of the site that exists just for playing. First up: Snakes and Ladders against the Site Agent, on eighteen Sri Lankan boards — the classic ten, six different ways to play and two seasonal boards, with the scoreboard, the Agent's mood, and a snake that really swallows you.">
+<meta name="description" content="A small corner of the site that exists just for playing. Snakes and Ladders against the Site Agent on eighteen Sri Lankan boards, plus Tic-Tac-Toe, Memory Pairs and Reaction — the classic ten, six different ways to play and two seasonal boards, with the scoreboard, the Agent's mood, and a snake that really swallows you.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://indrajithbandara.is-a.dev/games/">
@@ -80,7 +80,7 @@
     <div class="hero-text">
     <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">cd</span> <span class="term-path">~/games</span> <span class="term-flag">--just-for-playing</span></p>
     <h1><span data-i18n="h1a">Games,</span> <span class="h1-snake" data-i18n="h1b">just for playing.</span></h1>
-    <p class="hero-lede" data-i18n="lede">The Lab teaches; this corner doesn't. Just Snakes and Ladders against the Site Agent — offline, no sign-up, no tracking.</p>
+    <p class="hero-lede" data-i18n="lede">The Lab teaches; this corner doesn't. Snakes and Ladders against the Site Agent, plus three quick games — offline, no sign-up, no tracking.</p>
     </div>
 
     <div class="hero-stage">
@@ -167,6 +167,46 @@
         <div class="resume-where" id="resume-where"></div>
       </div>
       <a class="btn btn--solid play-btn" href="snakes-and-ladders/?resume=1"><span aria-hidden="true">▶</span> <span data-i18n="resumeBtn">Resume the game</span></a>
+    </div>
+  </section>
+
+
+  <section class="games-section" id="quick-games" aria-labelledby="quick-h">
+    <div class="section-head">
+      <p class="eyebrow term-heading" aria-hidden="true"><span class="eyebrow__dot"></span><span class="term-prompt">$</span> <span class="term-cmd">games</span> <span class="term-flag">--quick</span></p>
+      <h2 class="section__title" id="quick-h">Three quick games <span lang="si">· ඉක්මන් සෙල්ලම් තුනක්</span></h2>
+      <p class="section__lede">A minute each, right here on this page. No sign-up, nothing leaves your browser. <span lang="si">එකකට විනාඩියක් විතරයි — මේ පිටුවෙම සෙල්ලම් කරන්න පුළුවන්.</span></p>
+    </div>
+    <div class="quick-grid">
+      <article class="window-card quick-card">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ ./tic-tac-toe</span><span class="window-num">vs Agent</span></div>
+        <div class="window-body">
+          <h3>Tic-Tac-Toe <span lang="si">· කතිරය සහ බිංදුව</span></h3>
+          <p>You are X. The Site Agent is O, and it blocks.</p>
+          <div class="ttt-board" id="tttBoard" role="grid" aria-label="Tic-Tac-Toe board"></div>
+          <p class="quick-status" id="tttStatus" aria-live="polite">Your move.</p>
+          <button type="button" class="btn btn--outline" id="tttReset">New game</button>
+        </div>
+      </article>
+      <article class="window-card quick-card">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ ./memory-pairs</span><span class="window-num">6 pairs</span></div>
+        <div class="window-body">
+          <h3>Memory Pairs <span lang="si">· මතක යුගල</span></h3>
+          <p>Find the six matching pairs in as few flips as you can.</p>
+          <div class="memory-board" id="memoryBoard" aria-label="Memory Pairs board"></div>
+          <p class="quick-status" id="memoryStatus" aria-live="polite">Flip a card.</p>
+          <button type="button" class="btn btn--outline" id="memoryReset">Shuffle again</button>
+        </div>
+      </article>
+      <article class="window-card quick-card">
+        <div class="terminal__bar" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span><span class="window-cmd">$ ./reaction</span><span class="window-num">milliseconds</span></div>
+        <div class="window-body">
+          <h3>Reaction <span lang="si">· ප්‍රතිචාරය</span></h3>
+          <p>Wait for green, then tap as fast as you can. Early taps restart the wait.</p>
+          <button type="button" class="reaction-pad" id="reactionPad">Tap to start</button>
+          <p class="quick-status" id="reactionStatus" aria-live="polite">Best time is kept on this device only.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -507,6 +547,7 @@
 <script src="./snakes-and-ladders/core.js"></script>
 <script src="./art.js"></script>
 <script src="./games.js"></script>
+<script src="./quick-games.js"></script>
   <footer class="footer footer--signature" id="footer">
   <div class="container footer__container">
     <div class="footer__top">
