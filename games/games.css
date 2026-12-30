@@ -584,3 +584,19 @@ html[data-motion="reduce"] .board-card:hover .preview-inner svg { transform: non
 .subpage-bar{padding-top:72px;border-bottom:1px solid var(--border);background:var(--bg);position:relative;z-index:2}
 .subpage-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .subpage-bar__label{font-family:var(--font-mono);font-size:calc(13px * var(--font-scale,1));color:var(--text-dim)}
+
+/* Three quick games (2026-12-30): same windows, colour stays inside. */
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.quick-card .window-body{display:flex;flex-direction:column;gap:14px;height:calc(100% - 41px)}
+.quick-card h3{margin:0}.quick-card p{margin:0;color:var(--text-dim);line-height:1.65}
+.quick-status{min-height:1.65em;font-family:var(--font-mono);font-size:13px;color:var(--accent)!important}
+.quick-card .btn{align-self:flex-start;min-height:44px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px}
+.ttt-cell{aspect-ratio:1;font-size:34px;font-weight:700;border:1px solid var(--border-strong);border-radius:var(--radius-lg,14px);background:var(--surface);color:var(--accent);cursor:pointer}
+.ttt-cell:disabled{cursor:default;opacity:.85}.ttt-cell.agent{color:var(--text)}
+.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px}
+.memory-card{aspect-ratio:.82;font-size:24px;border:1px solid var(--border-strong);border-radius:var(--radius-lg,14px);background:var(--surface);color:var(--accent);cursor:pointer}
+.memory-card.matched{background:color-mix(in srgb,var(--accent) 18%,var(--surface));cursor:default}
+.reaction-pad{min-height:190px;border:1px solid var(--border-strong);border-radius:var(--radius-lg,14px);background:var(--surface);color:var(--text);font-family:var(--font-mono);font-size:17px;cursor:pointer;padding:20px}
+.reaction-pad.waiting{background:#7a2e22;color:#fff}.reaction-pad.ready{background:#1d7a4f;color:#fff}
+@media(max-width:940px){.quick-grid{grid-template-columns:1fr}.ttt-board,.memory-board{margin-inline:auto}.quick-card .btn{align-self:center}.quick-card{text-align:center}}
