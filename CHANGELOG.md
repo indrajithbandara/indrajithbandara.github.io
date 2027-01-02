@@ -1,4 +1,8 @@
 # Changelog
+
+## 2027-01-02 — Films Catalogue Completed
+- Films catalogue now lists all 173 finished films (001–174, Film 136 still awaiting its voice), total runtime 13h 00m 27s, with the same full list in the no-JavaScript fallback.
+- Business card PDF download added on /contact/.
 ## 2027-01-02 — Re-audit Fixes
 - /contact/ is now a real page in the site chrome (six courses, mailto-only, no message delivered until you press send in your own email app) and is back in the sitemap with current lastmod dates.
 - No-JavaScript fallbacks now list the films cards, all 280 credential records, all 91 generally available courses, the writing archive, all seven tools and all 18 game boards as plain HTML.

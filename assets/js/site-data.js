@@ -1,12 +1,12 @@
 /* Single source for counts that change often (updated 2027-01-02).
-Finished films: 172, numbered 001-173, excluding Film 136, which is
+Finished films: 173, numbered 001-174, excluding Film 136, which is
 still awaiting its voice. Static HTML carries the same number as the
 no-JS fallback; update both together, here first.
 Also: the main-page Sinhala toggle (data-i18n keys in index.html). */
 (() => {
 const data = {
-filmsFinished: 172,
-filmsThrough: 173,
+filmsFinished: 173,
+filmsThrough: 174,
 filmsAwaitingVoice: [136],
 spotlightFilm: { number: 3 }
 };
