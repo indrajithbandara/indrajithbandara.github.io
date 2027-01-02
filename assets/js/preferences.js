@@ -43,6 +43,17 @@
     const go=document.createElement('button');go.type='button';go.textContent='Refresh';go.addEventListener('click',()=>{store(Date.now());location.reload();});
     const later=document.createElement('button');later.type='button';later.textContent='Later';later.setAttribute('aria-label','Dismiss update prompt');later.addEventListener('click',()=>bar.remove());
     bar.append(text,go,later);document.body.append(bar);
+    /* Compact corner toast (2027-01-02): it must not sit over the hero
+       CTAs, so it dismisses itself after ~8s. Hovering or focusing it
+       pauses the clock; the footer's update button stays as the
+       persistent way to refresh afterwards. */
+    let timer=setTimeout(()=>bar.remove(),8000);
+    const pause=()=>clearTimeout(timer);
+    const resume=()=>{pause();timer=setTimeout(()=>bar.remove(),8000);};
+    bar.addEventListener('pointerenter',pause);
+    bar.addEventListener('pointerleave',resume);
+    bar.addEventListener('focusin',pause);
+    bar.addEventListener('focusout',resume);
     const footer=document.getElementById('update-app');if(footer){footer.hidden=false;footer.addEventListener('click',()=>{store(Date.now());location.reload();},{once:true});}
   }
   function apply(){

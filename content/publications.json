@@ -59,7 +59,7 @@
     },
     {
       "id": "project-undisturbed",
-      "title": "Undisturbed",
+      "title": "undisturbed",
       "summary": "Android app tracking protection project. In development; protection functionality has not been independently validated.",
       "url": "https://indrajithbandara.is-a.dev/#projects",
       "datePublished": "2026-12-15",
@@ -136,11 +136,11 @@
       "visibility": "public"
     },
     {
-      "id": "films-menna-mehema-137",
-      "title": "මෙන්න මෙහෙම — 137 finished Sinhala films",
-      "summary": "Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.",
+      "id": "films-menna-mehema-172",
+      "title": "මෙන්න මෙහෙම — 172 finished Sinhala films",
+      "summary": "Sinhala films on Sri Lankan history, law, banking and politics, published on Facebook, TikTok and YouTube. 172 finished films as of 2 January 2027; most run longer than three minutes, and only some are published so far.",
       "url": "https://indrajithbandara.is-a.dev/films/",
-      "datePublished": "2026-12-27",
+      "datePublished": "2027-01-02",
       "categories": [
         "projects",
         "technology"
@@ -214,10 +214,10 @@
     },
     {
       "id": "book-the-dead-internet",
-      "title": "The Dead Internet — scheduled 31 December 2026",
-      "summary": "A book about the websites, pages and systems still running with nobody maintaining them. Scheduled for release on 31 December 2026; paperback ISBN 9798156620982.",
+      "title": "The Dead Internet — live in the Kindle Store",
+      "summary": "A book about the websites, pages and systems still running with nobody maintaining them. Live in the Kindle Store and enrolled in KDP Select since 31 December 2026; paperback ISBN 9798156620982. No buy link here until the ASINs are confirmed from the KDP bookshelf.",
       "url": "https://indrajithbandara.is-a.dev/research/#books",
-      "datePublished": "2026-12-27",
+      "datePublished": "2026-12-31",
       "categories": [
         "research",
         "technology"
@@ -227,6 +227,25 @@
       "tags": [
         "Books",
         "Internet"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
+      "id": "game-havoc",
+      "title": "HAVOC — One Squad. One Mission. No Limits.",
+      "summary": "A browser run-and-gun rescue shooter, live at /havoc/. Original names, art, maps and code, built on the structure of the 2007 HeroCraft game, with acknowledgement of the original game and its rights holders.",
+      "url": "https://indrajithbandara.is-a.dev/havoc/",
+      "datePublished": "2026-12-31",
+      "categories": [
+        "projects",
+        "technology"
+      ],
+      "language": "en",
+      "type": "project",
+      "tags": [
+        "Games",
+        "Browser"
       ],
       "status": "published",
       "visibility": "public"

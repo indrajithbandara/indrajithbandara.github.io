@@ -1,38 +1,24 @@
-/* Single source for counts that change often (2026-12-27).
-Finished films: through Film 141, excluding Film 136, which is
-still awaiting its voice — 141 - 1 = 140. Static HTML carries the
-same number as the no-JS fallback; update both together, here first.
-Also: the main-page Sinhala toggle (data-si attributes in index.html)
-and the date-aware label for the 27 Dec anniversary film. */
+/* Single source for counts that change often (updated 2027-01-02).
+Finished films: 172, numbered 001-173, excluding Film 136, which is
+still awaiting its voice. Static HTML carries the same number as the
+no-JS fallback; update both together, here first.
+Also: the main-page Sinhala toggle (data-i18n keys in index.html). */
 (() => {
 const data = {
-filmsFinished: 140,
-filmsThrough: 141,
+filmsFinished: 172,
+filmsThrough: 173,
 filmsAwaitingVoice: [136],
-todayFilm: { number: 3, date: '2026-12-27', anniversaryYears: 162 }
+spotlightFilm: { number: 3 }
 };
 window.SiteData = data;
 const apply = () => {
 document.querySelectorAll('[data-films-count]').forEach(el => {
 el.textContent = String(data.filmsFinished);
 });
-/* "Today" is only true on the day, in Sri Lanka time. After that
-the card keeps its date and stops claiming to be today's film. */
+/* Film spotlight: no date claim, so the label never goes stale. */
 const label = document.querySelector('[data-today-film-label]');
-if (label) {
-let today = '';
-try {
-today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Colombo' });
-} catch (_) { /* keep the static dated label */ }
-if (today === data.todayFilm.date) {
-label.textContent = document.documentElement.lang === 'si'
-? 'අද film එක · 2026 දෙසැම්බර් 27'
-: "Today's film · 27 Dec 2026";
-} else if (today > data.todayFilm.date) {
-label.textContent = document.documentElement.lang === 'si'
-? '2026 දෙසැම්බර් 27 film එක'
-: 'Film of 27 Dec 2026';
-}
+if (label && document.documentElement.lang !== 'si') {
+label.textContent = 'Film spotlight';
 }
 /* Sinhala toggle: elements carry data-i18n keys; the Sinhala dictionary
 (i18n-si.js) loads lazily on first use;
