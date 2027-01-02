@@ -3,7 +3,7 @@
   "dataAsOf": "2026-12-19",
   "disclaimer": {
     "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
-    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalogue එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
   },
   "notes": {
     "counts": "No counts are stored in this file. The interface and the validator derive every number from the records themselves, so a course added or retired can never leave a stale total on a page.",
@@ -494,8 +494,8 @@
       ],
       "level": null,
       "description": {
-        "en": "A beta course whose title suggests focused subnetting practice, but Cisco has not published a public syllabus we could verify. It may suit CCNA learners who find subnetting slow. Check the live catalog before planning around it.",
-        "si": "Subnetting පුහුණුවට අවධානය යොමු කරන බව නමින් හැඟෙන beta පාඨමාලාවක් වුවද, අපට තහවුරු කළ හැකි ප්‍රසිද්ධ විෂය නිර්දේශයක් Cisco ප්‍රකාශ කර නැත. Subnetting මන්දගාමී යැයි දැනෙන CCNA ඉගෙනුම්කරුවන්ට මෙය ගැළපිය හැක. ඒ වටා සැලසුම් කිරීමට පෙර සජීවී catalog එක පරීක්ෂා කරන්න."
+        "en": "A beta course whose title suggests focused subnetting practice, but Cisco has not published a public syllabus we could verify. It may suit CCNA learners who find subnetting slow. Check the live catalogue before planning around it.",
+        "si": "Subnetting පුහුණුවට අවධානය යොමු කරන බව නමින් හැඟෙන beta පාඨමාලාවක් වුවද, අපට තහවුරු කළ හැකි ප්‍රසිද්ධ විෂය නිර්දේශයක් Cisco ප්‍රකාශ කර නැත. Subnetting මන්දගාමී යැයි දැනෙන CCNA ඉගෙනුම්කරුවන්ට මෙය ගැළපිය හැක. ඒ වටා සැලසුම් කිරීමට පෙර සජීවී catalogue එක පරීක්ෂා කරන්න."
       },
       "durationHours": null,
       "costStatus": "fee-not-confirmed",
@@ -506,8 +506,8 @@
         "status": "beta-restricted",
         "generallyAvailable": false,
         "note": {
-          "en": "Beta listing. Only the title could be verified in the live catalog; the syllabus, hours, cost and who may enrol are all unverified, so this is not presented as a course you can join.",
-          "si": "Beta ලැයිස්තුගත කිරීමකි. සජීවී catalog එකේ තහවුරු කළ හැකි වූයේ නාමය පමණි. විෂය නිර්දේශය, පැය ගණන, වියදම සහ සම්බන්ධ විය හැක්කේ කාටද යන්න සියල්ල තහවුරු වී නැති බැවින්, මෙය ඔබට සම්බන්ධ විය හැකි පාඨමාලාවක් ලෙස ඉදිරිපත් නොවේ."
+          "en": "Beta listing. Only the title could be verified in the live catalogue; the syllabus, hours, cost and who may enrol are all unverified, so this is not presented as a course you can join.",
+          "si": "Beta ලැයිස්තුගත කිරීමකි. සජීවී catalogue එකේ තහවුරු කළ හැකි වූයේ නාමය පමණි. විෂය නිර්දේශය, පැය ගණන, වියදම සහ සම්බන්ධ විය හැක්කේ කාටද යන්න සියල්ල තහවුරු වී නැති බැවින්, මෙය ඔබට සම්බන්ධ විය හැකි පාඨමාලාවක් ලෙස ඉදිරිපත් නොවේ."
         }
       },
       "flags": [
@@ -539,7 +539,7 @@
       "researchFiles": [
         "catalog-a"
       ],
-      "evidenceNote": "Title only, from NetAcad catalog extract. Everything else unverified; description deliberately conditional. Completion certificate not verified per course (null)."
+      "evidenceNote": "Title only, from NetAcad catalogue extract. Everything else unverified; description deliberately conditional. Completion certificate not verified per course (null)."
     },
     {
       "id": "virtual-internship-networking",
@@ -551,8 +551,8 @@
       ],
       "level": null,
       "description": {
-        "en": "A beta virtual internship listing in the NetAcad catalog; Cisco has not published verifiable public detail on tasks, length or eligibility. It may interest learners wanting simulated work experience. Confirm availability in the live catalog first.",
-        "si": "NetAcad catalog හි ඇති beta virtual internship ලැයිස්තුගත කිරීමකි; කාර්යයන්, කාලය හෝ සුදුසුකම් ගැන තහවුරු කළ හැකි ප්‍රසිද්ධ විස්තර Cisco ප්‍රකාශ කර නැත. අනුකරණය කළ රැකියා අත්දැකීමක් කැමති අයට මෙය උනන්දුවක් විය හැක. පළමුව සජීවී catalog හි ලබා ගත හැකි දැයි තහවුරු කරන්න."
+        "en": "A beta virtual internship listing in the NetAcad catalogue; Cisco has not published verifiable public detail on tasks, length or eligibility. It may interest learners wanting simulated work experience. Confirm availability in the live catalogue first.",
+        "si": "NetAcad catalogue හි ඇති beta virtual internship ලැයිස්තුගත කිරීමකි; කාර්යයන්, කාලය හෝ සුදුසුකම් ගැන තහවුරු කළ හැකි ප්‍රසිද්ධ විස්තර Cisco ප්‍රකාශ කර නැත. අනුකරණය කළ රැකියා අත්දැකීමක් කැමති අයට මෙය උනන්දුවක් විය හැක. පළමුව සජීවී catalogue හි ලබා ගත හැකි දැයි තහවුරු කරන්න."
       },
       "durationHours": null,
       "costStatus": "fee-not-confirmed",
@@ -563,8 +563,8 @@
         "status": "beta-restricted",
         "generallyAvailable": false,
         "note": {
-          "en": "Beta listing. Only the title could be verified in the live catalog; the syllabus, hours, cost and who may enrol are all unverified, so this is not presented as a course you can join.",
-          "si": "Beta ලැයිස්තුගත කිරීමකි. සජීවී catalog එකේ තහවුරු කළ හැකි වූයේ නාමය පමණි. විෂය නිර්දේශය, පැය ගණන, වියදම සහ සම්බන්ධ විය හැක්කේ කාටද යන්න සියල්ල තහවුරු වී නැති බැවින්, මෙය ඔබට සම්බන්ධ විය හැකි පාඨමාලාවක් ලෙස ඉදිරිපත් නොවේ."
+          "en": "Beta listing. Only the title could be verified in the live catalogue; the syllabus, hours, cost and who may enrol are all unverified, so this is not presented as a course you can join.",
+          "si": "Beta ලැයිස්තුගත කිරීමකි. සජීවී catalogue එකේ තහවුරු කළ හැකි වූයේ නාමය පමණි. විෂය නිර්දේශය, පැය ගණන, වියදම සහ සම්බන්ධ විය හැක්කේ කාටද යන්න සියල්ල තහවුරු වී නැති බැවින්, මෙය ඔබට සම්බන්ධ විය හැකි පාඨමාලාවක් ලෙස ඉදිරිපත් නොවේ."
         }
       },
       "flags": [
@@ -588,7 +588,7 @@
       "researchFiles": [
         "catalog-a"
       ],
-      "evidenceNote": "Title only from catalog extract. Completion certificate not verified per course (null)."
+      "evidenceNote": "Title only from catalogue extract. Completion certificate not verified per course (null)."
     },
     {
       "id": "aitech-advanced-generative-ai-skills",
@@ -1698,8 +1698,8 @@
         "status": "generally-available",
         "generallyAvailable": true,
         "note": {
-          "en": "Version in transition — check before you enrol. The NetAcad page for CCNP Enterprise: Core Networking (v8), read around 18 December 2026, said the version was retiring in 14 days. Cisco announced in April 2026 that updated, Cisco U.-sourced CCNP courses would be offered exclusively through accredited academies, so this is a version change rather than a disappearance. Ask your academy which version it actually runs.",
-          "si": "Version එක මාරු වෙමින් පවතී — ලියාපදිංචි වීමට පෙර පරීක්ෂා කරන්න. 2026 දෙසැම්බර් 18 වැනිදා පමණ කියවූ CCNP Enterprise: Core Networking (v8) හි NetAcad පිටුවේ, එම version එක දින 14කින් විශ්‍රාම යන බව සඳහන් විය. යාවත්කාලීන කළ, Cisco U. වෙතින් ගත් CCNP පාඨමාලා පිළිගත් academy හරහා පමණක් ලබා දෙන බව Cisco 2026 අප්‍රේල් මාසයේ නිවේදනය කළ බැවින්, මෙය අතුරුදහන් වීමක් නොව version මාරුවකි. ඔබේ academy එක ඇත්තටම පවත්වන්නේ කුමන version එකදැයි අසන්න."
+          "en": "Version in transition — check before you enrol. The NetAcad page for CCNP Enterprise: Core Networking (v8), read around 18 December 2026, said the version was retiring in 14 days — that window has now passed (around 1 January 2027), and this catalogue snapshot has not been rechecked since 19 December 2026, so treat the v8 listing as retired until an academy confirms otherwise. Cisco announced in April 2026 that updated, Cisco U.-sourced CCNP courses would be offered exclusively through accredited academies, so this is a version change rather than a disappearance. Ask your academy which version it actually runs.",
+          "si": "Version එක මාරු වෙමින් පවතී — ලියාපදිංචි වීමට පෙර පරීක්ෂා කරන්න. 2026 දෙසැම්බර් 18 වැනිදා පමණ කියවූ CCNP Enterprise: Core Networking (v8) හි NetAcad පිටුවේ, එම version එක දින 14කින් විශ්‍රාම යන බව සඳහන් විය — එම කාලය දැන් ඉවරයි (2027 ජනවාරි 1 වැනිදා පමණ), මෙම catalogue snapshot එක 2026 දෙසැම්බර් 19 වැනිදායින් පසු නැවත පරීක්ෂා කර නැත. එබැවින් academy එකක් වෙනත් බවක් තහවුරු කරන තුරු v8 ලැයිස්තුගත කිරීම විශ්‍රාම ගිය එකක් ලෙස සලකන්න. යාවත්කාලීන කළ, Cisco U. වෙතින් ගත් CCNP පාඨමාලා පිළිගත් academy හරහා පමණක් ලබා දෙන බව Cisco 2026 අප්‍රේල් මාසයේ නිවේදනය කළ බැවින්, මෙය අතුරුදහන් වීමක් නොව version මාරුවකි. ඔබේ academy එක ඇත්තටම පවත්වන්නේ කුමන version එකදැයි අසන්න."
         }
       },
       "flags": [
@@ -2437,7 +2437,7 @@
     {
       "id": "data-center-foundations",
       "slug": "data-center-foundations",
-      "officialTitle": "Data Center Foundations",
+      "officialTitle": "[BETA] Data Center Foundations",
       "provider": "Cisco Networking Academy",
       "categories": [
         "data-center-cloud",
@@ -2460,8 +2460,8 @@
         "status": "beta-restricted",
         "generallyAvailable": false,
         "note": {
-          "en": "Beta, and not generally open. The live catalog still tagged this course [BETA] when it was crawled on 16 December 2026, and its NetAcad hours, cost, level and enrolment rules are unverified. Do not plan a data centre career around it until Cisco opens it properly.",
-          "si": "Beta අවධියේ පවතින අතර පොදුවේ විවෘත නැත. 2026 දෙසැම්බර් 16 වැනිදා සජීවී catalog එක පරීක්ෂා කරන විටත් මෙම පාඨමාලාව [BETA] ලෙස සලකුණු කර තිබූ අතර, එහි NetAcad පැය ගණන, වියදම, මට්ටම සහ ලියාපදිංචි නීති තහවුරු වී නැත. Cisco මෙය නිසි ලෙස විවෘත කරන තුරු data centre රැකියාවක් මේ වටා සැලසුම් නොකරන්න."
+          "en": "Beta, and not generally open. The live catalogue still tagged this course [BETA] when it was crawled on 16 December 2026, and its NetAcad hours, cost, level and enrolment rules are unverified. Do not plan a data centre career around it until Cisco opens it properly.",
+          "si": "Beta අවධියේ පවතින අතර පොදුවේ විවෘත නැත. 2026 දෙසැම්බර් 16 වැනිදා සජීවී catalogue එක පරීක්ෂා කරන විටත් මෙම පාඨමාලාව [BETA] ලෙස සලකුණු කර තිබූ අතර, එහි NetAcad පැය ගණන, වියදම, මට්ටම සහ ලියාපදිංචි නීති තහවුරු වී නැත. Cisco මෙය නිසි ලෙස විවෘත කරන තුරු data centre රැකියාවක් මේ වටා සැලසුම් නොකරන්න."
         }
       },
       "flags": [
@@ -2506,7 +2506,7 @@
       "researchFiles": [
         "catalog-a"
       ],
-      "evidenceNote": "BETA/RESTRICTED: NetAcad catalog lists '[BETA] Data Center Foundations' (crawl 2026-12-16); July 2026 portfolio lists it without beta tag. Content outline corroborated by Cisco DCFNDU page (separate Cisco U. training, not NetAcad) and partner listings; NetAcad hours/cost/level unverified. Do NOT present as generally open. Completion certificate not verified per course (null)."
+      "evidenceNote": "BETA/RESTRICTED: NetAcad catalogue lists '[BETA] Data Center Foundations' (crawl 2026-12-16); July 2026 portfolio lists it without beta tag. Content outline corroborated by Cisco DCFNDU page (separate Cisco U. training, not NetAcad) and partner listings; NetAcad hours/cost/level unverified. Do NOT present as generally open. Completion certificate not verified per course (null)."
     },
     {
       "id": "data-science-essentials-with-python",
@@ -2962,7 +2962,7 @@
       "researchFiles": [
         "catalog-b"
       ],
-      "evidenceNote": "Official page: Free, 3 Hours, Beginner, Self-paced, badge. Cisco catalog: no prerequisites, instructor-led or self-paced."
+      "evidenceNote": "Official page: Free, 3 Hours, Beginner, Self-paced, badge. Cisco catalogue: no prerequisites, instructor-led or self-paced."
     },
     {
       "id": "english-advice-and-time",
@@ -4383,7 +4383,7 @@
         "catalog-a",
         "catalog-b"
       ],
-      "evidenceNote": "Merged from both research files. Catalog B: Official page: free, beginner, badge. Older short label 'Introduction to IoT' is the same course. No target certification found. Catalog A: Cisco.com NetAcad page lists Beginner, 6h, free self-paced. Individual course URL not extracted (JS catalog); catalog URL used. Completion certificate not verified per course (null)."
+      "evidenceNote": "Merged from both research files. Catalog B: Official page: free, beginner, badge. Older short label 'Introduction to IoT' is the same course. No target certification found. Catalog A: Cisco.com NetAcad page lists Beginner, 6h, free self-paced. Individual course URL not extracted (JS catalogue); catalogue URL used. Completion certificate not verified per course (null)."
     },
     {
       "id": "introduction-to-modern-ai",

@@ -3,7 +3,7 @@
   "dataAsOf": "2026-12-19",
   "disclaimer": {
     "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
-    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalogue එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
   },
   "notes": {
     "edges": "An edge runs from the earlier node to the later one. official-prerequisite means Cisco states the requirement; recommended-prerequisite and recommended-next are advice, never a gate. optional-supporting helps without belonging to the spine, cross-pathway borrows a course whose home is elsewhere, and certification-alignment and career-alignment point at milestones and jobs rather than courses.",
@@ -98,8 +98,8 @@
       ],
       "warnings": [
         {
-          "en": "CCNP Enterprise: Core Networking is changing version. The v8 page said it was retiring in 14 days when read around 18 December 2026, and the updated Cisco U.-sourced courses run exclusively through accredited academies. Ask an academy which version it runs before you pay for anything.",
-          "si": "CCNP Enterprise: Core Networking හි version එක වෙනස් වෙමින් පවතී. 2026 දෙසැම්බර් 18 වැනිදා පමණ කියවන විට v8 පිටුවේ එය දින 14කින් විශ්‍රාම යන බව සඳහන් වූ අතර, යාවත්කාලීන කළ Cisco U. වෙතින් ගත් පාඨමාලා පැවැත්වෙන්නේ පිළිගත් academy හරහා පමණි. කිසිවකට ගෙවීමට පෙර, academy එක පවත්වන්නේ කුමන version එකදැයි අසන්න."
+          "en": "CCNP Enterprise: Core Networking is changing version. The v8 page said it was retiring in 14 days when read around 18 December 2026 — that window has now passed (around 1 January 2027) and this snapshot has not been rechecked since, and the updated Cisco U.-sourced courses run exclusively through accredited academies. Ask an academy which version it runs before you pay for anything.",
+          "si": "CCNP Enterprise: Core Networking හි version එක වෙනස් වෙමින් පවතී. 2026 දෙසැම්බර් 18 වැනිදා පමණ කියවන විට v8 පිටුවේ එය දින 14කින් විශ්‍රාම යන බව සඳහන් වූ අතර, එම කාලය දැන් ඉවරයි (2027 ජනවාරි 1 වැනිදා පමණ) සහ මෙම snapshot එක ඉන්පසු නැවත පරීක්ෂා කර නැත, යාවත්කාලීන කළ Cisco U. වෙතින් ගත් පාඨමාලා පැවැත්වෙන්නේ පිළිගත් academy හරහා පමණි. කිසිවකට ගෙවීමට පෙර, academy එක පවත්වන්නේ කුමන version එකදැයි අසන්න."
         },
         {
           "en": "Three beta networking listings (Subnetting Mastery, a virtual internship, and a US College Board course) are deliberately not steps in this pathway. Only their titles could be verified.",
@@ -1230,7 +1230,7 @@
         },
         {
           "en": "A language course is not a portfolio. Version control, testing habits and projects you can show an employer come from practice beyond this catalogue.",
-          "si": "භාෂා පාඨමාලාවක් යනු portfolio එකක් නොවේ. Version control, testing පුරුදු සහ සේවායෝජකයෙකුට පෙන්විය හැකි projects මෙම catalog එකෙන් ඔබ්බට යන පුහුණුවෙන් ලැබේ."
+          "si": "භාෂා පාඨමාලාවක් යනු portfolio එකක් නොවේ. Version control, testing පුරුදු සහ සේවායෝජකයෙකුට පෙන්විය හැකි projects මෙම catalogue එකෙන් ඔබ්බට යන පුහුණුවෙන් ලැබේ."
         }
       ],
       "nodes": [
@@ -1760,7 +1760,7 @@
       "warnings": [
         {
           "en": "Linux 1 and Linux 2 are the only courses in this whole catalogue that Cisco itself labels paid, at USD $29.95 or an access code for self-paced access. The LPI exam is still separate.",
-          "si": "මෙම මුළු catalog එකේම ගෙවීමක් අවශ්‍ය යැයි Cisco විසින්ම සලකුණු කර ඇති එකම පාඨමාලා Linux 1 සහ Linux 2 ය. Self-paced ප්‍රවේශය සඳහා එය USD $29.95 ක් හෝ access code එකකි. LPI විභාගය තවමත් වෙනම එකකි."
+          "si": "මෙම මුළු catalogue එකේම ගෙවීමක් අවශ්‍ය යැයි Cisco විසින්ම සලකුණු කර ඇති එකම පාඨමාලා Linux 1 සහ Linux 2 ය. Self-paced ප්‍රවේශය සඳහා එය USD $29.95 ක් හෝ access code එකකි. LPI විභාගය තවමත් වෙනම එකකි."
         },
         {
           "en": "IT Essentials 8 is current; version 7 reached end of life on 25 July 2026. If an academy offers version 7 material, ask why.",
@@ -2193,11 +2193,11 @@
         },
         {
           "en": "Data Analytics Essentials and Data Science Essentials with Python are more substantial, and employers will still expect project experience beyond them. There is no machine-learning engineering route in this catalogue.",
-          "si": "Data Analytics Essentials සහ Data Science Essentials with Python වඩා සැලකිය යුතු පාඨමාලා වුවත්, සේවායෝජකයින් ඒවායින් ඔබ්බට project අත්දැකීම් ද බලාපොරොත්තු වේ. මෙම catalog එකේ machine-learning engineering මාර්ගයක් නැත."
+          "si": "Data Analytics Essentials සහ Data Science Essentials with Python වඩා සැලකිය යුතු පාඨමාලා වුවත්, සේවායෝජකයින් ඒවායින් ඔබ්බට project අත්දැකීම් ද බලාපොරොත්තු වේ. මෙම catalogue එකේ machine-learning engineering මාර්ගයක් නැත."
         },
         {
           "en": "The AI catalogue is moving fast — three of its series did not exist in Cisco's July 2026 portfolio. Expect names and courses here to change sooner than anywhere else in the guide.",
-          "si": "AI catalog එක වේගයෙන් වෙනස් වෙමින් පවතී — එහි මාලා තුනක් Cisco හි 2026 ජූලි portfolio එකේ තිබුණේ නැත. මාර්ගෝපදේශයේ වෙනත් ඕනෑම තැනකට වඩා ඉක්මනින් මෙහි නම් සහ පාඨමාලා වෙනස් වනු ඇතැයි බලාපොරොත්තු වන්න."
+          "si": "AI catalogue එක වේගයෙන් වෙනස් වෙමින් පවතී — එහි මාලා තුනක් Cisco හි 2026 ජූලි portfolio එකේ තිබුණේ නැත. මාර්ගෝපදේශයේ වෙනත් ඕනෑම තැනකට වඩා ඉක්මනින් මෙහි නම් සහ පාඨමාලා වෙනස් වනු ඇතැයි බලාපොරොත්තු වන්න."
         }
       ],
       "nodes": [
@@ -2532,7 +2532,7 @@
       },
       "intro": {
         "en": "Thin, because the catalogue is genuinely thin here. DevNet Associate is the only dedicated automation course Cisco Networking Academy currently offers; everything else on this page is networking or programming you borrow to make DevNet make sense, plus automation topics inside the third CCNA course and CCNP Core. The old Emerging Technologies workshops would have padded this page nicely, and they are not here because nobody could verify that Cisco still offers them.",
-        "si": "මෙය සිහින් pathway එකකි. ඒ, catalog එක මෙතැනදී ඇත්තටම සිහින් බැවිනි. Cisco Networking Academy දැනට ලබා දෙන එකම කැපවූ automation පාඨමාලාව DevNet Associate ය. මෙම පිටුවේ ඇති අන් සියල්ල DevNet අර්ථවත් කිරීමට ඔබ ණයට ගන්නා ජාලකරණය හෝ programming වන අතර, තුන්වැනි CCNA පාඨමාලාවේ සහ CCNP Core හි ඇති automation මාතෘකා ද ඊට එක් වේ. පැරණි Emerging Technologies වැඩමුළු වලින් මෙම පිටුව ලස්සනට පුරවා ගත හැකිව තිබුණත්, Cisco ඒවා තවමත් ලබා දෙන බව කිසිවෙකුට තහවුරු කළ නොහැකි වූ බැවින් ඒවා මෙහි නැත."
+        "si": "මෙම pathway එකේ පාඨමාලා අඩුය. ඒ, catalogue එකේ මෙතැනදී ඇත්තටම පාඨමාලා අඩු බැවිනි. Cisco Networking Academy දැනට ලබා දෙන එකම කැපවූ automation පාඨමාලාව DevNet Associate ය. මෙම පිටුවේ ඇති අන් සියල්ල DevNet අර්ථවත් කිරීමට ඔබ ණයට ගන්නා ජාලකරණය හෝ programming වන අතර, තුන්වැනි CCNA පාඨමාලාවේ සහ CCNP Core හි ඇති automation මාතෘකා ද ඊට එක් වේ. පැරණි Emerging Technologies වැඩමුළු වලින් මෙම පිටුව ලස්සනට පුරවා ගත හැකිව තිබුණත්, Cisco ඒවා තවමත් ලබා දෙන බව කිසිවෙකුට තහවුරු කළ නොහැකි වූ බැවින් ඒවා මෙහි නැත."
       },
       "stages": [
         {
@@ -2568,7 +2568,7 @@
       "warnings": [
         {
           "en": "Workshop: Model-Driven Programmability and Workshop: Experimenting with REST APIs appear in older catalogs and in neither 2026 portfolio. Their status is unverified rather than confirmed retired, so they are excluded from the guide entirely. If your academy still runs one from an old shell, that is worth asking about directly.",
-          "si": "Workshop: Model-Driven Programmability සහ Workshop: Experimenting with REST APIs පැරණි catalog වල පෙනෙන අතර 2026 portfolio දෙකේම නැත. ඒවායේ තත්ත්වය විශ්‍රාම ගිය බවට තහවුරු වූවක් නොව තහවුරු නොවූවක් බැවින්, ඒවා මාර්ගෝපදේශයෙන් සම්පූර්ණයෙන්ම ඉවත් කර තිබේ. ඔබේ academy එක තවමත් පැරණි shell එකකින් එකක් පවත්වයි නම්, ඒ ගැන කෙළින්ම ඇසීම වටී."
+          "si": "Workshop: Model-Driven Programmability සහ Workshop: Experimenting with REST APIs පැරණි catalogue වල පෙනෙන අතර 2026 portfolio දෙකේම නැත. ඒවායේ තත්ත්වය විශ්‍රාම ගිය බවට තහවුරු වූවක් නොව තහවුරු නොවූවක් බැවින්, ඒවා මාර්ගෝපදේශයෙන් සම්පූර්ණයෙන්ම ඉවත් කර තිබේ. ඔබේ academy එක තවමත් පැරණි shell එකකින් එකක් පවත්වයි නම්, ඒ ගැන කෙළින්ම ඇසීම වටී."
         },
         {
           "en": "Real depth here — infrastructure as code, CI pipelines, testing network changes — has to come from study and practice beyond NetAcad.",
@@ -2721,8 +2721,8 @@
         "si": "Data centre සහ cloud"
       },
       "intro": {
-        "en": "There is no generally available NetAcad data centre or cloud course right now, and this page exists mainly to say that clearly. Data Center Foundations is real, but the live catalog still tagged it [BETA] in December 2026 and its hours, cost and enrolment rules are unverified. Cloud appears only as topics inside other courses — virtualisation in IT Essentials and CCNP Core, cloud security in Network Defense. Anyone promising you a NetAcad cloud track today is inventing it. What follows is honest preparation, not a route Cisco currently sells.",
-        "si": "දැනට NetAcad හි පොදුවේ ලබා ගත හැකි data centre හෝ cloud පාඨමාලාවක් නැත. මෙම පිටුව පවතින්නේ ප්‍රධාන වශයෙන් එය පැහැදිලිව කීමටය. Data Center Foundations සැබෑ පාඨමාලාවක් වුවත්, 2026 දෙසැම්බර් මාසයේදීත් සජීවී catalog එක එය [BETA] ලෙස සලකුණු කර තිබූ අතර එහි පැය ගණන, වියදම සහ ලියාපදිංචි නීති තහවුරු වී නැත. Cloud පෙනෙන්නේ වෙනත් පාඨමාලා ඇතුළත මාතෘකා ලෙස පමණි — IT Essentials සහ CCNP Core හි virtualisation, Network Defense හි cloud ආරක්ෂාව. අද ඔබට NetAcad cloud මාර්ගයක් පොරොන්දු වන කෙනෙකු එය හදමින් සිටී. පහත ඇත්තේ Cisco දැනට විකුණන මාර්ගයක් නොව, අවංක සූදානමකි."
+        "en": "There is no generally available NetAcad data centre or cloud course right now, and this page exists mainly to say that clearly. Data Center Foundations is real, but the live catalogue still tagged it [BETA] in December 2026 and its hours, cost and enrolment rules are unverified. Cloud appears only as topics inside other courses — virtualisation in IT Essentials and CCNP Core, cloud security in Network Defense. Anyone promising you a NetAcad cloud track today is inventing it. What follows is honest preparation, not a route Cisco currently sells.",
+        "si": "දැනට NetAcad හි පොදුවේ ලබා ගත හැකි data centre හෝ cloud පාඨමාලාවක් නැත. මෙම පිටුව පවතින්නේ ප්‍රධාන වශයෙන් එය පැහැදිලිව කීමටය. Data Center Foundations සැබෑ පාඨමාලාවක් වුවත්, 2026 දෙසැම්බර් මාසයේදීත් සජීවී catalogue එක එය [BETA] ලෙස සලකුණු කර තිබූ අතර එහි පැය ගණන, වියදම සහ ලියාපදිංචි නීති තහවුරු වී නැත. Cloud පෙනෙන්නේ වෙනත් පාඨමාලා ඇතුළත මාතෘකා ලෙස පමණි — IT Essentials සහ CCNP Core හි virtualisation, Network Defense හි cloud ආරක්ෂාව. අද ඔබට NetAcad cloud මාර්ගයක් පොරොන්දු වන කෙනෙකු එය හදමින් සිටී. පහත ඇත්තේ Cisco දැනට විකුණන මාර්ගයක් නොව, අවංක සූදානමකි."
       },
       "stages": [
         {
@@ -2755,7 +2755,7 @@
         },
         {
           "en": "For cloud itself you will need a provider's own training — AWS, Azure or Google Cloud — alongside the networking and Linux here. This guide does not cover those catalogues and will not fake a comparison.",
-          "si": "Cloud සඳහාම ඔබට මෙහි ඇති ජාලකරණය සහ Linux සමඟ සැපයුම්කරුවෙකුගේම පුහුණුවක් — AWS, Azure හෝ Google Cloud — අවශ්‍ය වනු ඇත. මෙම මාර්ගෝපදේශය එම catalog ආවරණය නොකරන අතර සංසන්දනයක් මවා නොපෙන්වයි."
+          "si": "Cloud සඳහාම ඔබට මෙහි ඇති ජාලකරණය සහ Linux සමඟ සැපයුම්කරුවෙකුගේම පුහුණුවක් — AWS, Azure හෝ Google Cloud — අවශ්‍ය වනු ඇත. මෙම මාර්ගෝපදේශය එම catalogue ආවරණය නොකරන අතර සංසන්දනයක් මවා නොපෙන්වයි."
         }
       ],
       "nodes": [
@@ -2832,7 +2832,7 @@
           "label": null,
           "note": {
             "en": "Nothing generally available in this catalogue prepares you for this job on its own.",
-            "si": "මෙම catalog එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+            "si": "මෙම catalogue එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
           }
         }
       ],
@@ -2880,7 +2880,7 @@
           "readiness": "not-prepared-here",
           "note": {
             "en": "Nothing generally available in this catalogue prepares you for this job on its own.",
-            "si": "මෙම catalog එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+            "si": "මෙම catalogue එකේ පොදුවේ ලබා ගත හැකි කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
           }
         }
       ]
@@ -3531,7 +3531,7 @@
       },
       "intro": {
         "en": "One three-hour course does not make a pathway, so this page does not claim to be one. Introduction to Greenhouse Gas Accounting for IT is genuinely useful if your job asks you to answer sustainability questions with numbers, and it is currently all there is: the two other sustainability items in the catalogue are modules, not courses, and Cisco's own brochure even calls this one a module while its URL sits under /courses/.",
-        "si": "පැය තුනක එක් පාඨමාලාවකින් pathway එකක් නොසෑදෙන බැවින්, මෙම පිටුව pathway එකක් යැයි ප්‍රකාශ නොකරයි. ඔබේ රැකියාව තිරසාරත්ව ප්‍රශ්න වලට සංඛ්‍යා මගින් පිළිතුරු දීමට ඉල්ලයි නම් Introduction to Greenhouse Gas Accounting for IT ඇත්තටම ප්‍රයෝජනවත්ය. දැනට ඇත්තේ එය පමණි: catalog එකේ ඇති අනෙක් තිරසාරත්ව අයිතම දෙක පාඨමාලා නොව modules වන අතර, මෙහි URL එක /courses/ යටතේ තිබියදීත් Cisco හිම අත් පත්‍රිකාව මෙය module එකක් ලෙස හඳුන්වයි."
+        "si": "පැය තුනක එක් පාඨමාලාවකින් pathway එකක් නොසෑදෙන බැවින්, මෙම පිටුව pathway එකක් යැයි ප්‍රකාශ නොකරයි. ඔබේ රැකියාව තිරසාරත්ව ප්‍රශ්න වලට සංඛ්‍යා මගින් පිළිතුරු දීමට ඉල්ලයි නම් Introduction to Greenhouse Gas Accounting for IT ඇත්තටම ප්‍රයෝජනවත්ය. දැනට ඇත්තේ එය පමණි: catalogue එකේ ඇති අනෙක් තිරසාරත්ව අයිතම දෙක පාඨමාලා නොව modules වන අතර, මෙහි URL එක /courses/ යටතේ තිබියදීත් Cisco හිම අත් පත්‍රිකාව මෙය module එකක් ලෙස හඳුන්වයි."
       },
       "stages": [
         {
@@ -3553,7 +3553,7 @@
       "warnings": [
         {
           "en": "Exploring Sustainability and A Framework for Sustainability in IT live under official /modules/ URLs. They may be worth an evening, but counting them as courses would inflate the catalogue, so they are not in this guide.",
-          "si": "Exploring Sustainability සහ A Framework for Sustainability in IT නිල /modules/ URL යටතේ පිහිටයි. ඒවා සන්ධ්‍යාවකට වටින්නට පුළුවන් වුවත්, ඒවා පාඨමාලා ලෙස ගණන් කිරීමෙන් catalog එක පිම්බෙන බැවින් ඒවා මෙම මාර්ගෝපදේශයේ නැත."
+          "si": "Exploring Sustainability සහ A Framework for Sustainability in IT නිල /modules/ URL යටතේ පිහිටයි. ඒවා සන්ධ්‍යාවකට වටින්නට පුළුවන් වුවත්, ඒවා පාඨමාලා ලෙස ගණන් කිරීමෙන් catalogue එක පිම්බෙන බැවින් ඒවා මෙම මාර්ගෝපදේශයේ නැත."
         },
         {
           "en": "No career destination is claimed here. Three hours of greenhouse-gas accounting supports an IT job you already have; it does not qualify you for a sustainability post.",
