@@ -5,33 +5,56 @@
     <link>https://indrajithbandara.is-a.dev/</link>
     <description>Networking, cybersecurity, cloud, AI agents, open source and research by Indrajith Bandara, Sri Lanka.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://indrajithbandara.is-a.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>The Dead Internet — scheduled 31 December 2026</title>
-      <link>https://indrajithbandara.is-a.dev/research/#books</link>
-      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/book-the-dead-internet</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <title>Site update: Site Audit Fixes</title>
+      <link>https://indrajithbandara.is-a.dev/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/changelog-2027-01-02-site-audit-fixes</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
       <dc:creator>Indrajith Bandara</dc:creator>
-      <dc:type>book</dc:type>
-      <category>research</category>
-      <category>technology</category>
-      <category>Books</category>
-      <category>Internet</category>
-      <description>A book about the websites, pages and systems still running with nobody maintaining them. Scheduled for release on 31 December 2026; paperback ISBN 9798156620982.</description>
+      <dc:type>changelog</dc:type>
+      <category>changelog</category>
+      <description>Credentials now label the 22 November 2026 snapshot prominently as an as-of date, with a no-JavaScript summary of all 280 records (29 issuers, 18 expired, 1 active, 261 with no status; badges are not certification exams). Courses state the catalogue snapshot date honestly (checked 19 December 2026, not rechecked since), note that the CCNP Enterprise Core Networking v8 retiring window has passed, explain that 103 pathway slots cover 91 unique courses, clarify the 57 free-to-enrol courses, and label the remaining beta listing. Feeds updated: 172 finished මෙන්න මෙහෙම films, The Dead Internet live</description>
     </item>
     <item>
-      <title>මෙන්න මෙහෙම — 137 finished Sinhala films</title>
+      <title>මෙන්න මෙහෙම — 172 finished Sinhala films</title>
       <link>https://indrajithbandara.is-a.dev/films/</link>
-      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/films-menna-mehema-137</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/films-menna-mehema-172</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
       <dc:creator>Indrajith Bandara</dc:creator>
       <dc:type>project</dc:type>
       <category>projects</category>
       <category>technology</category>
       <category>Sinhala</category>
       <category>Films</category>
-      <description>Short Sinhala films on Sri Lankan history, law and banking, one a day on Facebook, TikTok and YouTube. 137 finished films; the Personal Data Protection Act film is not counted until its voice arrives.</description>
+      <description>Sinhala films on Sri Lankan history, law, banking and politics, published on Facebook, TikTok and YouTube. 172 finished films as of 2 January 2027; most run longer than three minutes, and only some are published so far.</description>
+    </item>
+    <item>
+      <title>The Dead Internet — live in the Kindle Store</title>
+      <link>https://indrajithbandara.is-a.dev/research/#books</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/book-the-dead-internet</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>book</dc:type>
+      <category>research</category>
+      <category>technology</category>
+      <category>Books</category>
+      <category>Internet</category>
+      <description>A book about the websites, pages and systems still running with nobody maintaining them. Live in the Kindle Store and enrolled in KDP Select since 31 December 2026; paperback ISBN 9798156620982. No buy link here until the ASINs are confirmed from the KDP bookshelf.</description>
+    </item>
+    <item>
+      <title>HAVOC — One Squad. One Mission. No Limits.</title>
+      <link>https://indrajithbandara.is-a.dev/havoc/</link>
+      <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/game-havoc</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Indrajith Bandara</dc:creator>
+      <dc:type>project</dc:type>
+      <category>projects</category>
+      <category>technology</category>
+      <category>Games</category>
+      <category>Browser</category>
+      <description>A browser run-and-gun rescue shooter, live at /havoc/. Original names, art, maps and code, built on the structure of the 2007 HeroCraft game, with acknowledgement of the original game and its rights holders.</description>
     </item>
     <item>
       <title>AI metadata remover</title>
@@ -250,7 +273,7 @@
       <description>Privacy-first Android app with PIN and fingerprint unlock, built in Kotlin.</description>
     </item>
     <item>
-      <title>Undisturbed</title>
+      <title>undisturbed</title>
       <link>https://indrajithbandara.is-a.dev/#projects</link>
       <guid isPermaLink="false">https://indrajithbandara.is-a.dev/feeds/entries/project-undisturbed</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>

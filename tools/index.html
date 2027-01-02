@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://media2.dev.to https://cdn.hashnode.com; connect-src 'self' https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools — Indrajith Bandara</title>
-<meta name="description" content="මෙන්න මෙහෙම — ලංකාවේ ඉතිහාසය, නීතිය, බැංකු, දේශපාලනය සහ ලෝකය ගැන කෙටි Sinhala films, දවසට එකක්.">
+<meta name="description" content="Seven free browser tools by Indrajith Bandara: subnet calculator, VLSM planner, packet journey, port lookup, subnetting practice, Sinhala Unicode converter and AI metadata remover. Everything runs in your browser — no uploads, no tracking.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://indrajithbandara.is-a.dev/tools/">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://indrajithbandara.is-a.dev/tools/">
-<meta property="og:title" content="මෙන්න මෙහෙම — Films by Indrajith Bandara">
-<meta property="og:description" content="ලංකාවේ ඉතිහාසය, නීතිය, බැංකු සහ අපි නොදන්නා කතා — කෙටි Sinhala films.">
+<meta property="og:title" content="Tools — Indrajith Bandara">
+<meta property="og:description" content="Seven free browser tools: the Networking Lab five, plus a Sinhala Unicode converter and an AI metadata remover. No uploads, no tracking.">
 <meta property="og:image" content="https://indrajithbandara.is-a.dev/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/js/preferences.js"></script>
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../films/films.css">
   <link rel="manifest" href="../manifest.webmanifest">
   <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://indrajithbandara.is-a.dev/tools/#page","url":"https://indrajithbandara.is-a.dev/tools/","name":"The Indrajith Post — Writing by Indrajith Bandara","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"},"author":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indrajithbandara.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://indrajithbandara.is-a.dev/tools/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://indrajithbandara.is-a.dev/tools/#page","url":"https://indrajithbandara.is-a.dev/tools/","name":"Tools — Indrajith Bandara","isPartOf":{"@id":"https://indrajithbandara.is-a.dev/#website"},"about":{"@id":"https://indrajithbandara.is-a.dev/#person"},"author":{"@id":"https://indrajithbandara.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indrajithbandara.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://indrajithbandara.is-a.dev/tools/"}]}]}</script>
 </head>
 <body class="films-page">
 <a class="skip-link" href="#filmsMain" data-i18n="skip">Skip to the front page</a>
@@ -50,8 +50,7 @@
       </nav>
 
       <div class="nav__actions">
-        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
-        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -63,7 +62,7 @@
     </div>
   </header>
 <div class="subpage-bar"><div class="container subpage-bar__inner">
-  <span class="subpage-bar__label">$ ls ~/films</span>
+  <span class="subpage-bar__label">$ ls ~/tools</span>
   
 </div></div>
 

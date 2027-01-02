@@ -236,8 +236,8 @@ for(const page of ['index.html','about/index.html','work/index.html','platform.h
   assert.equal(sectionIds.length,9,'Homepage is no longer nine sections (terminal merged into hero 2026-12-27)');
   assert.equal((html.match(/id="itermOut"/g)||[]).length,1,'Exactly one interactive terminal');
   assert.ok(html.includes('id="terminal"'),'Merged terminal anchor missing');
-  assert.ok(readFileSync('assets/js/site-data.js','utf8').includes('filmsFinished: 140'),'Films count single source changed without updating this check');
-  assert.ok(!html.includes('137 finished')&&!html.includes('137 Sinhala'),'Stale 137 film count on homepage');
+  assert.ok(readFileSync('assets/js/site-data.js','utf8').includes('filmsFinished: 172'),'Films count single source changed without updating this check');
+  assert.ok(!html.includes('140 finished')&&!html.includes('140 Sinhala'),'Stale 140 film count on homepage');
 }
 
 console.log(`Validated ${data.records.length} records, 29 issuers, unique IDs, asset paths, fragments and custom domain.`);

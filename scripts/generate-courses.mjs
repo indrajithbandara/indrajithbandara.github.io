@@ -47,6 +47,8 @@ const SITE_UPDATED_ISO = `${swVersion[1]}-${swVersion[2]}-${swVersion[3]}`;
 const SITE_UPDATED_LABEL = new Date(`${SITE_UPDATED_ISO}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const ASOF = C.dataAsOf;
 const freeCount = available.filter(c => c.costStatus === 'free').length;
+const freeOptionCount = available.filter(c => c.costStatus === 'free-option-available').length;
+const academyCount = available.filter(c => c.costStatus === 'academy-based').length;
 const COST_CODE = { free: 'FREE', paid: 'PAID', 'academy-based': 'ACADEMY-BASED', 'free-option-available': 'FREE OPTION AVAILABLE', 'fee-not-confirmed': 'FEE NOT CONFIRMED' };
 const EDGE_TYPES = ['official-prerequisite', 'recommended-prerequisite', 'recommended-next', 'optional-supporting', 'cross-pathway', 'certification-alignment', 'career-alignment'];
 
@@ -121,8 +123,7 @@ function siteHeader(r) {
       </nav>
 
       <div class="nav__actions">
-        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette">Search</button>
-        <button type="button" class="scheme-cycle" id="schemeCycle" aria-label="Terminal colour scheme: Default. Activate for Phosphor" title="Scheme: Default — tap for Phosphor"><span class="scheme-cycle__dots" aria-hidden="true"><span class="terminal__dot terminal__dot--r"></span><span class="terminal__dot terminal__dot--y"></span><span class="terminal__dot terminal__dot--g"></span></span></button>
+        <button type="button" class="palette-launch" data-open-palette aria-label="Open command palette" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -332,11 +333,17 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   const pathwayLinks = pathways.map(p => {
     const n = p.nodes.filter(x => x.kind === 'course' && byId.get(x.refId)?.availability.generallyAvailable).length;
     const note = p.status === 'available' ? B(`${n} available courses · ${p.stages.length} stages`, `ලබා ගත හැකි පාඨමාලා ${n} · අදියර ${p.stages.length}`)
-      : p.status === 'thin' ? B(`${n} courses — thin, and the page says why`, `පාඨමාලා ${n} — සිහින්ය, හේතුව පිටුවේ කියා ඇත`)
+      : p.status === 'thin' ? B(`${n} courses — thin, and the page says why`, `පාඨමාලා ${n} — පාඨමාලා අඩුය, හේතුව පිටුවේ කියා ඇත`)
       : p.status === 'no-generally-available-course' ? B('No generally available course — preparation only', 'පොදුවේ ලබා ගත හැකි පාඨමාලාවක් නැත — සූදානම පමණි')
-      : B('One course — too thin for a pathway', 'එක පාඨමාලාවකි — pathway එකකට වඩා සිහින්ය');
+      : B('One course — too thin for a pathway', 'එක පාඨමාලාවකි — pathway එකකට පාඨමාලා මදි');
     return `<li><a href="pathway/${p.slug}/"><b>${bt(p.name)}</b><small>${note}</small></a></li>`;
   }).join('\n');
+  /* Displayed pathway counts, summed: preparation/supporting nodes on the
+     no-course and too-thin pathways are not counted in their notes above,
+     so they are not counted here either (103 slots vs 91 unique courses). */
+  const pathwaySlots = pathways.reduce((sum, p) => sum + (p.status === 'no-generally-available-course' ? 0
+    : p.status === 'too-thin-for-a-pathway' ? 1
+    : p.nodes.filter(x => x.kind === 'course' && byId.get(x.refId)?.availability.generallyAvailable).length), 0);
   const catLinks = C.categories.map(cat => {
     const tagged = available.filter(c => c.categories.includes(cat.id));
     const primary = tagged.filter(c => c.categories[0] === cat.id);
@@ -354,20 +361,20 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
 
   const body = `
 <section class="crs-hero" id="top">
-  ${term(`traceroute ./courses --verified ${ASOF}`)}
-  <h1 class="section__title page-hero__title">${B('The whole catalogue is a network. <span class="text-accent">Choose your route.</span>', 'මුළු catalog එකම ජාලයකි. <span class="text-accent">ඔබේ මාර්ගය තෝරන්න.</span>')}</h1>
+  ${term(`traceroute ./courses --catalogue-snapshot ${ASOF}`)}
+  <h1 class="section__title page-hero__title">${B('The whole catalogue is a network. <span class="text-accent">Choose your route.</span>', 'මුළු catalogue එකම ජාලයකි. <span class="text-accent">ඔබේ මාර්ගය තෝරන්න.</span>')}</h1>
   <p class="crs-lede">${B(
     `${available.length} courses you can actually join, including a few that cover the same ground two ways — this guide tells you which to pick, where the free route ends, and where a catalogue promises more than it has. Courses are nodes, prerequisites are links, and every link says what kind it is.`,
-    `ඔබට ඇත්තටම සම්බන්ධ විය හැකි පාඨමාලා ${available.length}කි. ඒ අතර එකම අන්තර්ගතය ආකාර දෙකකින් ආවරණය කරන කිහිපයක් ද ඇත. කුමක් තෝරාගත යුතුද, නොමිලේ මාර්ගය නතර වන්නේ කොතැනද, catalog එකක් තමන් සතුව ඇති දෙයට වඩා පොරොන්දු වන්නේ කොතැනද යන්න මෙම මාර්ගෝපදේශය කියයි. පාඨමාලා nodes වන අතර, පූර්ව අවශ්‍යතා ඒවා සම්බන්ධ කරන රේඛාය. සෑම රේඛාවක්ම එය කුමන වර්ගයේදැයි කියයි.`)}</p>
+    `ඔබට ඇත්තටම සම්බන්ධ විය හැකි පාඨමාලා ${available.length}කි. ඒ අතර එකම අන්තර්ගතය ආකාර දෙකකින් ආවරණය කරන කිහිපයක් ද ඇත. කුමක් තෝරාගත යුතුද, නොමිලේ මාර්ගය නතර වන්නේ කොතැනද, catalogue එකක් තමන් සතුව ඇති දෙයට වඩා පොරොන්දු වන්නේ කොතැනද යන්න මෙම මාර්ගෝපදේශය කියයි. පාඨමාලා nodes වන අතර, පූර්ව අවශ්‍යතා ඒවා සම්බන්ධ කරන රේඛාය. සෑම රේඛාවක්ම එය කුමන වර්ගයේදැයි කියයි.`)}</p>
   <nav class="page-hero__jumps crs-jumps" aria-label="On this page">
-    <a class="chip" href="#topology">${B('topology', 'සිතියම')}</a><a class="chip" href="#catalogue">${B('catalogue', 'catalog එක')}</a><a class="chip" href="#pathways">pathways</a><a class="chip" href="#categories">${B('categories', 'කාණ්ඩ')}</a><a class="chip" href="#not-open">${B('not open yet', 'තවම විවෘත නැත')}</a><a class="chip" href="#classes">${B('classes with me', 'මගේ පන්ති')}</a>
+    <a class="chip" href="#topology">${B('topology', 'සිතියම')}</a><a class="chip" href="#catalogue">${B('catalogue', 'catalogue එක')}</a><a class="chip" href="#pathways">pathways</a><a class="chip" href="#categories">${B('categories', 'කාණ්ඩ')}</a><a class="chip" href="#not-open">${B('not open yet', 'තවම විවෘත නැත')}</a><a class="chip" href="#classes">${B('classes with me', 'මගේ පන්ති')}</a>
   </nav>
   <div class="terminal crs-scope"><div class="terminal__bar" aria-hidden="true">${dots}<span class="terminal__title">guest@indrajith: ~/courses</span></div><div class="crs-scope__body"><span>$ scope --honest</span>${B(
-    `Checked against Cisco Networking Academy\u2019s public pages on ${ASOF}. A course badge is not a certification. Free enrolment does not include a free exam. ${beta.length} beta listings are flagged as not generally open, legacy courses are absent rather than dressed up as current, and anything Cisco does not publish reads \u201cnot confirmed\u201d instead of a guess.`,
-    `${ASOF} දින Cisco Networking Academy හි ප්‍රසිද්ධ පිටු සමඟ පරීක්ෂා කර ඇත. පාඨමාලා badge එකක් යනු certification එකක් නොවේ. නොමිලේ ලියාපදිංචියට නොමිලේ විභාගයක් ඇතුළත් නොවේ. Beta ලැයිස්තුගත කිරීම් ${beta.length}ක් පොදුවේ විවෘත නැති බවට සලකුණු කර ඇත. පැරණි පාඨමාලා වත්මන් ඒවා ලෙස පෙන්වනවාට වඩා ඉවත් කර ඇත. Cisco ප්‍රකාශ නොකරන ඕනෑම දෙයක් අනුමානයක් වෙනුවට \u201cතහවුරු වී නැත\u201d ලෙස දැක්වේ.`)}</div></div>
+    `Catalogue snapshot as of ${ASOF} — checked against Cisco Networking Academy\u2019s public pages on that date and not rechecked since, so availability may have changed. The CCNP Enterprise Core Networking v8 retiring window noted then has now passed (around 1 January 2027). A course badge is not a certification. Free enrolment does not include a free exam. ${beta.length} beta listings are flagged as not generally open, legacy courses are absent rather than dressed up as current, and anything Cisco does not publish reads \u201cnot confirmed\u201d instead of a guess.`,
+    `Catalogue snapshot එක ${ASOF} දින වන විට තත්ත්වයයි — එම දිනයේ Cisco Networking Academy හි ප්‍රසිද්ධ පිටු සමඟ පරීක්ෂා කළ අතර ඉන්පසු නැවත පරීක්ෂා කර නැත, එබැවින් ලබා ගත හැකි බව වෙනස් වී තිබිය හැක. එවිට සටහන් කළ CCNP Enterprise Core Networking v8 විශ්‍රාම යන කාලය දැන් ඉවරයි (2027 ජනවාරි 1 වැනිදා පමණ). පාඨමාලා badge එකක් යනු certification එකක් නොවේ. නොමිලේ ලියාපදිංචියට නොමිලේ විභාගයක් ඇතුළත් නොවේ. Beta ලැයිස්තුගත කිරීම් ${beta.length}ක් පොදුවේ විවෘත නැති බවට සලකුණු කර ඇත. පැරණි පාඨමාලා වත්මන් ඒවා ලෙස පෙන්වනවාට වඩා ඉවත් කර ඇත. Cisco ප්‍රකාශ නොකරන ඕනෑම දෙයක් අනුමානයක් වෙනුවට \u201cතහවුරු වී නැත\u201d ලෙස දැක්වේ.`)}</div></div>
   <div class="crs-stats about__stats">
     <div class="stat"><span class="stat__num">${available.length}</span><span class="stat__label">${B('You can join', 'සම්බන්ධ විය හැක')}</span><small>${B('generally available courses, counted from the records', 'පොදුවේ ලබා ගත හැකි පාඨමාලා, වාර්තා වලින්ම ගණන් කර ඇත')}</small></div>
-    <div class="stat"><span class="stat__num">${freeCount}</span><span class="stat__label">${B('Free', 'නොමිලේ')}</span><small>${B('plus free options and academy routes, labelled course by course', 'ඊට අමතරව නොමිලේ විකල්ප සහ academy මාර්ග, පාඨමාලාවෙන් පාඨමාලාවට සලකුණු කර ඇත')}</small></div>
+    <div class="stat"><span class="stat__num">${freeCount}</span><span class="stat__label">${B('Free to enrol', 'නොමිලේ ලියාපදිංචි විය හැක')}</span><small>${B(`of ${available.length} — ${freeOptionCount} more have a free option and ${academyCount} are academy-based; exam fees are separate where stated`, `${available.length}න් — තවත් ${freeOptionCount}කට නොමිලේ විකල්පයක් ඇත, ${academyCount}ක් academy හරහාය; සඳහන් තැන්වල විභාග ගාස්තු වෙනමයි`)}</small></div>
     <div class="stat"><span class="stat__num">${pathways.length}</span><span class="stat__label">${B('Pathways', 'Pathways')}</span><small>${B(`${thin.length} of them exist mostly to tell the truth about a gap`, `ඒවායින් ${thin.length}ක් ඇත්තේ හිඩැසක් ගැන ඇත්ත කීමටය`)}</small></div>
     <div class="stat"><span class="stat__num">${beta.length}</span><span class="stat__label">${B('Not open yet', 'තවම විවෘත නැත')}</span><small>${B('beta or restricted, kept out of every available count', 'beta හෝ සීමිතය, සෑම ලබා ගත හැකි ගණනකින්ම ඉවත් කර ඇත')}</small></div>
   </div>
@@ -410,7 +417,7 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
 
 <section id="catalogue" class="section crs-section">
   ${term(`ls ./courses --all ${available.length}`)}
-  <h2 class="section__title">${B('Search the catalogue', 'Catalog එක සොයන්න')}</h2>
+  <h2 class="section__title">${B('Search the catalogue', 'Catalogue එක සොයන්න')}</h2>
   <p>${B('Names, skills, careers, certifications and the Sinhala and English descriptions all answer here. Filters never reload the page, and a course whose hours Cisco does not publish sorts last rather than pretending to be short.',
          'නාම, කුසලතා, වෘත්තීන්, certifications සහ සිංහල හා ඉංග්‍රීසි විස්තර සියල්ල මෙහි පිළිතුරු දෙයි. පෙරහන් නිසා පිටුව නැවත පූරණය නොවේ. Cisco පැය ගණන ප්‍රකාශ නොකරන පාඨමාලාවක් කෙටි එකක් ලෙස පෙන්වනවාට වඩා අගට යයි.')}</p>
   <form class="crs-filters" id="filterForm">
@@ -426,12 +433,13 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   <ul class="crs-grid" id="catalogueGrid"></ul>
   <div id="catalogueMore"></div>
   <div id="compareTray"></div>
-  <noscript><div class="crs-noscript"><p>${B('Search needs JavaScript, but the categories below list every course as plain pages.', 'සෙවීමට JavaScript අවශ්‍යය. එහෙත් පහත කාණ්ඩ සෑම පාඨමාලාවක්ම සරල පිටු ලෙස ලැයිස්තුගත කරයි.')}</p></div></noscript>
+  <noscript><div class="crs-noscript"><p>${B(`Search needs JavaScript, but nothing is hidden without it: this catalogue snapshot (${ASOF}) holds ${available.length} unique generally available courses, ${freeCount} of them free to enrol, plus ${beta.length} beta listings that are not open yet. The categories and pathways below list every course as plain pages.`, `සෙවීමට JavaScript අවශ්‍යය. එහෙත් එය නැතිව කිසිවක් සැඟවෙන්නේ නැත: මෙම catalogue snapshot එකේ (${ASOF}) පොදුවේ ලබා ගත හැකි අද්විතීය පාඨමාලා ${available.length}ක් ඇත, ඉන් ${freeCount}ක් නොමිලේ ලියාපදිංචි විය හැක, තවම විවෘත නැති beta ලැයිස්තුගත කිරීම් ${beta.length}ක් ද ඇත. පහත කාණ්ඩ සහ pathways සෑම පාඨමාලාවක්ම සරල පිටු ලෙස ලැයිස්තුගත කරයි.`)}</p></div></noscript>
 </section>
 
 <section id="pathways" class="section section--alt crs-section">
   ${term('ls ./pathways')}
   <h2 class="section__title">${B('Ten pathways, three of them honest about a gap', 'Pathways දහයක්, ඉන් තුනක් හිඩැසක් ගැන අවංකය')}</h2>
+  <p>${B(`The pathway counts below add up to ${pathwaySlots} course slots, not ${available.length} different courses: the same course can appear in more than one pathway, so adding the pathway totals together counts those courses more than once. There are ${available.length} unique generally available courses in this snapshot.`, `පහත pathway ගණන් එකතු කළහොත් ලැබෙන්නේ පාඨමාලා ස්ථාන ${pathwaySlots}කි, වෙනස් පාඨමාලා ${available.length}ක් නොවේ: එකම පාඨමාලාව pathway එකකට වඩා වැඩි ගණනක තිබිය හැකි බැවින්, pathway එකතු කිරීමෙන් එම පාඨමාලා කිහිප වරක් ගණන් වේ. මෙම snapshot එකේ පොදුවේ ලබා ගත හැකි අද්විතීය පාඨමාලා ${available.length}ක් ඇත.`)}</p>
   <ul class="crs-linklist">${pathwayLinks}</ul>
 </section>
 
@@ -509,7 +517,7 @@ ${crumbs(r, [[r, 'home'], [base, B('courses', 'පාඨමාලා')], [null, 
   <p class="crs-lede">${bt(c.description)}</p>
   ${c.availability.note ? `<div class="crs-note"><p>${bt(c.availability.note)}</p></div>` : ''}
   <p class="crs-row" style="margin-top:16px">
-    <a class="crs-btn crs-btn--solid" href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">${c.officialUrlKind === 'course-page' ? B('Official course page ↗', 'නිල පාඨමාලා පිටුව ↗') : B('Official catalog — no course page verified ↗', 'නිල catalog එක — පාඨමාලා පිටුවක් තහවුරු වී නැත ↗')}</a>
+    <a class="crs-btn crs-btn--solid" href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">${c.officialUrlKind === 'course-page' ? B('Official course page ↗', 'නිල පාඨමාලා පිටුව ↗') : B('Official catalogue — no course page verified ↗', 'නිල catalogue එක — පාඨමාලා පිටුවක් තහවුරු වී නැත ↗')}</a>
     ${open ? `<button type="button" class="crs-btn" data-compare-course="${c.id}" aria-pressed="false">${B('Compare', 'සසඳන්න')}</button>` : ''}
   </p>
 </section>
@@ -658,7 +666,7 @@ ${money.length ? `<p>${B('Free courses stay free, and these are the steps where 
 ${stages}</section>
 ${p.careerDestinations.length ? `<section class="crs-section" id="where-it-leads"><h2 class="section__title">${B('Where it leads, honestly', 'එය යොමු කරන තැන, අවංකව')}</h2>
 ${p.careerDestinations.map(d => { const x = careerById.get(d.careerId); if (!x) return '';
-  const readiness = { 'entry-direction': B('A realistic entry direction', 'යථාර්ථවාදී ආරම්භක දිශාවකි'), 'experienced-role': B('An experienced role — courses alone will not get you hired into it', 'අත්දැකීම් අවශ්‍ය තනතුරකි — පාඨමාලා පමණකින් එය නොලැබේ'), 'supporting-skill': B('A supporting skill, not a job on its own', 'සහායක කුසලතාවකි, තනිවම රැකියාවක් නොවේ'), 'not-prepared-here': B('Not prepared by this catalogue', 'මෙම catalog එකෙන් සූදානම් නොවේ') }[d.readiness];
+  const readiness = { 'entry-direction': B('A realistic entry direction', 'යථාර්ථවාදී ආරම්භක දිශාවකි'), 'experienced-role': B('An experienced role — courses alone will not get you hired into it', 'අත්දැකීම් අවශ්‍ය තනතුරකි — පාඨමාලා පමණකින් එය නොලැබේ'), 'supporting-skill': B('A supporting skill, not a job on its own', 'සහායක කුසලතාවකි, තනිවම රැකියාවක් නොවේ'), 'not-prepared-here': B('Not prepared by this catalogue', 'මෙම catalogue එකෙන් සූදානම් නොවේ') }[d.readiness];
   return `<div class="crs-panel"><ul class="crs-chips"><li><span class="crs-chip">${readiness}</span></li></ul><h3>${bt(x.name)}</h3><p>${bt(x.description)}</p><p style="margin-top:8px">${bt(x.readinessNote)}</p>${d.note ? `<p style="margin-top:8px"><b>${bt(d.note)}</b></p>` : ''}</div>`; }).join('')}</section>`
   : `<section class="crs-section" id="where-it-leads"><h2 class="section__title">${B('Where it leads', 'එය යොමු කරන තැන')}</h2><p>${B('This pathway claims no career destination, on purpose. Inventing one would be the easiest thing on the page and the least true.', 'මෙම pathway එක හිතාමතාම වෘත්තීය ගමනාන්තයක් ප්‍රකාශ නොකරයි. එවැන්නක් හදාගැනීම පිටුවේ ඇති පහසුම දේ වුවත්, එය ඇත්තටම දුරස්ථම දේය.')}</p></section>`}`;
   add(`courses/pathway/${p.slug}/index.html`, page({

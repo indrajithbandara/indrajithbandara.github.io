@@ -1,110 +1,91 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 8 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
 endobj
 4 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://indrajithbandara.is-a.dev/)
->> /Border [ 0 0 0 ] /Rect [ 51.02362 719.7165 147.3748 731.622 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/indrajithbandara)
->> /Border [ 0 0 0 ] /Rect [ 159.6068 719.7165 268.19 731.622 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
 endobj
 7 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://linkedin.com/in/indrajithbandara)
->> /Border [ 0 0 0 ] /Rect [ 280.422 719.7165 404.1588 731.622 ] /Subtype /Link /Type /Annot
->>
+<< /Length 4025 >>
+stream
+BT /F3 9 Tf 48 800.0 Td ($ whoami) Tj ET
+BT /F1 22 Tf 48 772.0 Td (INDRAJITH BANDARA) Tj ET
+BT /F1 11 Tf 48 757.0 Td (Cisco Instructor Trainer | Academy Support Center Manager) Tj ET
+BT /F2 10 Tf 48 743.0 Td (Sri Lanka - me@indrajithbandara.is-a.dev) Tj ET
+BT /F2 9.5 Tf 48 730.0 Td (indrajithbandara.is-a.dev - github.com/indrajithbandara - linkedin.com/in/indrajithbandara) Tj ET
+BT /F3 9 Tf 48 711.0 Td ($ cat summary.txt) Tj ET
+BT /F1 11.5 Tf 48 697.0 Td (PROFESSIONAL SUMMARY) Tj ET
+BT /F2 9.8 Tf 48 684.5 Td (Technology educator and Cisco Instructor Trainer with experience in networking education and) Tj ET
+BT /F2 9.8 Tf 48 672.0 Td (systems administration. Focus areas include cybersecurity, cloud computing, Linux, artificial) Tj ET
+BT /F2 9.8 Tf 48 659.5 Td (intelligence and open-source technologies. Courses have reached over 7,000 students since) Tj ET
+BT /F2 9.8 Tf 48 647.0 Td (December 2023 \(self-reported\).) Tj ET
+BT /F3 9 Tf 48 628.0 Td ($ git log --experience) Tj ET
+BT /F1 11.5 Tf 48 614.0 Td (PROFESSIONAL EXPERIENCE) Tj ET
+BT /F2 9.8 Tf 48 601.5 Td (Cisco Instructor Trainer - May 2024 - Present. Training and supporting Cisco Networking Academy) Tj ET
+BT /F2 9.8 Tf 48 589.0 Td (instructors.) Tj ET
+BT /F2 9.8 Tf 48 576.5 Td (Cisco Networking Academy Instructor - December 2022 - Present. Instruction in IT Essentials,) Tj ET
+BT /F2 9.8 Tf 48 564.0 Td (CCNA, CyberOps, DevNet and Network Security.) Tj ET
+BT /F2 9.8 Tf 48 551.5 Td (Ceylon Electricity Board - 2019 - 2020. Data Entry Clerk, subsequently Junior System) Tj ET
+BT /F2 9.8 Tf 48 539.0 Td (Administrator.) Tj ET
+BT /F3 9 Tf 48 520.0 Td ($ /scan --skills) Tj ET
+BT /F1 11.5 Tf 48 506.0 Td (TECHNICAL FOCUS) Tj ET
+BT /F2 9.8 Tf 48 493.5 Td (Computer Networking - Cybersecurity - Cloud Computing - Linux - Artificial Intelligence - Open) Tj ET
+BT /F2 9.8 Tf 48 481.0 Td (Source - Technical Education) Tj ET
+BT /F3 9 Tf 48 462.0 Td ($ ls ./honours) Tj ET
+BT /F1 11.5 Tf 48 448.0 Td (HONOURS & RECOGNITION) Tj ET
+BT /F2 9.8 Tf 48 435.5 Td (2025 | Instructor Excellence, Expert Level - Cisco Networking Academy) Tj ET
+BT /F2 9.8 Tf 48 423.0 Td (2025 | Instructor Excellence, Advanced Level - Cisco Networking Academy) Tj ET
+BT /F3 9 Tf 48 404.0 Td ($ ls ./writing ./films ./books) Tj ET
+BT /F1 11.5 Tf 48 390.0 Td (WRITING, FILMS & BOOKS) Tj ET
+BT /F2 9.8 Tf 48 377.5 Td (172 finished Sinhala history films for the channel menna mehema \(@mennamehema\) as of 2 January) Tj ET
+BT /F2 9.8 Tf 48 365.0 Td (2027.) Tj ET
+BT /F2 9.8 Tf 48 352.5 Td (27 articles on DEV Community and 27 on Hashnode \(as of 2 January 2027\).) Tj ET
+BT /F2 9.8 Tf 48 340.0 Td (Author of technology books on Amazon KDP, including The Dead Internet - live in the Kindle Store) Tj ET
+BT /F2 9.8 Tf 48 327.5 Td (and enrolled in KDP Select since 31 December 2026 \(paperback ISBN 9798156620982\).) Tj ET
+BT /F3 9 Tf 48 308.5 Td ($ cat education.log) Tj ET
+BT /F1 11.5 Tf 48 294.5 Td (EDUCATION & QUALIFICATIONS) Tj ET
+BT /F2 9.8 Tf 48 282.0 Td (NVQ Level 4 - Computer Network Technician. Assessment: 2 Oct 2020, Technical College,) Tj ET
+BT /F2 9.8 Tf 48 269.5 Td (Bandarawela.) Tj ET
+BT /F3 9 Tf 48 250.5 Td ($ ls ./research) Tj ET
+BT /F1 11.5 Tf 48 236.5 Td (RESEARCH) Tj ET
+BT /F2 9.8 Tf 48 224.0 Td (The Forgotten Networks - a study of failed and defunct telecommunications networks, 1980-2026.) Tj ET
+BT /F2 9.8 Tf 48 211.5 Td (Preliminary research release v1.1-rc2, published on Zenodo, 9 December 2026 \(not peer reviewed\).) Tj ET
+BT /F3 9 Tf 48 192.5 Td ($ ./teach --impact) Tj ET
+BT /F1 11.5 Tf 48 178.5 Td (TEACHING IMPACT & CREDENTIALS) Tj ET
+BT /F2 9.8 Tf 48 166.0 Td (7,000+ students since 21 Dec 2023 \(self-reported\) - 280 credential records \(Credly transcript,) Tj ET
+BT /F2 9.8 Tf 48 153.5 Td (as of 22 Nov 2026; course badges are evidence of learning, not certification exams\) - teaching) Tj ET
+BT /F2 9.8 Tf 48 141.0 Td (with Cisco Networking Academy since 2022.) Tj ET
+BT /F2 9 Tf 48 115.0 Td (indrajithbandara.is-a.dev - Updated 2 January 2027) Tj ET
+endstream
 endobj
 8 0 obj
-<<
-/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
->>
-endobj
-9 0 obj
-<<
-/Annots [ 5 0 R 6 0 R 7 0 R ] /Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 12 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
->>
-endobj
-10 0 obj
-<<
-/PageMode /UseNone /Pages 12 0 R /Type /Catalog
->>
-endobj
-11 0 obj
-<<
-/Author (Indrajith Bandara) /CreationDate (D:20261217025813+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261217025813+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Cisco Instructor Trainer | Academy Support Center Manager) /Title (Indrajith Bandara \204 CV) /Trapped /False
->>
-endobj
-12 0 obj
-<<
-/Count 1 /Kids [ 9 0 R ] /Type /Pages
->>
-endobj
-13 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3775
->>
-stream
-Gb"/)9lo(1&\[d;bTW8*h8nXP_uMfOVWftIAB?@LW?gR5$pkTX+K,:5Cf]Z<k7'TZ6W0X(S%`aM8etWum[iju4g,+OK]+"kIO7]S?HpU82k4hQk#[3dWlY+&9]mYCPiU7(apca-8159X7ARR;'j,0P8:uFCU*EBdd/i3(;B\@ub*600186nLH:=c0&JKht<ni8M-078Mgo]]c:bXMT;4>CIaCHR;`NLM$a;=&:P0jgj8B;2KN?V#i9Ru;o-776,7mTO`EbQWOP:qdTRRTtd/CtT9<VPjo*7(X@7Y49BN23/e(@AF52E4T42qo4?o0f+b)^2Hg"H4i7M*Q"^DbHWD)(?.qbtU/[,6Eb4#u?PEFLLNc-dks%D9/B*8K%lnLT_G#Q1N$Zj*&hNg"f^b3h5Jt$5li5-nk;.bYW0*Wsmbk!&>3W=H6b$S95H(BZ"cHR.h;m;%RJLPEU+^loHL-1fPWm3+ubX;Ll/fYERU]cE$rD_=M!^hYnQ*M&)%jD1%081.,Vd%"K0mTr$"96q%7NH-kn'a[gJE[5PmOMUOi6/PT!gfsC"79[FnKh0GG+2)_q8]hW%g3Nr:W#1%WjHi&.P,[+&_U_kRtl-#/,('I$@5t)=gOG&--P^&JH8`6<E'TDZ+dc`QNoFqatcCA2&A/qF4S=1Rp!=P]9X-[4Vo>j'PGhoCQgY!gfB\G2H5]tP:;<2"I`ZKHW\i$BZa8ei-Le>QER4lZXIj&0:<q.sBREY[Ro3^i&Zuu<4[7VV]V32isB`u(W;58/TpA/7rgMHkT]GdEU*aajhh7`+SSUk)c$E6JT)2%DF*e9/9"qa3CKrQjeaf8l?Ajo^dl_IjPA7!8YOd:[uO-">o0@Js:>cr!`=(P)QBi3ndn)>P*:.sKPT_4!_1_G$ROP3+7pC7(ZL0]&s6/U&XFMrdN\'$NOVfD5e-A6a\J\ciZoH.5@.-!OtqW:^]/E/F^=nNu9MtG<dk@(,Bljh^Io/(36g,ch6N^0PM4fRDc;[cT]rWQ9ppp+1176BcpO=lM"\(15"oX-j$=g"5df[4jO5M)N@Z<Futp%u;fM?%c>*QM;k]=6E!Cn;B6dm[;ZhB$d+l)oKQ!%\=rV6T17Z-@N8YQ+a3,nuL,ME$H.;QZ;/\D5I-CV=;]ZdLT`aohOoY;kCs9-3F;5p4mAABhg&3.E`t]UYObNDI[XLNi4,(]W>%,01j"Kq2fPT@+bi)q=/7U?@r!0.@kRT'-/[JgR!U&#tM+b$`i;Nip9Ni,-7A$+/WCThpoP5df]::Qq8WQ*7>L,[IL6"`th3S35Ge^&SckrHas!=^!("aU1qAop8\S3@h6o*SIH+PZ4-P:7'LS:Y>D3i"5AUM&4@:aC)F'6HP]sZE?`'VJuc<8\SN,,h[Q;b:66;AQE_E8<U1-$Neu;Y&!fO6;FjrrUg;OlKfunZ8fnI3mI9_](+F![^o1k(Y*8+-L#$sJIf!A]=O&(Q<'5DYeE^[EYI?,@.8/VP="j]Jn.UnA#--`D,FB1b,jFNBp(+-3>'V355nNXq:1BY[7reiI/KBR]>AY8E-.SBX"Z@T!meuH(IRnV?=qp>%ni#Xb&$pXpX>&RoP?;][S#"<iBYkc=(tG%bY%J+\OtW-ok5nD*>k85*[f$[E8XguT/HpMq.Jbo5&u=W5["n;g[Mh"@kjm#>[WkD?`"Q7l!*PV:eMlE%LpB.FkGt1Wp;4qi-)p`6TZ&?S]1$Bp4T:V[,f2TCr:3MoSfC"A1fVPI24N/RLDlB7f'[*a,(s&a%VCJG-k4Q0)4g!r:nd7NH*'De,:V1T18jPc,m>uL=%KO'/GuGNUbIUg%/EqI\#==:e_k?J<A$Xq>QI<WQ<F7d]uSH]#ipm1f'=H6o2#*jOG_4(WX`pUo?b&[d4@"BTn&?YTJu>'e2nWmDSNUY%'4=l>f6=H!5Y\6,@rKdf6J4P^GiI>8J1R`FX+\P4<KZY0*N3)Rb?Q>',P>b:8>V*#[;i/C1Al*u>:5-0IC,)od!jp1uY'=n1X%o&9/oNX:CTAF04U*"u*>b[\Lgjc517?&oXSh'#')$A(ZS0\MJmPD7)M.sSb,@JLS/oQ6g^pe6"ndg@&be,DBL#ggdC5g:Cs_19U<_gkoV_Z[:kc6"2tMVJ#]cJ<3\pPo\M)(Eq8TV(cGMU7\KX26WpUSCYS#S!Hg8T2r$c9GQ=P/!0<l/_coZe6>jjkHFVN<]D\b(HE%4VN^E.L3qjk\@;h!^#M;a<X@sZ[Hod2TTtZB<@XB4UF\F\\7^CG;opcdi_4O>0r@Pk!-hY;[?aZ+R/7G)`/p0pLhV[:D7Z@n!Rqpp7f\)e3,Uth5f5`>^Orl(bcGcB$adtL)NZ%%BN@mOW\ae,P-!W510KVr)JH_G!(L=rL0BqD:+s5GHge0S>LLEDGMVN+HuBpHP.r1fH,E(/i7>gmS\QL[Lm_/l6SVFgf#ia]cnifXnenl+@p[s)AFWF@eoe,Y*\pnE)-pikr%kqm\mp7R'%#c*#QD\#CnO8gr9&"nQ]`IV+h>Sohp.G3:7-(@bNqnY@_1h9"(!?IJmS0[LF/BqY(N\e(L3nqtV2QK4JAAC?mduM4WJ,#?=.3hU6Nt\r=!n-G'YCZ[_u2_*E-.f\mMB0qZG23O0a'cjFhA$b(O%A#?3),q/-;M'1tQrPPS@0EG2I-*4`+Z9/><7u:KG6=.'$Qs\9(5!!$dBL\\D"m$=243#6NEcZ?p$cOR`Deq)(QdbKDjR'Eb?!nu_MusUV:@q5]H`A(:[ri]CdDEVp&T,,\^?,8>-#ZiGor>/\B02&R+,/q:+#fO*)m[%!=)jP$8_PnBO^>-ti";J=9ifI!g>^)[XK'%Y`7W8.OP'XGTFIh?c1;?b='TVaiQ$O=842QMNs('rBj@Lq%LIM[-K9^6Y!;#NeQ`t-j?I@`>-(IiZuo"YOH2U@X.%h@pfs\?=o.68g_B;j"PCH[Cb\Ujf(Lj4@pc[WNK`C0`cIp%7W`iM1`]BKcH^kbZZklYP;uhBjC7t3H8_CT:VX/qF+YkGd_@;SU1[ri;rt6sXXe-R5behD;>VAoQ=:^K[r;(%Za@[/3#Dr+,LV6t/;FYhfhU?u-G$B!E-i",>>S';BuHenj%cC;jMO^oK*[-5)mGr#F.appVH).#mj3hRB.qFu>(VV<oPu;uK$nEV,eXQpWU"*.Vn"JH[PMUcGJ##uA9?9s[KDA)ZLqjt^H9Z+:S7^#ICg3L=5'/nC'$'hXr%oPgto[Jq:i5NHpa[;?erbJ6<f"%`;YF`g0V[!.m'q;"LgP$H-()VVma<K6@c8p$uKqOI>mXgTc+_6[pR>K^aB5S!@$.tT/:5=7X<pUTIoll'/!LA^k'gg#4OWM&!'"t&#$i=!5?:q!IXT'AW1td'K3`".ouh[SR_`X+</,Zanf1]g0M8V`TkQ&rb%V52pC/`j!)E=)TeNg(ZFs6rP8Pj<[s?mgBF15l(WSf!>:Wub/FI$PV"s,![2aqH\1qdL=Bd><(WM6egH7b3Et;s*:)jS/gIoJUb'p-6cuns4p3b@:k@\6e*U:olcW&]+Qu2q"J*US"AZ9b/=cY>JqKZt"=;\.O-g/<)&d%@HOq/B!sAk^!'sE3=-V2%MJb(J:Tj=S_u.2Vrn^7;n$$="DP]-4N`YM=gb_Di[nFCP4R@Jro/2`o(@1s'=586H$D`*Nf'dmXgQ7"7NY/lVJ2Ht3n!^n58\O=:A$&'#]'2lE1Oa?9D/ODB<J.Ds$Q-B;V_prn4M+86\G@k(4o!"*rdbThM\sA9e&h:ll0Y%#rXYNRLJR~>endstream
+<< /Title (Indrajith Bandara - CV) /Author (Indrajith Bandara) /Subject (Cisco Instructor Trainer | Academy Support Center Manager) /CreationDate (D:20270102000000+05'30') /ModDate (D:20270102000000+05'30') >>
 endobj
 xref
-0 14
+0 9
 0000000000 65535 f 
-0000000061 00000 n 
-0000000122 00000 n 
-0000000229 00000 n 
-0000000339 00000 n 
-0000000451 00000 n 
-0000000636 00000 n 
-0000000820 00000 n 
-0000001010 00000 n 
-0000001115 00000 n 
-0000001350 00000 n 
-0000001420 00000 n 
-0000001753 00000 n 
-0000001813 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000000336 00000 n 
+0000000406 00000 n 
+0000000474 00000 n 
+0000004551 00000 n 
 trailer
-<<
-/ID 
-[<a42ec268fc03c1cb01b01f37a7e2ed23><a42ec268fc03c1cb01b01f37a7e2ed23>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 11 0 R
-/Root 10 0 R
-/Size 14
->>
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
 startxref
-5680
+4776
 %%EOF

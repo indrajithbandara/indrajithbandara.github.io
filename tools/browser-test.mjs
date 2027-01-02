@@ -38,7 +38,7 @@ try{
   assert.equal(await page.locator('main section[id]').count(),9,'Homepage keeps nine sections (terminal merged into hero)');assert.equal(await page.locator('#itermOut').count(),1,'Exactly one interactive terminal');
   await page.goto(new URL('work/',homeUrl).href);
   await page.locator('#github-stats').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.getElementById('github-live-languages').textContent.includes('unavailable'));
-  assert.equal(await page.locator('#projects .project-card').count(),7,'Featured projects live on /work/');
+  assert.equal(await page.locator('#projects .project-card').count(),8,'Featured projects live on /work/');
   await page.goto(new URL('writing/',homeUrl).href);await page.waitForFunction(()=>document.body.textContent.includes('The Indrajith Post'));
   await page.goto(new URL('about/',homeUrl).href);
   for(const id of ['now','experience','education','skills','achievements','cv','social','privacy'])assert.equal(await page.locator('#'+id).count(),1,'/about/ lost #'+id);

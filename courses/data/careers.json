@@ -3,7 +3,7 @@
   "dataAsOf": "2026-12-19",
   "disclaimer": {
     "en": "This is an independent guide built from Cisco Networking Academy's public pages on 19 December 2026. It is not published by Cisco, it does not imply Cisco endorsement or accreditation, and it uses no Cisco logos or badge images. Course titles belong to their owners; the descriptions here are original. Cisco changes its catalogue often, so confirm anything that matters — availability, fees, hours, prerequisites — on the official page or with an academy before you commit time or money.",
-    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalog එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
+    "si": "මෙය 2026 දෙසැම්බර් 19 වැනිදා Cisco Networking Academy හි ප්‍රසිද්ධ පිටු ඇසුරෙන් සෑදූ ස්වාධීන මාර්ගෝපදේශයකි. මෙය Cisco විසින් ප්‍රකාශයට පත් කර නැත, මෙයින් Cisco හි අනුමැතියක් හෝ පිළිගැනීමක් හැඟවෙන්නේ නැත, මෙහි Cisco ලාංඡන හෝ badge රූප භාවිතා නොවේ. පාඨමාලා නාම ඒවායේ හිමිකරුවන්ට අයත් වන අතර, මෙහි ඇති විස්තර මුල් රචනාය. Cisco සිය catalogue එක නිතර වෙනස් කරන බැවින්, කාලය හෝ මුදල් යෙදවීමට පෙර වැදගත් ඕනෑම දෙයක් — ලබා ගත හැකි බව, ගාස්තු, පැය ගණන, පූර්ව අවශ්‍යතා — නිල පිටුවෙන් හෝ academy එකකින් තහවුරු කරගන්න."
   },
   "notes": {
     "alignment": "\"Relevant to\", never \"qualifies you for\". Short orientation and AI literacy courses carry no career at all, on purpose."
@@ -151,7 +151,7 @@
       },
       "readinessNote": {
         "en": "NetAcad covers the networking half of this job well and the server half only lightly, so plan study beyond this catalogue.",
-        "si": "මෙම රැකියාවේ ජාලකරණ අර්ධය NetAcad හොඳින් ආවරණය කළත් server අර්ධය ආවරණය කරන්නේ සැහැල්ලුවෙනි. එබැවින් මෙම catalog එකෙන් ඔබ්බටත් අධ්‍යයනය සැලසුම් කරන්න."
+        "si": "මෙම රැකියාවේ ජාලකරණ අර්ධය NetAcad හොඳින් ආවරණය කළත් server අර්ධය ආවරණය කරන්නේ සැහැල්ලුවෙනි. එබැවින් මෙම catalogue එකෙන් ඔබ්බටත් අධ්‍යයනය සැලසුම් කරන්න."
       },
       "courseIds": [
         "ccnp-enterprise-core-networking"
@@ -187,7 +187,7 @@
       },
       "readinessNote": {
         "en": "Be careful here: NetAcad has no generally available data centre course right now, so nothing in this catalogue prepares you for this job on its own.",
-        "si": "මෙතැනදී ප්‍රවේශම් වන්න: NetAcad හි දැනට පොදුවේ ලබා ගත හැකි data centre පාඨමාලාවක් නැත. එබැවින් මෙම catalog එකේ කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
+        "si": "මෙතැනදී ප්‍රවේශම් වන්න: NetAcad හි දැනට පොදුවේ ලබා ගත හැකි data centre පාඨමාලාවක් නැත. එබැවින් මෙම catalogue එකේ කිසිවක් තනිවම ඔබව මෙම රැකියාවට සූදානම් නොකරයි."
       },
       "courseIds": [
         "data-center-foundations"
@@ -390,7 +390,7 @@
       },
       "readinessNote": {
         "en": "HTML, CSS and JavaScript Essentials are a fair foundation. Frameworks, hosting and real projects come from study beyond this catalogue.",
-        "si": "HTML, CSS සහ JavaScript Essentials සාධාරණ පදනමකි. Frameworks, hosting සහ සැබෑ projects මෙම catalog එකෙන් ඔබ්බට යන අධ්‍යයනයෙන් ලැබේ."
+        "si": "HTML, CSS සහ JavaScript Essentials සාධාරණ පදනමකි. Frameworks, hosting සහ සැබෑ projects මෙම catalogue එකෙන් ඔබ්බට යන අධ්‍යයනයෙන් ලැබේ."
       },
       "courseIds": [
         "css-essentials",

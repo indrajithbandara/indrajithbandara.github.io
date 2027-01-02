@@ -1,4 +1,10 @@
 # Changelog
+## 2027-01-02 — Site Audit Fixes
+- Credentials now label the 22 November 2026 snapshot prominently as an as-of date, with a no-JavaScript summary of all 280 records (29 issuers, 18 expired, 1 active, 261 with no status; badges are not certification exams).
+- Courses state the catalogue snapshot date honestly (checked 19 December 2026, not rechecked since), note that the CCNP Enterprise Core Networking v8 retiring window has passed, explain that 103 pathway slots cover 91 unique courses, clarify the 57 free-to-enrol courses, and label the remaining beta listing.
+- Feeds updated: 172 finished මෙන්න මෙහෙම films, The Dead Internet live in the Kindle Store and enrolled in KDP Select since 31 December 2026 (no buy link until the ASINs are confirmed), and HAVOC live at /havoc/. The one-a-day film claim is removed and undisturbed is lowercase everywhere in the feeds.
+- CV regenerated without the old packet-delivered line: 172 films, The Dead Internet live, 27 DEV Community and 27 Hashnode articles, dated 2 January 2027.
+- Sitemap adds /havoc/, drops the /contact/ redirect stub, and refreshes lastmod for the pages changed in this audit pass. Accessibility statement reviewed, with the plain-text CV location corrected to the About page. Tools page metadata no longer describes the films page.
 ## 2026-12-19 — The Learning Navigator
 - Added `/courses/`, an independent guide to Cisco Networking Academy's current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren't shown as current.
 - Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it.
