@@ -91,7 +91,7 @@
       <dc:creator>Indrajith Bandara</dc:creator>
       <dc:type>changelog</dc:type>
       <category>changelog</category>
-      <description>Added `/courses/`, an independent guide to Cisco Networking Academy&apos;s current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren&apos;t shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages w</description>
+      <description>Added `/courses/`, an independent guide to Cisco Networking Academy&apos;s current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren&apos;t shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages work without JavaScript.</description>
     </item>
     <item>
       <title>The Learning Navigator — courses, pathways and free routes</title>

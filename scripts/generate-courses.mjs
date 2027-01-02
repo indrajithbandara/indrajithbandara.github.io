@@ -49,6 +49,8 @@ const ASOF = C.dataAsOf;
 const freeCount = available.filter(c => c.costStatus === 'free').length;
 const freeOptionCount = available.filter(c => c.costStatus === 'free-option-available').length;
 const academyCount = available.filter(c => c.costStatus === 'academy-based').length;
+const feeUnconfirmedCount = available.filter(c => c.costStatus === 'fee-not-confirmed').length;
+const paidCount = available.filter(c => c.costStatus === 'paid').length;
 const COST_CODE = { free: 'FREE', paid: 'PAID', 'academy-based': 'ACADEMY-BASED', 'free-option-available': 'FREE OPTION AVAILABLE', 'fee-not-confirmed': 'FEE NOT CONFIRMED' };
 const EDGE_TYPES = ['official-prerequisite', 'recommended-prerequisite', 'recommended-next', 'optional-supporting', 'cross-pathway', 'certification-alignment', 'career-alignment'];
 
@@ -374,7 +376,7 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
     `Catalogue snapshot එක ${ASOF} දින වන විට තත්ත්වයයි — එම දිනයේ Cisco Networking Academy හි ප්‍රසිද්ධ පිටු සමඟ පරීක්ෂා කළ අතර ඉන්පසු නැවත පරීක්ෂා කර නැත, එබැවින් ලබා ගත හැකි බව වෙනස් වී තිබිය හැක. එවිට සටහන් කළ CCNP Enterprise Core Networking v8 විශ්‍රාම යන කාලය දැන් ඉවරයි (2027 ජනවාරි 1 වැනිදා පමණ). පාඨමාලා badge එකක් යනු certification එකක් නොවේ. නොමිලේ ලියාපදිංචියට නොමිලේ විභාගයක් ඇතුළත් නොවේ. Beta ලැයිස්තුගත කිරීම් ${beta.length}ක් පොදුවේ විවෘත නැති බවට සලකුණු කර ඇත. පැරණි පාඨමාලා වත්මන් ඒවා ලෙස පෙන්වනවාට වඩා ඉවත් කර ඇත. Cisco ප්‍රකාශ නොකරන ඕනෑම දෙයක් අනුමානයක් වෙනුවට \u201cතහවුරු වී නැත\u201d ලෙස දැක්වේ.`)}</div></div>
   <div class="crs-stats about__stats">
     <div class="stat"><span class="stat__num">${available.length}</span><span class="stat__label">${B('You can join', 'සම්බන්ධ විය හැක')}</span><small>${B('generally available courses, counted from the records', 'පොදුවේ ලබා ගත හැකි පාඨමාලා, වාර්තා වලින්ම ගණන් කර ඇත')}</small></div>
-    <div class="stat"><span class="stat__num">${freeCount}</span><span class="stat__label">${B('Free to enrol', 'නොමිලේ ලියාපදිංචි විය හැක')}</span><small>${B(`of ${available.length} — ${freeOptionCount} more have a free option and ${academyCount} are academy-based; exam fees are separate where stated`, `${available.length}න් — තවත් ${freeOptionCount}කට නොමිලේ විකල්පයක් ඇත, ${academyCount}ක් academy හරහාය; සඳහන් තැන්වල විභාග ගාස්තු වෙනමයි`)}</small></div>
+    <div class="stat"><span class="stat__num">${freeCount}</span><span class="stat__label">${B('Free to enrol', 'නොමිලේ ලියාපදිංචි විය හැක')}</span><small>${B(`of ${available.length} — ${freeOptionCount} more have a free option, ${academyCount} are academy-based, ${feeUnconfirmedCount} have fees not confirmed and ${paidCount} are paid; exam fees are separate where stated`, `${available.length}න් — තවත් ${freeOptionCount}කට නොමිලේ විකල්පයක් ඇත, ${academyCount}ක් academy හරහාය, ${feeUnconfirmedCount}ක ගාස්තු තහවුරු වී නැත, ${paidCount}ක් ගාස්තු සහිතය; සඳහන් තැන්වල විභාග ගාස්තු වෙනමයි`)}</small></div>
     <div class="stat"><span class="stat__num">${pathways.length}</span><span class="stat__label">${B('Pathways', 'Pathways')}</span><small>${B(`${thin.length} of them exist mostly to tell the truth about a gap`, `ඒවායින් ${thin.length}ක් ඇත්තේ හිඩැසක් ගැන ඇත්ත කීමටය`)}</small></div>
     <div class="stat"><span class="stat__num">${beta.length}</span><span class="stat__label">${B('Not open yet', 'තවම විවෘත නැත')}</span><small>${B('beta or restricted, kept out of every available count', 'beta හෝ සීමිතය, සෑම ලබා ගත හැකි ගණනකින්ම ඉවත් කර ඇත')}</small></div>
   </div>
@@ -459,6 +461,7 @@ const list = (path, index = true) => sitemap.push({ path: `/${path}`, lastmod: A
   <ul class="crs-grid">${beta.map(c => courseCard(c, './')).join('\n')}</ul>
 </section>
 
+<noscript data-static-fallback><section class="section crs-section"><h2 class="section__title">All ${available.length} generally available courses (no JavaScript)</h2><p>Catalogue snapshot ${ASOF}: ${freeCount} free to enrol, ${freeOptionCount} with a free option, ${academyCount} academy-based, ${feeUnconfirmedCount} fees not confirmed, ${paidCount} paid. Free enrolment does not include a free exam.</p><ol>${available.map(c => `<li><a href="course/${c.slug}/">${esc(c.officialTitle)}</a> — ${esc(c.costStatus)}</li>`).join('')}</ol></section></noscript>
 <section id="classes" class="section crs-section">
   ${term('cat ./my-classes')}
   <h2 class="section__title">${B('Classes with me', 'මගේ පන්ති')}</h2>
