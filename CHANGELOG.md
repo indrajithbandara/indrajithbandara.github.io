@@ -1,4 +1,8 @@
 # Changelog
+## 2027-01-02 — Re-audit Fixes
+- /contact/ is now a real page in the site chrome (six courses, mailto-only, no message delivered until you press send in your own email app) and is back in the sitemap with current lastmod dates.
+- No-JavaScript fallbacks now list the films cards, all 280 credential records, all 91 generally available courses, the writing archive, all seven tools and all 18 game boards as plain HTML.
+- Films total runtime shown (12h 57m 58s); courses fee breakdown completed (57 free, 4 free option, 16 academy-based, 12 fees not confirmed, 2 paid); CV honours labelled self-reported; feed summaries no longer cut mid-word; more Sinhala on Writing and Feeds.
 ## 2027-01-02 — Site Audit Fixes
 - Credentials now label the 22 November 2026 snapshot prominently as an as-of date, with a no-JavaScript summary of all 280 records (29 issuers, 18 expired, 1 active, 261 with no status; badges are not certification exams).
 - Courses state the catalogue snapshot date honestly (checked 19 December 2026, not rechecked since), note that the CCNP Enterprise Core Networking v8 retiring window has passed, explain that 103 pathway slots cover 91 unique courses, clarify the 57 free-to-enrol courses, and label the remaining beta listing.

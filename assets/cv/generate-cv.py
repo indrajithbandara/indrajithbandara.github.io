@@ -30,8 +30,8 @@ section("$ git log --experience", "PROFESSIONAL EXPERIENCE", [
 section("$ /scan --skills", "TECHNICAL FOCUS",
     ["Computer Networking - Cybersecurity - Cloud Computing - Linux - Artificial Intelligence - Open Source - Technical Education"])
 section("$ ls ./honours", "HONOURS & RECOGNITION", [
-    "2025 | Instructor Excellence, Expert Level - Cisco Networking Academy",
-    "2025 | Instructor Excellence, Advanced Level - Cisco Networking Academy"])
+    "2025 | Instructor Excellence, Expert Level - Cisco Networking Academy (self-reported; evidence link to be added)",
+    "2025 | Instructor Excellence, Advanced Level - Cisco Networking Academy (self-reported; evidence link to be added)"])
 section("$ ls ./writing ./films ./books", "WRITING, FILMS & BOOKS", [
     "172 finished Sinhala history films for the channel menna mehema (@mennamehema) as of 2 January 2027.",
     "27 articles on DEV Community and 27 on Hashnode (as of 2 January 2027).",

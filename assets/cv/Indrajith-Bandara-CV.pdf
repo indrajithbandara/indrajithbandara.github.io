@@ -18,7 +18,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
 endobj
 7 0 obj
-<< /Length 4025 >>
+<< /Length 4182 >>
 stream
 BT /F3 9 Tf 48 800.0 Td ($ whoami) Tj ET
 BT /F1 22 Tf 48 772.0 Td (INDRAJITH BANDARA) Tj ET
@@ -45,29 +45,31 @@ BT /F2 9.8 Tf 48 493.5 Td (Computer Networking - Cybersecurity - Cloud Computing
 BT /F2 9.8 Tf 48 481.0 Td (Source - Technical Education) Tj ET
 BT /F3 9 Tf 48 462.0 Td ($ ls ./honours) Tj ET
 BT /F1 11.5 Tf 48 448.0 Td (HONOURS & RECOGNITION) Tj ET
-BT /F2 9.8 Tf 48 435.5 Td (2025 | Instructor Excellence, Expert Level - Cisco Networking Academy) Tj ET
-BT /F2 9.8 Tf 48 423.0 Td (2025 | Instructor Excellence, Advanced Level - Cisco Networking Academy) Tj ET
-BT /F3 9 Tf 48 404.0 Td ($ ls ./writing ./films ./books) Tj ET
-BT /F1 11.5 Tf 48 390.0 Td (WRITING, FILMS & BOOKS) Tj ET
-BT /F2 9.8 Tf 48 377.5 Td (172 finished Sinhala history films for the channel menna mehema \(@mennamehema\) as of 2 January) Tj ET
-BT /F2 9.8 Tf 48 365.0 Td (2027.) Tj ET
-BT /F2 9.8 Tf 48 352.5 Td (27 articles on DEV Community and 27 on Hashnode \(as of 2 January 2027\).) Tj ET
-BT /F2 9.8 Tf 48 340.0 Td (Author of technology books on Amazon KDP, including The Dead Internet - live in the Kindle Store) Tj ET
-BT /F2 9.8 Tf 48 327.5 Td (and enrolled in KDP Select since 31 December 2026 \(paperback ISBN 9798156620982\).) Tj ET
-BT /F3 9 Tf 48 308.5 Td ($ cat education.log) Tj ET
-BT /F1 11.5 Tf 48 294.5 Td (EDUCATION & QUALIFICATIONS) Tj ET
-BT /F2 9.8 Tf 48 282.0 Td (NVQ Level 4 - Computer Network Technician. Assessment: 2 Oct 2020, Technical College,) Tj ET
-BT /F2 9.8 Tf 48 269.5 Td (Bandarawela.) Tj ET
-BT /F3 9 Tf 48 250.5 Td ($ ls ./research) Tj ET
-BT /F1 11.5 Tf 48 236.5 Td (RESEARCH) Tj ET
-BT /F2 9.8 Tf 48 224.0 Td (The Forgotten Networks - a study of failed and defunct telecommunications networks, 1980-2026.) Tj ET
-BT /F2 9.8 Tf 48 211.5 Td (Preliminary research release v1.1-rc2, published on Zenodo, 9 December 2026 \(not peer reviewed\).) Tj ET
-BT /F3 9 Tf 48 192.5 Td ($ ./teach --impact) Tj ET
-BT /F1 11.5 Tf 48 178.5 Td (TEACHING IMPACT & CREDENTIALS) Tj ET
-BT /F2 9.8 Tf 48 166.0 Td (7,000+ students since 21 Dec 2023 \(self-reported\) - 280 credential records \(Credly transcript,) Tj ET
-BT /F2 9.8 Tf 48 153.5 Td (as of 22 Nov 2026; course badges are evidence of learning, not certification exams\) - teaching) Tj ET
-BT /F2 9.8 Tf 48 141.0 Td (with Cisco Networking Academy since 2022.) Tj ET
-BT /F2 9 Tf 48 115.0 Td (indrajithbandara.is-a.dev - Updated 2 January 2027) Tj ET
+BT /F2 9.8 Tf 48 435.5 Td (2025 | Instructor Excellence, Expert Level - Cisco Networking Academy \(self-reported; evidence) Tj ET
+BT /F2 9.8 Tf 48 423.0 Td (link to be added\)) Tj ET
+BT /F2 9.8 Tf 48 410.5 Td (2025 | Instructor Excellence, Advanced Level - Cisco Networking Academy \(self-reported; evidence) Tj ET
+BT /F2 9.8 Tf 48 398.0 Td (link to be added\)) Tj ET
+BT /F3 9 Tf 48 379.0 Td ($ ls ./writing ./films ./books) Tj ET
+BT /F1 11.5 Tf 48 365.0 Td (WRITING, FILMS & BOOKS) Tj ET
+BT /F2 9.8 Tf 48 352.5 Td (172 finished Sinhala history films for the channel menna mehema \(@mennamehema\) as of 2 January) Tj ET
+BT /F2 9.8 Tf 48 340.0 Td (2027.) Tj ET
+BT /F2 9.8 Tf 48 327.5 Td (27 articles on DEV Community and 27 on Hashnode \(as of 2 January 2027\).) Tj ET
+BT /F2 9.8 Tf 48 315.0 Td (Author of technology books on Amazon KDP, including The Dead Internet - live in the Kindle Store) Tj ET
+BT /F2 9.8 Tf 48 302.5 Td (and enrolled in KDP Select since 31 December 2026 \(paperback ISBN 9798156620982\).) Tj ET
+BT /F3 9 Tf 48 283.5 Td ($ cat education.log) Tj ET
+BT /F1 11.5 Tf 48 269.5 Td (EDUCATION & QUALIFICATIONS) Tj ET
+BT /F2 9.8 Tf 48 257.0 Td (NVQ Level 4 - Computer Network Technician. Assessment: 2 Oct 2020, Technical College,) Tj ET
+BT /F2 9.8 Tf 48 244.5 Td (Bandarawela.) Tj ET
+BT /F3 9 Tf 48 225.5 Td ($ ls ./research) Tj ET
+BT /F1 11.5 Tf 48 211.5 Td (RESEARCH) Tj ET
+BT /F2 9.8 Tf 48 199.0 Td (The Forgotten Networks - a study of failed and defunct telecommunications networks, 1980-2026.) Tj ET
+BT /F2 9.8 Tf 48 186.5 Td (Preliminary research release v1.1-rc2, published on Zenodo, 9 December 2026 \(not peer reviewed\).) Tj ET
+BT /F3 9 Tf 48 167.5 Td ($ ./teach --impact) Tj ET
+BT /F1 11.5 Tf 48 153.5 Td (TEACHING IMPACT & CREDENTIALS) Tj ET
+BT /F2 9.8 Tf 48 141.0 Td (7,000+ students since 21 Dec 2023 \(self-reported\) - 280 credential records \(Credly transcript,) Tj ET
+BT /F2 9.8 Tf 48 128.5 Td (as of 22 Nov 2026; course badges are evidence of learning, not certification exams\) - teaching) Tj ET
+BT /F2 9.8 Tf 48 116.0 Td (with Cisco Networking Academy since 2022.) Tj ET
+BT /F2 9 Tf 48 90.0 Td (indrajithbandara.is-a.dev - Updated 2 January 2027) Tj ET
 endstream
 endobj
 8 0 obj
@@ -83,9 +85,9 @@ xref
 0000000336 00000 n 
 0000000406 00000 n 
 0000000474 00000 n 
-0000004551 00000 n 
+0000004708 00000 n 
 trailer
 << /Size 9 /Root 1 0 R /Info 8 0 R >>
 startxref
-4776
+4933
 %%EOF

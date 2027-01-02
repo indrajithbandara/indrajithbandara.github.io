@@ -34,7 +34,7 @@ export function parseChangelog(md) {
     let id = `changelog-${date}-${slugify(title)}`;
     const n = (seen.get(id) || 0) + 1; seen.set(id, n);
     if (n > 1) id = `${id}-${n}`;
-    entries.push({ id, title: `Site update: ${title}`, summary: body.slice(0, 600),
+    entries.push({ id, title: `Site update: ${title}`, summary: body.length > 600 ? body.slice(0, body.lastIndexOf(' ', 600)) + '…' : body,
       url: 'https://indrajithbandara.is-a.dev/', datePublished: date,
       categories: ['changelog'], language: 'en', type: 'changelog',
       status: 'published', visibility: 'public' });

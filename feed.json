@@ -140,7 +140,7 @@
       "id": "https://indrajithbandara.is-a.dev/feeds/entries/changelog-2026-12-19-the-learning-navigator",
       "url": "https://indrajithbandara.is-a.dev/",
       "title": "Site update: The Learning Navigator",
-      "summary": "Added `/courses/`, an independent guide to Cisco Networking Academy's current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren't shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages w",
+      "summary": "Added `/courses/`, an independent guide to Cisco Networking Academy's current catalogue in English and Sinhala: 91 generally available courses (57 free) across 10 pathways, drawn as one map with prerequisites and routes marked honestly. Four beta listings stay flagged and out of the sitemap; legacy courses aren't shown as current. Course Finder at `/courses/find/` builds an explained route from what a student already knows, keeping official prerequisites and naming where money appears instead of hiding paid steps. Compare and a browser-only personal roadmap sit beside it. 123 generated pages work without JavaScript.",
       "date_published": "2026-12-19T00:00:00Z",
       "tags": [
         "changelog"
