@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T00:00:00Z",
-  "leadId": "dev:tracing-a-network-planning-agent-with-sentry-what-the-spans-showed-me-3id4",
+  "generatedAt": "2027-01-02T03:26:52Z",
+  "leadId": "hashnode:linux-permissions-are-not-just-numbers-reading-rwx-ownership-and-the-directory-x",
   "totals": {
-    "articles": 51,
+    "articles": 54,
     "earliest": "2022-07-01T09:52:46Z",
-    "latest": "2026-12-26T02:29:50Z",
+    "latest": "2027-01-01T05:08:41Z",
     "note": "Complete DEV Community and Hashnode archives. A few pieces appear on both platforms (see alsoPublishedOn); the page prints each piece once and links the other copy. Medium is excluded by the owner's decision of 2026-12-15."
   },
   "platforms": {
     "dev": {
       "name": "DEV Community",
       "profileUrl": "https://dev.to/indrajithbandara",
-      "count": 26,
+      "count": 27,
       "status": "ok",
       "error": null,
       "complete": true,
-      "scope": "All 24 published articles, from the DEV API.",
-      "note": "The API lists every published article and gives the full body of each one, so titles, dates, tags, reading times, reactions and excerpts are all DEV's own.",
-      "knownTotal": 26,
+      "scope": "All 27 published articles, from the DEV API.",
+      "note": "The API lists every published article and gives the full body of each one, so titles, dates, tags, reading times, reactions and excerpts are all DEV's own. 4 article body/bodies couldn't be read this run; those excerpts came from the previous snapshot or DEV's description.",
+      "knownTotal": 27,
       "clientFetch": {
         "possible": true,
         "endpoint": "https://dev.to/api/articles?username=indrajithbandara&per_page=1000",
@@ -29,13 +29,13 @@
     "hashnode": {
       "name": "Hashnode",
       "profileUrl": "https://indrajithbandara.hashnode.dev",
-      "count": 25,
+      "count": 27,
       "status": "ok",
       "error": null,
       "complete": true,
-      "scope": "All 22 posts on the blog.",
-      "note": "The RSS feed carries the 20 most recent posts with their full text; the other 2 came from the blog's sitemap and were read from their own article pages, so the archive here is the whole blog. Dates are the ones Hashnode reports for each post. Reading times are computed from the text, because the feed doesn't give them. Hashnode's GraphQL API no longer exists: gql.hashnode.com redirects to an announcement page.",
-      "knownTotal": 25,
+      "scope": "All 27 posts on the blog.",
+      "note": "The RSS feed carries the 20 most recent posts with their full text; the other 7 came from the blog's sitemap and were read from their own article pages, so the archive here is the whole blog. Dates are the ones Hashnode reports for each post. Reading times are computed from the text, because the feed doesn't give them. Hashnode's GraphQL API no longer exists: gql.hashnode.com redirects to an announcement page.",
+      "knownTotal": 27,
       "clientFetch": {
         "possible": false,
         "endpoint": "https://indrajithbandara.hashnode.dev/rss.xml",
@@ -46,6 +46,93 @@
   },
   "articles": [
     {
+      "id": "hashnode:linux-permissions-are-not-just-numbers-reading-rwx-ownership-and-the-directory-x",
+      "platform": "hashnode",
+      "slug": "linux-permissions-are-not-just-numbers-reading-rwx-ownership-and-the-directory-x",
+      "title": "Linux Permissions Are Not Just Numbers: Reading rwx, Ownership and the Directory \"x\"",
+      "url": "https://indrajithbandara.hashnode.dev/linux-permissions-are-not-just-numbers-reading-rwx-ownership-and-the-directory-x",
+      "datePublished": "2027-01-01T05:08:41Z",
+      "language": "en",
+      "excerpt": "\"Permission denied\" is one of the most common messages a Linux learner meets — and one of the most misunderstood. The usual response is to search for a command, find chmod 777 , run it, and move on because the error disappeared. The problem also disappeared from view, but it was not solved. It was hidden, by giving everyone access to everything.",
+      "excerptSource": "article-text",
+      "readingMinutes": 6,
+      "readingMinutesSource": "computed",
+      "wordCount": 1115,
+      "tags": [
+        "Linux",
+        "Beginner Developers",
+        "Tutorial",
+        "Security",
+        "sysadmin"
+      ],
+      "coverImage": null,
+      "socialImage": null,
+      "reactions": null,
+      "comments": null,
+      "alsoPublishedOn": [],
+      "pullQuote": "That detail matters: if you own a file, the group permissions do not also apply to you, even if you are in the group.",
+      "leadExcerpt": [
+        "\"Permission denied\" is one of the most common messages a Linux learner meets — and one of the most misunderstood. The usual response is to search for a command, find chmod 777 , run it, and move on because the error disappeared. The problem also disappeared from view, but it was not solved. It was hidden, by giving everyone access to everything.",
+        "Permissions become much easier once you stop treating them as magic numbers and start reading them as a sentence: who owns this file, which group is attached to it, and what each of three audiences is allowed to do.",
+        "So this file can be read and written by its owner, read by members of the staff group, and not accessed at all by anyone else. The id command shows your username and the groups you belong to, which tells you which of the three groups applies to you. Linux checks in order — owner first, then group, then others — and stops at the first match. That detail matters: if you own a file, the group permissions do not also apply to you, even if you are in the group."
+      ]
+    },
+    {
+      "id": "hashnode:link-rot-is-a-maintenance-problem-not-a-nostalgia-problem",
+      "platform": "hashnode",
+      "slug": "link-rot-is-a-maintenance-problem-not-a-nostalgia-problem",
+      "title": "Link Rot Is a Maintenance Problem, Not a Nostalgia Problem",
+      "url": "https://indrajithbandara.hashnode.dev/link-rot-is-a-maintenance-problem-not-a-nostalgia-problem",
+      "datePublished": "2026-12-29T05:06:53Z",
+      "language": "en",
+      "excerpt": "Every engineer has followed a promising link from an old forum answer and landed on a parked domain, a casino page, or a plain \"this site can't be reached\". We usually treat that as an annoyance. It is better understood as a maintenance failure — and, more often than learners expect, a security failure with a networking cause.",
+      "excerptSource": "article-text",
+      "readingMinutes": 5,
+      "readingMinutesSource": "computed",
+      "wordCount": 958,
+      "tags": [
+        "networking",
+        "dns",
+        "Security",
+        "Beginner Developers",
+        "webdev"
+      ],
+      "coverImage": null,
+      "socialImage": null,
+      "reactions": null,
+      "comments": null,
+      "alsoPublishedOn": [],
+      "pullQuote": null,
+      "leadExcerpt": null
+    },
+    {
+      "id": "dev:build-a-home-lab-that-teaches-you-real-troubleshooting-3i03",
+      "platform": "dev",
+      "slug": "build-a-home-lab-that-teaches-you-real-troubleshooting-3i03",
+      "title": "Build a Home Lab That Teaches You Real Troubleshooting",
+      "url": "https://dev.to/indrajithbandara/build-a-home-lab-that-teaches-you-real-troubleshooting-3i03",
+      "datePublished": "2026-12-28T05:06:23Z",
+      "language": "en",
+      "excerpt": "Most beginners build a home lab the wrong way round. They add more devices, more VLANs and more features, then wonder why nothing they practise feels like the faults they meet on a real network. A useful lab is not the biggest one you can build. It is the one where you can break something on purpose, watch the symptoms, and prove what caused them.",
+      "excerptSource": "article-text",
+      "readingMinutes": 2,
+      "readingMinutesSource": "platform",
+      "wordCount": 513,
+      "tags": [
+        "networking",
+        "cisco",
+        "beginners",
+        "tutorial"
+      ],
+      "coverImage": null,
+      "socialImage": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F511m0s2o1etkq2n7t29t.png",
+      "reactions": 1,
+      "comments": 0,
+      "alsoPublishedOn": [],
+      "pullQuote": null,
+      "leadExcerpt": null
+    },
+    {
       "id": "dev:your-old-website-is-still-out-there-nobody-is-maintaining-it-3pf3",
       "platform": "dev",
       "slug": "your-old-website-is-still-out-there-nobody-is-maintaining-it-3pf3",
@@ -53,11 +140,11 @@
       "url": "https://dev.to/indrajithbandara/your-old-website-is-still-out-there-nobody-is-maintaining-it-3pf3",
       "datePublished": "2026-12-26T02:29:50Z",
       "language": "en",
-      "excerpt": "Click a link in a five-year-old tutorial. There is a fair chance it leads nowhere — or worse.",
-      "excerptSource": "platform-description",
+      "excerpt": "Click a link in a five-year-old tutorial. There is a fair chance it leads nowhere — or worse, somewhere else entirely. The web feels permanent because we can still open pages written decades ago. In practice it is held together by renewals: a domain someone keeps paying for, a server someone patches, a database someone backs up. Stop any one of those and a place that thousands of people relied on quietly stops existing.",
+      "excerptSource": "article-text",
       "readingMinutes": 2,
       "readingMinutesSource": "platform",
-      "wordCount": 0,
+      "wordCount": 374,
       "tags": [
         "webdev",
         "internet",
@@ -65,8 +152,8 @@
         "beginners"
       ],
       "coverImage": null,
-      "socialImage": null,
-      "reactions": 0,
+      "socialImage": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Foxgymihvw69moum8q66j.png",
+      "reactions": 1,
       "comments": 0,
       "alsoPublishedOn": [],
       "pullQuote": null,
@@ -80,19 +167,22 @@
       "url": "https://indrajithbandara.hashnode.dev/shared-responsibility-in-the-cloud-what-the-provider-secures-and-what-is-still-yours",
       "datePublished": "2026-12-25T05:09:08Z",
       "language": "en",
-      "excerpt": "When people move a workload to the cloud, a quiet misunderstanding often moves with it: \"The cloud provider handles security now.\"",
+      "excerpt": "When people move a workload to the cloud, a quiet misunderstanding often moves with it: \"The cloud provider handles security now.\" Half of that sentence is true. The provider secures a great deal — but never everything, and the part that remains yours is exactly the part attackers most often exploit: weak passwords, public storage, unpatched software, and permissions granted too broadly.",
       "excerptSource": "article-text",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "readingMinutesSource": "computed",
-      "wordCount": 0,
+      "wordCount": 926,
       "tags": [
-        "cloud",
-        "security"
+        "Cloud",
+        "cloud security",
+        "cybersecurity",
+        "AWS",
+        "Beginner Developers"
       ],
-      "coverImage": null,
+      "coverImage": "https://cdn.hashnode.com/uploads/covers/62be73d563efe017ba65583f/53f26fec-4c6f-4b27-bc02-dc82813ca731.jpg",
       "socialImage": null,
-      "reactions": 0,
-      "comments": 0,
+      "reactions": null,
+      "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
       "leadExcerpt": null
@@ -105,19 +195,22 @@
       "url": "https://indrajithbandara.hashnode.dev/spanning-tree-protocol-explained-why-your-switch-blocks-a-port-on-purpose",
       "datePublished": "2026-12-22T05:11:09Z",
       "language": "en",
-      "excerpt": "Connect two switches with two cables and, without some protection, you have built a loop.",
+      "excerpt": "Connect two switches with two cables and, without some protection, you have built a loop. Ethernet frames have no time-to-live field, so a broadcast frame can circulate forever, multiplying until the network is unusable. That is a broadcast storm, and it can take down a small office network in seconds.",
       "excerptSource": "article-text",
-      "readingMinutes": 4,
+      "readingMinutes": 6,
       "readingMinutesSource": "computed",
-      "wordCount": 0,
+      "wordCount": 1065,
       "tags": [
         "networking",
-        "cisco"
+        "Cisco",
+        "Beginner Developers",
+        "Tutorial",
+        "ccna"
       ],
       "coverImage": null,
       "socialImage": null,
-      "reactions": 0,
-      "comments": 0,
+      "reactions": null,
+      "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
       "leadExcerpt": null
@@ -130,11 +223,11 @@
       "url": "https://dev.to/indrajithbandara/nat-and-pat-explained-how-your-whole-office-shares-one-public-ip-34h1",
       "datePublished": "2026-12-21T05:07:41Z",
       "language": "en",
-      "excerpt": "Every device in your office has a private IP address, yet the whole office reaches the internet.",
-      "excerptSource": "platform-description",
+      "excerpt": "Every device in your office has a private IP address, yet the whole office reaches the internet through what is often a single public IP address. The mechanism that makes this possible is NAT — Network Address Translation — and in most real networks, its close relative PAT. If you are learning networking, this is one of those topics that looks abstract in a textbook and suddenly becomes obvious once you watch the translation table.",
+      "excerptSource": "article-text",
       "readingMinutes": 3,
       "readingMinutesSource": "platform",
-      "wordCount": 0,
+      "wordCount": 718,
       "tags": [
         "networking",
         "cisco",
@@ -142,7 +235,7 @@
         "tutorial"
       ],
       "coverImage": null,
-      "socialImage": null,
+      "socialImage": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F04m76cb62fvqendc3gek.png",
       "reactions": 1,
       "comments": 0,
       "alsoPublishedOn": [],
@@ -157,19 +250,21 @@
       "url": "https://indrajithbandara.hashnode.dev/reading-a-linux-server-before-you-change-it-ip-ss-and-journalctl",
       "datePublished": "2026-12-18T07:05:31Z",
       "language": "en",
-      "excerpt": "When a Linux server misbehaves, the temptation is to start changing things. Resist that for a few minutes.",
+      "excerpt": "When a Linux server misbehaves, the temptation is to start changing things: restart the service, edit the configuration, open a firewall port, reboot and hope. Resist that for a few minutes. Most network problems announce themselves in plain text if you read the machine in the right order. Three commands cover most of that reading. ip tells you how the server sees its own network. ss tells you which sockets are actually listening and which connections exist. journalctl tells you what the system already logged while things were going wrong. Used in that order — addresses and routes first…",
       "excerptSource": "article-text",
-      "readingMinutes": 5,
+      "readingMinutes": 6,
       "readingMinutesSource": "computed",
-      "wordCount": 0,
+      "wordCount": 1176,
       "tags": [
-        "linux",
-        "networking"
+        "Linux",
+        "networking",
+        "Devops",
+        "troubleshooting"
       ],
-      "coverImage": null,
+      "coverImage": "https://cdn.hashnode.com/uploads/covers/62be73d563efe017ba65583f/0ea863be-12c6-45ea-8fcb-91235ee49834.jpg",
       "socialImage": null,
-      "reactions": 0,
-      "comments": 0,
+      "reactions": null,
+      "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
       "leadExcerpt": null
@@ -195,15 +290,11 @@
       ],
       "coverImage": null,
       "socialImage": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcnp3a25q8b42416vsoka.png",
-      "reactions": 0,
+      "reactions": 1,
       "comments": 0,
       "alsoPublishedOn": [],
-      "pullQuote": "I teach networking, so I wanted an agent whose work I can actually verify.",
-      "leadExcerpt": [
-        "NetTrace is a small network-planning agent: give it a brief (\"Design a small office network with 4 VLANs\") and a CIDR block, and it produces a VLAN/subnet plan with gateways and usable-host counts, then validates the plan for overlaps.",
-        "I teach networking, so I wanted an agent whose work I can actually verify. The planning step is a deterministic local planner (no LLM API cost, model labelled honestly as deterministic-planner-v1), and the tools are plain Python ipaddress functions. The interesting part is not the agent — it is seeing every step as a trace.",
-        "Sample output for 10.50.0.0/16 with 4 VLANs: four /19 subnets (10.50.0.0/19, 10.50.32.0/19, 10.50.64.0/19, 10.50.96.0/19), each with 8,190 usable hosts, validation {\"valid\": true, \"overlaps\": false}."
-      ]
+      "pullQuote": null,
+      "leadExcerpt": null
     },
     {
       "id": "dev:dhcp-troubleshooting-why-devices-get-a-169254-address-5ae0",
@@ -226,7 +317,7 @@
       ],
       "coverImage": null,
       "socialImage": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1sa68pk8csw87rgujsjs.png",
-      "reactions": 0,
+      "reactions": 1,
       "comments": 0,
       "alsoPublishedOn": [],
       "pullQuote": null,
@@ -257,7 +348,8 @@
       "comments": 0,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Body unavailable this run; excerpt kept from the previous snapshot."
     },
     {
       "id": "dev:how-to-use-ai-tools-for-it-learning-without-fooling-yourself-471h",
@@ -419,7 +511,8 @@
       "comments": 0,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Body unavailable this run; excerpt kept from the previous snapshot."
     },
     {
       "id": "dev:vlan-basics-explained-with-a-small-office-example-36b7",
@@ -685,7 +778,8 @@
       "comments": 0,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Body unavailable this run; excerpt kept from the previous snapshot."
     },
     {
       "id": "hashnode:cloud-shared-responsibility-who-secures-what",
@@ -1137,7 +1231,8 @@
         "hashnode:a-quick-introduction-to-cybersecurity"
       ],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Body unavailable this run; excerpt kept from the previous snapshot."
     },
     {
       "id": "hashnode:a-quick-introduction-to-cybersecurity",
@@ -1227,9 +1322,9 @@
       "language": "en",
       "excerpt": "The ChatGPT language model is one that can be used for a variety of purposes. So let s have a look at some of the things we can accomplish with ChatGPT, shall we? Text Generation: ChatGPT has the ability to generate a text in response to a prompt that we provide. You might, for instance, jot down a short narrative, compose a poem, or compose an article on a certain subject.",
       "excerptSource": "article-text",
-      "readingMinutes": 2,
+      "readingMinutes": 3,
       "readingMinutesSource": "computed",
-      "wordCount": 373,
+      "wordCount": 428,
       "tags": [
         "chatgpt",
         "Artificial Intelligence",
@@ -1241,7 +1336,8 @@
       "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Older than the RSS feed reaches; read from the article page the sitemap lists."
     },
     {
       "id": "hashnode:here-are-10-interesting-chatgpt-use-cases",
@@ -1253,9 +1349,9 @@
       "language": "en",
       "excerpt": "Connect your ChatGPT with your Whatsapp. Link: ChatGPT Writer : It use ChatGPT to generate emails or replies based on your prompt! Link:",
       "excerptSource": "platform-description",
-      "readingMinutes": 1,
+      "readingMinutes": 2,
       "readingMinutesSource": "computed",
-      "wordCount": 157,
+      "wordCount": 210,
       "tags": [
         "Artificial Intelligence",
         "chatgpt"
@@ -1266,7 +1362,8 @@
       "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Older than the RSS feed reaches; read from the article page the sitemap lists."
     },
     {
       "id": "hashnode:you-ai-search-engine",
@@ -1280,7 +1377,7 @@
       "excerptSource": "article-text",
       "readingMinutes": 2,
       "readingMinutesSource": "computed",
-      "wordCount": 255,
+      "wordCount": 310,
       "tags": [
         "Artificial Intelligence",
         "AI",
@@ -1292,7 +1389,8 @@
       "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Older than the RSS feed reaches; read from the article page the sitemap lists."
     },
     {
       "id": "hashnode:do-you-have-any-idea-how-chatgpt-was-trained",
@@ -1306,7 +1404,7 @@
       "excerptSource": "article-text",
       "readingMinutes": 2,
       "readingMinutesSource": "computed",
-      "wordCount": 257,
+      "wordCount": 310,
       "tags": [
         "chatgpt",
         "Artificial Intelligence"
@@ -1317,7 +1415,8 @@
       "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Older than the RSS feed reaches; read from the article page the sitemap lists."
     },
     {
       "id": "hashnode:51-top-courses-coursera-of-all-time",
@@ -1331,7 +1430,7 @@
       "excerptSource": "article-text",
       "readingMinutes": 2,
       "readingMinutesSource": "computed",
-      "wordCount": 303,
+      "wordCount": 354,
       "tags": [
         "course"
       ],
@@ -1341,7 +1440,8 @@
       "comments": null,
       "alsoPublishedOn": [],
       "pullQuote": null,
-      "leadExcerpt": null
+      "leadExcerpt": null,
+      "sourceNote": "Older than the RSS feed reaches; read from the article page the sitemap lists."
     },
     {
       "id": "hashnode:5-ways-to-get-started-in-cybersecurity",
